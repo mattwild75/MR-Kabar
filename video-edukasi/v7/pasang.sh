@@ -34,7 +34,7 @@ rm -f sub.srt
 echo "[3/4] kemas MP4 lengkap..."
 KEMAS=../../scripts/video/kemas_mp4.py
 JUDUL="MR Kabar — Berlayar dengan Peta Risiko (Video Edukasi Manajemen Risiko)"
-KET="Video edukasi manajemen risiko Pemerintah Kabupaten Aceh Barat dalam animasi paper cut: apa itu risiko, mengapa dikelola, siapa memegang kemudi, lima tahap Perdep PPKD No. 4 Tahun 2019, membaca peta risiko, mengukur ombak dengan matriks 5x5 dan Selera Risiko, mengatur layar lewat RTP, buku harian kapal, sampai Dashboard MR Kabar."
+KET="Video edukasi manajemen risiko Pemerintah Kabupaten Aceh Barat dalam animasi paper cut: apa itu risiko, mengapa dikelola, siapa memegang kemudi, lima tahap Perdep PPKD No. 4 Tahun 2019, membaca peta risiko beserta penyebab 7M+1E dan PESTLE, mengukur ombak dengan matriks 5x5 dan Selera Risiko, mengatur layar lewat RTP, buku harian kapal, sampai Dashboard MR Kabar."
 python "$KEMAS" --video MR_Kabar_Video_Edukasi_v7.mp4 --srt subtitle.srt --bab chapters.json --sampul 67.8 \
   --judul "$JUDUL" --keterangan "$KET" --keluar "$PUB/video-edukasi-mr-kabar.mp4"
 python "$KEMAS" --video MR_Kabar_Video_Edukasi_v7_720p.mp4 --bab chapters.json --sampul 67.8 \

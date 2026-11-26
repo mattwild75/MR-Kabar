@@ -51,7 +51,7 @@ const SOAL: Soal[] = [
         pilihan: ['5', '9', '20', '25'],
         benar: 2,
         alasan: 'Dua puluh. Matriksnya BUKAN perkalian, melainkan peringkat 1–25 yang sengaja memberi bobot lebih besar pada dampak. Bandingkan: Dampak 1 × Kemungkinan 5 hanya menghasilkan 9.',
-        bab: '9:36 — Babak 7 · Mengukur ombak',
+        bab: '10:31 — Babak 7 · Mengukur ombak',
     },
     {
         tanya: 'Kategori mana yang WAJIB punya Rencana Tindak Pengendalian?',
@@ -63,7 +63,7 @@ const SOAL: Soal[] = [
         ],
         benar: 3,
         alasan: 'Batasnya bukan angka tetap. Selera Risiko ditetapkan Pemerintah Daerah sendiri di menu Keterangan Pendukung, lalu tergambar sebagai garis putus-putus pada matriks: semua yang di atas garis wajib punya RTP. Setelan Aceh Barat saat ini menerima sampai dengan tingkat Sedang — jadi untuk sekarang jawabannya Sangat Tinggi dan Tinggi, tetapi itu bisa berubah bila seleranya digeser.',
-        bab: '10:02 — Babak 7 · Selera Risiko',
+        bab: '10:57 — Babak 7 · Selera Risiko',
     },
 ];
 

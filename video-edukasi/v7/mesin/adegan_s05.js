@@ -36,11 +36,11 @@ window.ADEGAN.s5 = (akar, info) => {
   const BARIS3 = [['STRATEGIS PEMDA', 'RPJMD · 5 TAHUN', '#e63946', 1, 34], ['STRATEGIS OPD', 'RENSTRA', '#f4a261', 1, 30], ['OPERASIONAL OPD', 'RENJA & RKA · TAHUNAN', '#2a9d8f', 5, 18]];
   const gel = BARIS3.map(([nama, ket, w, n, amp], i) => {
     const y = 250 + i * 88;
-    teks(kk, 1268, y + 6, nama, { bebas: true, ukuran: 21, warna: w });
+    teks(kk, 1268, y + 6, nama, { bebas: true, ukuran: 21, warna: w === '#f4a261' ? '#c2410c' : w });  // oranye muda tak terbaca di kertas putih
     const p = garisTumbuh(kal, gelombangD(1430, 1840, y, amp, n * 2), { warna: w, tebal: 7 });
     const lb = el('g', { filter: 'url(#bt)' }, kal);
     kertas(kotak(1560, y - 70 + (i === 2 ? 28 : 0), 270, 34, 6), w, lb, { amp: 0.5 });
-    teks(lb, 1695, y - 45 + (i === 2 ? 28 : 0), ket, { bebas: true, ukuran: 24, warna: '#fdf6e3', jangkar: 'middle', spasi: 1 });
+    teks(lb, 1695, y - 45 + (i === 2 ? 28 : 0), ket, { bebas: true, ukuran: 24, warna: teksDi(w), jangkar: 'middle', spasi: 1, muat: 250 });
     lb._x = 1695; lb._y = y - 53;
     return { p, lb, y };
   });
@@ -83,7 +83,7 @@ window.ADEGAN.s5 = (akar, info) => {
     const tq = tStop(t), l = langkahDari(t);
     const papanK = { x: 290, y: -90, z: 1.3 }, tokohK = { x: -150, y: 40, z: 1.08 };
     pk.perbarui(t, kunciKamera(t, [[info.start, { x: 0, y: 0, z: 1 }], [L.kapan.start, tokohK], [L.ulang.start + 0.6, papanK], [L.lapor.end, papanK],
-      [tSE - 0.3, { x: 290, y: -40, z: 1.08 }], [L.dash.end, { x: 290, y: -40, z: 1.08 }], [L.merah.start, tokohK], [info.end, tokohK]]));
+      [tSE - 0.3, { x: 290, y: -40, z: 1.08 }], [L.dash.end, { x: 290, y: -40, z: 1.08 }], [L.merah.start, { x: 150, y: 0, z: 0.95 }], [info.end, { x: 150, y: 0, z: 0.95 }]]));
     tampil(kal, tq >= L.ulang.start + 0.2 && tq < tSE + 0.3);
     lenting(kk, tq, L.ulang.start + 0.2, 1e9, l, 1);
     const mulaiBaris = [tPemda, tRenstra, tOps];

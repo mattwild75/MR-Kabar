@@ -724,12 +724,57 @@
   "scene": "s7",
   "tokoh": "syahbandar",
   "rasa": "tenang",
-  "markah": "Penyebabnya diklasifikasikan: internal dengan kerangka 7M-1E, eksternal dengan PESTLE. Lalu ditandai: masih dalam kendali, Controllable, / atau di luar kendali, Uncontrollable.",
-  "display": "Penyebabnya diklasifikasikan: internal dengan kerangka 7M-1E, eksternal dengan PESTLE. Lalu ditandai: masih dalam kendali, Controllable, atau di luar kendali, Uncontrollable.",
-  "text": "Penyebabnya diklasifikasikan: internal dengan kerangka tujuh Em satu E, eksternal dengan Pestel. Lalu ditandai: masih dalam kendali, Kontrolebel, / atau di luar kendali, Ankontrolebel."
+  "markah": "Penyebabnya diklasifikasikan ke dalam dua jaring. // Penyebab dari dalam memakai kerangka 7M+1E, dari luar memakai PESTLE.",
+  "display": "Penyebabnya diklasifikasikan ke dalam dua jaring. Penyebab dari dalam memakai kerangka 7M+1E, dari luar memakai PESTLE.",
+  "text": "Penyebabnya diklasifikasikan ke dalam dua jaring. // Penyebab dari dalam memakai kerangka tujuh Em plus satu E, dari luar memakai Pestel."
  },
  {
   "id": 82,
+  "scene": "s7",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Tujuh M: Men, manusia atau SDM. Machine, peralatan dan aplikasi. Method, prosedur dan SOP. Material, bahan, data, dan dokumen. Money, anggaran. Management, pengawasan dan koordinasi. Measurement, indikator kinerja. // Ditambah satu E, Environment: ruang dan fasilitas kerja.",
+  "display": "Tujuh M: Men, manusia atau SDM. Machine, peralatan dan aplikasi. Method, prosedur dan SOP. Material, bahan, data, dan dokumen. Money, anggaran. Management, pengawasan dan koordinasi. Measurement, indikator kinerja. Ditambah satu E, Environment: ruang dan fasilitas kerja.",
+  "text": "Tujuh Em: Men, manusia atau SDM. Mesyin, peralatan dan aplikasi. Metod, prosedur dan SOP. Material, bahan, data, dan dokumen. Mani, anggaran. Menejmen, pengawasan dan koordinasi. Mesyurmen, indikator kinerja. // Ditambah satu E, Invaironmen: ruang dan fasilitas kerja."
+ },
+ {
+  "id": 83,
+  "scene": "s7",
+  "tokoh": "gadis",
+  "rasa": "heran",
+  "markah": "Kalau penyebabnya datang dari luar, Pak?",
+  "display": "Kalau penyebabnya datang dari luar, Pak?",
+  "text": "Kalau penyebabnya datang dari luar, Pak?"
+ },
+ {
+  "id": 84,
+  "scene": "s7",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Itu PESTLE. Political, kebijakan dan politik. Economic, kondisi ekonomi. Social, perilaku masyarakat. Technological, gangguan teknologi dari luar. Legal, perubahan peraturan atau putusan hukum. // Dan Environmental, alam, cuaca, dan bencana.",
+  "display": "Itu PESTLE. Political, kebijakan dan politik. Economic, kondisi ekonomi. Social, perilaku masyarakat. Technological, gangguan teknologi dari luar. Legal, perubahan peraturan atau putusan hukum. Dan Environmental, alam, cuaca, dan bencana.",
+  "text": "Itu Pestel. Politikel, kebijakan dan politik. Ekonomik, kondisi ekonomi. Sosyel, perilaku masyarakat. Teknolojikel, gangguan teknologi dari luar. Ligel, perubahan peraturan atau putusan hukum. // Dan Invaironmentel, alam, cuaca, dan bencana."
+ },
+ {
+  "id": 85,
+  "scene": "s7",
+  "tokoh": "ardi",
+  "rasa": "jenaka",
+  "markah": "Jadi jangan tertukar. Environment itu kantor kita sendiri. / Environmental itu alam di luar sana.",
+  "display": "Jadi jangan tertukar. Environment itu kantor kita sendiri. Environmental itu alam di luar sana.",
+  "text": "Jadi jangan tertukar. Invaironmen itu kantor kita sendiri. / Invaironmentel itu alam di luar sana."
+ },
+ {
+  "id": 86,
+  "scene": "s7",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Lalu tiap penyebab ditandai: masih dalam kendali, Controllable, / atau di luar kendali, Uncontrollable.",
+  "display": "Lalu tiap penyebab ditandai: masih dalam kendali, Controllable, atau di luar kendali, Uncontrollable.",
+  "text": "Lalu tiap penyebab ditandai: masih dalam kendali, Kontrolebel, / atau di luar kendali, Ankontrolebel."
+ },
+ {
+  "id": 87,
   "scene": "s8",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -738,7 +783,7 @@
   "text": "Langkah ketiga: ukur ombaknya, pada dua sumbu. Dampak, dan kemungkinan, masing-masing satu sampai lima."
  },
  {
-  "id": 83,
+  "id": 88,
   "scene": "s8",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -747,7 +792,7 @@
   "text": "Di Em-Er Kabar, isi dulu Eksisting Kontrol: apakah sudah ada pengendalian yang berjalan?"
  },
  {
-  "id": 84,
+  "id": 89,
   "scene": "s8",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -756,7 +801,7 @@
   "text": "Lalu pilih level Kemungkinan dan Dampak langsung dari tabel kriteria. // Tidak ada angka yang diketik."
  },
  {
-  "id": 85,
+  "id": 90,
   "scene": "s8",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -765,7 +810,7 @@
   "text": "Belum ada pengendalian? Pilihan itu sekaligus menjadi skala Inheren dan Residual."
  },
  {
-  "id": 86,
+  "id": 91,
   "scene": "s8",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -774,7 +819,7 @@
   "text": "Sudah ada? Pilihan itu menjadi Residual, dan Inherennya diisi lewat tombol Isi Nilai Risiko, di matriks lima kali lima."
  },
  {
-  "id": 87,
+  "id": 92,
   "scene": "s8",
   "tokoh": "ardi",
   "rasa": "heran",
@@ -783,7 +828,7 @@
   "text": "Matriksnya dampak dikali kemungkinan, kan?"
  },
  {
-  "id": 88,
+  "id": 93,
   "scene": "s8",
   "tokoh": "syahbandar",
   "rasa": "tegas",
@@ -792,7 +837,7 @@
   "text": "*Bukan* perkalian. // Lihat."
  },
  {
-  "id": 89,
+  "id": 94,
   "scene": "s8",
   "tokoh": "gadis",
   "rasa": "kaget",
@@ -801,7 +846,7 @@
   "text": "Dampak lima, kemungkinan satu: dua puluh. // Dampak satu, kemungkinan lima: hanya sembilan!"
  },
  {
-  "id": 90,
+  "id": 95,
   "scene": "s8",
   "tokoh": "syahbandar",
   "rasa": "serius",
@@ -810,7 +855,7 @@
   "text": "Matriks ini sengaja memberi bobot lebih pada dampak. Kejadian langka yang dampaknya besar tetap diperlakukan sebagai risiko serius."
  },
  {
-  "id": 91,
+  "id": 96,
   "scene": "s8",
   "tokoh": "gadis",
   "rasa": "riang",
@@ -819,7 +864,7 @@
   "text": "Hasilnya lima warna: Sangat Tinggi merah, Tinggi oranye, Sedang kuning, Rendah hijau, Sangat Rendah biru."
  },
  {
-  "id": 92,
+  "id": 97,
   "scene": "s8",
   "tokoh": "ardi",
   "rasa": "heran",
@@ -828,7 +873,7 @@
   "text": "Lalu, sampai mana yang masih boleh diterima?"
  },
  {
-  "id": 93,
+  "id": 98,
   "scene": "s8",
   "tokoh": "syahbandar",
   "rasa": "tegas",
@@ -837,7 +882,7 @@
   "text": "Bukan aplikasi yang memutuskan. // Pemerintah Daerah sendiri yang menetapkan: *Selera Risiko*. Setelan Aceh Barat saat ini, diterima sampai dengan Sedang."
  },
  {
-  "id": 94,
+  "id": 99,
   "scene": "s8",
   "tokoh": "gadis",
   "rasa": "tegas",
@@ -846,7 +891,7 @@
   "text": "Di atas garis itu, Tinggi dan Sangat Tinggi, wajib punya Rencana Tindak Pengendalian, dan masuk Daftar Risiko Prioritas."
  },
  {
-  "id": 95,
+  "id": 100,
   "scene": "s9",
   "tokoh": "syahbandar",
   "rasa": "semangat",
@@ -855,7 +900,7 @@
   "text": "Pelampung ketiga, Kegiatan Pengendalian. // Saatnya mengatur layar, lewat Rencana Tindak Pengendalian, atau Er-Te-Pe."
  },
  {
-  "id": 96,
+  "id": 101,
   "scene": "s9",
   "tokoh": "gadis",
   "rasa": "riang",
@@ -864,7 +909,7 @@
   "text": "Lima pilihan respons. Mudah diingat: A, A, Em, Es, A."
  },
  {
-  "id": 97,
+  "id": 102,
   "scene": "s9",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -873,7 +918,7 @@
   "text": "Evoid, hindari kegiatan berisikonya. Ebeit, tekan *kemungkinannya*. Mitigeit, kurangi *dampaknya*. Syer, bagi risikonya lewat asuransi atau kemitraan. Dan Eksept, terima sisanya, sebagai pilihan terakhir."
  },
  {
-  "id": 98,
+  "id": 103,
   "scene": "s9",
   "tokoh": "ardi",
   "rasa": "heran",
@@ -882,7 +927,7 @@
   "text": "Kalau risikonya di luar kendali kita?"
  },
  {
-  "id": 99,
+  "id": 104,
   "scene": "s9",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -891,7 +936,7 @@
   "text": "Yang Ankontrolebel praktis hanya punya dua pilihan: Syer, / atau Eksept."
  },
  {
-  "id": 100,
+  "id": 105,
   "scene": "s9",
   "tokoh": "syahbandar",
   "rasa": "tegas",
@@ -900,7 +945,7 @@
   "text": "Setiap rencana wajib punya Penanggung Jawab Pengendalian: jabatan yang benar-benar berwenang. // Kontrol berupa peraturan kepala daerah tidak bisa dibebankan kepada pejabat setingkat seksi."
  },
  {
-  "id": 101,
+  "id": 106,
   "scene": "s9",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -909,7 +954,7 @@
   "text": "Lalu empat titik skor untuk setiap risiko."
  },
  {
-  "id": 102,
+  "id": 107,
   "scene": "s9",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -918,7 +963,7 @@
   "text": "Inheren, sebelum ada pengendalian apa pun. Residual, keadaan sekarang, setelah pengendalian yang sudah berjalan. Target, yang ingin dicapai Er-Te-Pe. Dan Aktual, hasil nyatanya di lapangan."
  },
  {
-  "id": 103,
+  "id": 108,
   "scene": "s9",
   "tokoh": "syahbandar",
   "rasa": "serius",
@@ -927,7 +972,7 @@
   "text": "Efektivitasnya dinilai empat tingkat, dari Tidak Efektif sampai Efektif. Kalau kurang, Em-Er Kabar menanyakan celahnya."
  },
  {
-  "id": 104,
+  "id": 109,
   "scene": "s9",
   "tokoh": "syahbandar",
   "rasa": "hangat",
@@ -936,7 +981,7 @@
   "text": "Sebelum ditetapkan, rancangan pengendalian diuji coba dulu dalam lingkup kecil, seperti mencoba layar baru di teluk. // Hasilnya dicatat di Form 9."
  },
  {
-  "id": 105,
+  "id": 110,
   "scene": "s10",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -945,7 +990,7 @@
   "text": "Pelampung keempat, Informasi dan Komunikasi. Hasilnya tidak boleh berhenti di dalam folder."
  },
  {
-  "id": 106,
+  "id": 111,
   "scene": "s10",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -954,7 +999,7 @@
   "text": "Form 8 mencatat cara pengendalian dikomunikasikan: lewat media apa, dari siapa, kepada siapa, dan kapan."
  },
  {
-  "id": 107,
+  "id": 112,
   "scene": "s10",
   "tokoh": "syahbandar",
   "rasa": "bangga",
@@ -963,7 +1008,7 @@
   "text": "Form Cetak Em-Er Kabar menghasilkan empat belas dokumen resmi siap tanda tangan, ditambah bagan struktur pengelolaan risiko."
  },
  {
-  "id": 108,
+  "id": 113,
   "scene": "s10",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -972,7 +1017,7 @@
   "text": "Pelampung kelima, Pemantauan: buku harian kapal. Form 9 mencatat pemantauan dan realisasinya, berikut Skala Aktual. Form 10, kejadian risiko yang *sudah* terjadi."
  },
  {
-  "id": 109,
+  "id": 114,
   "scene": "s10",
   "tokoh": "udin",
   "rasa": "cemas",
@@ -981,7 +1026,7 @@
   "text": "Pak! Atap gudang arsip bocor, dokumennya basah. Tapi saya tidak punya akun..."
  },
  {
-  "id": 110,
+  "id": 115,
   "scene": "s10",
   "tokoh": "syahbandar",
   "rasa": "hangat",
@@ -990,7 +1035,7 @@
   "text": "Tidak perlu akun, Pak Udin. Pindai kode Kiu-Ar Lapor itu, tulis nama lengkap, pilih Perangkat Daerahnya, ceritakan kejadiannya."
  },
  {
-  "id": 111,
+  "id": 116,
   "scene": "s10",
   "tokoh": "gadis",
   "rasa": "riang",
@@ -999,7 +1044,7 @@
   "text": "Laporannya langsung sampai ke admin, dan ke Perangkat Daerah yang dipilih."
  },
  {
-  "id": 112,
+  "id": 117,
   "scene": "s10",
   "tokoh": "ardi",
   "rasa": "heran",
@@ -1008,7 +1053,7 @@
   "text": "Kalau ada yang *sengaja*, Pak?"
  },
  {
-  "id": 113,
+  "id": 118,
   "scene": "s10",
   "tokoh": "syahbandar",
   "rasa": "serius",
@@ -1017,7 +1062,7 @@
   "text": "Itu lain soal. // Kejadian risiko terjadi tanpa niat: petir menyambar server, atap bocor. Kecurangan selalu punya niat."
  },
  {
-  "id": 114,
+  "id": 119,
   "scene": "s10",
   "tokoh": "syahbandar",
   "rasa": "tegas",
@@ -1026,7 +1071,7 @@
   "text": "Untuk itu ada pintu tersendiri: Dugaan Kecurangan. Boleh tanpa nama."
  },
  {
-  "id": 115,
+  "id": 120,
   "scene": "s10",
   "tokoh": "gadis",
   "rasa": "serius",
@@ -1035,7 +1080,7 @@
   "text": "Layar menampilkan nomor tiket dan kode akses. // Catat keduanya. Kode akses hanya muncul *sekali*."
  },
  {
-  "id": 116,
+  "id": 121,
   "scene": "s10",
   "tokoh": "mercusuar",
   "rasa": "tenang",
@@ -1044,7 +1089,7 @@
   "text": "Menurut segitiga kecurangan Donald Kresi, kecurangan lahir saat tiga hal bertemu: tekanan, kesempatan, dan rasionalisasi. // Yang paling bisa ditutup organisasi: *kesempatan*."
  },
  {
-  "id": 117,
+  "id": 122,
   "scene": "s10",
   "tokoh": "gadis",
   "rasa": "tegas",
@@ -1053,7 +1098,7 @@
   "text": "Hadiah karena jabatan, sekalipun dibungkus ucapan terima kasih, adalah gratifikasi. Wajib dilaporkan ke Ka-Pe-Ka paling lambat tiga puluh hari kerja."
  },
  {
-  "id": 118,
+  "id": 123,
   "scene": "s11",
   "tokoh": "gadis",
   "rasa": "semangat",
@@ -1062,7 +1107,7 @@
   "text": "Sekarang, mari ikuti satu risiko, dari awal sampai akhir."
  },
  {
-  "id": 119,
+  "id": 124,
   "scene": "s11",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -1071,7 +1116,7 @@
   "text": "Dinas Kelautan dan Perikanan membangun tempat pendaratan ikan."
  },
  {
-  "id": 120,
+  "id": 125,
   "scene": "s11",
   "tokoh": "syahbandar",
   "rasa": "serius",
@@ -1080,7 +1125,7 @@
   "text": "Risikonya: karena lokasi pembangunan belum tuntas dibebaskan, mungkin terjadi keterlambatan penyelesaian pekerjaan fisik, sehingga target produksi perikanan tidak tercapai."
  },
  {
-  "id": 121,
+  "id": 126,
   "scene": "s11",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -1089,7 +1134,7 @@
   "text": "Penyebabnya eksternal, kategori Ligel. Ankontrolebel, karena pembebasan lahan bukan kewenangan dinas itu sendiri."
  },
  {
-  "id": 122,
+  "id": 127,
   "scene": "s11",
   "tokoh": "ardi",
   "rasa": "cemas",
@@ -1098,7 +1143,7 @@
   "text": "Dampak empat, kemungkinan tiga: tujuh belas. Tinggi! // Melampaui selera."
  },
  {
-  "id": 123,
+  "id": 128,
   "scene": "s11",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -1107,7 +1152,7 @@
   "text": "Karena Ankontrolebel, responsnya Syer: koordinasi resmi dengan panitia pengadaan tanah, dituangkan dalam perjanjian kerja sama. Penanggung Jawab Pengendaliannya, Sekretaris Dinas."
  },
  {
-  "id": 124,
+  "id": 129,
   "scene": "s11",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -1116,7 +1161,7 @@
   "text": "Skala Target tiga belas, turun ke Sedang. // Setiap triwulan realisasinya dicatat. Skala Aktualnya, misalnya, / empat belas."
  },
  {
-  "id": 125,
+  "id": 130,
   "scene": "s11",
   "tokoh": "ardi",
   "rasa": "kecewa",
@@ -1125,7 +1170,7 @@
   "text": "Yah, meleset satu."
  },
  {
-  "id": 126,
+  "id": 131,
   "scene": "s11",
   "tokoh": "syahbandar",
   "rasa": "hangat",
@@ -1134,7 +1179,7 @@
   "text": "Selisih satu itu bukan kegagalan, Nak. // Justru itulah informasi yang dicari: rencananya hampir tepat."
  },
  {
-  "id": 127,
+  "id": 132,
   "scene": "s11",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -1143,7 +1188,7 @@
   "text": "Semuanya bermuara ke empat laporan wajib. Form 11, pelaksanaan penilaian risiko. Form 12, laporan berkala U-Pe-Er. Form 13, pemantauan Unit Kepatuhan. Dan Form 14, pembinaan Komite Pengelolaan Risiko."
  },
  {
-  "id": 128,
+  "id": 133,
   "scene": "s11",
   "tokoh": "gadis",
   "rasa": "bangga",
@@ -1152,7 +1197,7 @@
   "text": "Dan satu baris risiko itu ikut menyusun gambar besar di anjungan: Desbor Em-Er Kabar."
  },
  {
-  "id": 129,
+  "id": 134,
   "scene": "s11",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -1161,7 +1206,7 @@
   "text": "Peta risiko dengan garis Selera Risiko, Daftar Risiko Prioritas, ranking eksposur antar O-Pe-De, sampai kepatuhan pelaporan."
  },
  {
-  "id": 130,
+  "id": 135,
   "scene": "s12",
   "tokoh": "badai",
   "rasa": "mengejek",
@@ -1170,7 +1215,7 @@
   "text": "Hahaha! Aku kembali!"
  },
  {
-  "id": 131,
+  "id": 136,
   "scene": "s12",
   "tokoh": "ardi",
   "rasa": "tenang",
@@ -1179,7 +1224,7 @@
   "text": "Kami sudah siap. Petanya sudah dibaca, layarnya sudah diatur."
  },
  {
-  "id": 132,
+  "id": 137,
   "scene": "s12",
   "tokoh": "gadis",
   "rasa": "semangat",
@@ -1188,7 +1233,7 @@
   "text": "Dan mercusuar menyala!"
  },
  {
-  "id": 133,
+  "id": 138,
   "scene": "s12",
   "tokoh": "badai",
   "rasa": "kesal",
@@ -1197,7 +1242,7 @@
   "text": "Hmm. Kalian membosankan."
  },
  {
-  "id": 134,
+  "id": 139,
   "scene": "s12",
   "tokoh": "syahbandar",
   "rasa": "hangat",
@@ -1206,7 +1251,7 @@
   "text": "Lalu, apa pelajarannya buat kita?"
  },
  {
-  "id": 135,
+  "id": 140,
   "scene": "s12",
   "tokoh": "syahbandar",
   "rasa": "serius",
@@ -1215,7 +1260,7 @@
   "text": "Pertama. Risiko bukan untuk ditakuti, tapi untuk dikenali. // Yang paling berbahaya adalah risiko yang tidak pernah ditulis."
  },
  {
-  "id": 136,
+  "id": 141,
   "scene": "s12",
   "tokoh": "gadis",
   "rasa": "tenang",
@@ -1224,7 +1269,7 @@
   "text": "Kedua. Pengendalian bukan dokumen, tapi tindakan. Dirancang, diuji, dipantau, / lalu diperbaiki."
  },
  {
-  "id": 137,
+  "id": 142,
   "scene": "s12",
   "tokoh": "ardi",
   "rasa": "semangat",
@@ -1233,7 +1278,7 @@
   "text": "Ketiga. Satu alur data, dari Visi kabupaten sampai satu baris risiko, membuat janji Er-Pe-Je-Em-De bisa benar-benar ditepati."
  },
  {
-  "id": 138,
+  "id": 143,
   "scene": "s12",
   "tokoh": "gadis",
   "rasa": "riang",
@@ -1242,7 +1287,7 @@
   "text": "Langkah pertama hari ini: lengkapi Data Umum, isi Ce-E-E, susun konteks di Ka-Er-Es, lalu catat risiko pertama Anda. Panduannya ada di menu Panduan."
  },
  {
-  "id": 139,
+  "id": 144,
   "scene": "s12",
   "tokoh": "syahbandar",
   "rasa": "tenang",
@@ -1251,7 +1296,7 @@
   "text": "Video ini disusun Inspektorat Kabupaten Aceh Barat sebagai bahan sosialisasi manajemen risiko, mengacu pada Peraturan Deputi Pe-Pe-Ka-De Nomor 4 Tahun 2019."
  },
  {
-  "id": 140,
+  "id": 145,
   "scene": "s12",
   "tokoh": "syahbandar",
   "rasa": "hangat",
@@ -1260,7 +1305,7 @@
   "text": "Laut memang tidak pernah benar-benar tenang. /// Tapi kapal yang membaca petanya, // selalu pulang."
  },
  {
-  "id": 141,
+  "id": 146,
   "scene": "s12",
   "tokoh": "gadis",
   "rasa": "bangga",
@@ -1269,7 +1314,7 @@
   "text": "Em-Er Kabar. // Risiko terkabar, Daerah Terjaga."
  },
  {
-  "id": 142,
+  "id": 147,
   "scene": "s12",
   "tokoh": "ardi",
   "rasa": "tenang",

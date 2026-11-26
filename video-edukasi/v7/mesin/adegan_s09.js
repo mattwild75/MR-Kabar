@@ -21,7 +21,7 @@ window.ADEGAN.s9 = (akar, info) => {
     const u = (i + 1) / 6, x = lerp(66, 900, u), y = lerp(-260, 640, u);
     const g = el('g', { filter: 'url(#b2)' }, d);
     kertas([[x, y], [x + 70, y + 76], [x - 6, y + 92]], w, g, { amp: 0.6 });
-    teks(g, x + 22, y + 66, h1, { bebas: true, ukuran: 40, warna: '#fdf6e3', jangkar: 'middle' });
+    teks(g, x + 22, y + 66, h1, { bebas: true, ukuran: 40, warna: teksDi(w), jangkar: 'middle' });
     g._x = x; g._y = y;
     return g;
   });
@@ -30,9 +30,9 @@ window.ADEGAN.s9 = (akar, info) => {
     const y = 160 + i * 96;
     kertas(kotak(1020, y, 840, 80, 8), '#fffdf5', g, { amp: 0.8 });
     kertas(oval(1066, y + 40, 30, 30, 24), w, g, { amp: 0.4 });
-    teks(g, 1066, y + 54, nama[0], { bebas: true, ukuran: 40, warna: '#fdf6e3', jangkar: 'middle' });
+    teks(g, 1066, y + 54, nama[0], { bebas: true, ukuran: 40, warna: teksDi(w), jangkar: 'middle' });
     teks(g, 1116, y + 54, nama, { bebas: true, ukuran: 46, warna: '#1d3557', spasi: 2 });
-    teks(g, 1360, y + 52, isi, { ukuran: 26, tebal: 800, warna: '#475569' });
+    teks(g, 1360, y + 52, isi, { ukuran: 26, tebal: 800, warna: '#475569', muat: 1850 - 1360 });
     g._x = 1440; g._y = y + 40;
     return g;
   });
@@ -58,7 +58,7 @@ window.ADEGAN.s9 = (akar, info) => {
   const skor = el('g', {}, d);
   kertas(kotak(1100, 170, 30, 470), '#fffdf5', skor, { amp: 0.4, attr: { filter: 'url(#b2)' } });
   const SK = [['INHEREN', 'sebelum ada pengendalian', '#ef4444', 220], ['RESIDUAL', 'sekarang, sesudah pengendalian berjalan', '#fb923c', 330], ['TARGET', 'yang ingin dicapai RTP', '#fde047', 450], ['AKTUAL', 'hasil nyata di lapangan', '#4ade80', 540]];
-  const penanda = SK.map(([nama, isi, w, y]) => { const g = el('g', { filter: 'url(#b2)' }, skor); kertas([[1130, y], [1170, y - 26], [1500, y - 26], [1500, y + 26], [1170, y + 26]], w, g, { amp: 0.6 }); teks(g, 1186, y + 12, nama, { bebas: true, ukuran: 40, warna: '#1d3557', spasi: 1 }); teks(g, 1520, y + 10, isi, { ukuran: 22, tebal: 800, warna: '#1d3557' }); g._x = 1320; g._y = y; return g; });
+  const penanda = SK.map(([nama, isi, w, y]) => { const g = el('g', { filter: 'url(#b2)' }, skor); kertas([[1130, y], [1170, y - 26], [1500, y - 26], [1500, y + 26], [1170, y + 26]], w, g, { amp: 0.6 }); teks(g, 1186, y + 12, nama, { bebas: true, ukuran: 40, warna: '#1d3557', spasi: 1 }); const bs = bungkus(isi, 340, { ukuran: 22, tebal: 800 }); bs.forEach((b, k) => teks(g, 1520, y + (bs.length > 1 ? -3 + k * 25 : 10), b, { ukuran: 22, tebal: 800, warna: '#1d3557', muat: 350 })); g._x = 1320; g._y = y; return g; });
   const air = el('rect', { x: 1060, y: 220, width: 110, height: 420, fill: '#60a5fa', opacity: 0.55 }, skor);
   // efektivitas: busur empat tingkat + jarum
   const efek = el('g', {}, d);
@@ -101,7 +101,7 @@ window.ADEGAN.s9 = (akar, info) => {
     const papanK = { x: 180, y: -80, z: 1.1 };
     pg.perbarui(t, kunciKamera(t, [[info.start, { x: 0, y: -120, z: 1.0 }], [tB[0] - 0.4, papanK], [L.luar.start, { x: 300, y: -100, z: 1.0 }], [L.pjp.start, papanK], [info.end, papanK]]));
     // bendera & baris AAMSA
-    bendera.forEach((g, i) => { lenting(g, tq, i === 0 ? Math.min(tB[0], tHuruf) : tB[i], 1e9, l, i); atur(g, (g.getAttribute('transform') || '') + ` skewY(${(l + i) % 2 ? 6 : -4})`); });
+    bendera.forEach((g, i) => { lenting(g, tq, i === 0 ? Math.min(tB[0], tHuruf) : tB[i], 1e9, l, i); atur(g, (g.getAttribute('transform') || '') + ' ' + ayun(tq, g._x, g._y, 3, i)); });  // ayunan halus di titik gantung
     const dua = tq >= tUnc - 0.2 && tq < L.pjp.start;
     tampil(d, true);
     baris.forEach((g, i) => { lenting(g, tq, tB[i], L.pjp.start - 0.2, l, 10 + i); g.setAttribute('opacity', dua && i < 3 ? 0.3 : 1); });

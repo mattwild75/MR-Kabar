@@ -46,6 +46,29 @@ if (require.main === module) {
       const t0 = Date.now();
       for (let t = 0; t < total; t += 0.5) { await p.evaluate((tt) => window.setVideoTime(tt), t); if (galat.length) { console.log('galat pada t=' + t); break; } }
       console.log(`asap: ${Math.round(total / 0.5)} titik dalam ${((Date.now() - t0) / 1000).toFixed(0)} dtk`);
+    } else if (mode === 'periksa') {
+      // node rakit.cjs periksa [langkah=0.5] [mulai] [akhir]
+      // Teks yang lewat wadah, terpotong layar, tertutup, atau kurang kontras.
+      await p.addScriptTag({ path: path.join(MESIN, 'periksa_teks.js') });
+      const total = JSON.parse(fs.readFileSync(path.join(__dirname, 'timeline.json'), 'utf8')).total_duration;
+      const step = +(process.argv[3] || 0.5), t0 = +(process.argv[4] || 0), t1 = +(process.argv[5] || total);
+      const buka = new Map(), daftar = [];
+      for (let t = t0; t < t1; t += step) {
+        await p.evaluate((tt) => window.setVideoTime(tt), t);
+        const hasil = await p.evaluate(() => window.periksaTeks());
+        for (const f of hasil) {
+          const k = f.id + '|' + f.jenis, r = buka.get(k);
+          if (r && t - r.akhir <= step * 1.5) { r.akhir = t; r.nilai = Math.max(r.nilai, f.nilai); continue; }
+          if (r) daftar.push(r);
+          buka.set(k, { mulai: t, akhir: t, jenis: f.jenis, isi: f.isi, nilai: f.nilai });
+        }
+      }
+      daftar.push(...buka.values());
+      const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      const penting = daftar.filter((d) => d.akhir - d.mulai >= 0.75 || d.jenis === 'kontras').sort((a, b) => a.mulai - b.mulai);
+      fs.writeFileSync(path.join(__dirname, 'uji', 'periksa_teks.json'), JSON.stringify(penting, null, 1));
+      for (const d of penting) console.log(`${mmss(d.mulai)}-${mmss(d.akhir)} ${d.jenis.padEnd(8)} ${String(d.nilai).padStart(4)}  ${d.isi}`);
+      console.log(`periksa: ${penting.length} temuan (>= 0,75 dtk)`);
     } else if (mode === 'isyarat') {
       const isy = await p.evaluate(() => ({ sfx: window.SFX, suasana: window.SUASANA, musik: window.MUSIK }));
       fs.writeFileSync(path.join(__dirname, 'isyarat.json'), JSON.stringify(isy));

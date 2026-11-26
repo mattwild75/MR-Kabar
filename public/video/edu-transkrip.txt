@@ -2,7 +2,7 @@ TRANSKRIP — VIDEO EDUKASI MR KABAR
 Berlayar dengan Peta Risiko (v7, animasi paper cut)
 Manajemen Risiko Pemerintah Kabupaten Aceh Barat
 Mengacu pada PP 60 Tahun 2008 (SPIP) dan Peraturan Deputi PPKD BPKP Nomor 4 Tahun 2019
-Durasi 16 menit 56 detik · 142 kalimat
+Durasi 17 menit 52 detik · 147 kalimat
 
 ==============================================================================
 
@@ -106,83 +106,88 @@ Durasi 16 menit 56 detik · 142 kalimat
   [8:19] Pak Syahbandar: Risiko adalah kejadian di antara keduanya. Karena penyebab, mungkin terjadi risiko, sehingga menimbulkan dampak.
   [8:27] Gadis: Karena anggaran tidak mencukupi, mungkin terjadi keterlambatan penyelesaian pekerjaan fisik, sehingga opini laporan keuangan turun.
   [8:35] Ardi: Ooh. Sekarang saya paham.
-  [8:37] Pak Syahbandar: Penyebabnya diklasifikasikan: internal dengan kerangka 7M-1E, eksternal dengan PESTLE. Lalu ditandai: masih dalam kendali, Controllable, atau di luar kendali, Uncontrollable.
+  [8:37] Pak Syahbandar: Penyebabnya diklasifikasikan ke dalam dua jaring. Penyebab dari dalam memakai kerangka 7M+1E, dari luar memakai PESTLE.
+  [8:46] Pak Syahbandar: Tujuh M: Men, manusia atau SDM. Machine, peralatan dan aplikasi. Method, prosedur dan SOP. Material, bahan, data, dan dokumen. Money, anggaran. Management, pengawasan dan koordinasi. Measurement, indikator kinerja. Ditambah satu E, Environment: ruang dan fasilitas kerja.
+  [9:10] Gadis: Kalau penyebabnya datang dari luar, Pak?
+  [9:12] Pak Syahbandar: Itu PESTLE. Political, kebijakan dan politik. Economic, kondisi ekonomi. Social, perilaku masyarakat. Technological, gangguan teknologi dari luar. Legal, perubahan peraturan atau putusan hukum. Dan Environmental, alam, cuaca, dan bencana.
+  [9:32] Ardi: Jadi jangan tertukar. Environment itu kantor kita sendiri. Environmental itu alam di luar sana.
+  [9:38] Pak Syahbandar: Lalu tiap penyebab ditandai: masih dalam kendali, Controllable, atau di luar kendali, Uncontrollable.
 
-[8:52]  BABAK 7 · MENGUKUR OMBAK   (untuk: PIC OPD)
+[9:47]  BABAK 7 · MENGUKUR OMBAK   (untuk: PIC OPD)
 ------------------------------------------------------------------------------
-  [8:56] Pak Syahbandar: Langkah ketiga: ukur ombaknya, pada dua sumbu. Dampak, dan kemungkinan, masing-masing satu sampai lima.
-  [9:04] Gadis: Di MR Kabar, isi dulu Existing Control: apakah sudah ada pengendalian yang berjalan?
-  [9:10] Gadis: Lalu pilih level Kemungkinan dan Dampak langsung dari tabel kriteria. Tidak ada angka yang diketik.
-  [9:17] Pak Syahbandar: Belum ada pengendalian? Pilihan itu sekaligus menjadi skala Inheren dan Residual.
-  [9:22] Pak Syahbandar: Sudah ada? Pilihan itu menjadi Residual, dan Inherennya diisi lewat tombol Isi Nilai Risiko, di matriks lima kali lima.
-  [9:29] Ardi: Matriksnya dampak dikali kemungkinan, kan?
-  [9:32] Pak Syahbandar: Bukan perkalian. Lihat.
-  [9:36] Gadis: Dampak lima, kemungkinan satu: dua puluh. Dampak satu, kemungkinan lima: hanya sembilan!
-  [9:44] Pak Syahbandar: Matriks ini sengaja memberi bobot lebih pada dampak. Kejadian langka yang dampaknya besar tetap diperlakukan sebagai risiko serius.
-  [9:51] Gadis: Hasilnya lima warna: Sangat Tinggi merah, Tinggi oranye, Sedang kuning, Rendah hijau, Sangat Rendah biru.
-  [9:59] Ardi: Lalu, sampai mana yang masih boleh diterima?
-  [10:02] Pak Syahbandar: Bukan aplikasi yang memutuskan. Pemerintah Daerah sendiri yang menetapkan: Selera Risiko. Setelan Aceh Barat saat ini, diterima sampai dengan Sedang.
-  [10:12] Gadis: Di atas garis itu, Tinggi dan Sangat Tinggi, wajib punya Rencana Tindak Pengendalian, dan masuk Daftar Risiko Prioritas.
+  [9:52] Pak Syahbandar: Langkah ketiga: ukur ombaknya, pada dua sumbu. Dampak, dan kemungkinan, masing-masing satu sampai lima.
+  [9:59] Gadis: Di MR Kabar, isi dulu Existing Control: apakah sudah ada pengendalian yang berjalan?
+  [10:05] Gadis: Lalu pilih level Kemungkinan dan Dampak langsung dari tabel kriteria. Tidak ada angka yang diketik.
+  [10:13] Pak Syahbandar: Belum ada pengendalian? Pilihan itu sekaligus menjadi skala Inheren dan Residual.
+  [10:18] Pak Syahbandar: Sudah ada? Pilihan itu menjadi Residual, dan Inherennya diisi lewat tombol Isi Nilai Risiko, di matriks lima kali lima.
+  [10:25] Ardi: Matriksnya dampak dikali kemungkinan, kan?
+  [10:27] Pak Syahbandar: Bukan perkalian. Lihat.
+  [10:31] Gadis: Dampak lima, kemungkinan satu: dua puluh. Dampak satu, kemungkinan lima: hanya sembilan!
+  [10:40] Pak Syahbandar: Matriks ini sengaja memberi bobot lebih pada dampak. Kejadian langka yang dampaknya besar tetap diperlakukan sebagai risiko serius.
+  [10:47] Gadis: Hasilnya lima warna: Sangat Tinggi merah, Tinggi oranye, Sedang kuning, Rendah hijau, Sangat Rendah biru.
+  [10:55] Ardi: Lalu, sampai mana yang masih boleh diterima?
+  [10:57] Pak Syahbandar: Bukan aplikasi yang memutuskan. Pemerintah Daerah sendiri yang menetapkan: Selera Risiko. Setelan Aceh Barat saat ini, diterima sampai dengan Sedang.
+  [11:08] Gadis: Di atas garis itu, Tinggi dan Sangat Tinggi, wajib punya Rencana Tindak Pengendalian, dan masuk Daftar Risiko Prioritas.
 
-[10:23]  BABAK 8 · MENGATUR LAYAR   (untuk: PIC OPD)
+[11:19]  BABAK 8 · MENGATUR LAYAR   (untuk: PIC OPD)
 ------------------------------------------------------------------------------
-  [10:28] Pak Syahbandar: Pelampung ketiga, Kegiatan Pengendalian. Saatnya mengatur layar, lewat Rencana Tindak Pengendalian, atau RTP.
-  [10:36] Gadis: Lima pilihan respons. Mudah diingat: A-A-M-S-A.
-  [10:42] Pak Syahbandar: Avoid, hindari kegiatan berisikonya. Abate, tekan kemungkinannya. Mitigate, kurangi dampaknya. Share, bagi risikonya lewat asuransi atau kemitraan. Dan Accept, terima sisanya, sebagai pilihan terakhir.
-  [10:55] Ardi: Kalau risikonya di luar kendali kita?
-  [10:58] Pak Syahbandar: Yang Uncontrollable praktis hanya punya dua pilihan: Share, atau Accept.
-  [11:02] Pak Syahbandar: Setiap rencana wajib punya Penanggung Jawab Pengendalian: jabatan yang benar-benar berwenang. Kontrol berupa peraturan kepala daerah tidak bisa dibebankan kepada pejabat setingkat seksi.
-  [11:14] Gadis: Lalu empat titik skor untuk setiap risiko.
-  [11:17] Pak Syahbandar: Inheren, sebelum ada pengendalian apa pun. Residual, keadaan sekarang, setelah pengendalian yang sudah berjalan. Target, yang ingin dicapai RTP. Dan Aktual, hasil nyatanya di lapangan.
-  [11:29] Pak Syahbandar: Efektivitasnya dinilai empat tingkat, dari Tidak Efektif sampai Efektif. Kalau kurang, MR Kabar menanyakan celahnya.
-  [11:37] Pak Syahbandar: Sebelum ditetapkan, rancangan pengendalian diuji coba dulu dalam lingkup kecil, seperti mencoba layar baru di teluk. Hasilnya dicatat di Form 9.
+  [11:23] Pak Syahbandar: Pelampung ketiga, Kegiatan Pengendalian. Saatnya mengatur layar, lewat Rencana Tindak Pengendalian, atau RTP.
+  [11:31] Gadis: Lima pilihan respons. Mudah diingat: A-A-M-S-A.
+  [11:37] Pak Syahbandar: Avoid, hindari kegiatan berisikonya. Abate, tekan kemungkinannya. Mitigate, kurangi dampaknya. Share, bagi risikonya lewat asuransi atau kemitraan. Dan Accept, terima sisanya, sebagai pilihan terakhir.
+  [11:51] Ardi: Kalau risikonya di luar kendali kita?
+  [11:53] Pak Syahbandar: Yang Uncontrollable praktis hanya punya dua pilihan: Share, atau Accept.
+  [11:58] Pak Syahbandar: Setiap rencana wajib punya Penanggung Jawab Pengendalian: jabatan yang benar-benar berwenang. Kontrol berupa peraturan kepala daerah tidak bisa dibebankan kepada pejabat setingkat seksi.
+  [12:09] Gadis: Lalu empat titik skor untuk setiap risiko.
+  [12:12] Pak Syahbandar: Inheren, sebelum ada pengendalian apa pun. Residual, keadaan sekarang, setelah pengendalian yang sudah berjalan. Target, yang ingin dicapai RTP. Dan Aktual, hasil nyatanya di lapangan.
+  [12:25] Pak Syahbandar: Efektivitasnya dinilai empat tingkat, dari Tidak Efektif sampai Efektif. Kalau kurang, MR Kabar menanyakan celahnya.
+  [12:32] Pak Syahbandar: Sebelum ditetapkan, rancangan pengendalian diuji coba dulu dalam lingkup kecil, seperti mencoba layar baru di teluk. Hasilnya dicatat di Form 9.
 
-[11:49]  BABAK 9 · BUKU HARIAN KAPAL & LONCENG   (untuk: Semua)
+[12:45]  BABAK 9 · BUKU HARIAN KAPAL & LONCENG   (untuk: Semua)
 ------------------------------------------------------------------------------
-  [11:54] Gadis: Pelampung keempat, Informasi dan Komunikasi. Hasilnya tidak boleh berhenti di dalam folder.
-  [12:01] Pak Syahbandar: Form 8 mencatat cara pengendalian dikomunikasikan: lewat media apa, dari siapa, kepada siapa, dan kapan.
-  [12:08] Pak Syahbandar: Form Cetak MR Kabar menghasilkan empat belas dokumen resmi siap tanda tangan, ditambah bagan struktur pengelolaan risiko.
-  [12:15] Gadis: Pelampung kelima, Pemantauan: buku harian kapal. Form 9 mencatat pemantauan dan realisasinya, berikut Skala Aktual. Form 10, kejadian risiko yang sudah terjadi.
-  [12:27] Pak Udin: Pak! Atap gudang arsip bocor, dokumennya basah. Tapi saya tidak punya akun...
-  [12:32] Pak Syahbandar: Tidak perlu akun, Pak Udin. Pindai kode QR Lapor itu, tulis nama lengkap, pilih Perangkat Daerahnya, ceritakan kejadiannya.
-  [12:40] Gadis: Laporannya langsung sampai ke admin, dan ke Perangkat Daerah yang dipilih.
-  [12:45] Ardi: Kalau ada yang sengaja, Pak?
-  [12:47] Pak Syahbandar: Itu lain soal. Kejadian risiko terjadi tanpa niat: petir menyambar server, atap bocor. Kecurangan selalu punya niat.
-  [12:56] Pak Syahbandar: Untuk itu ada pintu tersendiri: Dugaan Kecurangan. Boleh tanpa nama.
-  [13:01] Gadis: Layar menampilkan nomor tiket dan kode akses. Catat keduanya. Kode akses hanya muncul sekali.
-  [13:10] Penjaga Mercusuar: Menurut segitiga kecurangan Donald Cressey, kecurangan lahir saat tiga hal bertemu: tekanan, kesempatan, dan rasionalisasi. Yang paling bisa ditutup organisasi: kesempatan.
-  [13:25] Gadis: Hadiah karena jabatan, sekalipun dibungkus ucapan terima kasih, adalah gratifikasi. Wajib dilaporkan ke KPK paling lambat tiga puluh hari kerja.
+  [12:49] Gadis: Pelampung keempat, Informasi dan Komunikasi. Hasilnya tidak boleh berhenti di dalam folder.
+  [12:56] Pak Syahbandar: Form 8 mencatat cara pengendalian dikomunikasikan: lewat media apa, dari siapa, kepada siapa, dan kapan.
+  [13:04] Pak Syahbandar: Form Cetak MR Kabar menghasilkan empat belas dokumen resmi siap tanda tangan, ditambah bagan struktur pengelolaan risiko.
+  [13:11] Gadis: Pelampung kelima, Pemantauan: buku harian kapal. Form 9 mencatat pemantauan dan realisasinya, berikut Skala Aktual. Form 10, kejadian risiko yang sudah terjadi.
+  [13:23] Pak Udin: Pak! Atap gudang arsip bocor, dokumennya basah. Tapi saya tidak punya akun...
+  [13:28] Pak Syahbandar: Tidak perlu akun, Pak Udin. Pindai kode QR Lapor itu, tulis nama lengkap, pilih Perangkat Daerahnya, ceritakan kejadiannya.
+  [13:36] Gadis: Laporannya langsung sampai ke admin, dan ke Perangkat Daerah yang dipilih.
+  [13:40] Ardi: Kalau ada yang sengaja, Pak?
+  [13:42] Pak Syahbandar: Itu lain soal. Kejadian risiko terjadi tanpa niat: petir menyambar server, atap bocor. Kecurangan selalu punya niat.
+  [13:52] Pak Syahbandar: Untuk itu ada pintu tersendiri: Dugaan Kecurangan. Boleh tanpa nama.
+  [13:57] Gadis: Layar menampilkan nomor tiket dan kode akses. Catat keduanya. Kode akses hanya muncul sekali.
+  [14:06] Penjaga Mercusuar: Menurut segitiga kecurangan Donald Cressey, kecurangan lahir saat tiga hal bertemu: tekanan, kesempatan, dan rasionalisasi. Yang paling bisa ditutup organisasi: kesempatan.
+  [14:20] Gadis: Hadiah karena jabatan, sekalipun dibungkus ucapan terima kasih, adalah gratifikasi. Wajib dilaporkan ke KPK paling lambat tiga puluh hari kerja.
 
-[13:38]  BABAK 10 · SATU RISIKO, SATU PERJALANAN   (untuk: Semua)
+[14:33]  BABAK 10 · SATU RISIKO, SATU PERJALANAN   (untuk: Semua)
 ------------------------------------------------------------------------------
-  [13:43] Gadis: Sekarang, mari ikuti satu risiko, dari awal sampai akhir.
-  [13:47] Pak Syahbandar: Dinas Kelautan dan Perikanan membangun tempat pendaratan ikan.
-  [13:51] Pak Syahbandar: Risikonya: karena lokasi pembangunan belum tuntas dibebaskan, mungkin terjadi keterlambatan penyelesaian pekerjaan fisik, sehingga target produksi perikanan tidak tercapai.
-  [14:00] Gadis: Penyebabnya eksternal, kategori Legal. Uncontrollable, karena pembebasan lahan bukan kewenangan dinas itu sendiri.
-  [14:08] Ardi: Dampak empat, kemungkinan tiga: tujuh belas. Tinggi! Melampaui selera.
-  [14:14] Pak Syahbandar: Karena Uncontrollable, responsnya Share: koordinasi resmi dengan panitia pengadaan tanah, dituangkan dalam perjanjian kerja sama. Penanggung Jawab Pengendaliannya, Sekretaris Dinas.
-  [14:25] Gadis: Skala Target tiga belas, turun ke Sedang. Setiap triwulan realisasinya dicatat. Skala Aktualnya, misalnya, empat belas.
-  [14:36] Ardi: Yah, meleset satu.
-  [14:38] Pak Syahbandar: Selisih satu itu bukan kegagalan, Nak. Justru itulah informasi yang dicari: rencananya hampir tepat.
-  [14:46] Pak Syahbandar: Semuanya bermuara ke empat laporan wajib. Form 11, pelaksanaan penilaian risiko. Form 12, laporan berkala UPR. Form 13, pemantauan Unit Kepatuhan. Dan Form 14, pembinaan Komite Pengelolaan Risiko.
-  [15:00] Gadis: Dan satu baris risiko itu ikut menyusun gambar besar di anjungan: Dashboard MR Kabar.
-  [15:07] Pak Syahbandar: Peta risiko dengan garis Selera Risiko, Daftar Risiko Prioritas, ranking eksposur antar OPD, sampai kepatuhan pelaporan.
+  [14:38] Gadis: Sekarang, mari ikuti satu risiko, dari awal sampai akhir.
+  [14:43] Pak Syahbandar: Dinas Kelautan dan Perikanan membangun tempat pendaratan ikan.
+  [14:46] Pak Syahbandar: Risikonya: karena lokasi pembangunan belum tuntas dibebaskan, mungkin terjadi keterlambatan penyelesaian pekerjaan fisik, sehingga target produksi perikanan tidak tercapai.
+  [14:56] Gadis: Penyebabnya eksternal, kategori Legal. Uncontrollable, karena pembebasan lahan bukan kewenangan dinas itu sendiri.
+  [15:04] Ardi: Dampak empat, kemungkinan tiga: tujuh belas. Tinggi! Melampaui selera.
+  [15:10] Pak Syahbandar: Karena Uncontrollable, responsnya Share: koordinasi resmi dengan panitia pengadaan tanah, dituangkan dalam perjanjian kerja sama. Penanggung Jawab Pengendaliannya, Sekretaris Dinas.
+  [15:20] Gadis: Skala Target tiga belas, turun ke Sedang. Setiap triwulan realisasinya dicatat. Skala Aktualnya, misalnya, empat belas.
+  [15:31] Ardi: Yah, meleset satu.
+  [15:33] Pak Syahbandar: Selisih satu itu bukan kegagalan, Nak. Justru itulah informasi yang dicari: rencananya hampir tepat.
+  [15:42] Pak Syahbandar: Semuanya bermuara ke empat laporan wajib. Form 11, pelaksanaan penilaian risiko. Form 12, laporan berkala UPR. Form 13, pemantauan Unit Kepatuhan. Dan Form 14, pembinaan Komite Pengelolaan Risiko.
+  [15:56] Gadis: Dan satu baris risiko itu ikut menyusun gambar besar di anjungan: Dashboard MR Kabar.
+  [16:02] Pak Syahbandar: Peta risiko dengan garis Selera Risiko, Daftar Risiko Prioritas, ranking eksposur antar OPD, sampai kepatuhan pelaporan.
 
-[15:16]  PENUTUP · BADAI KEDUA & TIGA PELAJARAN   (untuk: Semua)
+[16:12]  PENUTUP · BADAI KEDUA & TIGA PELAJARAN   (untuk: Semua)
 ------------------------------------------------------------------------------
-  [15:21] Si Badai: Hahaha! Aku kembali!
-  [15:23] Ardi: Kami sudah siap. Petanya sudah dibaca, layarnya sudah diatur.
-  [15:27] Gadis: Dan mercusuar menyala!
-  [15:29] Si Badai: Hmph. Kalian membosankan.
-  [15:33] Pak Syahbandar: Lalu, apa pelajarannya buat kita?
-  [15:37] Pak Syahbandar: Pertama. Risiko bukan untuk ditakuti, tapi untuk dikenali. Yang paling berbahaya adalah risiko yang tidak pernah ditulis.
-  [15:45] Gadis: Kedua. Pengendalian bukan dokumen, tapi tindakan. Dirancang, diuji, dipantau, lalu diperbaiki.
-  [15:54] Ardi: Ketiga. Satu alur data, dari Visi kabupaten sampai satu baris risiko, membuat janji RPJMD bisa benar-benar ditepati.
-  [16:01] Gadis: Langkah pertama hari ini: lengkapi Data Umum, isi CEE, susun konteks di KRS, lalu catat risiko pertama Anda. Panduannya ada di menu Panduan.
-  [16:13] Pak Syahbandar: Video ini disusun Inspektorat Kabupaten Aceh Barat sebagai bahan sosialisasi manajemen risiko, mengacu pada Peraturan Deputi PPKD Nomor 4 Tahun 2019.
-  [16:22] Pak Syahbandar: Laut memang tidak pernah benar-benar tenang. Tapi kapal yang membaca petanya, selalu pulang.
-  [16:32] Gadis: MR Kabar. Risiko TerKabar, Daerah Terjaga.
-  [16:38] Ardi: Copyright © 2026, System Architecture & Development by Nurhikmat Muhammad, Inspektorat Aceh Barat.
+  [16:16] Si Badai: Hahaha! Aku kembali!
+  [16:19] Ardi: Kami sudah siap. Petanya sudah dibaca, layarnya sudah diatur.
+  [16:23] Gadis: Dan mercusuar menyala!
+  [16:24] Si Badai: Hmph. Kalian membosankan.
+  [16:29] Pak Syahbandar: Lalu, apa pelajarannya buat kita?
+  [16:32] Pak Syahbandar: Pertama. Risiko bukan untuk ditakuti, tapi untuk dikenali. Yang paling berbahaya adalah risiko yang tidak pernah ditulis.
+  [16:41] Gadis: Kedua. Pengendalian bukan dokumen, tapi tindakan. Dirancang, diuji, dipantau, lalu diperbaiki.
+  [16:50] Ardi: Ketiga. Satu alur data, dari Visi kabupaten sampai satu baris risiko, membuat janji RPJMD bisa benar-benar ditepati.
+  [16:57] Gadis: Langkah pertama hari ini: lengkapi Data Umum, isi CEE, susun konteks di KRS, lalu catat risiko pertama Anda. Panduannya ada di menu Panduan.
+  [17:08] Pak Syahbandar: Video ini disusun Inspektorat Kabupaten Aceh Barat sebagai bahan sosialisasi manajemen risiko, mengacu pada Peraturan Deputi PPKD Nomor 4 Tahun 2019.
+  [17:17] Pak Syahbandar: Laut memang tidak pernah benar-benar tenang. Tapi kapal yang membaca petanya, selalu pulang.
+  [17:27] Gadis: MR Kabar. Risiko TerKabar, Daerah Terjaga.
+  [17:33] Ardi: Copyright © 2026, System Architecture & Development by Nurhikmat Muhammad, Inspektorat Aceh Barat.
 
 ==============================================================================
 KREDIT FOTO (Wikimedia Commons)

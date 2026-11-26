@@ -30,11 +30,11 @@ window.ADEGAN.s10 = (akar, info) => {
   const mercu = boneka('mercusuar', d, { x: 1170, y: 742 });
   // poster QR di dinding kantor
   const posterQR = el('g', { filter: 'url(#b2)' }, d);
-  kertas(kotak(20, 450, 190, 250, 6), '#fffdf5', posterQR, { amp: 0.8 });
-  kertas(kotak(20, 450, 190, 48, 6), '#e63946', posterQR, { amp: 0.4 });
-  teks(posterQR, 115, 486, 'LAPOR', { bebas: true, ukuran: 38, warna: '#fdf6e3', jangkar: 'middle', spasi: 3 });
-  kodeQR(posterQR, 50, 512, 130);
-  teks(posterQR, 115, 684, 'MR KABAR', { bebas: true, ukuran: 26, warna: '#1d3557', jangkar: 'middle' });
+  kertas(kotak(20, 506, 190, 214, 6), '#fffdf5', posterQR, { amp: 0.8 });
+  kertas(kotak(20, 506, 190, 44, 6), '#e63946', posterQR, { amp: 0.4 });
+  teks(posterQR, 115, 539, 'LAPOR', { bebas: true, ukuran: 34, warna: '#fdf6e3', jangkar: 'middle', spasi: 3 });
+  kodeQR(posterQR, 59, 566, 112);
+  teks(posterQR, 115, 709, 'MR KABAR', { bebas: true, ukuran: 24, warna: '#1d3557', jangkar: 'middle' });
   const tetesAtap = Array.from({ length: 7 }, () => kertas([[0, 0], [5, 10], [0, 15], [-5, 10]], '#60a5fa', d, { amp: 0.2 }));
   // isi papan (x 1264..1876, y 154..636)
   const P0 = el('g', {}, d);

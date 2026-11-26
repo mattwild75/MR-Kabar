@@ -139,7 +139,7 @@ window.ADEGAN.s12 = (akar, info) => {
       atur(pl, `translate(1100 640) scale(${f2(0.6 + 0.4 * E.back(P(tq, tPelangi, 0.8)))}) translate(-1100 -640)`);
       const kx = 560 + Math.sin(tq * 0.5) * 30;
       atur(kapal, `translate(${f1(kx)} ${f1(lt.fTengah(kx, tq, kuat) + 24)}) rotate(${f2(Math.sin(tq * 1.8) * (2 + 5 * kuat))})`);
-      atur(kapal.bendera, `skewY(${l % 2 ? 6 : -5})`);
+      atur(kapal.bendera, kibar(tq, -2, 0, 3.5, 11));
       const px = 1060 + Math.cos(tq * 0.6) * 60;
       atur(patroli, `translate(${f1(px)} ${f1(lt.fTengah(px, tq, kuat) + 20)}) rotate(${f2(Math.sin(tq * 2) * 3)})`);
       patroli.perbarui(tq, l);

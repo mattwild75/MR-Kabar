@@ -43,8 +43,8 @@ window.ADEGAN.s11 = (akar, info) => {
   const pitaA = [['karena lokasi belum tuntas dibebaskan', '#fde68a'], ['keterlambatan pekerjaan fisik', '#fecaca'], ['target produksi perikanan tidak tercapai', '#bfdbfe']]
     .map(([isi, w], i) => { const luar = el('g', {}, a5); const g = pitaKata(luar, isi, { lebar: 380, maks: 24, warna: w }); atur(g, `translate(${900 + i * 400} 450)`); luar._x = 900 + i * 400; luar._y = 450; return luar; });
   const kataA = ['PENYEBAB', 'RISIKO', 'DAMPAK'].map((isi, i) => { const g = el('g', {}, a5); teks(g, 900 + i * 400, 404, isi, { bebas: true, ukuran: 40, warna: '#fdf6e3', jangkar: 'middle', spasi: 2, attr: { stroke: '#1d3557', 'stroke-width': 6, 'paint-order': 'stroke' } }); return g; });
-  const tagEks = labelPapan(a5, 760, 560, 'EKSTERNAL · LEGAL', 'kategori PESTLE', { lebar: 330, aksen: '#457b9d' });
-  const tagUnc = labelPapan(a5, 1120, 560, 'UNCONTROLLABLE', 'bukan kewenangan dinas', { lebar: 330, aksen: '#64748b' });
+  const tagEks = labelPapan(a5, 700, 650, 'EKSTERNAL · LEGAL', 'kategori PESTLE', { lebar: 330, aksen: '#457b9d' });
+  const tagUnc = labelPapan(a5, 1060, 650, 'UNCONTROLLABLE', 'bukan kewenangan dinas', { lebar: 330, aksen: '#64748b' });
 
   // ══ B. PAPAN PERJALANAN ════════════════════════════════════════════════
   const gB = el('g', {}, akar);
@@ -74,7 +74,7 @@ window.ADEGAN.s11 = (akar, info) => {
   const dokPKS = dokumen(b5, 1500, 340, 200, 230, 'PERJANJIAN KERJA SAMA', { ukuran: 22, pita: '#2a9d8f' }); dokPKS._x = 1600; dokPKS._y = 455;
   const pjpSD = labelPapan(b5, 1590, 590, 'PJP: SEKRETARIS DINAS', '', { lebar: 290, aksen: '#e63946', ukuran: 30 });
   const triwulan = ['TW I', 'TW II', 'TW III', 'TW IV'].map((isi, i) => { const g = el('g', {}, b5); kertas(kotak(1540 + i * 82, 520, 74, 40, 8), '#fffdf5', g, { amp: 0.4, attr: { filter: 'url(#b1)' } }); teks(g, 1577 + i * 82, 548, isi, { bebas: true, ukuran: 24, warna: '#1d3557', jangkar: 'middle' }); g._x = 1577 + i * 82; g._y = 540; return g; });
-  const stHampir = stempel(b5, 1700, 560, 'RENCANANYA HAMPIR TEPAT', { ukuran: 34, warna: '#15803d' });
+  const stHampir = stempel(b5, 1700, 616, 'RENCANANYA HAMPIR TEPAT', { ukuran: 34, warna: '#15803d' });
   const kotakPos = el('g', {}, b5);
   const kp = el('g', { filter: 'url(#b3)' }, kotakPos);
   kertas(kotak(1300, 400, 360, 240, 14), '#e63946', kp, { amp: 1 });
@@ -82,7 +82,7 @@ window.ADEGAN.s11 = (akar, info) => {
   teks(kp, 1480, 560, 'LAPORAN WAJIB', { bebas: true, ukuran: 48, warna: '#fdf6e3', jangkar: 'middle', spasi: 2 });
   kp._x = 1480; kp._y = 520;
   const FORM = [['FORM 11', 'pelaksanaan penilaian risiko'], ['FORM 12', 'laporan berkala UPR'], ['FORM 13', 'pemantauan Unit Kepatuhan'], ['FORM 14', 'pembinaan Komite']];
-  const map4 = FORM.map(([n, isi], i) => { const g = el('g', { filter: 'url(#b2)' }, kotakPos); kertas(kotak(-110, -60, 220, 120, 6), ['#2a9d8f', '#457b9d', '#e9b949', '#6a4c93'][i], g, { amp: 0.8 }); teks(g, 0, -12, n, { bebas: true, ukuran: 44, warna: '#fdf6e3', jangkar: 'middle' }); teksBaris(g, 0, 24, isi, { ukuran: 18, tebal: 800, warna: '#fdf6e3', jangkar: 'middle', maks: 18, jarak: 20 }); return g; });
+  const map4 = FORM.map(([n, isi], i) => { const g = el('g', { filter: 'url(#b2)' }, kotakPos); const wk = ['#2a9d8f', '#457b9d', '#e9b949', '#6a4c93'][i]; kertas(kotak(-95, -62, 190, 124, 6), wk, g, { amp: 0.8 }); teks(g, 0, -14, n, { bebas: true, ukuran: 42, warna: teksDi(wk), jangkar: 'middle', muat: 170 }); teksBaris(g, 0, 18, isi, { ukuran: 18, tebal: 800, warna: teksDi(wk), jangkar: 'middle', lebar: 172, jarak: 21 }); return g; });
   const layarBesar = tablet(b5, 'aset/layar/dashboard-peta.png', 1010, 140, 860, 520);
   layarBesar._x = 1440; layarBesar._y = 400;
   const LAYAR4 = [['aset/layar/dashboard-peta.png', 'PETA RISIKO + GARIS SELERA'], ['aset/layar/dashboard-prioritas.png', 'DAFTAR RISIKO PRIORITAS'], ['aset/layar/dashboard-ranking.png', 'RANKING EKSPOSUR ANTAR OPD'], ['aset/layar/dashboard-kepatuhan.png', 'KEPATUHAN PELAPORAN']];
@@ -143,7 +143,7 @@ window.ADEGAN.s11 = (akar, info) => {
       // empat laporan masuk kotak
       tampil(kotakPos, tq >= tF[0] - 0.3 && tq < tLayar[0] - 0.2);
       lenting(kp, tq, tF[0] - 0.3, tLayar[0] - 0.3, l, 27);
-      map4.forEach((g, i) => { const u = E.inout(P(tq, tF[i] + 0.2, 0.7)); tampil(g, tq >= tF[i]); atur(g, `translate(${f1(lerp(1180 + i * 200, 1400 + i * 55, u))} ${f1(lerp(250, 370 - i * 12, u) - Math.sin(u * Math.PI) * 80)}) scale(${f2(1 - u * 0.45)}) rotate(${f1((i - 1.5) * 6)})`); });
+      map4.forEach((g, i) => { const u = E.inout(P(tq, L.laporan.end - 0.2 + i * 0.15, 0.7)), m = E.back(P(tq, tF[i], 0.3)); tampil(g, tq >= tF[i]); atur(g, `translate(${f1(lerp(1110 + i * 200, 1400 + i * 55, u))} ${f1(lerp(250, 370 - i * 12, u) - Math.sin(u * Math.PI) * 80)}) scale(${f2(m * (1 - u * 0.45))}) rotate(${f1(u * (i - 1.5) * 6)})`); });
       // layar Dashboard
       const iL = Math.max(0, tLayar.filter((x) => tq >= x).length - 1);
       lenting(layarBesar, tq, tLayar[0], 1e9, l, 28);

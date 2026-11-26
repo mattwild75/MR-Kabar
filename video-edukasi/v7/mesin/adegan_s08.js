@@ -54,7 +54,7 @@ window.ADEGAN.s8 = (akar, info) => {
     g._x = c._cx; g._y = c._cy; g._c = c;
     return g;
   });
-  const hasil = [['= 20', '#ef4444'], ['= 9', '#22c55e']].map(([isi, w], i) => { const g = el('g', { filter: 'url(#b2)' }, d); const x = 1590, y = 250 + i * 110; kertas(kotak(x, y, 250, 88, 8), w, g, { amp: 0.8 }); teks(g, x + 125, y + 64, (i ? 'D1 × K5 ' : 'D5 × K1 ') + isi, { bebas: true, ukuran: 46, warna: '#fdf6e3', jangkar: 'middle' }); g._x = x + 125; g._y = y + 44; return g; });
+  const hasil = [['= 20', '#ef4444'], ['= 9', '#22c55e']].map(([isi, w], i) => { const g = el('g', { filter: 'url(#b2)' }, d); const x = 1590, y = 250 + i * 110; kertas(kotak(x, y, 250, 88, 8), w, g, { amp: 0.8 }); teks(g, x + 125, y + 64, (i ? 'D1 × K5 ' : 'D5 × K1 ') + isi, { bebas: true, ukuran: 46, warna: teksDi(w), jangkar: 'middle' }); g._x = x + 125; g._y = y + 44; return g; });
   const bobot = labelPapan(d, 1560, 480, 'BOBOT LEBIH PADA DAMPAK', 'kejadian langka berdampak besar = serius', { lebar: 320, aksen: '#e63946', ukuran: 30 });
   const WARNA = [['SANGAT TINGGI', '#ef4444'], ['TINGGI', '#fb923c'], ['SEDANG', '#fde047'], ['RENDAH', '#4ade80'], ['SANGAT RENDAH', '#38bdf8']];
   const legenda = WARNA.map(([isi, w], i) => { const g = el('g', { filter: 'url(#b1)' }, d); const y = 220 + i * 70; kertas(kotak(1590, y, 260, 56, 8), w, g, { amp: 0.6 }); teks(g, 1720, y + 38, isi, { bebas: true, ukuran: 34, warna: '#1d3557', jangkar: 'middle' }); g._x = 1720; g._y = y + 28; return g; });

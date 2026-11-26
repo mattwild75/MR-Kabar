@@ -291,12 +291,29 @@ async def main(saring=None):
     dur_path = os.path.join(AUDIO, "durasi.json")
     durasi = json.load(open(dur_path, encoding="utf-8")) if os.path.exists(dur_path) else {}
     sem = asyncio.Semaphore(4)
+    # Simpanan menurut ISI kalimat, bukan nomornya: bila kalimat baru disisipkan, kalimat lain
+    # yang tidak berubah memakai rekaman lama (yang sudah didengar pemilik) walau nomornya bergeser.
+    lama = {}
+    for no, v in durasi.items():
+        w0 = os.path.join(AUDIO, f"line_{int(no):03d}.wav")
+        k0 = os.path.join(AUDIO, f"line_{int(no):03d}.words.json")
+        if os.path.exists(w0) and os.path.exists(k0):
+            lama[v["kunci"]] = (open(w0, "rb").read(), open(k0, encoding="utf-8").read(), v["detik"])
 
     async def kerja(l):
         wav = os.path.join(AUDIO, f"line_{l['id']:03d}.wav")
         kata_json = os.path.join(AUDIO, f"line_{l['id']:03d}.words.json")
         kunci = json.dumps([VERSI, NS.TOKOH[l['tokoh']], NS.RASA[l['rasa']], l['markah']], ensure_ascii=False)
         if durasi.get(str(l["id"]), {}).get("kunci") == kunci and os.path.exists(wav) and os.path.exists(kata_json):
+            return
+        if kunci in lama:
+            data, kata_teks, detik = lama[kunci]
+            with open(wav, "wb") as f:
+                f.write(data)
+            with open(kata_json, "w", encoding="utf-8") as f:
+                f.write(kata_teks)
+            durasi[str(l["id"])] = {"kunci": kunci, "scene": l["scene"], "detik": detik}
+            print(f"SALIN {l['id']:03d} (rekaman lama)", flush=True)
             return
         async with sem:
             y, kata = await satu_kalimat(l)
@@ -307,6 +324,9 @@ async def main(saring=None):
         print(f"OK {l['id']:03d} {l['tokoh']:<10} {l['rasa']:<9} {len(y) / SR:5.2f} dtk", flush=True)
 
     await asyncio.gather(*(kerja(l) for l in lines))
+    if not saring:
+        ada = {str(l["id"]) for l in lines}
+        durasi = {k: v for k, v in durasi.items() if k in ada}
     with open(dur_path, "w", encoding="utf-8") as f:
         json.dump(durasi, f, ensure_ascii=False, indent=1)
     tot = sum(v["detik"] for v in durasi.values())

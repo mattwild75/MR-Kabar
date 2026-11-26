@@ -53,6 +53,7 @@ kertas(kotak(-40, -40, 2000, 1160, 0), '#1d3557', kartuLembar, { amp: 2.4, langk
 kertas(kotak(70, 70, 1780, 940, 10), '#24406a', kartuLembar, { amp: 1.6, langkah: 14 });
 const kNo = teks(KARTU, 160, 300, '', { bebas: true, ukuran: 76, warna: '#f2c46b', spasi: 6 });
 const kJudul = teks(KARTU, 160, 470, '', { bebas: true, ukuran: 170, warna: '#fdf6e3', spasi: 2 });
+const kJudul2 = teks(KARTU, 160, 600, '', { bebas: true, ukuran: 140, warna: '#fdf6e3', spasi: 2 });
 const kSasaran = el('g', {}, KARTU);
 const kSasaranBg = kertas(kotak(160, 520, 420, 58, 26), '#e63946', kSasaran, { amp: 0.8 });
 const kSasaranT = teks(kSasaran, 370, 560, '', { ukuran: 26, tebal: 800, warna: '#fdf6e3', jangkar: 'middle', spasi: 3 });
@@ -83,7 +84,21 @@ function perbaruiKartu(t) {
   atur(KARTU, `translate(${f1(x)} 0) rotate(${f2((1 - masuk) * 4 - keluar * 4)} 960 540)`);
   const [no, ...sisa] = s.judul.split(' · ');
   kNo.textContent = no.toUpperCase();
-  kJudul.textContent = (sisa.join(' · ') || no).toUpperCase();
+  // Judul wajib muat di kartu (lebar isi 1640): yang terlalu panjang dipecah dua baris.
+  const judul = (sisa.join(' · ') || no).toUpperCase();
+  let uk = 170, baris = [judul];
+  if (lebarBebas(judul, uk, 2) > 1640) {
+    uk = 140;
+    baris = bungkus(judul, 1640, { bebas: true, ukuran: uk, spasi: 2 });
+    while (baris.length > 2 && uk > 90) { uk -= 8; baris = bungkus(judul, 1640, { bebas: true, ukuran: uk, spasi: 2 }); }
+  }
+  const dua = baris.length > 1;
+  kJudul.textContent = baris[0];
+  kJudul2.textContent = dua ? baris.slice(1).join(' ') : '';
+  for (const k of [kJudul, kJudul2]) k.setAttribute('font-size', uk);
+  kJudul.setAttribute('y', dua ? 430 : 470);
+  kJudul2.setAttribute('y', f1(430 + uk * 0.95));
+  atur(kSasaran, `translate(0 ${dua ? f1(uk * 0.95 - 40) : 0})`);
   kSasaranT.textContent = SASARAN[s.sasaran] || '';
   const n = TL.scenes.indexOf(s);                 // s2 -> 1 ... s12 -> 11
   const a = RUTE[Math.max(0, n - 1)], b = RUTE[Math.min(11, n)];
@@ -91,7 +106,7 @@ function perbaruiKartu(t) {
   const kx = lerp(a[0], b[0], v), ky = lerp(a[1], b[1], v) - 18 + Math.sin(tq * 5) * 3;
   atur(kKapal, `translate(${f1(kx)} ${f1(ky)}) rotate(${f2(Math.sin(tq * 4) * 4)})`);
   kPelampung.forEach((g, i) => atur(g, i === n && v > 0.95 ? `translate(0 ${f1(-Math.abs(Math.sin(tq * 6)) * 6)})` : ''));
-  for (const [g, i] of [[kNo, 0], [kJudul, 1]]) atur(g, getar(500 + i, l, 960, 400, 0.8));
+  for (const [g, i] of [[kNo, 0], [kJudul, 1], [kJudul2, 2]]) atur(g, getar(500 + i, l, 960, 400, 0.8));
 }
 
 // ── kartu ingat: catatan inti di akhir babak 1-10 ─────────────────────────

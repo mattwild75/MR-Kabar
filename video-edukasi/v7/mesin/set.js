@@ -153,7 +153,9 @@ function panggungDermaga(akar, o = {}) {
     mc.perbarui(tq, l, 1);
     lt.perbarui(tq, o.kuat ?? 0);
     perahu.forEach((g, i) => { const x = g._x + Math.sin(tq * 0.3 + i) * 30; atur(g, `translate(${f1(x)} ${f1(612 + 7 * Math.sin(x * 0.02 + tq * 2.2) + 4)}) rotate(${f2(Math.sin(tq * 2 + i) * 4)})`); });
-    if (kapal) { atur(kapal, `translate(${o.kapalX ?? 1980} ${f1(lt.fTengah(o.kapalX ?? 1980, tq) + 28)}) rotate(${f2(Math.sin(tq * 1.4) * 1.2)})`); atur(kapal.bendera, `skewY(${l % 2 ? 4 : -3})`); }
+    // p.kapalX boleh diubah adegan (kapal berlayar keluar); bendera berkibar tenang di tiang.
+    const kx = p.kapalX ?? o.kapalX ?? 1980;
+    if (kapal) { atur(kapal, `translate(${f1(kx)} ${f1(lt.fTengah(kx, tq) + 28)}) rotate(${f2(Math.sin(tq * 1.4) * 1.2)})`); atur(kapal.bendera, kibar(tq, -2, 0, 3, 6)); }
   };
   return p;
 }

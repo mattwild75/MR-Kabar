@@ -19,12 +19,15 @@ window.ADEGAN.s6 = (akar, info) => {
   const TAHAP = ['IDENTIFIKASI KELEMAHAN LINGKUNGAN PENGENDALIAN', 'PENILAIAN RISIKO', 'KEGIATAN PENGENDALIAN', 'INFORMASI DAN KOMUNIKASI', 'PEMANTAUAN'];
   const WARNA5 = ['#e63946', '#f4a261', '#2a9d8f', '#457b9d', '#6a4c93'];
   const pel = TAHAP.map((nama, i) => {
-    const x = 160 + i * 400, y = 790 + (i % 2) * 20;
+    const x = 185 + i * 388, y = 790 + (i % 2) * 20;   // label paling kiri dan kanan utuh di layar
     const p = pelampung(la[4], x, y, i + 1, { warna: WARNA5[i] });
     const lb = el('g', { filter: 'url(#b2)' }, la[4]);
-    kertas(kotak(x - 175, y + 26, 350, 110, 8), '#fffdf5', lb, { amp: 0.9 });
+    // kartu menyesuaikan jumlah baris nama tahap (nama terpanjang tiga baris)
+    const opsi = { bebas: true, ukuran: 32, spasi: 0 }, baris = bungkus(nama, 318, opsi), n = baris.length;
+    const tinggi = Math.max(110, 12 + n * 34 + 36), isiAtas = y + 38 + (tinggi - 12 - ((n - 1) * 34 + 22)) / 2 + 22;
+    kertas(kotak(x - 175, y + 26, 350, tinggi, 8), '#fffdf5', lb, { amp: 0.9 });
     kertas(kotak(x - 175, y + 26, 350, 12), WARNA5[i], lb, { amp: 0.3 });
-    teksBaris(lb, x, y + 80, nama, { bebas: true, ukuran: 32, warna: '#1d3557', jangkar: 'middle', maks: 20, jarak: 34 });
+    baris.forEach((b, k) => teks(lb, x, isiAtas + k * 34, b, { ...opsi, warna: '#1d3557', jangkar: 'middle', muat: 330 }));
     lb._x = x; lb._y = y + 80;
     p._lb = lb;
     return p;
@@ -32,7 +35,8 @@ window.ADEGAN.s6 = (akar, info) => {
   const kapalA = kapalAwak(la[4], { s: 0.62, nama: 'ACEH BARAT' });
   const ardiA = boneka('ardi', kapalA.awak, { x: 30, y: -34, s: 0.32 });
   const gadisA = boneka('gadis', kapalA.awak, { x: 120, y: -34, s: 0.32 });
-  const judulA = el('g', {}, la[0]);
+  // judul di atas semua lapisan (dulu di lapisan langit sehingga tertutup awan)
+  const judulA = el('g', {}, gA);
   const hurufA = hurufGuntingan(judulA, 'PERDEP BAB III · LIMA TAHAP', 960, 170, 92, { warna: '#fdf6e3', bayang: '#1d3557' });
 
   // ══ B. GALANGAN ════════════════════════════════════════════════════════
@@ -47,6 +51,7 @@ window.ADEGAN.s6 = (akar, info) => {
   kertas([[516, 292], [1824, 292], [1820, 306], [520, 306]], '#e63946', lambung, { amp: 0.6 });
   kertas(kotak(840, 150, 420, 150, 8), '#f4ecd8', lambung, { amp: 0.8 });
   kertas(kotak(826, 138, 448, 22, 6), '#2a9d8f', lambung, { amp: 0.6 });
+  for (const wx of [880, 1010, 1140]) kertas(kotak(wx, 196, 80, 58, 4), '#264653', lambung, { amp: 0.5 });   // jendela kabin
   const UNSUR = ['INTEGRITAS & ETIKA', 'KOMITMEN KOMPETENSI', 'KEPEMIMPINAN KONDUSIF', 'STRUKTUR ORGANISASI', 'PENDELEGASIAN WEWENANG', 'PEMBINAAN SDM', 'PERAN APIP', 'HUBUNGAN ANTARINSTANSI'];
   const bilah = UNSUR.map((nama, i) => {
     const g = el('g', {}, kapalG);
@@ -141,7 +146,7 @@ window.ADEGAN.s6 = (akar, info) => {
       ltA.perbarui(tq, 0.2);
       const kx = lerp(-200, 120, E.out(P(tq, info.start, 6))) + (tq > L.periksa.start ? -E.inout(P(tq, L.periksa.start, 2)) * 300 : 0);
       atur(kapalA, `translate(${f1(kx)} ${f1(ltA.fTengah(kx, tq, 0.2) + 20)}) rotate(${f2(Math.sin(tq * 1.6) * 2.5)}) scale(${tq > L.periksa.start + 0.6 ? -1 : 1} 1)`);
-      atur(kapalA.bendera, `skewY(${l % 2 ? 5 : -4})`);
+      atur(kapalA.bendera, kibar(tq, -2, 0, 3, 10));
       gerakBoneka(ardiA, t, { x: 30, y: -34, s: 0.32 }); gerakBoneka(gadisA, t, { x: 120, y: -34, s: 0.32 });
       pel.forEach((p, i) => {
         const nyala = tq >= tPel[i] - 0.05;

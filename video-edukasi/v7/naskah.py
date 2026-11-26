@@ -50,7 +50,17 @@ RESPELL = [
     ("BPKP", "Be-Pe-Ka-Pe"),
     ("KPK", "Ka-Pe-Ka"),
     ("PESTLE", "Pestel"),
-    ("7M-1E", "tujuh Em satu E"),
+    ("7M+1E", "tujuh Em plus satu E"),
+    ("Tujuh M", "Tujuh Em"),
+    ("Machine", "Mesyin"),
+    ("Method", "Metod"),
+    ("Money", "Mani"),
+    ("Management", "Menejmen"),
+    ("Measurement", "Mesyurmen"),
+    ("Political", "Politikel"),
+    ("Economic", "Ekonomik"),
+    ("Social", "Sosyel"),
+    ("Technological", "Teknolojikel"),
     ("ISO 31000", "I-Es-O tiga satu nol nol nol"),
     ("DPA", "De-Pe-A"),
     ("RKA", "Er-Ka-A"),
@@ -79,6 +89,9 @@ RESPELL = [
     ("Accept", "Eksept"),
     ("Legal", "Ligel"),
     ("Dashboard", "Desbor"),
+    # sesudah frasa "Control Environment Evaluation" agar frasa itu tetap dieja utuh
+    ("Environmental", "Invaironmentel"),
+    ("Environment", "Invaironmen"),
     ("Hmph", "Hmm"),
 ]
 
@@ -226,7 +239,14 @@ N = [
     ("s7", "syahbandar", "tenang", "Risiko adalah kejadian di antara keduanya. // Karena penyebab, mungkin terjadi risiko, sehingga menimbulkan dampak."),
     ("s7", "gadis", "tenang", "Karena anggaran tidak mencukupi, mungkin terjadi keterlambatan penyelesaian pekerjaan fisik, sehingga opini laporan keuangan turun."),
     ("s7", "ardi", "riang", "Ooh. Sekarang saya paham."),
-    ("s7", "syahbandar", "tenang", "Penyebabnya diklasifikasikan: internal dengan kerangka 7M-1E, eksternal dengan PESTLE. Lalu ditandai: masih dalam kendali, Controllable, / atau di luar kendali, Uncontrollable."),
+    ("s7", "syahbandar", "tenang", "Penyebabnya diklasifikasikan ke dalam dua jaring. // Penyebab dari dalam memakai kerangka 7M+1E, dari luar memakai PESTLE."),
+    # Revisi pemilik 22 Nov 2026: tiap unsur 7M+1E dan PESTLE diuraikan satu per satu seperti AAMSA,
+    # artinya sama dengan info pilihan di aplikasi (resources/js/lib/irs-field-info.ts).
+    ("s7", "syahbandar", "tenang", "Tujuh M: Men, manusia atau SDM. Machine, peralatan dan aplikasi. Method, prosedur dan SOP. Material, bahan, data, dan dokumen. Money, anggaran. Management, pengawasan dan koordinasi. Measurement, indikator kinerja. // Ditambah satu E, Environment: ruang dan fasilitas kerja."),
+    ("s7", "gadis", "heran", "Kalau penyebabnya datang dari luar, Pak?"),
+    ("s7", "syahbandar", "tenang", "Itu PESTLE. Political, kebijakan dan politik. Economic, kondisi ekonomi. Social, perilaku masyarakat. Technological, gangguan teknologi dari luar. Legal, perubahan peraturan atau putusan hukum. // Dan Environmental, alam, cuaca, dan bencana."),
+    ("s7", "ardi", "jenaka", "Jadi jangan tertukar. Environment itu kantor kita sendiri. / Environmental itu alam di luar sana."),
+    ("s7", "syahbandar", "tenang", "Lalu tiap penyebab ditandai: masih dalam kendali, Controllable, / atau di luar kendali, Uncontrollable."),
 
     # ══ s8 · Babak 7 — Mengukur ombak ══════════════════════════════════
     ("s8", "syahbandar", "tenang", "Langkah ketiga: ukur ombaknya, pada dua sumbu. Dampak, dan kemungkinan, masing-masing satu sampai lima."),

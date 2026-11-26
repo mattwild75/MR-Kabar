@@ -38,10 +38,12 @@ window.ADEGAN.s1 = (akar, info) => {
   const tujuan = el('g', { filter: 'url(#b1)' }, lp[2]);
   kertas([[1680, 600], [1720, 560], [2080, 560], [2120, 600]], '#8d99ae', tujuan);
   for (const [x, w, hh] of [[1750, 70, 50], [1840, 90, 70], [1960, 60, 44]]) kertas(kotak(x, 560 - hh, w, hh), '#e9e2cf', tujuan);
-  kertas(kotak(1906, 330, 7, 190), '#5b6474', tujuan, { amp: 0.2 });
+  // Tiang di x 2000: pada bidikan dermaga biasa bendera ada di luar layar (dulu hanya sepotong
+  // yang tampak di tepi kanan), dan tampil utuh saat kamera menyorotnya pada kata "RPJMD".
+  kertas(kotak(1993, 330, 7, 190), '#5b6474', tujuan, { amp: 0.2 });
   const benderaTujuan = el('g', {}, tujuan);
-  kertas(kotak(1913, 334, 190, 80, 3), '#e63946', benderaTujuan, { amp: 0.7 });
-  teks(benderaTujuan, 2008, 390, 'RPJMD', { bebas: true, ukuran: 58, warna: '#fdf6e3', jangkar: 'middle', spasi: 2 });
+  kertas(kotak(2000, 334, 150, 66, 3), '#e63946', benderaTujuan, { amp: 0.7 });
+  teks(benderaTujuan, 2075, 382, 'RPJMD', { bebas: true, ukuran: 46, warna: '#fdf6e3', jangkar: 'middle', spasi: 2, muat: 130 });
   const lt = laut(dG, { lapis: [lp[3], lp[4], lp[6]], y: [612, 700, 960] });
   const perahu = [[300, 0.9, '#c8553d'], [1250, 0.75, '#2a9d8f'], [2000, 0.8, '#e9b949']].map(([x, s, w]) => { const g = perahuNelayan(lp[3], s, w); g._x = x; g._s = s; return g; });
   // karang tersembunyi & arus & angin (Tepat. ... angin, arus, dan karang)
@@ -51,10 +53,10 @@ window.ADEGAN.s1 = (akar, info) => {
   const angin = [0, 1, 2].map((i) => el('path', { d: `M${1300 + i * 220} ${260 + i * 70} q50 -40 100 0 t100 0 q30 20 10 40`, stroke: '#fffdf5', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round', opacity: 0, filter: 'url(#b1)' }, lp[1]));
   const kapalD = kapalAwak(lp[4], { s: 0.85, nama: 'ACEH BARAT' });
   dermaga(lp[5], -900, 2400, 742);
-  kantorSyahbandar(lp[5], -40, 742);
+  kantorSyahbandar(lp[5], -260, 742);
   const papan = papanGabus(lp[5], 450, 360, 360, 250);
-  const foto1 = fotoCetak(lp[5], 'pantai_meulaboh', 462, 372, 200, 150, { ket: 'Pantai Meulaboh', ukuranKet: 15 });
-  const foto2 = fotoCetak(lp[5], 'nelayan_aceh', 600, 430, 196, 150, { ket: 'Nelayan Aceh', ukuranKet: 15 });
+  const foto1 = fotoCetak(lp[5], 'pantai_meulaboh', 460, 372, 180, 138, { ket: 'Pantai Meulaboh', ukuranKet: 15 });
+  const foto2 = fotoCetak(lp[5], 'nelayan_aceh', 624, 440, 178, 138, { ket: 'Nelayan Aceh', ukuranKet: 15 });
   const tali = taliLabel(lp[5], 700, 1660, 170, ['BACA LANGIT', 'PERIKSA KAPAL', 'SIAP SAAT BADAI'], { ukuran: 44, lebar: 280, tinggi: 86 });
   const syah = boneka('syahbandar', lp[5], { x: 930, y: 742 });
   const ardi = boneka('ardi', lp[5], { x: 1150, y: 742 });
@@ -111,15 +113,17 @@ window.ADEGAN.s1 = (akar, info) => {
   const hj = hujan(bG, { jumlah: 170, opasitas: 0.5 });
   // tangan Pak Syahbandar: "Tunggu." (berwarna, di luar lembar badai)
   const tangan = el('g', { filter: 'url(#b3)' }, akar);
-  kertas(kotak(120, 40, 560, 130, 32), '#f5f3ee', tangan, { amp: 1 });
-  kertas(kotak(120, 40, 44, 130), '#1d3557', tangan, { amp: 0.6 });
+  const KULIT = '#bf8458', GARIS = '#9e6a45';
+  kertas(kotak(20, 0, 130, 130, 44), KULIT, tangan, { amp: 0.8 });                 // pergelangan
+  const jempol = el('g', { transform: 'rotate(38 -38 -4)' }, tangan);               // jempol ke kiri-atas
+  kertas(kotak(-156, -28, 132, 46, 23), KULIT, jempol, { amp: 0.8 });
+  kertas(kotak(-50, -150, 190, 206, 58), KULIT, tangan, { amp: 1 });               // telapak
+  // jari telunjuk (dekat jempol) .. kelingking: jari tengah paling panjang
+  for (const [x, p] of [[-47, 128], [1, 150], [49, 138], [97, 104]]) kertas(kotak(x, -150 - p, 42, p + 46, 21), KULIT, tangan, { amp: 0.7 });
+  for (const x of [-26, 22, 70, 118]) el('path', { d: `M${x - 11} -138 Q${x} -146 ${x + 11} -138`, stroke: GARIS, 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }, tangan);
+  kertas(kotak(120, 40, 560, 130, 32), '#f5f3ee', tangan, { amp: 1 });              // lengan baju
+  kertas(kotak(120, 40, 44, 130), '#1d3557', tangan, { amp: 0.6 });                 // manset
   kertas(kotak(126, 40, 10, 130), '#f2c46b', tangan, { amp: 0.3 });
-  kertas(kotak(-6, 30, 150, 150, 50), '#bf8458', tangan, { amp: 1 });
-  kertas(oval(40, -40, 96, 112, 44), '#bf8458', tangan, { amp: 1 });
-  for (const [x, p] of [[-46, 150], [-8, 172], [32, 166], [70, 140]]) kertas(kotak(x - 17, -40 - p, 34, p + 10, 17), '#bf8458', tangan, { amp: 0.8 });
-  const jempol = el('g', { transform: 'rotate(-38 -40 10)' }, tangan);
-  kertas(kotak(-130, -6, 120, 40, 20), '#bf8458', jempol, { amp: 0.8 });
-  for (const x of [-46, -8, 32, 70]) el('path', { d: 'M' + (x - 9) + ' -10 Q' + x + ' -16 ' + (x + 9) + ' -10', stroke: '#9e6a45', 'stroke-width': 3, fill: 'none' }, tangan);
   // gulungan lembar badai: silinder kertas yang naik
   const silinder = el('g', { filter: 'url(#b3)' }, akar);
   kertas(kotak(-20, -34, 1960, 68, 30), 'url(#gulung)', silinder, { amp: 1 });
@@ -173,7 +177,7 @@ window.ADEGAN.s1 = (akar, info) => {
       const kx = 900 + Math.sin(tqb * 0.6) * 50;
       atur(kapalB, `translate(${f1(kx)} ${f1(ltB.fTengah(kx, tqb, 0.85) + 34)}) rotate(${f2(Math.sin(tqb * 2.3) * 9 + Math.cos(tqb * 1.3) * 3)})`);
       kapalB.sobek(tb >= tSobek);
-      atur(kapalB.bendera, `skewY(${lbk % 2 ? 9 : -7})`);
+      atur(kapalB.bendera, kibar(tqb * 1.8, -2, 0, 6, 2));
       gerakBoneka(ardiB, tb, { x: 34, y: -52, s: 0.42, kiri: 150 + Math.sin(tqb * 9) * 6, kanan: kalimatPada('ardi', tqb) ? -110 : -40, lihat: 300, simak: false });
       gerakBoneka(gadisB, tb, { x: 176, y: -52, s: 0.42, kiri: 40, kanan: kalimatPada('gadis', tqb) ? -150 : -60, lihat: 0, simak: false });
       gerakBadai(bdi, tb, { x: 1280, y: 220, s: 1.05, lihat: -0.6 });
@@ -204,7 +208,7 @@ window.ADEGAN.s1 = (akar, info) => {
     const k = kunciKamera(t, [
       [tGulung, { x: 0, y: 0, z: 1 }], [L.pesisir.start, { x: -420, y: -10, z: 1.06 }], [W(L.pesisir, 'laut') + 0.2, { x: 120, y: 0, z: 1 }],
       [L.makanya.start, { x: 140, y: 30, z: 1.1 }], [L.pulang.start + 0.2, { x: 160, y: -30, z: 1.0 }], [L.program.start, { x: 220, y: 0, z: 1.1 }],
-      [W(L.tepat, 'dermaga'), { x: 640, y: -10, z: 0.98 }], [L.cara.start, { x: 200, y: 0, z: 1 }], [L.yuk.end, { x: 260, y: 0, z: 1 }],
+      [W(L.tepat, 'Er-Pe-Je-Em-De'), { x: 800, y: -10, z: 0.98 }], [L.cara.start, { x: 200, y: 0, z: 1 }], [L.yuk.end, { x: 260, y: 0, z: 1 }],
     ]);
     kamera(lp, k);
     mt.perbarui(tq, l);
@@ -213,8 +217,8 @@ window.ADEGAN.s1 = (akar, info) => {
     lt.perbarui(tq, 0);
     perahu.forEach((g, i) => { const x = g._x + Math.sin(tq * 0.3 + i) * 30; atur(g, `translate(${f1(x)} ${f1(612 + 7 * Math.sin(x * 0.02 + tq * 2.2) + 4)}) rotate(${f2(Math.sin(tq * 2 + i) * 4)})`); });
     atur(kapalD, `translate(1700 ${f1(lt.fTengah(1700, tq) + 28)}) rotate(${f2(Math.sin(tq * 1.4) * 1.2)})`);
-    atur(kapalD.bendera, `skewY(${l % 2 ? 4 : -3})`);
-    atur(benderaTujuan, `skewY(${l % 2 ? 3 : -2})`);
+    atur(kapalD.bendera, kibar(tq, -2, 0, 3, 3));
+    atur(benderaTujuan, kibar(tq, 2000, 367, 2.5, 4));
     // foto ditempel saat "nelayan"
     const tF = W(L.pesisir, 'nelayan');
     [foto1, foto2].forEach((f, i) => { const u = E.back(P(tq, tF + i * 0.25, 0.3)); tampil(f, tq >= tF + i * 0.25); atur(f, `translate(${f._cx} ${f._cy}) rotate(${(i ? 4 : -3) + (1 - u) * 20}) scale(${f2(u)}) translate(${-f._cx} ${-f._cy})`); });

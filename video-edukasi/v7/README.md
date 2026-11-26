@@ -2,7 +2,14 @@
 
 Pengganti utuh v6 (22 November 2026). Kisah awak kapal di pelabuhan Meulaboh:
 badai pembuka, waktu "diulang" ke dermaga, sepuluh babak, badai kedua yang
-kalah menjadi pelangi, tiga pelajaran. Durasi 16:57, 142 kalimat, 12 bab.
+kalah menjadi pelangi, tiga pelajaran. Durasi 17:52, 147 kalimat, 12 bab.
+
+Revisi 26 November 2026 (catatan pemilik): tiap unsur 7M+1E dan PESTLE
+diuraikan satu per satu seperti AAMSA (artinya sama dengan info pilihan di
+aplikasi), bendera dan umbul-umbul berkibar tenang di porosnya, tangan
+"Tunggu." digambar ulang, dan semua teks muat di wadahnya: kartu dan label
+membungkus keterangan sendiri, judul babak panjang dipecah dua baris,
+stempel berlatar putih, huruf di latar terang memakai biru tua (`teksDi`).
 
 Keputusan pemilik yang diterapkan: Kepala Daerah dan Sekretaris Daerah hanya
 tampil sebagai SIMBOL (topi nakhoda emas di atas kemudi, kompas anjungan);
@@ -21,6 +28,8 @@ python suara.py             # audio/line_NNN.wav + .words.json (edge-tts, rasa/j
 python bangun_timeline.py   # timeline.json + narasi_penuh.wav
 node rakit.cjs lembar       # (opsional) uji/lembar_tokoh.png
 node rakit.cjs asap         # uji galat seluruh film tiap 0,5 detik
+node rakit.cjs periksa      # teks lewat wadah, terpotong layar, tertutup, kurang kontras
+                            # -> uji/periksa_teks.json (WAJIB bersih sebelum render)
 node rakit.cjs isyarat      # isyarat.json: bunyi, suasana, musik dari koreografi
 python musik.py             # musik_latar.wav (FluidSynth + MuseScore General)
 python build_sfx.py         # sfx_bus.wav (semua bunyi disintesis)
@@ -41,7 +50,10 @@ Render panjang sebaiknya dilepas dari sesi: `render_semua.sh` lewat
   `dasar.js` (utilitas, kamera, isyarat), `tokoh.js` (boneka bermulut
   A-I-U-E-O, Si Badai), `set.js` + `set_tambahan.js` (properti),
   `adegan_sNN.js` (koreografi per babak), `film.js` (pengatur adegan,
-  kartu babak, kartu ingat, lembar tokoh), `template.html`.
+  kartu babak, kartu ingat, lembar tokoh), `template.html`, dan
+  `periksa_teks.js` (pemeriksa teks untuk `rakit.cjs periksa`, tidak ikut film).
+  Lebar huruf Bebas dan Jakarta diukur `ukur_huruf.cjs` lalu disimpan di
+  `dasar.js` (`HURUF_UKUR`, `bungkus`, `lebarTeks`).
 - `aset/` — huruf & foto (disalin dari v6, tidak ikut repositori kecuali
   `foto/kredit.json`), tangkapan layar aplikasi `aset/layar/` (ambil ulang
   dengan `akun_shot.php` + `ambil_layar.cjs`, akun sementara dihapus).

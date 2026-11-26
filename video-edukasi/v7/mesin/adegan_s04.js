@@ -12,12 +12,19 @@ function awakKecil(induk, x, y, warna, s = 1) {
 }
 function labelPapan(induk, x, y, judul, sub, o = {}) {
   const g = el('g', { filter: 'url(#b2)' }, induk);
-  const w = o.lebar ?? 330, hgt = sub ? 92 : 58;
+  const ukJ = o.ukuran ?? 36, ukS = o.ukuranSub ?? 21, optSub = { ukuran: ukS, tebal: 600 };
+  let w = o.lebar ?? 330;
+  // Teks wajib muat di kartunya: keterangan yang sedikit lebih panjang (<= 12%) melebarkan
+  // kartu; yang jauh lebih panjang dibungkus per baris dan kartunya ditinggikan.
+  if (sub) { const ws = lebarTeks(sub, optSub) + 46; if (ws > w && ws <= w * 1.12) w = ws; }
+  const baris = sub ? bungkus(sub, w - 42, optSub) : [];
+  const jarak = o.jarakSub ?? ukS * 1.15;
+  const hgt = sub ? (o.tinggiDasar ?? 92) + (baris.length - 1) * jarak : 58;
   kertas(kotak(x, y, w, hgt, 6), o.warna ?? '#fffdf5', g, { amp: 0.8 });
   kertas(kotak(x, y, 12, hgt), o.aksen ?? '#e63946', g, { amp: 0.3 });
-  teks(g, x + 26, y + 40, judul, { bebas: true, ukuran: o.ukuran ?? 36, warna: '#1d3557', spasi: 1 });
-  if (sub) teks(g, x + 26, y + 74, sub, { ukuran: 21, tebal: 600, warna: '#475569' });
-  g._x = x + w / 2; g._y = y + hgt / 2;
+  teks(g, x + 26, y + (o.yJudul ?? 40), judul, { bebas: true, ukuran: ukJ, warna: '#1d3557', spasi: 1, muat: w - 40 });  // juga bila kosong: ada adegan yang mengisinya belakangan
+  baris.forEach((b, i) => teks(g, x + 26, y + (o.ySub ?? 74) + i * jarak, b, { ...optSub, warna: '#475569', muat: w - 40 }));
+  g._x = x + w / 2; g._y = y + hgt / 2; g._w = w; g._h = hgt;
   return g;
 }
 
@@ -55,7 +62,7 @@ window.ADEGAN.s4 = (akar, info) => {
     .map(([y0, y1, judul, sub, n, w], i) => {
       const g = el('g', {}, kapalA);
       for (let k = 0; k < n; k++) awakKecil(g, 1180 + k * 62 - i * 6, y1 - 4, w, 0.95);
-      const lb = labelPapan(g, 680, y0 + 10, judul, sub, { lebar: 450, aksen: w, ukuran: 32 });
+      const lb = labelPapan(g, 680, y0 + 6, judul, sub, { lebar: 450, aksen: w, ukuran: 30, ukuranSub: 18, yJudul: 34, ySub: 58, jarakSub: 20, tinggiDasar: 74 });
       g._lb = lb; g._x = 1240; g._y = (y0 + y1) / 2;
       return g;
     });
@@ -96,7 +103,7 @@ window.ADEGAN.s4 = (akar, info) => {
   const benderaLini = [['LINI 1 · UPR', '#e63946'], ['LINI 2 · UNIT KEPATUHAN', '#f28c28'], ['LINI 3 · INSPEKTORAT', '#2a9d8f']].map(([isi, w]) => {
     const g = el('g', { filter: 'url(#b3)' }, lb[4]);
     kertas(kotak(-190, -40, 380, 80, 8), w, g, { amp: 0.9 });
-    teks(g, 0, 15, isi, { bebas: true, ukuran: 44, warna: '#fdf6e3', jangkar: 'middle', spasi: 2 });
+    teks(g, 0, 15, isi, { bebas: true, ukuran: 44, warna: teksDi(w), jangkar: 'middle', spasi: 2, muat: 350 });
     return g;
   });
   const independen = stempel(lb[4], 1700, 320, 'INDEPENDEN', { ukuran: 50, warna: '#2a9d8f' });
@@ -170,7 +177,7 @@ window.ADEGAN.s4 = (akar, info) => {
       kamera(la, k);
       ltA.perbarui(tq, 0.1);
       atur(kapalA, `translate(0 ${f1(Math.sin(tq * 1.2) * 5)}) rotate(${f2(Math.sin(tq * 0.9) * 0.6)} 1200 600)`);
-      atur(bdrA, `skewY(${l % 2 ? 4 : -3})`);
+      atur(bdrA, kibar(tq, 1164, 62, 3, 8));
       const nyalaKD = P(tq, tKD - 0.1, 0.3) * (1 - P(tq, L.sekda.end, 0.4) * 0.6);
       kd.perbarui(tq, nyalaKD);
       const sudut = tq < tKompas ? Math.sin(tq * 2.3) * 70 : lerp(Math.sin(tKompas * 2.3) * 70, 0, E.out(P(tq, tKompas, 0.8)));
@@ -196,7 +203,7 @@ window.ADEGAN.s4 = (akar, info) => {
       mcB.perbarui(tq, l, 1);
       const kx = 560 + Math.sin(tq * 0.4) * 30;
       atur(kapalB, `translate(${f1(kx)} ${f1(ltB.fTengah(kx, tq, 0.15) + 22)}) rotate(${f2(Math.sin(tq * 1.6) * 2)})`);
-      atur(kapalB.bendera, `skewY(${l % 2 ? 5 : -4})`);
+      atur(kapalB.bendera, kibar(tq, -2, 0, 3, 9));
       const px = 1120 + Math.cos(tq * 0.5) * 120;
       atur(patroli, `translate(${f1(px)} ${f1(ltB.fTengah(px, tq, 0.15) + 18)}) rotate(${f2(Math.sin(tq * 2) * 2.5)})`);
       patroli.perbarui(tq, l);

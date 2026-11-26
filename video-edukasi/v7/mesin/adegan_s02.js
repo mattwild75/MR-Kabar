@@ -25,7 +25,7 @@ window.ADEGAN.s2 = (akar, info) => {
     tiga: B('Tiga kata.'), awan: B('Kemungkinan, artinya belum'), hehe: B('Hehe. Aku masih'), hujan: B('Kalau hujannya'),
     masalah: B('Itu bukan risiko lagi'), ancam: B('Mengancam: fokusnya'), tujuan: B('Dan tujuan. Tanpa'), jadi: B('Jadi manajemen risiko adalah'),
   };
-  const pg = panggungDermaga(akar, { langit: 'Pagi', kapalX: 2150 });
+  const pg = panggungDermaga(akar, { langit: 'Pagi', kapalX: 2150, kantorX: -260 });  // papan nama kantor tidak terpotong tepi layar
   const [, l1, l2, , , l5] = pg.lp;
   // Si Badai kecil di cakrawala + pelabuhan tujuan
   const bdi = siBadai(l2);
@@ -38,13 +38,14 @@ window.ADEGAN.s2 = (akar, info) => {
   const tujuan = el('g', { filter: 'url(#b1)' }, l2);
   kertas([[1700, 600], [1740, 566], [2040, 566], [2080, 600]], '#8d99ae', tujuan);
   for (const [x, w, hh] of [[1760, 70, 46], [1850, 84, 66], [1960, 56, 40]]) kertas(kotak(x, 566 - hh, w, hh), '#e9e2cf', tujuan);
-  kertas(kotak(1916, 360, 7, 170), '#5b6474', tujuan, { amp: 0.2 });
+  // Tiang digeser ke kiri agar bendera utuh di layar saat kamera menyorot pelabuhan.
+  kertas(kotak(1885, 360, 7, 170), '#5b6474', tujuan, { amp: 0.2 });
   const bdrTujuan = el('g', {}, tujuan);
-  kertas(kotak(1923, 364, 200, 76, 3), '#2a9d8f', bdrTujuan, { amp: 0.7 });
-  teks(bdrTujuan, 2023, 418, 'TUJUAN', { bebas: true, ukuran: 54, warna: '#fdf6e3', jangkar: 'middle', spasi: 2 });
+  kertas(kotak(1892, 364, 160, 70, 3), '#2a9d8f', bdrTujuan, { amp: 0.7 });
+  teks(bdrTujuan, 1972, 415, 'TUJUAN', { bebas: true, ukuran: 48, warna: '#fdf6e3', jangkar: 'middle', spasi: 2, muat: 144 });
   const rute = el('path', { d: 'M1180 640 C1400 600 1600 620 1800 590', stroke: '#fdf6e3', 'stroke-width': 6, 'stroke-dasharray': '3 16', 'stroke-linecap': 'round', fill: 'none', opacity: 0 }, l2);
   // papan & tokoh
-  papanGabus(l5, 1300, 210, 600, 420);
+  const papanG = papanGabus(l5, 1300, 210, 600, 420);
   const syah = boneka('syahbandar', l5, { x: 640, y: 742 });
   const ardi = boneka('ardi', l5, { x: 870, y: 742 });
   const gadis = boneka('gadis', l5, { x: 1090, y: 742 });
@@ -86,7 +87,7 @@ window.ADEGAN.s2 = (akar, info) => {
     const a = -Math.PI / 2 + i * Math.PI / 2, x = pusat[0] + Math.cos(a) * R, y = pusat[1] + Math.sin(a) * R;
     const g = el('g', { filter: 'url(#b2)' }, siklus);
     kertas(kotak(x - 98, y - 34, 196, 68, 30), w, g, { amp: 0.8 });
-    teks(g, x, y + 14, isi, { bebas: true, ukuran: 40, warna: '#fdf6e3', jangkar: 'middle', spasi: 1 });
+    teks(g, x, y + 14, isi, { bebas: true, ukuran: 40, warna: teksDi(w), jangkar: 'middle', spasi: 1, muat: 176 });
     g._x = x; g._y = y;
     return g;
   });
@@ -120,10 +121,18 @@ window.ADEGAN.s2 = (akar, info) => {
     const k = kunciKamera(t, [
       [info.start, { x: 0, y: 0, z: 1 }], [L.mulai.start + 1.5, { x: 120, y: 0, z: 1.02 }], [L.def.start + 0.3, papanK],
       [L.inti.start, { x: 40, y: 20, z: 1.06 }], [L.tiga.start + 0.4, { x: 160, y: -90, z: 1 }], [L.awan.start + 0.6, { x: 640, y: -90, z: 1.06 }],
-      [L.masalah.end, { x: 640, y: -90, z: 1.06 }], [L.ancam.start + 0.4, papanK], [L.tujuan.start + 0.4, { x: 820, y: -60, z: 1.02 }],
+      [L.masalah.end, { x: 640, y: -90, z: 1.06 }], [L.ancam.start + 0.4, papanK], [L.tujuan.start + 0.4, { x: 600, y: -60, z: 1.02 }],
       [L.jadi.start + 0.3, papanK], [info.end, papanK],
     ]);
+    // kapal bersandar berlayar keluar ke kanan saat kamera menyorot pelabuhan tujuan,
+    // supaya layarnya tidak menutupi bendera TUJUAN
+    pg.kapalX = lerp(2150, 2650, E.inout(P(tq, L.tujuan.start - 0.8, 2.4)));
     pg.perbarui(t, k);
+    // Papan yang sedang kosong dilipat turun selama kalimat awan gelap, supaya Si Badai
+    // dan label MASIH RISIKO di cakrawala tidak tertutup papan.
+    const uLipat = E.inout(P(tq, L.awan.start + 0.2, 0.5)) * (1 - E.inout(P(tq, L.ancam.start - 0.6, 0.5)));
+    tampil(papanG, uLipat < 0.97);
+    atur(papanG, `translate(0 742) scale(1 ${f2(1 - uLipat)}) translate(0 -742)`);
     // Si Badai mini & hujannya
     const uB = hidup(tq, L.awan.start + 0.6, L.tujuan.end, 0.4, 0.3);
     tampil(bdi.akar, uB > 0.001);
@@ -136,10 +145,11 @@ window.ADEGAN.s2 = (akar, info) => {
     aturStempel(stMasalah, tq, tMasalah, -10);
     tampil(stMasalah, tq >= tMasalah && tq < L.ancam.start);
     const uT = P(tq, W(L.tujuan, 'pelabuhan'), 0.4);
-    tujuan.setAttribute('opacity', f2(uT * (tq > W(L.tujuan, 'tidak') ? 0.45 : 1)));
-    rute.setAttribute('opacity', f2(uT * (tq > W(L.tujuan, 'tidak') ? 0.2 : 0.9)));
+    const uTPergi = 1 - P(tq, L.tujuan.end, 0.4);
+    tujuan.setAttribute('opacity', f2(uT * uTPergi * (tq > W(L.tujuan, 'tidak') ? 0.45 : 1)));
+    rute.setAttribute('opacity', f2(uT * uTPergi * (tq > W(L.tujuan, 'tidak') ? 0.2 : 0.9)));
     if (uB > 0 && tq > W(L.tujuan, 'tidak')) bdi.akar.setAttribute('opacity', '0.4'); else bdi.akar.setAttribute('opacity', '1');
-    atur(bdrTujuan, `skewY(${l % 2 ? 3 : -2})`);
+    atur(bdrTujuan, kibar(tq, 1892, 399, 2.5, 5));
     // kata RISIKO
     const uR = (tq >= tRisiko ? 1 : 0) * (1 - E.in(P(tq, L.def.start - 0.2, 0.3)));
     kataRisiko.forEach((g, i) => {

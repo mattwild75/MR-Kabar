@@ -84,16 +84,18 @@ window.ADEGAN.s3 = (akar, info) => {
   });
   // MR Kabar menyatukan
   const satu = el('g', {}, dinding);
-  const buku = bukuMRKabar(satu, BX - 160, BY + 20, 0.82);
-  const tab = tablet(satu, 'aset/layar/dashboard.png', BX + 20, BY - 150, 290, 210);
-  tab._x = BX + 165; tab._y = BY - 45;
+  // Tata letak di dalam papan (bagian dalam x 1244-1856, y 124-536): buku di kiri,
+  // tablet dan daftar centang di kanan. Dulu daftar centang menjulur keluar papan.
+  const buku = bukuMRKabar(satu, 1375, 330, 0.75);
+  const tab = tablet(satu, 'aset/layar/dashboard.png', 1530, 140, 300, 200);
+  tab._x = 1680; tab._y = 240;
   const CEK = [['SATU APLIKASI', 'aplikasi'], ['SESUAI PERDEP', 'Perdep'], ['SETIAP PERUBAHAN TERCATAT', 'tercatat'], ['SATU LAYAR PIMPINAN', 'layar']];
   const cek = CEK.map(([isi], i) => {
     const g = el('g', {}, satu);
-    const x = BX + 20, y = BY + 100 + i * 46;
-    ikonKertas(g, x + 18, y - 10, 'centang', '#2a9d8f', 18);
-    teks(g, x + 48, y, isi, { bebas: true, ukuran: 32, warna: '#1d3557', spasi: 1 });
-    g._x = x + 120; g._y = y - 10;
+    const y = 386 + i * 42;
+    ikonKertas(g, 1548, y - 10, 'centang', '#2a9d8f', 17);
+    teks(g, 1576, y, isi, { bebas: true, ukuran: 28, warna: '#1d3557', spasi: 1, muat: 1852 - 1576 });
+    g._x = 1680; g._y = y - 10;
     return g;
   });
 
@@ -118,7 +120,7 @@ window.ADEGAN.s3 = (akar, info) => {
     const papanK = { x: 290, y: -90, z: 1.14 }, tokohK = { x: -120, y: 40, z: 1.1 };
     const k = kunciKamera(t, [
       [info.start, { x: 0, y: 0, z: 1 }], [L.tanya.start, tokohK], [tBPKP - 0.3, papanK], [L.formal.end, papanK], [L.waduh.start, tokohK],
-      [tIkon[0] - 0.3, papanK], [tManual + 0.6, papanK], [tSebar, { x: 60, y: 0, z: 1 }], [tSatu + 0.4, papanK], [info.end, papanK],
+      [tIkon[0] - 0.3, papanK], [tManual + 0.6, papanK], [tSebar, { x: 60, y: 0, z: 1 }], [Math.min(tLbl[2] + 1.2, tSatu - 0.6), { x: 60, y: 0, z: 1 }], [tSatu + 0.4, papanK], [info.end, papanK],
     ]);
     pk.perbarui(t, k);
     // BPKP & 11
@@ -147,7 +149,7 @@ window.ADEGAN.s3 = (akar, info) => {
     tumpuk.forEach((g, i) => {
       const terbang = P(tq, tSebar + i * 0.04, 0.6), kumpul = E.in(P(tq, tSatu + i * 0.03, 0.9));
       let x = lerp(g._ax, g._ox + Math.sin(tq * 1.3 + i) * 60, E.out(terbang)), y = lerp(g._ay, g._oy + Math.cos(tq * 1.1 + i * 2) * 40, E.out(terbang));
-      x = lerp(x, BX - 160, kumpul); y = lerp(y, BY + 20, kumpul);
+      x = lerp(x, 1375, kumpul); y = lerp(y, 330, kumpul);
       const r = g._ar + terbang * (Math.sin(tq * 3 + i) * 40) * (1 - kumpul);
       tampil(g, kumpul < 0.98 && tq < info.end);
       atur(g, `translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) scale(${f2(lerp(0.9, 1.25, terbang) * (1 - kumpul * 0.7))})`);
