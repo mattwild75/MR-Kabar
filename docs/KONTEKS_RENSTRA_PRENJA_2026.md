@@ -101,6 +101,15 @@ klasifikasi Pemda (C). Cetak 2a, seperti Cetak 1a Pemda, tidak memuat program
 non-prioritas. Data lokal: 550 baris KRS dan 238 baris KRO menjadi
 non-prioritas.
 
+## Simpul pecah disatukan
+
+Sesudah seeding, `hierarki:periksa` melaporkan simpul pecah antara baris lama
+isian PIC (berpenomoran "1.1 ...", "Program 1: ...", atau beda kapital) dan
+baris hasil seeding. Migrasi 2026_11_28_000004 menyatukannya per OPD:
+tulisan tanpa nomor, lalu yang paling banyak dipakai (nomenklatur APBK);
+Sasaran Renstra KRO mengikuti tulisan Sasaran KRS OPD-nya. Risiko IRS/IRO
+yang merujuk teks lama pada OPD yang sama ikut diganti, jadi tautannya utuh.
+
 ## Yang belum
 
 - Indikator/target sebagian kecil subkegiatan P-Renja kosong karena tidak
