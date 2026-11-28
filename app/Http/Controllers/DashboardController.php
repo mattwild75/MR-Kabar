@@ -77,6 +77,7 @@ class DashboardController extends Controller
                 'distribusiTingkat' => $this->dasbor->buildDistribusiTingkat($riskRows),
                 'distribusiKategori' => $this->dasbor->buildDistribusiKategori($riskRows),
                 'distribusiPenyebab' => $this->dasbor->buildDistribusiPenyebab($riskRows),
+                'distribusiRespon' => $this->dasbor->buildDistribusiRespon($riskRows),
                 'inherenResidual' => $this->dasbor->buildInherenResidual($riskRows),
                 'risikoPrioritas' => $this->dasbor->buildRisikoPrioritas($riskRows, $ambangTinggi),
                 'trenTahunan' => $this->dasbor->buildTrenTahunan($opdId, $tahun),

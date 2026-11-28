@@ -166,13 +166,15 @@ interface DistribusiKategoriRisiko {
     skala_risiko: number | null;
     rtp_terisi: boolean;
     url: string;
-    /** Hanya di widget Penyebab: uraian penyebab untuk kategori yang dibuka. */
-    penyebab?: string[];
+    /** Widget Penyebab/Respon: uraian penyebab atau RTP untuk kategori yang dibuka. */
+    rincian?: string[];
 }
 
 interface DistribusiKategoriItem {
     kategori: string;
     jumlah: number;
+    /** Kata di keterangan dialog ("... risiko dalam <satuan> ini"); bawaan "kategori". */
+    satuan?: string;
     risiko: DistribusiKategoriRisiko[];
 }
 
@@ -180,6 +182,20 @@ interface DistribusiKategoriItem {
 interface DistribusiPenyebabItem extends DistribusiKategoriItem {
     kelompok: 'Internal' | 'Eksternal' | 'Belum';
 }
+
+/** Sebaran per respon risiko RTP (AAMSA); kelompok = nama respon. */
+type DistribusiResponItem = DistribusiKategoriItem;
+
+// Sama dengan warna badge respon di components/ui/rtp-category-text.tsx.
+const WARNA_RESPON: Record<string, string> = {
+    Avoid: '#dc2626',
+    Abate: '#2563eb',
+    Mitigate: '#f59e0b',
+    'Share/Transfer': '#9333ea',
+    Accept: '#64748b',
+    'Belum dikategorikan': '#94a3b8',
+    'Belum ada RTP': '#78716c',
+};
 
 const WARNA_KELOMPOK_PENYEBAB: Record<DistribusiPenyebabItem['kelompok'], string> = {
     Internal: '#0ea5e9',
@@ -305,6 +321,7 @@ interface PageProps {
     distribusiTingkat: DistribusiItem[];
     distribusiKategori: DistribusiKategoriItem[];
     distribusiPenyebab?: DistribusiPenyebabItem[];
+    distribusiRespon?: DistribusiResponItem[];
     inherenResidual: InherenResidualItem[];
     risikoPrioritas: RisikoPrioritasItem[];
     trenTahunan: TrenItem[];
@@ -531,6 +548,7 @@ export default function Dashboard({
     distribusiTingkat,
     distribusiKategori,
     distribusiPenyebab = [],
+    distribusiRespon = [],
     inherenResidual,
     risikoPrioritas,
     trenTahunan,
@@ -932,6 +950,49 @@ export default function Dashboard({
                                             >
                                                 {distribusiPenyebab.map((d) => (
                                                     <Cell key={d.kategori} fill={WARNA_KELOMPOK_PENYEBAB[d.kelompok]} />
+                                                ))}
+                                            </Bar>
+                                        </BarChart>
+                                    </ResponsiveContainer>
+                                </SaatTerlihat>
+                            </div>
+                        )}
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="text-base">Distribusi per Respon Risiko RTP (AAMSA)</CardTitle>
+                        <p className="text-muted-foreground text-xs">
+                            Avoid, Abate, Mitigate, Share/Transfer, Accept. Satu risiko dihitung di setiap respon yang ditulis pada Rencana Tindak
+                            Pengendaliannya.
+                        </p>
+                    </CardHeader>
+                    <CardContent className={distribusiRespon.length === 0 ? 'h-[280px]' : undefined}>
+                        {distribusiRespon.length === 0 ? (
+                            <EmptyState
+                                size="sm"
+                                title="Belum ada data"
+                                description="Terisi otomatis begitu ada risiko pada tahun dan OPD yang dipilih."
+                            />
+                        ) : (
+                            <div className="max-h-[360px] overflow-x-hidden overflow-y-auto">
+                                <SaatTerlihat tinggi={Math.max(240, distribusiRespon.length * 36)}>
+                                    <ResponsiveContainer width="100%" height={Math.max(240, distribusiRespon.length * 36)}>
+                                        <BarChart data={distribusiRespon} layout="vertical" margin={{ left: 24, right: 32 }}>
+                                            <XAxis type="number" allowDecimals={false} />
+                                            <YAxis type="category" dataKey="kategori" width={170} tick={{ fontSize: 11 }} interval={0} />
+                                            <Tooltip />
+                                            <Bar
+                                                dataKey="jumlah"
+                                                radius={[0, 4, 4, 0]}
+                                                cursor="pointer"
+                                                label={{ position: 'right', fontSize: 11 }}
+                                                maxBarSize={28}
+                                                onClick={(data) => setKategoriOpen((data?.payload ?? data) as unknown as DistribusiKategoriItem)}
+                                            >
+                                                {distribusiRespon.map((d) => (
+                                                    <Cell key={d.kategori} fill={WARNA_RESPON[d.kategori] ?? '#94a3b8'} />
                                                 ))}
                                             </Bar>
                                         </BarChart>
@@ -1572,7 +1633,7 @@ export default function Dashboard({
                         <DialogTitle>{kategoriOpen?.kategori}</DialogTitle>
                     </DialogHeader>
                     <p className="text-muted-foreground text-xs">
-                        {kategoriOpen?.jumlah} risiko dalam {'kelompok' in (kategoriOpen ?? {}) ? 'penyebab' : 'kategori'} ini
+                        {kategoriOpen?.jumlah} risiko dalam {kategoriOpen?.satuan ?? 'kategori'} ini
                     </p>
                     <div className="max-h-96 space-y-1 overflow-y-auto">
                         {kategoriOpen?.risiko.map((r) => (
@@ -1593,7 +1654,7 @@ export default function Dashboard({
                                 className="hover:bg-muted flex w-full flex-col gap-0.5 rounded-md px-2 py-1.5 text-left text-sm"
                             >
                                 <span className="line-clamp-2 flex-1">{r.uraian_risiko}</span>
-                                {r.penyebab?.map((p, i) => (
+                                {r.rincian?.map((p, i) => (
                                     <span key={i} className="line-clamp-2 text-xs text-sky-700 dark:text-sky-300">
                                         {p}
                                     </span>

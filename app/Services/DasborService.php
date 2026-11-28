@@ -614,13 +614,13 @@ class DasborService
             $kategori = $this->kategoriPenyebab($r['uraian_penyebab'] ?? null);
             if ($kategori === []) {
                 $teks = trim((string) ($r['uraian_penyebab'] ?? ''));
-                $tanpaKategori[] = ['r' => $r, 'penyebab' => $teks === '' ? [] : [$teks]];
+                $tanpaKategori[] = ['r' => $r, 'rincian' => $teks === '' ? [] : [$teks]];
             }
             foreach ($kategori as $k) {
                 $label = "{$k['kategori']} ({$k['kelompok']})";
                 $kelompok[$label]['kelompok'] = $k['kelompok'];
                 // Hanya uraian penyebab kategori INI, bukan seluruh isian.
-                $kelompok[$label]['rows'][] = ['r' => $r, 'penyebab' => $k['uraian']];
+                $kelompok[$label]['rows'][] = ['r' => $r, 'rincian' => $k['uraian']];
             }
         }
 
@@ -636,20 +636,126 @@ class DasborService
             ->map(fn ($g, $label) => [
                 'kategori' => $label,
                 'kelompok' => $g['kelompok'],
+                'satuan' => 'penyebab',
                 'jumlah' => count($g['rows']),
-                'risiko' => collect($g['rows'])->map(fn ($x) => [
-                    'id' => $x['r']['id'],
-                    'tipe' => $x['r']['tipe'],
-                    'opd_nama' => $x['r']['owner_opd_nama'],
-                    'uraian_risiko' => $x['r']['uraian_risiko'],
-                    'penyebab' => $x['penyebab'],
-                    'skala_risiko' => $x['r']['skala_risiko'],
-                    'rtp_terisi' => trim((string) ($x['r']['rencana_tindak_pengendalian'] ?? '')) !== '',
-                    'url' => $this->urlKeBarisRisiko($x['r']['tipe'], $x['r']['id'], $x['r']['tahun'] ?? null),
-                ])->values()->all(),
+                'risiko' => $this->daftarRisikoRincian($g['rows']),
             ])
             ->values()
             ->all();
+    }
+
+    // ── Seksi 3.2c: Distribusi per Respon Risiko RTP (AAMSA) ───────────────
+
+    /** Respon risiko resmi — sama dengan RESPON_RISIKO_KATEGORI di FE. */
+    private const RESPON_RISIKO = ['Avoid', 'Abate', 'Mitigate', 'Share/Transfer', 'Accept'];
+
+    /**
+     * Respon AAMSA yang tertulis di "RENCANA TINDAK PENGENDALIAN", disimpan
+     * form sebagai "Abate (uraian); Mitigate (uraian)". Dipecah per titik koma
+     * di luar kurung — uraian boleh berisi kurung sendiri — sama seperti
+     * parseSegments() di components/ui/rtp-category-text.tsx.
+     *
+     * @return list<array{kategori: string, uraian: list<string>}>
+     */
+    public function kategoriRespon(?string $rtp): array
+    {
+        $bagian = [];
+        $kedalaman = 0;
+        $kini = '';
+        foreach (mb_str_split(trim((string) $rtp)) as $ch) {
+            if ($ch === '(') {
+                $kedalaman++;
+            } elseif ($ch === ')') {
+                $kedalaman--;
+            }
+            if ($ch === ';' && $kedalaman === 0) {
+                $bagian[] = trim($kini);
+                $kini = '';
+
+                continue;
+            }
+            $kini .= $ch;
+        }
+        $bagian[] = trim($kini);
+
+        $hasil = [];
+        foreach ($bagian as $b) {
+            foreach (self::RESPON_RISIKO as $k) {
+                $awal = "{$k} (";
+                if ($b === $k) {
+                    $hasil[$k] ??= ['kategori' => $k, 'uraian' => []];
+                } elseif (str_starts_with($b, $awal) && str_ends_with($b, ')')) {
+                    $hasil[$k] ??= ['kategori' => $k, 'uraian' => []];
+                    $teks = trim(substr($b, strlen($awal), -1));
+                    if ($teks !== '') {
+                        $hasil[$k]['uraian'][] = $teks;
+                    }
+                }
+            }
+        }
+
+        return array_values($hasil);
+    }
+
+    /**
+     * Sebaran risiko per respon AAMSA pada RTP-nya — bentuk sama dengan
+     * buildDistribusiPenyebab(). Urutan batang tetap A-A-M-S-A (bukan
+     * menurut jumlah) supaya mudah dibandingkan antar tahun; disusul RTP yang
+     * ditulis bebas tanpa respon, lalu risiko yang belum punya RTP.
+     */
+    public function buildDistribusiRespon(Collection $rows): array
+    {
+        $kelompok = array_fill_keys(self::RESPON_RISIKO, []);
+        $tanpaKategori = [];
+        $tanpaRtp = [];
+        foreach ($rows as $r) {
+            $teks = trim((string) ($r['rencana_tindak_pengendalian'] ?? ''));
+            if ($teks === '' || $teks === '-') {
+                $tanpaRtp[] = ['r' => $r, 'rincian' => []];
+
+                continue;
+            }
+            $respon = $this->kategoriRespon($teks);
+            if ($respon === []) {
+                $tanpaKategori[] = ['r' => $r, 'rincian' => [$teks]];
+            }
+            foreach ($respon as $k) {
+                $kelompok[$k['kategori']][] = ['r' => $r, 'rincian' => $k['uraian']];
+            }
+        }
+        $kelompok = array_filter($kelompok);
+        if ($tanpaKategori !== []) {
+            $kelompok['Belum dikategorikan'] = $tanpaKategori;
+        }
+        if ($tanpaRtp !== []) {
+            $kelompok['Belum ada RTP'] = $tanpaRtp;
+        }
+
+        return collect($kelompok)
+            ->map(fn ($isi, $label) => [
+                'kategori' => $label,
+                'kelompok' => $label,
+                'satuan' => 'respon',
+                'jumlah' => count($isi),
+                'risiko' => $this->daftarRisikoRincian($isi),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /** Daftar risiko untuk dialog widget, beserta rincian teks per risiko. */
+    private function daftarRisikoRincian(array $isi): array
+    {
+        return collect($isi)->map(fn ($x) => [
+            'id' => $x['r']['id'],
+            'tipe' => $x['r']['tipe'],
+            'opd_nama' => $x['r']['owner_opd_nama'],
+            'uraian_risiko' => $x['r']['uraian_risiko'],
+            'rincian' => $x['rincian'],
+            'skala_risiko' => $x['r']['skala_risiko'],
+            'rtp_terisi' => trim((string) ($x['r']['rencana_tindak_pengendalian'] ?? '')) !== '',
+            'url' => $this->urlKeBarisRisiko($x['r']['tipe'], $x['r']['id'], $x['r']['tahun'] ?? null),
+        ])->values()->all();
     }
 
     // ── Seksi 3.3: Inheren vs Residual ───────────────────────────────────
