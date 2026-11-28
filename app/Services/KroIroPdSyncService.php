@@ -97,11 +97,15 @@ class KroIroPdSyncService
         $insertRows = [];
         foreach ($hierarchy as $item) {
             $kegiatanKeyClean = $this->matchKey($item['kegiatan_deskripsi']);
-            // Hanya risiko OPD yang sama — lihat MemetakanPemilikKeOpd::opdSejalan().
+            // Hanya risiko OPD yang sama — lihat MemetakanPemilikKeOpd::opdSejalan()
+            // — dan tahun yang sama: risiko yang dinilai 2025 milik Kegiatan
+            // pada KRO 2025, bukan Kegiatan bernama sama pada KRO 2026.
             $opdKro = $this->opdIdBarisKonteks($item['row']);
+            $tahunKro = $item['row']->{'TAHUN PENILAIAN'} ?? null;
             $matches = array_values(array_filter(
                 $iroByKegiatan[$kegiatanKeyClean] ?? [],
                 fn ($iro) => $this->opdSejalan($opdKro, $this->opdIdDariPemilik($iro->user_id ?? null))
+                    && $this->tahunSejalan($tahunKro, $iro->{'TAHUN DINILAI RISIKO'} ?? null)
             )) ?: [null];
 
             $nomorUrut = 0;
@@ -122,6 +126,18 @@ class KroIroPdSyncService
                 DB::table(self::TARGET_TABLE)->insert($chunk);
             }
         });
+    }
+
+    /**
+     * Tahun penilaian KRO dan tahun risiko dinilai harus sama. Bila salah
+     * satunya kosong, tidak dibedakan — perilaku lama.
+     */
+    private function tahunSejalan(mixed $tahunKro, mixed $tahunRisiko): bool
+    {
+        $a = trim((string) $tahunKro);
+        $b = trim((string) $tahunRisiko);
+
+        return $a === '' || $b === '' || $a === $b;
     }
 
     private function removeLabel(string $value): string

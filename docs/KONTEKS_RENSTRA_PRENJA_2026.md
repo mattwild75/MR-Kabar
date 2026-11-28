@@ -69,6 +69,21 @@ risiko yang Kegiatan-nya tidak ada di KRO OPD-nya sendiri tidak tampil di tabel
 gabungan (tetap ada di IRO PD) — dulu tampil, tetapi di bawah OPD yang salah.
 Penjaganya `tests/Feature/RisikoTetapDiOpdSendiriTest.php`.
 
+Pencocokan KRO-IRO juga memperhatikan tahun: risiko hanya menempel ke Kegiatan
+pada KRO yang `TAHUN PENILAIAN`-nya sama dengan `TAHUN DINILAI RISIKO` (tahun
+kosong tidak dibedakan). Tanpa itu, 11 risiko 2025 menempel ke Kegiatan KRO
+2026 hasil seeding ini. Sepuluh risiko IRO 2025 Dinas PUPR yang menulis nama
+Kegiatan lengkap (KRO-nya memakai nama ringkas bernomor sama) disamakan oleh
+migrasi 2026_11_28_000002.
+
+Keadaan sesudahnya (data lokal, 28 Nov 2026): 25 risiko IRO 2025 tidak tampil
+di tabel gabungan KRO-IRO karena Kegiatannya tidak ada di KRO PD 2025 OPD-nya
+sendiri — 14 tidak ada di KRO tahun mana pun (Dinkes 5, DKP 5, Dinsos 3, BPKD
+1), 11 hanya ada di KRO 2026 (BPKD 4, Dinkes 3, BKPSDM 2, Disnakertrans 1,
+Inspektorat 1). Perbaikannya oleh PIC: menambah Kegiatan itu ke KRO PD 2025.
+Nama Kegiatan risiko sengaja tidak diganti ke Kegiatan lain, karena itu
+memindahkan risiko ke Kegiatan yang salah.
+
 ## Yang belum
 
 - Indikator/target sebagian kecil subkegiatan P-Renja kosong karena tidak

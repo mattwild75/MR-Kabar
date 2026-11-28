@@ -28,6 +28,8 @@ use Tests\TestCase;
  *   3. Baris KRO mengambil Tujuan/Sasaran dari KRS OPD-nya sendiri.
  *   4. Dua OPD yang Sasarannya berkode sama tidak berbagi nomor program.
  *   5. Bila OPD pemilik risiko tak diketahui, pencocokan kembali ke teks saja.
+ *   6. Risiko IRO hanya menempel ke KRO tahun yang sama dengan tahun risiko
+ *      itu dinilai: risiko 2025 tidak pindah ke Kegiatan bernama sama di KRO 2026.
  */
 class RisikoTetapDiOpdSendiriTest extends TestCase
 {
@@ -71,11 +73,11 @@ class RisikoTetapDiOpdSendiriTest extends TestCase
         ]);
     }
 
-    private function kro(User $pemilik, string $program = 'Program Penunjang Urusan Pemerintahan Daerah Kabupaten/Kota'): void
+    private function kro(User $pemilik, string $program = 'Program Penunjang Urusan Pemerintahan Daerah Kabupaten/Kota', string $tahun = '2026'): void
     {
         DB::table('tbl_kro_pd')->insert([
             'user_id' => $pemilik->id,
-            'TAHUN PENILAIAN' => '2026',
+            'TAHUN PENILAIAN' => $tahun,
             'SASARAN RENSTRA' => self::SASARAN,
             'PROGRAM PD' => $program,
             'KEGIATAN PD' => self::KEGIATAN,
@@ -84,10 +86,11 @@ class RisikoTetapDiOpdSendiriTest extends TestCase
         ]);
     }
 
-    private function risiko(string $tabel, User $pemilik, string $uraian): void
+    private function risiko(string $tabel, User $pemilik, string $uraian, ?string $tahun = null): void
     {
         DB::table($tabel)->insert([
             'user_id' => $pemilik->id,
+            'TAHUN DINILAI RISIKO' => $tahun,
             $tabel === 'tbl_irs_pd' ? 'SASARAN RENSTRA' : 'KEGIATAN PD' => $tabel === 'tbl_irs_pd' ? self::SASARAN : self::KEGIATAN,
             'URAIAN RISIKO' => $uraian,
         ]);
@@ -193,5 +196,21 @@ class RisikoTetapDiOpdSendiriTest extends TestCase
         $this->assertSame([
             'DINAS KELAUTAN DAN PERIKANAN' => ['Risiko isian Super Admin'],
         ], $this->risikoPerOpd('tbl_krs_irs_pd'));
+    }
+
+    public function test_risiko_iro_hanya_menempel_ke_kro_tahun_yang_sama(): void
+    {
+        $dkp = $this->pic('DINAS KELAUTAN DAN PERIKANAN');
+        $this->kro($dkp, 'Program 2025', '2025');
+        $this->kro($dkp, 'Program 2026', '2026');
+        $this->risiko('tbl_iro_pd', $dkp, 'Risiko dinilai 2025', '2025');
+
+        app(KroIroPdSyncService::class)->syncNow();
+
+        $perProgram = DB::table('tbl_kro_iro_pd')->orderBy('id')->get()
+            ->mapWithKeys(fn ($b) => [preg_replace('/^.*:\s*/', '', $b->PROGRAM_PD) => $b->URAIAN_RISIKO])
+            ->all();
+
+        $this->assertSame(['Program 2025' => 'Risiko dinilai 2025', 'Program 2026' => null], $perProgram);
     }
 }
