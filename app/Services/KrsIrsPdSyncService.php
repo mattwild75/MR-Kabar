@@ -222,6 +222,34 @@ class KrsIrsPdSyncService
             }
             $sasaranNo = $sasaranIndex[$sasaranKey];
 
+            // Baris penanda Sasaran tanpa Program (Sasaran yang semua
+            // programnya Non-Prioritas, migrasi 2026_11_28_000003): Tujuan dan
+            // Sasaran tetap masuk tabel gabungan supaya risiko IRS-nya tetap
+            // bertaut, tanpa nomor Program/Kegiatan/SubKegiatan.
+            if ($programVal === '') {
+                $tujuanKode = "{$sasaranRpjmdNo}.{$tujuanNo}";
+                $sasaranKode = "{$tujuanKode}.{$sasaranNo}";
+                $result[] = [
+                    'visi' => $pemda?->VISI,
+                    'misi' => $pemda?->MISI,
+                    'tujuan_rpjmd' => $pemda?->TUJUAN_RPJMD,
+                    'sasaran_rpjmd' => $pemda?->SASARAN_RPJMD ?? $sasaranRpjmdVal,
+                    'tujuan_label' => "Tujuan {$tujuanKode} : {$tujuanVal}",
+                    'tujuan_kode' => $tujuanKode,
+                    'sasaran_label' => "Sasaran {$sasaranKode} : {$sasaranVal}",
+                    'sasaran_deskripsi' => $sasaranVal,
+                    'sasaran_kode' => $sasaranKode,
+                    'program_label' => null,
+                    'program_kode' => '',
+                    'kegiatan_label' => null,
+                    'kegiatan_kode' => '',
+                    'subkegiatan_label' => null,
+                    'row' => $row,
+                ];
+
+                continue;
+            }
+
             $programKey = $sasaranKey.'|'.$programVal;
             if (! isset($programIndex[$programKey])) {
                 $programNo = $counters[$sasaranRpjmdNo]['program'][$tujuanNo][$sasaranNo]++;

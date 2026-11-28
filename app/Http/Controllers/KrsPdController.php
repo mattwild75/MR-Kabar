@@ -213,6 +213,13 @@ class KrsPdController extends Controller
             }
             $sasaranPdNo = $sasaranPdIndex[$sasaranPdKey];
 
+            // Baris penanda Sasaran tanpa Program: Sasaran yang semua
+            // programnya Non-Prioritas tetap tampil dengan indikatornya
+            // (migrasi 2026_11_28_000003), tanpa kotak program kosong.
+            if ($programVal === '') {
+                continue;
+            }
+
             $programKey = $sasaranRpjmdNo.'|'.$tujuanNo.'|'.$sasaranPdNo.'|'.$programVal;
             if (! isset($programIndex[$programKey])) {
                 $programNo = $sasaranRpjmd['tujuans'][$tujuanNo]['sasarans'][$sasaranPdNo]['_nextProgramNo']++;
@@ -232,6 +239,10 @@ class KrsPdController extends Controller
                 ];
             }
             $programNo = $programIndex[$programKey];
+            // Dihitung ulang tiap baris: sebelumnya hanya diisi saat program
+            // pertama kali muncul, sehingga baris berikutnya program yang sama
+            // memakai kode sisa baris sebelumnya bila urutan barisnya selang-seling.
+            $programKode = "{$sasaranRpjmdNo}.{$tujuanNo}.{$sasaranPdNo}.{$programNo}";
 
             $kegiatanKey = $programKey.'|'.$kegiatanVal;
             if (! isset($kegiatanIndex[$kegiatanKey])) {
@@ -250,6 +261,7 @@ class KrsPdController extends Controller
                 ];
             }
             $kegiatanNo = $kegiatanIndex[$kegiatanKey];
+            $kegiatanKode = "{$programKode}.{$kegiatanNo}";
 
             // SubKegiatan adalah unit terkecil hierarki (1 baris tabel = 1
             // SubKegiatan) — tidak di-dedup, membawa row id asli untuk edit/hapus.

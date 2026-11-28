@@ -84,6 +84,23 @@ Inspektorat 1). Perbaikannya oleh PIC: menambah Kegiatan itu ke KRO PD 2025.
 Nama Kegiatan risiko sengaja tidak diganti ke Kegiatan lain, karena itu
 memindahkan risiko ke Kegiatan yang salah.
 
+## Program Non-Prioritas mengikuti KRS Pemda
+
+Keputusan pemilik 28 Nov 2026 (migrasi 2026_11_28_000003): program yang di
+I_a KRS Pemda hanya tercatat tanpa Sasaran RPJMD menjadi non-prioritas juga di
+KRS PD 2025-2029 dan KRO PD 2026 — sasarannya dikosongkan, halaman
+menampilkannya di kelompok "Program Non-Prioritas". Program yang tidak ada di
+daftar Pemda (mis. Fasilitasi Bantuan Hukum, Dukungan Tugas dan Fungsi DPRK)
+tetap di bawah sasaran. KRO PD 2025 tidak disentuh.
+
+Sasaran yang semua programnya non-prioritas (75 pasang Tujuan-Sasaran per
+OPD) diberi satu baris penanda tanpa Program supaya Tujuan, Sasaran, dan
+indikator Renstra-nya tetap tampil di II_a dan tabel gabungan. Ditolak:
+membiarkannya hilang dari pohon (B) dan mengecualikan sasaran itu dari
+klasifikasi Pemda (C). Cetak 2a, seperti Cetak 1a Pemda, tidak memuat program
+non-prioritas. Data lokal: 550 baris KRS dan 238 baris KRO menjadi
+non-prioritas.
+
 ## Yang belum
 
 - Indikator/target sebagian kecil subkegiatan P-Renja kosong karena tidak
