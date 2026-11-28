@@ -104,7 +104,7 @@ class Pengetahuan
                 'desc' => 'Semua Form Cetak dibuat dengan memotret halaman React memakai Chromium (Browsershot), bukan DomPDF; ukuran kertas diambil dari CSS @page.',
                 'tautan' => [['dijalankan oleh', $l('/^PdfPrintService$/')]]],
             ['id' => 'konsep:semua-form', 'label' => 'Semua Form (cetak gabungan)', 'type' => 'konsep',
-                'desc' => 'Menu Form Cetak > Semua Form: pratinjau tiap Form Cetak (1a sampai Struktur Pengelolaan Risiko) untuk OPD dan tahun terpilih, lalu form yang dicentang dicetak satu per satu dan disatukan menjadi satu PDF. Form per OPD hanya dapat dipilih bila OPD dipilih; PIC terkunci ke OPD-nya sendiri.',
+                'desc' => 'Menu Form Cetak > Semua Form: pratinjau tiap Form Cetak (1a sampai Struktur Pengelolaan Risiko) untuk OPD dan tahun terpilih, lalu PDF form yang dicentang diambil satu per satu dari rute /pdf masing-masing dan disatukan di peramban (pdf-lib), dengan pilihan triwulan untuk Laporan 12/13 dan semester untuk Laporan 14. Form per OPD hanya dapat dipilih bila OPD dipilih; PIC terkunci ke OPD-nya sendiri.',
                 'tautan' => [['dijalankan oleh', $l('/^CetakSemuaFormService$/')], ['dicetak oleh', $k('/^CetakSemuaFormController$/')], ['memakai', $ko('cetak-pdf')]]],
             ['id' => 'konsep:lapor-kejadian', 'label' => 'Lapor Kejadian Risiko', 'type' => 'konsep',
                 'desc' => 'Formulir pelaporan kejadian risiko terbuka untuk semua pengguna (termasuk akun bersama lewat QR); rekap per OPD untuk admin.',

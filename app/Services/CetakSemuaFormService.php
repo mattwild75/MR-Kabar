@@ -2,17 +2,20 @@
 
 namespace App\Services;
 
-use setasign\Fpdi\Fpdi;
-use setasign\Fpdi\PdfParser\StreamReader;
-
 /**
  * Menu Form Cetak > Semua Form: satu tempat untuk memilih beberapa Form Cetak
  * sekaligus dan mengunduhnya sebagai SATU berkas PDF.
  *
- * Tiap form tetap dicetak dari halamannya sendiri (preset Browsershot di
- * PdfPrintService), jadi isinya identik dengan unduhan per form. Layanan ini
- * hanya tahu (1) daftar form beserta kebutuhan OPD-nya, (2) alamat cetak tiap
- * form untuk OPD dan tahun terpilih, dan (3) cara menyatukan berkas-berkasnya.
+ * Layanan ini hanya memegang DAFTAR form: judul, kelompok, alamat halaman
+ * cetak, kebutuhan OPD, dan periode laporannya. PDF tiap form diambil
+ * peramban satu per satu dari tombol unduh per form yang sudah ada
+ * (`{path}/pdf`), lalu disatukan di peramban.
+ *
+ * Kenapa tidak disatukan di server: satu permintaan yang mencetak seluruh 21
+ * form terukur melewati batas waktu server web (504 sesudah 60 detik di
+ * lokal; produksi 3 form 7,7 detik, jadi 21 form sekitar satu menit).
+ * Permintaan per form selesai dalam hitungan detik, tidak pernah mendekati
+ * batas itu, dan sekaligus memberi kemajuan yang bisa ditampilkan.
  *
  * Kebutuhan OPD tiap form:
  *   - 'wajib'    : form per perangkat daerah; tanpa OPD terpilih tidak dicetak.
@@ -46,69 +49,37 @@ class CetakSemuaFormService
         'struktur' => ['judul' => 'Struktur Pengelolaan Risiko', 'kelompok' => 'Struktur Pengelolaan Risiko', 'path' => '/cetak/struktur-pengelolaan-risiko', 'opd' => 'pemda'],
     ];
 
-    /** Daftar form untuk halaman, urut seperti menu Form Cetak. */
+    /**
+     * Laporan yang dicetak per periode: [pilihan di halaman, nama parameter di
+     * halaman cetaknya]. Laporan 12 dan 13 per triwulan; Laporan 14 per
+     * semester atau tahunan dan menamai parameternya 'periode'.
+     */
+    public const PERIODE_FORM = [
+        '12' => ['triwulan', 'triwulan'],
+        '13' => ['triwulan', 'triwulan'],
+        '14' => ['semester', 'periode'],
+    ];
+
+    public const TRIWULAN = ['I' => 'Triwulan I', 'II' => 'Triwulan II', 'III' => 'Triwulan III', 'IV' => 'Triwulan IV'];
+
+    /**
+     * Daftar form untuk halaman, urut seperti menu Form Cetak.
+     *
+     * Halaman merakit alamat tiap form dari sini: `opd_id` hanya untuk form
+     * yang memakainya, dan periode dikirim dengan nama parameter halaman
+     * cetaknya (`parameterPeriode`). PDF-nya di `{path}/pdf` dengan kueri yang
+     * sama.
+     */
     public function daftar(): array
     {
         return collect(self::FORM)
-            ->map(fn ($f, $kode) => ['kode' => (string) $kode, ...$f])
+            ->map(fn ($f, $kode) => [
+                'kode' => (string) $kode,
+                ...$f,
+                'periode' => self::PERIODE_FORM[$kode][0] ?? null,
+                'parameterPeriode' => self::PERIODE_FORM[$kode][1] ?? null,
+            ])
             ->values()
             ->all();
-    }
-
-    /**
-     * Kode form terpilih yang memang dapat dicetak, dalam urutan menu.
-     *
-     * Kode yang tidak dikenal dibuang, begitu pula form 'wajib' OPD bila OPD
-     * belum dipilih — halaman cetaknya tidak berisi apa pun tanpa OPD.
-     *
-     * @param  array<int, string>  $kode
-     * @return array<int, string>
-     */
-    public function saring(array $kode, ?int $opdId): array
-    {
-        return collect(array_keys(self::FORM))
-            ->map(fn ($k) => (string) $k)
-            ->filter(fn ($k) => in_array($k, $kode, true))
-            ->filter(fn ($k) => $opdId !== null || self::FORM[$k]['opd'] !== 'wajib')
-            ->values()
-            ->all();
-    }
-
-    /** Alamat relatif halaman cetak satu form untuk OPD dan tahun terpilih. */
-    public function alamat(string $kode, ?int $opdId, int $tahun): string
-    {
-        $form = self::FORM[$kode];
-        $query = ['tahun' => $tahun];
-        if ($opdId !== null && $form['opd'] !== 'pemda') {
-            $query = ['opd_id' => $opdId, ...$query];
-        }
-
-        return $form['path'].'?'.http_build_query($query);
-    }
-
-    /**
-     * Satukan beberapa berkas PDF menjadi satu, halaman demi halaman.
-     *
-     * Ukuran dan arah tiap halaman diambil dari berkas asalnya, sehingga form
-     * tegak dan form mendatar tetap seperti cetakan per form.
-     *
-     * @param  array<int, string>  $berkas  Isi biner tiap PDF, berurutan.
-     */
-    public function satukan(array $berkas): string
-    {
-        $pdf = new Fpdi;
-        $pdf->SetAutoPageBreak(false);
-
-        foreach ($berkas as $isi) {
-            $jumlah = $pdf->setSourceFile(StreamReader::createByString($isi));
-            for ($i = 1; $i <= $jumlah; $i++) {
-                $templat = $pdf->importPage($i);
-                $ukuran = $pdf->getTemplateSize($templat);
-                $pdf->AddPage($ukuran['orientation'], [$ukuran['width'], $ukuran['height']]);
-                $pdf->useTemplate($templat);
-            }
-        }
-
-        return $pdf->Output('S');
     }
 }

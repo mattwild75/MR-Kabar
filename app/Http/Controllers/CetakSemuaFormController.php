@@ -3,17 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\SharesCetakContext;
+use App\Models\LaporanNarasi;
 use App\Models\Opd;
 use App\Services\CetakSemuaFormService;
-use App\Services\PdfPrintService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 /**
  * Form Cetak > Semua Form: pratinjau tiap form dan unduhan satu PDF berisi
- * form-form yang dicentang. Isi tiap form tetap dirakit oleh controller
- * cetaknya masing-masing; di sini hanya pemilihan dan penyatuan.
+ * form-form yang dicentang. Isi dan PDF tiap form tetap dari controller
+ * cetaknya masing-masing; halaman ini hanya menyajikan pilihannya (lihat
+ * CetakSemuaFormService untuk alasan penyatuan di peramban).
  */
 class CetakSemuaFormController extends Controller
 {
@@ -31,25 +31,9 @@ class CetakSemuaFormController extends Controller
             'bolehTanpaOpd' => $request->user()->canViewAllOpd(),
             'opdId' => $opdId,
             'tahun' => $tahun,
+            'triwulanOptions' => CetakSemuaFormService::TRIWULAN,
+            'semesterOptions' => LaporanNarasi::PERIODE_KOMITE_LABEL,
         ]);
-    }
-
-    public function pdf(Request $request)
-    {
-        [$opdId, $tahun] = $this->opdDanTahun($request);
-
-        $kode = $this->layanan->saring(explode(',', $request->string('form')->toString()), $opdId);
-        abort_if($kode === [], 422, 'Belum ada form yang dapat dicetak. Centang minimal satu form; form per OPD memerlukan OPD terpilih.');
-
-        $urls = array_map(fn ($k) => url($this->layanan->alamat($k, $opdId, $tahun)), $kode);
-        $label = $opdId ? Str::slug(Opd::findOrFail($opdId)->nama) : 'Pemda';
-
-        return PdfPrintService::downloadGabungan(
-            $request,
-            $urls,
-            "Form-Cetak-{$label}-{$tahun}",
-            fn (array $berkas) => $this->layanan->satukan($berkas),
-        );
     }
 
     /**

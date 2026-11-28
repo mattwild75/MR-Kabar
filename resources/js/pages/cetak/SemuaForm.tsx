@@ -3,10 +3,11 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
-import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
+import { FileDown, Loader2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { toast } from 'sonner';
 
 interface FormCetak {
     kode: string;
@@ -15,6 +16,10 @@ interface FormCetak {
     path: string;
     /** wajib: perlu OPD; pemda: tingkat Pemda; opsional: tanpa OPD = tingkat Pemda. */
     opd: 'wajib' | 'pemda' | 'opsional';
+    /** Laporan berperiode: triwulan (Laporan 12, 13) atau semester (Laporan 14). */
+    periode: 'triwulan' | 'semester' | null;
+    /** Nama parameter periode di halaman cetaknya (Laporan 14 memakai 'periode'). */
+    parameterPeriode: string | null;
 }
 
 interface OpdOption {
@@ -28,16 +33,29 @@ interface PageProps {
     bolehTanpaOpd: boolean;
     opdId: number | null;
     tahun: number;
+    triwulanOptions: Record<string, string>;
+    semesterOptions: Record<string, string>;
 }
 
 const TANPA_OPD = 'pemda';
 
-export default function SemuaForm({ forms, opdOptions, bolehTanpaOpd, opdId: opdAwal, tahun: tahunAwal }: PageProps) {
+export default function SemuaForm({
+    forms,
+    opdOptions,
+    bolehTanpaOpd,
+    opdId: opdAwal,
+    tahun: tahunAwal,
+    triwulanOptions,
+    semesterOptions,
+}: PageProps) {
     const [opdId, setOpdId] = useState<number | null>(opdAwal);
     const [tahun, setTahun] = useState<number>(tahunAwal);
     // Tanpa OPD, pratinjau awal jatuh ke form pertama yang memang bisa tampil.
     const [pratinjau, setPratinjau] = useState<string>((forms.find((f) => opdAwal !== null || f.opd !== 'wajib') ?? forms[0])?.kode ?? '');
     const [dicentang, setDicentang] = useState<string[]>([]);
+    const [triwulan, setTriwulan] = useState<string>(Object.keys(triwulanOptions)[0] ?? 'I');
+    const [semester, setSemester] = useState<string>(Object.keys(semesterOptions)[0] ?? 'S1');
+    const [proses, setProses] = useState<{ selesai: number; total: number } | null>(null);
 
     const kelompok = useMemo(() => {
         const peta = new Map<string, FormCetak[]>();
@@ -50,19 +68,42 @@ export default function SemuaForm({ forms, opdOptions, bolehTanpaOpd, opdId: opd
 
     const alamat = (f: FormCetak) => {
         const q = new URLSearchParams();
-        if (opdId !== null && f.opd !== 'pemda') q.set('opd_id', String(opdId));
+        // opd_id kosong untuk form opsional = tingkat Pemda. Tanpa parameter sama
+        // sekali, Laporan 11/12 jatuh ke OPD akun pengguna.
+        if (f.opd !== 'pemda') q.set('opd_id', opdId === null ? '' : String(opdId));
         q.set('tahun', String(tahun));
+        if (f.parameterPeriode) q.set(f.parameterPeriode, f.periode === 'triwulan' ? triwulan : semester);
         return `${f.path}?${q.toString()}`;
     };
 
     const formPratinjau = forms.find((f) => f.kode === pratinjau);
-    const unduhHref = (() => {
-        const q = new URLSearchParams();
-        q.set('opd_id', opdId === null ? '' : String(opdId));
-        q.set('tahun', String(tahun));
-        q.set('form', terpilih.map((f) => f.kode).join(','));
-        return `/cetak/semua-form/pdf?${q.toString()}`;
-    })();
+
+    /**
+     * PDF tiap form diambil satu per satu dari tombol unduh per form yang sudah
+     * ada, lalu disatukan di sini. Satu permintaan untuk seluruh form melewati
+     * batas waktu server web; per form hanya beberapa detik.
+     */
+    const unduh = async () => {
+        const daftar = terpilih;
+        setProses({ selesai: 0, total: daftar.length });
+        try {
+            const { PDFDocument } = await import('pdf-lib');
+            const gabungan = await PDFDocument.create();
+            for (const [i, f] of daftar.entries()) {
+                const isi = await ambilPdf(alamat(f).replace('?', '/pdf?'), f.judul);
+                const asal = await PDFDocument.load(isi);
+                const halaman = await gabungan.copyPages(asal, asal.getPageIndices());
+                halaman.forEach((h) => gabungan.addPage(h));
+                setProses({ selesai: i + 1, total: daftar.length });
+            }
+            const opd = opdOptions.find((o) => o.id === opdId)?.nama ?? 'Pemda';
+            simpan(await gabungan.save(), `Form-Cetak-${opd.replace(/[^\w]+/g, '-')}-${tahun}.pdf`);
+        } catch (e) {
+            toast.error(e instanceof Error ? e.message : 'Gagal menyiapkan PDF.');
+        } finally {
+            setProses(null);
+        }
+    };
 
     const ubahCentang = (kode: string, nyala: boolean) =>
         setDicentang((lama) => (nyala ? [...new Set([...lama, kode])] : lama.filter((k) => k !== kode)));
@@ -122,11 +163,48 @@ export default function SemuaForm({ forms, opdOptions, bolehTanpaOpd, opdId: opd
                         <Label>Tahun Penilaian</Label>
                         <Input type="number" value={tahun} onChange={(e) => setTahun(Number(e.target.value) || tahun)} />
                     </div>
-                    <UnduhPdfButton
-                        href={unduhHref}
-                        label={terpilih.length ? `Unduh PDF (${terpilih.length} form)` : 'Unduh PDF'}
-                        disabled={terpilih.length === 0}
-                    />
+                    <div className="w-40 space-y-1">
+                        <Label>Triwulan (Laporan 12, 13)</Label>
+                        <Select value={triwulan} onValueChange={setTriwulan}>
+                            <SelectTrigger>
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {Object.entries(triwulanOptions).map(([k, v]) => (
+                                    <SelectItem key={k} value={k}>
+                                        {v}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="w-64 space-y-1">
+                        <Label>Semester (Laporan 14)</Label>
+                        <Select value={semester} onValueChange={setSemester}>
+                            <SelectTrigger>
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {Object.entries(semesterOptions).map(([k, v]) => (
+                                    <SelectItem key={k} value={k}>
+                                        {v}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <Button onClick={unduh} disabled={terpilih.length === 0 || proses !== null}>
+                        {proses ? (
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                            <FileDown className="mr-2 h-4 w-4" aria-hidden="true" />
+                        )}
+                        {proses
+                            ? `Menyiapkan ${Math.min(proses.selesai + 1, proses.total)} dari ${proses.total}...`
+                            : terpilih.length
+                              ? `Unduh PDF (${terpilih.length} form)`
+                              : 'Unduh PDF'}
+                    </Button>
                 </div>
 
                 <div className="rounded-md border p-3">
@@ -176,7 +254,7 @@ export default function SemuaForm({ forms, opdOptions, bolehTanpaOpd, opdId: opd
                     </div>
                     {terpilih.length > 1 && (
                         <p className="text-muted-foreground mt-3 text-xs">
-                            Tiap form disiapkan satu per satu, kira-kira 7 detik per form. Biarkan halaman ini terbuka sampai unduhan dimulai.
+                            Tiap form disiapkan satu per satu, beberapa detik per form. Biarkan halaman ini terbuka sampai unduhan dimulai.
                         </p>
                     )}
                 </div>
@@ -204,4 +282,31 @@ export default function SemuaForm({ forms, opdOptions, bolehTanpaOpd, opdId: opd
             </div>
         </AppLayout>
     );
+}
+
+/**
+ * Ambil PDF satu form. Server hanya mencetak satu PDF pada satu waktu dan
+ * menolak dengan 503 bila sedang mencetak untuk orang lain; giliran berikutnya
+ * ditunggu sebentar lalu dicoba lagi, tidak langsung dianggap gagal.
+ */
+async function ambilPdf(url: string, judul: string): Promise<ArrayBuffer> {
+    for (let coba = 0; coba < 12; coba++) {
+        const res = await fetch(url, { credentials: 'same-origin' });
+        if (res.ok) return res.arrayBuffer();
+        if (res.status !== 503) throw new Error(`Gagal menyiapkan ${judul} (${res.status}). Coba muat ulang halaman ini.`);
+        await new Promise((r) => setTimeout(r, 5000));
+    }
+    throw new Error(`Server masih sibuk mencetak PDF lain saat menyiapkan ${judul}. Coba lagi sebentar lagi.`);
+}
+
+function simpan(isi: Uint8Array, nama: string) {
+    const url = URL.createObjectURL(new Blob([isi], { type: 'application/pdf' }));
+    const tautan = document.createElement('a');
+    tautan.href = url;
+    tautan.download = nama;
+    document.body.appendChild(tautan);
+    tautan.click();
+    tautan.remove();
+    // Dilepas belakangan: sebagian peramban membatalkan unduhan bila alamatnya dicabut seketika.
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

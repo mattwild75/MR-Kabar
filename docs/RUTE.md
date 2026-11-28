@@ -1,6 +1,6 @@
 # Daftar Rute MR Kabar
 
-Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 450 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
+Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 449 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
 
 | Metode | URI | Nama | Penangan | Middleware |
 |---|---|---|---|---|
@@ -99,7 +99,6 @@ Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 450 rute). Jangan disunti
 | GET | `cetak/risiko/7/pdf` | cetak.risiko.7.pdf | `CetakRtpController@pdf7` | web, auth, menu.permission |
 | PATCH | `cetak/risiko/ttd/{dataUmum}` | cetak.risiko.ttd.update | `CetakRisikoController@updateTtd` | web, auth, menu.permission |
 | GET | `cetak/semua-form` | cetak.semua.index | `CetakSemuaFormController@index` | web, auth, menu.permission |
-| GET | `cetak/semua-form/pdf` | cetak.semua.pdf | `CetakSemuaFormController@pdf` | web, auth, menu.permission |
 | GET | `cetak/struktur-pengelolaan-risiko` | cetak.struktur.index | `CetakStrukturPengelolaController@index` | web, auth, menu.permission |
 | POST | `cetak/struktur-pengelolaan-risiko` | cetak.struktur.store | `CetakStrukturPengelolaController@store` | web, auth, menu.permission |
 | GET | `cetak/struktur-pengelolaan-risiko/pdf` | cetak.struktur.pdf | `CetakStrukturPengelolaController@pdf` | web, auth, menu.permission |

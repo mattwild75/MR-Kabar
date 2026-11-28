@@ -6,56 +6,44 @@ use App\Models\Opd;
 use App\Models\User;
 use App\Services\CetakSemuaFormService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia;
-use setasign\Fpdi\Fpdi;
-use setasign\Fpdi\PdfParser\StreamReader;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 /**
- * Form Cetak > Semua Form: pemilihan form, alamat cetak per OPD/tahun,
- * penguncian OPD untuk PIC, dan penyatuan beberapa PDF menjadi satu.
+ * Form Cetak > Semua Form: daftar form yang dipakai halaman untuk merakit
+ * pratinjau dan unduhan, serta penguncian OPD untuk PIC.
  */
 class CetakSemuaFormTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function layanan(): CetakSemuaFormService
+    /**
+     * Halaman mengambil PDF tiap form dari `{path}/pdf`. Kalau satu rute Form
+     * Cetak berganti alamat tanpa daftar ini ikut diganti, unduhannya gagal
+     * di tengah — uji ini yang menangkapnya lebih dulu.
+     */
+    public function test_setiap_form_punya_halaman_cetak_dan_rute_pdf(): void
     {
-        return app(CetakSemuaFormService::class);
-    }
-
-    public function test_form_per_opd_dibuang_bila_opd_belum_dipilih_dan_urutan_mengikuti_menu(): void
-    {
-        $this->assertSame(['2a', '7', 'struktur'], $this->layanan()->saring(['struktur', '1a', '7', '2a', 'asal'], null));
-        $this->assertSame(['1a', '2a', '7', 'struktur'], $this->layanan()->saring(['struktur', '1a', '7', '2a'], 5));
-    }
-
-    public function test_alamat_hanya_membawa_opd_untuk_form_yang_memakainya(): void
-    {
-        $this->assertSame('/cetak/cee/1a?opd_id=5&tahun=2026', $this->layanan()->alamat('1a', 5, 2026));
-        $this->assertSame('/cetak/risiko/2a?tahun=2026', $this->layanan()->alamat('2a', 5, 2026));
-        $this->assertSame('/cetak/risiko/7?tahun=2026', $this->layanan()->alamat('7', null, 2026));
-        $this->assertSame('/cetak/laporan/1?opd_id=5&tahun=2026', $this->layanan()->alamat('11', 5, 2026));
-    }
-
-    public function test_beberapa_pdf_disatukan_dengan_arah_halaman_asal(): void
-    {
-        $buat = function (string $arah, int $halaman): string {
-            $pdf = new \FPDF($arah, 'mm', 'A4');
-            for ($i = 0; $i < $halaman; $i++) {
-                $pdf->AddPage();
+        foreach (CetakSemuaFormService::FORM as $kode => $form) {
+            foreach ([$form['path'], $form['path'].'/pdf'] as $alamat) {
+                $rute = Route::getRoutes()->match(Request::create($alamat, 'GET'));
+                $this->assertNotSame('', $rute->getActionName(), "Form {$kode}: {$alamat}");
             }
+        }
+    }
 
-            return $pdf->Output('S');
-        };
+    public function test_periode_laporan_memakai_nama_parameter_halaman_cetaknya(): void
+    {
+        $daftar = collect(app(CetakSemuaFormService::class)->daftar())->keyBy('kode');
 
-        $hasil = $this->layanan()->satukan([$buat('P', 2), $buat('L', 1)]);
-
-        $baca = new Fpdi;
-        $this->assertSame(3, $baca->setSourceFile(StreamReader::createByString($hasil)));
-        $this->assertSame('P', $baca->getTemplateSize($baca->importPage(1))['orientation']);
-        $this->assertSame('L', $baca->getTemplateSize($baca->importPage(3))['orientation']);
+        $this->assertSame(['triwulan', 'triwulan'], [$daftar['12']['periode'], $daftar['12']['parameterPeriode']]);
+        $this->assertSame(['triwulan', 'triwulan'], [$daftar['13']['periode'], $daftar['13']['parameterPeriode']]);
+        // Laporan 14 per semester, dan halaman cetaknya menamai parameternya 'periode'.
+        $this->assertSame(['semester', 'periode'], [$daftar['14']['periode'], $daftar['14']['parameterPeriode']]);
+        $this->assertNull($daftar['4']['periode']);
     }
 
     public function test_pic_selalu_terkunci_ke_opd_sendiri(): void
@@ -72,16 +60,7 @@ class CetakSemuaFormTest extends TestCase
                 ->where('opdId', $opdA->id)
                 ->where('bolehTanpaOpd', false)
                 ->has('opdOptions', 1)
-                ->has('forms', 21));
-    }
-
-    public function test_tanpa_form_terpilih_ditolak(): void
-    {
-        Role::findOrCreate('admin', 'web');
-        $admin = User::factory()->create(['opd_id' => null]);
-        $admin->assignRole('admin');
-
-        // Form 1a perlu OPD; tanpa OPD tidak ada yang tersisa untuk dicetak.
-        $this->actingAs($admin)->get('/cetak/semua-form/pdf?opd_id=&tahun=2026&form=1a')->assertStatus(422);
+                ->has('forms', 21)
+                ->has('triwulanOptions', 4));
     }
 }
