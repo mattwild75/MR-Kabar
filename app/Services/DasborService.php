@@ -580,7 +580,7 @@ class DasborService
     {
         $hasil = [];
         foreach (preg_split('/;/', (string) $uraian) ?: [] as $bagian) {
-            if (! preg_match('/^\s*([A-Za-z]+)\s*-\s*(Int|Eks)\b/i', $bagian, $m)) {
+            if (! preg_match('/^\s*([A-Za-z]+)\s*-\s*(Int|Eks)\b\s*(.*)$/is', $bagian, $m)) {
                 continue;
             }
             $nama = ucfirst(strtolower($m[1]));
@@ -589,7 +589,12 @@ class DasborService
             if (! in_array($nama, $internal ? self::PENYEBAB_INTERNAL : self::PENYEBAB_EKSTERNAL, true)) {
                 continue;
             }
-            $hasil[$nama] = ['kategori' => $nama, 'kelompok' => $internal ? 'Internal' : 'Eksternal'];
+            // Uraian di dalam kurung: "Method - Int (uraian)" -> "uraian".
+            $teks = trim((string) preg_replace('/^\((.*)\)$/s', '$1', trim($m[3])));
+            $hasil[$nama] ??= ['kategori' => $nama, 'kelompok' => $internal ? 'Internal' : 'Eksternal', 'uraian' => []];
+            if ($teks !== '') {
+                $hasil[$nama]['uraian'][] = $teks;
+            }
         }
 
         return array_values($hasil);
@@ -608,12 +613,14 @@ class DasborService
         foreach ($rows as $r) {
             $kategori = $this->kategoriPenyebab($r['uraian_penyebab'] ?? null);
             if ($kategori === []) {
-                $tanpaKategori[] = $r;
+                $teks = trim((string) ($r['uraian_penyebab'] ?? ''));
+                $tanpaKategori[] = ['r' => $r, 'penyebab' => $teks === '' ? [] : [$teks]];
             }
             foreach ($kategori as $k) {
                 $label = "{$k['kategori']} ({$k['kelompok']})";
                 $kelompok[$label]['kelompok'] = $k['kelompok'];
-                $kelompok[$label]['rows'][] = $r;
+                // Hanya uraian penyebab kategori INI, bukan seluruh isian.
+                $kelompok[$label]['rows'][] = ['r' => $r, 'penyebab' => $k['uraian']];
             }
         }
 
@@ -630,14 +637,15 @@ class DasborService
                 'kategori' => $label,
                 'kelompok' => $g['kelompok'],
                 'jumlah' => count($g['rows']),
-                'risiko' => collect($g['rows'])->map(fn ($r) => [
-                    'id' => $r['id'],
-                    'tipe' => $r['tipe'],
-                    'opd_nama' => $r['owner_opd_nama'],
-                    'uraian_risiko' => $r['uraian_risiko'],
-                    'skala_risiko' => $r['skala_risiko'],
-                    'rtp_terisi' => trim((string) ($r['rencana_tindak_pengendalian'] ?? '')) !== '',
-                    'url' => $this->urlKeBarisRisiko($r['tipe'], $r['id'], $r['tahun'] ?? null),
+                'risiko' => collect($g['rows'])->map(fn ($x) => [
+                    'id' => $x['r']['id'],
+                    'tipe' => $x['r']['tipe'],
+                    'opd_nama' => $x['r']['owner_opd_nama'],
+                    'uraian_risiko' => $x['r']['uraian_risiko'],
+                    'penyebab' => $x['penyebab'],
+                    'skala_risiko' => $x['r']['skala_risiko'],
+                    'rtp_terisi' => trim((string) ($x['r']['rencana_tindak_pengendalian'] ?? '')) !== '',
+                    'url' => $this->urlKeBarisRisiko($x['r']['tipe'], $x['r']['id'], $x['r']['tahun'] ?? null),
                 ])->values()->all(),
             ])
             ->values()

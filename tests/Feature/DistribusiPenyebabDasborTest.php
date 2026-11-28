@@ -36,9 +36,9 @@ class DistribusiPenyebabDasborTest extends TestCase
         );
 
         $this->assertSame([
-            ['kategori' => 'Method', 'kelompok' => 'Internal'],
-            ['kategori' => 'Men', 'kelompok' => 'Internal'],
-            ['kategori' => 'Political', 'kelompok' => 'Eksternal'],
+            ['kategori' => 'Method', 'kelompok' => 'Internal', 'uraian' => ['proses lambat', 'dokumen lemah']],
+            ['kategori' => 'Men', 'kelompok' => 'Internal', 'uraian' => ['SDM kurang']],
+            ['kategori' => 'Political', 'kelompok' => 'Eksternal', 'uraian' => ['kebijakan pusat']],
         ], $kategori, 'ejaan lama "Man" dibaca Men; kategori di luar daftar resmi diabaikan');
     }
 
@@ -58,5 +58,9 @@ class DistribusiPenyebabDasborTest extends TestCase
             ['Belum dikategorikan', 'Belum', 1],
         ], $ringkas);
         $this->assertSame([1, 2], array_column($hasil[0]['risiko'], 'id'));
+        // Di bawah tiap risiko hanya uraian penyebab kategori yang dibuka.
+        $this->assertSame([['a'], ['c']], array_column($hasil[0]['risiko'], 'penyebab'));
+        $this->assertSame([['b']], array_column($hasil[1]['risiko'], 'penyebab'));
+        $this->assertSame([['Kurangnya monitoring karena keterbatasan SDM']], array_column($hasil[2]['risiko'], 'penyebab'));
     }
 }

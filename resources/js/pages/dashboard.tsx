@@ -166,6 +166,8 @@ interface DistribusiKategoriRisiko {
     skala_risiko: number | null;
     rtp_terisi: boolean;
     url: string;
+    /** Hanya di widget Penyebab: uraian penyebab untuk kategori yang dibuka. */
+    penyebab?: string[];
 }
 
 interface DistribusiKategoriItem {
@@ -1591,6 +1593,11 @@ export default function Dashboard({
                                 className="hover:bg-muted flex w-full flex-col gap-0.5 rounded-md px-2 py-1.5 text-left text-sm"
                             >
                                 <span className="line-clamp-2 flex-1">{r.uraian_risiko}</span>
+                                {r.penyebab?.map((p, i) => (
+                                    <span key={i} className="line-clamp-2 text-xs text-sky-700 dark:text-sky-300">
+                                        {p}
+                                    </span>
+                                ))}
                                 <span className="text-muted-foreground flex items-center gap-1.5 text-xs">
                                     {r.opd_nama} · {r.tipe}
                                     {r.skala_risiko !== null && ` · skala ${r.skala_risiko}`}
