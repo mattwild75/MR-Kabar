@@ -186,6 +186,7 @@ class DasborService
                     // membuka halaman pada tahun baris ini.
                     'tahun' => $r->{'TAHUN DINILAI RISIKO'},
                     'uraian_risiko' => $r->{'URAIAN RISIKO'},
+                    'uraian_penyebab' => $r->{'URAIAN PENYEBAB RISIKO'},
                     'rencana_tindak_pengendalian' => $r->{'RENCANA TINDAK PENGENDALIAN'},
                 ]);
         };
@@ -199,7 +200,7 @@ class DasborService
             'SKALA DAMPAK', 'SKALA KEMUNGKINAN', 'SKALA RISIKO',
             'SKALA DAMPAK INHEREN', 'SKALA KEMUNGKINAN INHEREN', 'SKALA RISIKO INHEREN',
             'SKALA DAMPAK TARGET', 'SKALA KEMUNGKINAN TARGET', 'SKALA RISIKO TARGET',
-            'URAIAN RISIKO', 'RENCANA TINDAK PENGENDALIAN',
+            'URAIAN RISIKO', 'URAIAN PENYEBAB RISIKO', 'RENCANA TINDAK PENGENDALIAN',
         ];
 
         $strategisPemda = IrsPemda::whereHas('user')
@@ -554,6 +555,92 @@ class DasborService
             ->sortByDesc('jumlah')
             ->values()
             ->take(10)
+            ->all();
+    }
+
+    // ── Seksi 3.2b: Distribusi per Penyebab Risiko (7M+1E / PESTLE) ─────
+
+    /** Kategori penyebab resmi — sama dengan lib/irs-reference-data.ts. */
+    private const PENYEBAB_INTERNAL = ['Men', 'Machine', 'Method', 'Material', 'Money', 'Management', 'Measurement', 'Environment'];
+
+    private const PENYEBAB_EKSTERNAL = ['Political', 'Economic', 'Social', 'Technological', 'Legal', 'Environmental'];
+
+    /** Ejaan lama yang sudah tersimpan di data (lihat PENYEBAB_KATEGORI_ALIASES di FE). */
+    private const PENYEBAB_ALIAS = ['Man' => 'Men'];
+
+    /**
+     * Kategori penyebab yang tertulis di "URAIAN PENYEBAB RISIKO", yang
+     * disimpan form sebagai "Method - Int (uraian); Political - Eks (uraian)".
+     * Satu risiko dihitung sekali per kategori walau kategori itu ditulis
+     * dua kali. Kategori di luar daftar resmi diabaikan.
+     *
+     * @return list<array{kategori: string, kelompok: string}>
+     */
+    public function kategoriPenyebab(?string $uraian): array
+    {
+        $hasil = [];
+        foreach (preg_split('/;/', (string) $uraian) ?: [] as $bagian) {
+            if (! preg_match('/^\s*([A-Za-z]+)\s*-\s*(Int|Eks)\b/i', $bagian, $m)) {
+                continue;
+            }
+            $nama = ucfirst(strtolower($m[1]));
+            $nama = self::PENYEBAB_ALIAS[$nama] ?? $nama;
+            $internal = strtolower($m[2]) === 'int';
+            if (! in_array($nama, $internal ? self::PENYEBAB_INTERNAL : self::PENYEBAB_EKSTERNAL, true)) {
+                continue;
+            }
+            $hasil[$nama] = ['kategori' => $nama, 'kelompok' => $internal ? 'Internal' : 'Eksternal'];
+        }
+
+        return array_values($hasil);
+    }
+
+    /**
+     * Sebaran risiko per kategori penyebab — bentuk sama dengan
+     * buildDistribusiKategori() supaya dialog daftar risikonya dipakai
+     * bersama. Label memuat kelompoknya (mis. "Method (Internal)"). Semua
+     * kategori yang terisi ditampilkan, paling banyak 14.
+     */
+    public function buildDistribusiPenyebab(Collection $rows): array
+    {
+        $kelompok = [];
+        $tanpaKategori = [];
+        foreach ($rows as $r) {
+            $kategori = $this->kategoriPenyebab($r['uraian_penyebab'] ?? null);
+            if ($kategori === []) {
+                $tanpaKategori[] = $r;
+            }
+            foreach ($kategori as $k) {
+                $label = "{$k['kategori']} ({$k['kelompok']})";
+                $kelompok[$label]['kelompok'] = $k['kelompok'];
+                $kelompok[$label]['rows'][] = $r;
+            }
+        }
+
+        $hasil = collect($kelompok)->sortByDesc(fn ($g) => count($g['rows']));
+        // Penyebab yang ditulis bebas tanpa kategori 7M+1E/PESTLE (data lama)
+        // atau kosong — ditaruh paling bawah supaya jumlahnya tetap terlihat
+        // dan PIC bisa membuka risikonya untuk dilengkapi.
+        if ($tanpaKategori !== []) {
+            $hasil->put('Belum dikategorikan', ['kelompok' => 'Belum', 'rows' => $tanpaKategori]);
+        }
+
+        return $hasil
+            ->map(fn ($g, $label) => [
+                'kategori' => $label,
+                'kelompok' => $g['kelompok'],
+                'jumlah' => count($g['rows']),
+                'risiko' => collect($g['rows'])->map(fn ($r) => [
+                    'id' => $r['id'],
+                    'tipe' => $r['tipe'],
+                    'opd_nama' => $r['owner_opd_nama'],
+                    'uraian_risiko' => $r['uraian_risiko'],
+                    'skala_risiko' => $r['skala_risiko'],
+                    'rtp_terisi' => trim((string) ($r['rencana_tindak_pengendalian'] ?? '')) !== '',
+                    'url' => $this->urlKeBarisRisiko($r['tipe'], $r['id'], $r['tahun'] ?? null),
+                ])->values()->all(),
+            ])
+            ->values()
             ->all();
     }
 

@@ -174,6 +174,17 @@ interface DistribusiKategoriItem {
     risiko: DistribusiKategoriRisiko[];
 }
 
+/** Sebaran per kategori penyebab 7M+1E (Internal) / PESTLE (Eksternal). */
+interface DistribusiPenyebabItem extends DistribusiKategoriItem {
+    kelompok: 'Internal' | 'Eksternal' | 'Belum';
+}
+
+const WARNA_KELOMPOK_PENYEBAB: Record<DistribusiPenyebabItem['kelompok'], string> = {
+    Internal: '#0ea5e9',
+    Eksternal: '#f59e0b',
+    Belum: '#94a3b8',
+};
+
 interface InherenResidualItem {
     id: number;
     tipe: string;
@@ -291,6 +302,7 @@ interface PageProps {
     progresTahapan: ProgresTahapanItem[];
     distribusiTingkat: DistribusiItem[];
     distribusiKategori: DistribusiKategoriItem[];
+    distribusiPenyebab?: DistribusiPenyebabItem[];
     inherenResidual: InherenResidualItem[];
     risikoPrioritas: RisikoPrioritasItem[];
     trenTahunan: TrenItem[];
@@ -516,6 +528,7 @@ export default function Dashboard({
     progresTahapan,
     distribusiTingkat,
     distribusiKategori,
+    distribusiPenyebab = [],
     inherenResidual,
     risikoPrioritas,
     trenTahunan,
@@ -879,6 +892,53 @@ export default function Dashboard({
                         </CardContent>
                     </Card>
                 </div>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="text-base">Distribusi per Penyebab Risiko</CardTitle>
+                        <p className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                            {(['Internal', 'Eksternal', 'Belum'] as const).map((k) => (
+                                <span key={k} className="inline-flex items-center gap-1.5">
+                                    <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: WARNA_KELOMPOK_PENYEBAB[k] }} />
+                                    {k === 'Internal' ? 'Internal — 7M+1E' : k === 'Eksternal' ? 'Eksternal — PESTLE' : 'Belum dikategorikan'}
+                                </span>
+                            ))}
+                            <span>Satu risiko dihitung di setiap kategori penyebab yang ditulisnya.</span>
+                        </p>
+                    </CardHeader>
+                    <CardContent className={distribusiPenyebab.length === 0 ? 'h-[280px]' : undefined}>
+                        {distribusiPenyebab.length === 0 ? (
+                            <EmptyState
+                                size="sm"
+                                title="Belum ada data"
+                                description="Terisi otomatis begitu ada risiko pada tahun dan OPD yang dipilih."
+                            />
+                        ) : (
+                            <div className="max-h-[360px] overflow-x-hidden overflow-y-auto">
+                                <SaatTerlihat tinggi={Math.max(280, distribusiPenyebab.length * 32)}>
+                                    <ResponsiveContainer width="100%" height={Math.max(280, distribusiPenyebab.length * 32)}>
+                                        <BarChart data={distribusiPenyebab} layout="vertical" margin={{ left: 24, right: 32 }}>
+                                            <XAxis type="number" allowDecimals={false} />
+                                            <YAxis type="category" dataKey="kategori" width={170} tick={{ fontSize: 11 }} interval={0} />
+                                            <Tooltip />
+                                            <Bar
+                                                dataKey="jumlah"
+                                                radius={[0, 4, 4, 0]}
+                                                cursor="pointer"
+                                                label={{ position: 'right', fontSize: 11 }}
+                                                onClick={(data) => setKategoriOpen((data?.payload ?? data) as unknown as DistribusiKategoriItem)}
+                                            >
+                                                {distribusiPenyebab.map((d) => (
+                                                    <Cell key={d.kategori} fill={WARNA_KELOMPOK_PENYEBAB[d.kelompok]} />
+                                                ))}
+                                            </Bar>
+                                        </BarChart>
+                                    </ResponsiveContainer>
+                                </SaatTerlihat>
+                            </div>
+                        )}
+                    </CardContent>
+                </Card>
 
                 <Card>
                     <CardHeader>
@@ -1509,7 +1569,9 @@ export default function Dashboard({
                     <DialogHeader>
                         <DialogTitle>{kategoriOpen?.kategori}</DialogTitle>
                     </DialogHeader>
-                    <p className="text-muted-foreground text-xs">{kategoriOpen?.jumlah} risiko dalam kategori ini</p>
+                    <p className="text-muted-foreground text-xs">
+                        {kategoriOpen?.jumlah} risiko dalam {'kelompok' in (kategoriOpen ?? {}) ? 'penyebab' : 'kategori'} ini
+                    </p>
                     <div className="max-h-96 space-y-1 overflow-y-auto">
                         {kategoriOpen?.risiko.map((r) => (
                             <button

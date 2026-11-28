@@ -76,6 +76,7 @@ class DashboardController extends Controller
                 'progresTahapan' => $this->dasbor->buildProgresTahapan($tahun, $opdId, $ambangTinggi),
                 'distribusiTingkat' => $this->dasbor->buildDistribusiTingkat($riskRows),
                 'distribusiKategori' => $this->dasbor->buildDistribusiKategori($riskRows),
+                'distribusiPenyebab' => $this->dasbor->buildDistribusiPenyebab($riskRows),
                 'inherenResidual' => $this->dasbor->buildInherenResidual($riskRows),
                 'risikoPrioritas' => $this->dasbor->buildRisikoPrioritas($riskRows, $ambangTinggi),
                 'trenTahunan' => $this->dasbor->buildTrenTahunan($opdId, $tahun),
