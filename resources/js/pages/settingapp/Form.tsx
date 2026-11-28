@@ -422,7 +422,7 @@ export default function SettingForm({ setting }: Props) {
                             <BagianVideo
                                 setelan={kecurangan}
                                 judul="Video Edukasi Dugaan Kecurangan"
-                                deskripsi='"Bunyikan Lonceng" (±13 menit): apa itu kecurangan, tujuh wajah korupsi, tanda-tandanya, mengapa orang memilih diam, cara melapor lewat kode QR, dan bagaimana identitas pelapor dijaga. Dibuka dari tombol "Tonton video edukasi" di formulir Lapor Dugaan Kecurangan — sering lewat ponsel, sesudah memindai QR.'
+                                deskripsi='"Bunyikan Lonceng" (animasi paper cut, ±14 menit): apa itu kecurangan, tujuh wajah korupsi, tanda-tandanya, mengapa orang memilih diam, cara melapor lewat kode QR, dan bagaimana identitas pelapor dijaga. Dibuka dari tombol "Tonton video edukasi" di formulir Lapor Dugaan Kecurangan — sering lewat ponsel, sesudah memindai QR.'
                                 labelAktif='Tampilkan video ini dan tombol "Tonton video edukasi" di formulir Lapor'
                                 berkas={{
                                     src: KECURANGAN_BAWAAN + versiKecurangan,

@@ -15,16 +15,16 @@ const breadcrumbs: BreadcrumbItem[] = [
 const jam = (d: number) => `${Math.floor(d / 60)}:${String(Math.floor(d % 60)).padStart(2, '0')}`;
 
 /**
- * Video edukasi Lapor Dugaan Kecurangan "Bunyikan Lonceng" (±13 menit).
- * Isinya edukasi untuk masyarakat umum yang baru memindai kode QR Lapor:
- * apa itu kecurangan dan mengapa terjadi, tujuh wajah korupsi, tanda-tandanya,
+ * Video edukasi Lapor Dugaan Kecurangan "Bunyikan Lonceng" (v3, animasi paper
+ * cut, ±14 menit). Isinya edukasi untuk masyarakat umum yang baru memindai
+ * kode QR Lapor: apa itu kecurangan dan mengapa terjadi, tujuh wajah korupsi, tanda-tandanya,
  * mengapa orang memilih diam, cara melapor yang benar, perlindungan pelapor,
  * dan apa yang terjadi setelah laporan terkirim — BUKAN tampilan kertas kerja
  * MR Fraud.
  *
  * Berkas, subtitle, dan mix audionya diatur Admin di /settingsapp (lihat
  * lib/kecurangan-video.ts). Daftar bab dibuat bersama videonya
- * (video-edukasi/fraud/v2/build_deliverables.py), dari timeline yang sama —
+ * (video-edukasi/fraud/v3/bangun_hasil.py), dari timeline yang sama —
  * menit-detiknya tidak ditulis tangan.
  */
 export default function VideoKecurangan() {
@@ -39,9 +39,9 @@ export default function VideoKecurangan() {
                     <div>
                         <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Video Edukasi: Lapor Dugaan Kecurangan</h1>
                         <p className="text-muted-foreground text-sm">
-                            Sekitar tiga belas menit tentang apa itu kecurangan dan mengapa terjadi, tujuh wajah korupsi menurut UU No. 31/1999 jo. UU
-                            No. 20/2001, tanda-tandanya, mengapa orang memilih diam, cara melapor yang benar lewat kode QR, bagaimana identitas
-                            pelapor dijaga, dan apa yang terjadi setelah laporan terkirim.
+                            Animasi paper cut sekitar empat belas menit bersama Ardi, Gadis, dan Pak Syahbandar: apa itu kecurangan dan mengapa
+                            terjadi, tujuh wajah korupsi menurut UU No. 31/1999 jo. UU No. 20/2001, tanda-tandanya, mengapa orang memilih diam, cara
+                            melapor yang benar lewat kode QR, bagaimana identitas pelapor dijaga, dan apa yang terjadi setelah laporan terkirim.
                         </p>
                     </div>
                 </div>

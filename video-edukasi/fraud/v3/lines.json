@@ -1,0 +1,1001 @@
+[
+ {
+  "id": 1,
+  "scene": "s1",
+  "tokoh": "ardi",
+  "rasa": "riang",
+  "markah": "Laut setenang kaca. // Hari yang sempurna untuk berlayar!",
+  "display": "Laut setenang kaca. Hari yang sempurna untuk berlayar!",
+  "text": "Laut setenang kaca. // Hari yang sempurna untuk berlayar!"
+ },
+ {
+  "id": 2,
+  "scene": "s1",
+  "tokoh": "gadis",
+  "rasa": "cemas",
+  "markah": "Ardi... / kakiku basah. // *Air* masuk dari bawah!",
+  "display": "Ardi... kakiku basah. Air masuk dari bawah!",
+  "text": "Ardi... / kakiku basah. // *Air* masuk dari bawah!"
+ },
+ {
+  "id": 3,
+  "scene": "s1",
+  "tokoh": "badai",
+  "rasa": "heran",
+  "markah": "Hei, jangan lihat aku! // Langit secerah ini, aku bahkan belum datang.",
+  "display": "Hei, jangan lihat aku! Langit secerah ini, aku bahkan belum datang.",
+  "text": "Hei, jangan lihat aku! // Langit secerah ini, aku bahkan belum datang."
+ },
+ {
+  "id": 4,
+  "scene": "s1",
+  "tokoh": "ardi",
+  "rasa": "kaget",
+  "markah": "Lubangnya rapi. / Bulat. // Ini dibor, / dari *dalam*!",
+  "display": "Lubangnya rapi. Bulat. Ini dibor, dari dalam!",
+  "text": "Lubangnya rapi. / Bulat. // Ini dibor, / dari *dalam*!"
+ },
+ {
+  "id": 5,
+  "scene": "s1",
+  "tokoh": "tikus",
+  "rasa": "bisik",
+  "markah": "Sssst. // Tidak ada yang lihat, kan?",
+  "display": "Sssst. Tidak ada yang lihat, kan?",
+  "text": "Sst. // Tidak ada yang lihat, kan?"
+ },
+ {
+  "id": 6,
+  "scene": "s1",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Kapal bisa karam karena badai. Itu risiko, dan pelaut belajar membacanya.",
+  "display": "Kapal bisa karam karena badai. Itu risiko, dan pelaut belajar membacanya.",
+  "text": "Kapal bisa karam karena badai. Itu risiko, dan pelaut belajar membacanya."
+ },
+ {
+  "id": 7,
+  "scene": "s1",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Tapi kapal juga bisa karam di laut yang tenang, // karena seseorang diam-diam melubangi lambungnya dari dalam.",
+  "display": "Tapi kapal juga bisa karam di laut yang tenang, karena seseorang diam-diam melubangi lambungnya dari dalam.",
+  "text": "Tapi kapal juga bisa karam di laut yang tenang, // karena seseorang diam-diam melubangi lambungnya dari dalam."
+ },
+ {
+  "id": 8,
+  "scene": "s1",
+  "tokoh": "gadis",
+  "rasa": "serius",
+  "markah": "Dan yang lebih berbahaya dari lubang itu: / awak yang melihatnya, / lalu memilih *diam*.",
+  "display": "Dan yang lebih berbahaya dari lubang itu: awak yang melihatnya, lalu memilih diam.",
+  "text": "Dan yang lebih berbahaya dari lubang itu: / awak yang melihatnya, / lalu memilih *diam*."
+ },
+ {
+  "id": 9,
+  "scene": "s1",
+  "tokoh": "syahbandar",
+  "rasa": "tegas",
+  "markah": "Di pemerintahan, lubang itu bernama *kecurangan*. // Lonceng tanda bahayanya bernama *laporan*.",
+  "display": "Di pemerintahan, lubang itu bernama kecurangan. Lonceng tanda bahayanya bernama laporan.",
+  "text": "Di pemerintahan, lubang itu bernama *kecurangan*. // Lonceng tanda bahayanya bernama *laporan*."
+ },
+ {
+  "id": 10,
+  "scene": "s1",
+  "tokoh": "gadis",
+  "rasa": "riang",
+  "markah": "Sembilan babak, dari mengenali kecurangan sampai apa yang terjadi setelah Anda melapor lewat MR Kabar.",
+  "display": "Sembilan babak, dari mengenali kecurangan sampai apa yang terjadi setelah Anda melapor lewat MR Kabar.",
+  "text": "Sembilan babak, dari mengenali kecurangan sampai apa yang terjadi setelah Anda melapor lewat Em-Er Kabar."
+ },
+ {
+  "id": 11,
+  "scene": "s2",
+  "tokoh": "gadis",
+  "rasa": "heran",
+  "markah": "Pak, sebenarnya apa itu kecurangan?",
+  "display": "Pak, sebenarnya apa itu kecurangan?",
+  "text": "Pak, sebenarnya apa itu kecurangan?"
+ },
+ {
+  "id": 12,
+  "scene": "s2",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Kecurangan, atau fraud, adalah perbuatan yang *disengaja*, dengan tipu daya atau penyalahgunaan kepercayaan, untuk memperoleh keuntungan secara tidak sah.",
+  "display": "Kecurangan, atau fraud, adalah perbuatan yang disengaja, dengan tipu daya atau penyalahgunaan kepercayaan, untuk memperoleh keuntungan secara tidak sah.",
+  "text": "Kecurangan, atau frod, adalah perbuatan yang *disengaja*, dengan tipu daya atau penyalahgunaan kepercayaan, untuk memperoleh keuntungan secara tidak sah."
+ },
+ {
+  "id": 13,
+  "scene": "s2",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Sengaja: pelakunya tahu. / Tipu daya: ada yang disembunyikan. / Tidak sah: ada yang diambil tanpa hak.",
+  "display": "Sengaja: pelakunya tahu. Tipu daya: ada yang disembunyikan. Tidak sah: ada yang diambil tanpa hak.",
+  "text": "Sengaja: pelakunya tahu. / Tipu daya: ada yang disembunyikan. / Tidak sah: ada yang diambil tanpa hak."
+ },
+ {
+  "id": 14,
+  "scene": "s2",
+  "tokoh": "ardi",
+  "rasa": "heran",
+  "markah": "Lalu, apa bedanya dengan kejadian risiko?",
+  "display": "Lalu, apa bedanya dengan kejadian risiko?",
+  "text": "Lalu, apa bedanya dengan kejadian risiko?"
+ },
+ {
+  "id": 15,
+  "scene": "s2",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Kejadian risiko terjadi tanpa niat: / banjir merendam arsip, / server mati.",
+  "display": "Kejadian risiko terjadi tanpa niat: banjir merendam arsip, server mati.",
+  "text": "Kejadian risiko terjadi tanpa niat: / banjir merendam arsip, / server mati."
+ },
+ {
+  "id": 16,
+  "scene": "s2",
+  "tokoh": "badai",
+  "rasa": "jenaka",
+  "markah": "Nah! Aku memang tidak pernah sengaja.",
+  "display": "Nah! Aku memang tidak pernah sengaja.",
+  "text": "Nah! Aku memang tidak pernah sengaja."
+ },
+ {
+  "id": 17,
+  "scene": "s2",
+  "tokoh": "syahbandar",
+  "rasa": "tegas",
+  "markah": "Kecurangan selalu punya *niat*. // Kalau badai itu risiko, lubang yang sengaja dibor itulah kecurangan.",
+  "display": "Kecurangan selalu punya niat. Kalau badai itu risiko, lubang yang sengaja dibor itulah kecurangan.",
+  "text": "Kecurangan selalu punya *niat*. // Kalau badai itu risiko, lubang yang sengaja dibor itulah kecurangan."
+ },
+ {
+  "id": 18,
+  "scene": "s2",
+  "tokoh": "gadis",
+  "rasa": "serius",
+  "markah": "Salah hitung bukan kecurangan. // Tapi menyembunyikan salah hitung supaya ada yang diuntungkan, / itu lain cerita.",
+  "display": "Salah hitung bukan kecurangan. Tapi menyembunyikan salah hitung supaya ada yang diuntungkan, itu lain cerita.",
+  "text": "Salah hitung bukan kecurangan. // Tapi menyembunyikan salah hitung supaya ada yang diuntungkan, / itu lain cerita."
+ },
+ {
+  "id": 19,
+  "scene": "s2",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Di halaman Lapor, keduanya punya pintu sendiri. // Laporan Kejadian Risiko wajib memakai nama Anda, lalu diteruskan ke Perangkat Daerah yang Anda pilih.",
+  "display": "Di halaman Lapor, keduanya punya pintu sendiri. Laporan Kejadian Risiko wajib memakai nama Anda, lalu diteruskan ke Perangkat Daerah yang Anda pilih.",
+  "text": "Di halaman Lapor, keduanya punya pintu sendiri. // Laporan Kejadian Risiko wajib memakai nama Anda, lalu diteruskan ke Perangkat Daerah yang Anda pilih."
+ },
+ {
+  "id": 20,
+  "scene": "s2",
+  "tokoh": "gadis",
+  "rasa": "tegas",
+  "markah": "Jadi kalau Anda menduga ada kesengajaan, / pakai pintu *Dugaan Kecurangan*. // Pintu ini hanya dibuka penindaklanjut.",
+  "display": "Jadi kalau Anda menduga ada kesengajaan, pakai pintu Dugaan Kecurangan. Pintu ini hanya dibuka penindaklanjut.",
+  "text": "Jadi kalau Anda menduga ada kesengajaan, / pakai pintu *Dugaan Kecurangan*. // Pintu ini hanya dibuka penindaklanjut."
+ },
+ {
+  "id": 21,
+  "scene": "s3",
+  "tokoh": "ardi",
+  "rasa": "heran",
+  "markah": "Kenapa orang yang tadinya jujur, / bisa berbuat curang?",
+  "display": "Kenapa orang yang tadinya jujur, bisa berbuat curang?",
+  "text": "Kenapa orang yang tadinya jujur, / bisa berbuat curang?"
+ },
+ {
+  "id": 22,
+  "scene": "s3",
+  "tokoh": "mercusuar",
+  "rasa": "tenang",
+  "markah": "Kriminolog Donald Cressey mewawancarai para narapidana kasus penggelapan, // dan menemukan tiga hal yang hampir selalu hadir bersamaan.",
+  "display": "Kriminolog Donald Cressey mewawancarai para narapidana kasus penggelapan, dan menemukan tiga hal yang hampir selalu hadir bersamaan.",
+  "text": "Kriminolog Donald Kresi mewawancarai para narapidana kasus penggelapan, // dan menemukan tiga hal yang hampir selalu hadir bersamaan."
+ },
+ {
+  "id": 23,
+  "scene": "s3",
+  "tokoh": "mercusuar",
+  "rasa": "tenang",
+  "markah": "*Tekanan*: utang, gaya hidup, atau target yang tidak masuk akal. // *Kesempatan*: pengawasan longgar, / satu orang memegang semua kunci.",
+  "display": "Tekanan: utang, gaya hidup, atau target yang tidak masuk akal. Kesempatan: pengawasan longgar, satu orang memegang semua kunci.",
+  "text": "*Tekanan*: utang, gaya hidup, atau target yang tidak masuk akal. // *Kesempatan*: pengawasan longgar, / satu orang memegang semua kunci."
+ },
+ {
+  "id": 24,
+  "scene": "s3",
+  "tokoh": "mercusuar",
+  "rasa": "serius",
+  "markah": "Dan *rasionalisasi*: / cara pelaku membenarkan dirinya sendiri.",
+  "display": "Dan rasionalisasi: cara pelaku membenarkan dirinya sendiri.",
+  "text": "Dan *rasionalisasi*: / cara pelaku membenarkan dirinya sendiri."
+ },
+ {
+  "id": 25,
+  "scene": "s3",
+  "tokoh": "tikus",
+  "rasa": "jenaka",
+  "markah": "Cuma pinjam. / Nanti dikembalikan.",
+  "display": "Cuma pinjam. Nanti dikembalikan.",
+  "text": "Cuma pinjam. / Nanti dikembalikan."
+ },
+ {
+  "id": 26,
+  "scene": "s3",
+  "tokoh": "tikus",
+  "rasa": "mengejek",
+  "markah": "Semua juga begitu.",
+  "display": "Semua juga begitu.",
+  "text": "Semua juga begitu."
+ },
+ {
+  "id": 27,
+  "scene": "s3",
+  "tokoh": "tikus",
+  "rasa": "jenaka",
+  "markah": "Ini kan cuma uang terima kasih.",
+  "display": "Ini kan cuma uang terima kasih.",
+  "text": "Ini kan cuma uang terima kasih."
+ },
+ {
+  "id": 28,
+  "scene": "s3",
+  "tokoh": "syahbandar",
+  "rasa": "tegas",
+  "markah": "Kalimat paling berbahaya di sebuah kantor, / mungkin hanya dua kata: // *sudah biasa*.",
+  "display": "Kalimat paling berbahaya di sebuah kantor, mungkin hanya dua kata: sudah biasa.",
+  "text": "Kalimat paling berbahaya di sebuah kantor, / mungkin hanya dua kata: // *sudah biasa*."
+ },
+ {
+  "id": 29,
+  "scene": "s3",
+  "tokoh": "gadis",
+  "rasa": "heran",
+  "markah": "Dari tiga sisi itu, / mana yang bisa kita tutup?",
+  "display": "Dari tiga sisi itu, mana yang bisa kita tutup?",
+  "text": "Dari tiga sisi itu, / mana yang bisa kita tutup?"
+ },
+ {
+  "id": 30,
+  "scene": "s3",
+  "tokoh": "mercusuar",
+  "rasa": "tegas",
+  "markah": "*Kesempatan*. // Dan kesempatan paling sempit ketika pelaku tahu: / ada yang melihat, // dan yang melihat berani bicara.",
+  "display": "Kesempatan. Dan kesempatan paling sempit ketika pelaku tahu: ada yang melihat, dan yang melihat berani bicara.",
+  "text": "*Kesempatan*. // Dan kesempatan paling sempit ketika pelaku tahu: / ada yang melihat, // dan yang melihat berani bicara."
+ },
+ {
+  "id": 31,
+  "scene": "s3",
+  "tokoh": "tikus",
+  "rasa": "kaget",
+  "markah": "Eh?! // Ada yang melihat?",
+  "display": "Eh?! Ada yang melihat?",
+  "text": "Eh?! // Ada yang melihat?"
+ },
+ {
+  "id": 32,
+  "scene": "s4",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Kecurangan yang paling serius di pemerintahan adalah korupsi. // Puluhan pasal dalam undang-undang tindak pidana korupsi dikelompokkan menjadi tujuh bentuk.",
+  "display": "Kecurangan yang paling serius di pemerintahan adalah korupsi. Puluhan pasal dalam undang-undang tindak pidana korupsi dikelompokkan menjadi tujuh bentuk.",
+  "text": "Kecurangan yang paling serius di pemerintahan adalah korupsi. // Puluhan pasal dalam undang-undang tindak pidana korupsi dikelompokkan menjadi tujuh bentuk."
+ },
+ {
+  "id": 33,
+  "scene": "s4",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Satu, kerugian keuangan negara: / volume dikurangi tapi dibayar penuh, / harga digelembungkan, / kegiatan fiktif.",
+  "display": "Satu, kerugian keuangan negara: volume dikurangi tapi dibayar penuh, harga digelembungkan, kegiatan fiktif.",
+  "text": "Satu, kerugian keuangan negara: / volume dikurangi tapi dibayar penuh, / harga digelembungkan, / kegiatan fiktif."
+ },
+ {
+  "id": 34,
+  "scene": "s4",
+  "tokoh": "ardi",
+  "rasa": "tenang",
+  "markah": "Dua, suap-menyuap: / memberi atau menerima sesuatu, supaya keputusan berpihak.",
+  "display": "Dua, suap-menyuap: memberi atau menerima sesuatu, supaya keputusan berpihak.",
+  "text": "Dua, suap-menyuap: / memberi atau menerima sesuatu, supaya keputusan berpihak."
+ },
+ {
+  "id": 35,
+  "scene": "s4",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Tiga, penggelapan dalam jabatan: / uang atau barang yang dipercayakan, dipakai sendiri, / lalu catatannya dipalsukan.",
+  "display": "Tiga, penggelapan dalam jabatan: uang atau barang yang dipercayakan, dipakai sendiri, lalu catatannya dipalsukan.",
+  "text": "Tiga, penggelapan dalam jabatan: / uang atau barang yang dipercayakan, dipakai sendiri, / lalu catatannya dipalsukan."
+ },
+ {
+  "id": 36,
+  "scene": "s4",
+  "tokoh": "ardi",
+  "rasa": "serius",
+  "markah": "Empat, pemerasan: / layanan yang seharusnya gratis, tapi dimintai bayaran.",
+  "display": "Empat, pemerasan: layanan yang seharusnya gratis, tapi dimintai bayaran.",
+  "text": "Empat, pemerasan: / layanan yang seharusnya gratis, tapi dimintai bayaran."
+ },
+ {
+  "id": 37,
+  "scene": "s4",
+  "tokoh": "gadis",
+  "rasa": "serius",
+  "markah": "Lima, perbuatan curang: / pemborong atau pengawas sengaja mengurangi mutu, / sehingga bangunan membahayakan.",
+  "display": "Lima, perbuatan curang: pemborong atau pengawas sengaja mengurangi mutu, sehingga bangunan membahayakan.",
+  "text": "Lima, perbuatan curang: / pemborong atau pengawas sengaja mengurangi mutu, / sehingga bangunan membahayakan."
+ },
+ {
+  "id": 38,
+  "scene": "s4",
+  "tokoh": "ardi",
+  "rasa": "tenang",
+  "markah": "Enam, benturan kepentingan dalam pengadaan: / pejabat yang ditugasi mengurus pengadaan, / tapi ikut bermain di dalamnya.",
+  "display": "Enam, benturan kepentingan dalam pengadaan: pejabat yang ditugasi mengurus pengadaan, tapi ikut bermain di dalamnya.",
+  "text": "Enam, benturan kepentingan dalam pengadaan: / pejabat yang ditugasi mengurus pengadaan, / tapi ikut bermain di dalamnya."
+ },
+ {
+  "id": 39,
+  "scene": "s4",
+  "tokoh": "gadis",
+  "rasa": "tegas",
+  "markah": "Tujuh, gratifikasi: / hadiah yang diterima karena jabatan, / sekalipun dibungkus ucapan terima kasih.",
+  "display": "Tujuh, gratifikasi: hadiah yang diterima karena jabatan, sekalipun dibungkus ucapan terima kasih.",
+  "text": "Tujuh, gratifikasi: / hadiah yang diterima karena jabatan, / sekalipun dibungkus ucapan terima kasih."
+ },
+ {
+  "id": 40,
+  "scene": "s4",
+  "tokoh": "syahbandar",
+  "rasa": "tegas",
+  "markah": "Gratifikasi wajib dilaporkan ke KPK paling lambat *tiga puluh hari kerja*. // Kalau tidak, ia dapat dianggap suap.",
+  "display": "Gratifikasi wajib dilaporkan ke KPK paling lambat tiga puluh hari kerja. Kalau tidak, ia dapat dianggap suap.",
+  "text": "Gratifikasi wajib dilaporkan ke Ka-Pe-Ka paling lambat *tiga puluh hari kerja*. // Kalau tidak, ia dapat dianggap suap."
+ },
+ {
+  "id": 41,
+  "scene": "s4",
+  "tokoh": "ardi",
+  "rasa": "cemas",
+  "markah": "Banyak sekali. / Harus dihafal semua, Pak?",
+  "display": "Banyak sekali. Harus dihafal semua, Pak?",
+  "text": "Banyak sekali. / Harus dihafal semua, Pak?"
+ },
+ {
+  "id": 42,
+  "scene": "s4",
+  "tokoh": "syahbandar",
+  "rasa": "jenaka",
+  "markah": "Tidak perlu. // Di formulir laporan, ketujuhnya tersedia sebagai pilihan.",
+  "display": "Tidak perlu. Di formulir laporan, ketujuhnya tersedia sebagai pilihan.",
+  "text": "Tidak perlu. // Di formulir laporan, ketujuhnya tersedia sebagai pilihan."
+ },
+ {
+  "id": 43,
+  "scene": "s5",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Kecurangan jarang terlihat langsung. // Yang terlihat biasanya *rembesannya*.",
+  "display": "Kecurangan jarang terlihat langsung. Yang terlihat biasanya rembesannya.",
+  "text": "Kecurangan jarang terlihat langsung. // Yang terlihat biasanya *rembesannya*."
+ },
+ {
+  "id": 44,
+  "scene": "s5",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Pekerjaan selesai di atas kertas, / tapi tidak di lapangan.",
+  "display": "Pekerjaan selesai di atas kertas, tapi tidak di lapangan.",
+  "text": "Pekerjaan selesai di atas kertas, / tapi tidak di lapangan."
+ },
+ {
+  "id": 45,
+  "scene": "s5",
+  "tokoh": "ardi",
+  "rasa": "tenang",
+  "markah": "Harga jauh di atas pasaran. / Pemenang yang itu-itu saja.",
+  "display": "Harga jauh di atas pasaran. Pemenang yang itu-itu saja.",
+  "text": "Harga jauh di atas pasaran. / Pemenang yang itu-itu saja."
+ },
+ {
+  "id": 46,
+  "scene": "s5",
+  "tokoh": "gadis",
+  "rasa": "serius",
+  "markah": "Pungutan tanpa kuitansi. // Pegawai yang tak pernah mau cuti, / dan tak membiarkan siapa pun menyentuh pekerjaannya.",
+  "display": "Pungutan tanpa kuitansi. Pegawai yang tak pernah mau cuti, dan tak membiarkan siapa pun menyentuh pekerjaannya.",
+  "text": "Pungutan tanpa kuitansi. // Pegawai yang tak pernah mau cuti, / dan tak membiarkan siapa pun menyentuh pekerjaannya."
+ },
+ {
+  "id": 47,
+  "scene": "s5",
+  "tokoh": "mercusuar",
+  "rasa": "serius",
+  "markah": "Dan gaya hidup yang jauh melampaui penghasilan. // Menurut laporan ACFE tahun 2026, inilah tanda yang paling sering muncul.",
+  "display": "Dan gaya hidup yang jauh melampaui penghasilan. Menurut laporan ACFE tahun 2026, inilah tanda yang paling sering muncul.",
+  "text": "Dan gaya hidup yang jauh melampaui penghasilan. // Menurut laporan A-Ce-Ef-E tahun 2026, inilah tanda yang paling sering muncul."
+ },
+ {
+  "id": 48,
+  "scene": "s5",
+  "tokoh": "mercusuar",
+  "rasa": "tenang",
+  "markah": "84 persen pelaku sudah menunjukkan setidaknya satu tanda, / sebelum akhirnya ketahuan.",
+  "display": "84 persen pelaku sudah menunjukkan setidaknya satu tanda, sebelum akhirnya ketahuan.",
+  "text": "84 persen pelaku sudah menunjukkan setidaknya satu tanda, / sebelum akhirnya ketahuan."
+ },
+ {
+  "id": 49,
+  "scene": "s5",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "KPK juga memetakan area rawan di pemerintah daerah, antara lain / penganggaran, / pengadaan barang dan jasa, / perizinan, / manajemen ASN, / dan aset daerah.",
+  "display": "KPK juga memetakan area rawan di pemerintah daerah, antara lain penganggaran, pengadaan barang dan jasa, perizinan, manajemen ASN, dan aset daerah.",
+  "text": "Ka-Pe-Ka juga memetakan area rawan di pemerintah daerah, antara lain / penganggaran, / pengadaan barang dan jasa, / perizinan, / manajemen A-Es-En, / dan aset daerah."
+ },
+ {
+  "id": 50,
+  "scene": "s5",
+  "tokoh": "gadis",
+  "rasa": "tegas",
+  "markah": "Satu tanda belum tentu kecurangan. // Tapi tanda yang Anda saksikan sendiri, / *layak dilaporkan*.",
+  "display": "Satu tanda belum tentu kecurangan. Tapi tanda yang Anda saksikan sendiri, layak dilaporkan.",
+  "text": "Satu tanda belum tentu kecurangan. // Tapi tanda yang Anda saksikan sendiri, / *layak dilaporkan*."
+ },
+ {
+  "id": 51,
+  "scene": "s6",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Kalau tandanya terlihat, kenapa jarang dilaporkan? // Biasanya, karena lima alasan ini.",
+  "display": "Kalau tandanya terlihat, kenapa jarang dilaporkan? Biasanya, karena lima alasan ini.",
+  "text": "Kalau tandanya terlihat, kenapa jarang dilaporkan? // Biasanya, karena lima alasan ini."
+ },
+ {
+  "id": 52,
+  "scene": "s6",
+  "tokoh": "ardi",
+  "rasa": "cemas",
+  "markah": "Takut dibalas.",
+  "display": "Takut dibalas.",
+  "text": "Takut dibalas."
+ },
+ {
+  "id": 53,
+  "scene": "s6",
+  "tokoh": "gadis",
+  "rasa": "hangat",
+  "markah": "Wajar. / Karena itu, Anda boleh melapor *tanpa nama*.",
+  "display": "Wajar. Karena itu, Anda boleh melapor tanpa nama.",
+  "text": "Wajar. / Karena itu, Anda boleh melapor *tanpa nama*."
+ },
+ {
+  "id": 54,
+  "scene": "s6",
+  "tokoh": "ardi",
+  "rasa": "cemas",
+  "markah": "Sungkan. Dia atasan saya.",
+  "display": "Sungkan. Dia atasan saya.",
+  "text": "Sungkan. Dia atasan saya."
+ },
+ {
+  "id": 55,
+  "scene": "s6",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Laporan ini tidak bisa dibuka akun Perangkat Daerah mana pun, / termasuk akun kantor tempat Anda bekerja.",
+  "display": "Laporan ini tidak bisa dibuka akun Perangkat Daerah mana pun, termasuk akun kantor tempat Anda bekerja.",
+  "text": "Laporan ini tidak bisa dibuka akun Perangkat Daerah mana pun, / termasuk akun kantor tempat Anda bekerja."
+ },
+ {
+  "id": 56,
+  "scene": "s6",
+  "tokoh": "ardi",
+  "rasa": "heran",
+  "markah": "Saya belum punya bukti.",
+  "display": "Saya belum punya bukti.",
+  "text": "Saya belum punya bukti."
+ },
+ {
+  "id": 57,
+  "scene": "s6",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Anda pelapor, bukan penyidik. // Sampaikan yang Anda ketahui. Membuktikannya, tugas pemeriksa.",
+  "display": "Anda pelapor, bukan penyidik. Sampaikan yang Anda ketahui. Membuktikannya, tugas pemeriksa.",
+  "text": "Anda pelapor, bukan penyidik. // Sampaikan yang Anda ketahui. Membuktikannya, tugas pemeriksa."
+ },
+ {
+  "id": 58,
+  "scene": "s6",
+  "tokoh": "ardi",
+  "rasa": "kecewa",
+  "markah": "Percuma. Tidak akan ditindaklanjuti.",
+  "display": "Percuma. Tidak akan ditindaklanjuti.",
+  "text": "Percuma. Tidak akan ditindaklanjuti."
+ },
+ {
+  "id": 59,
+  "scene": "s6",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Setiap laporan punya nomor tiket, / dan status yang bisa Anda pantau sendiri.",
+  "display": "Setiap laporan punya nomor tiket, dan status yang bisa Anda pantau sendiri.",
+  "text": "Setiap laporan punya nomor tiket, / dan status yang bisa Anda pantau sendiri."
+ },
+ {
+  "id": 60,
+  "scene": "s6",
+  "tokoh": "ardi",
+  "rasa": "kesal",
+  "markah": "Bukan urusan saya.",
+  "display": "Bukan urusan saya.",
+  "text": "Bukan urusan saya."
+ },
+ {
+  "id": 61,
+  "scene": "s6",
+  "tokoh": "syahbandar",
+  "rasa": "hangat",
+  "markah": "Uang yang hilang itu uang jalan, / sekolah, / dan puskesmas, / milik Anda sendiri.",
+  "display": "Uang yang hilang itu uang jalan, sekolah, dan puskesmas, milik Anda sendiri.",
+  "text": "Uang yang hilang itu uang jalan, / sekolah, / dan puskesmas, / milik Anda sendiri."
+ },
+ {
+  "id": 62,
+  "scene": "s6",
+  "tokoh": "mercusuar",
+  "rasa": "serius",
+  "markah": "Padahal, diam itu *mahal*. // Laporan ACFE tahun 2026 mempelajari 2.402 kasus kecurangan di 143 negara.",
+  "display": "Padahal, diam itu mahal. Laporan ACFE tahun 2026 mempelajari 2.402 kasus kecurangan di 143 negara.",
+  "text": "Padahal, diam itu *mahal*. // Laporan A-Ce-Ef-E tahun 2026 mempelajari dua ribu empat ratus dua kasus kecurangan di 143 negara."
+ },
+ {
+  "id": 63,
+  "scene": "s6",
+  "tokoh": "mercusuar",
+  "rasa": "tegas",
+  "markah": "43 persen terungkap karena ada yang *melapor*, // jauh melampaui audit.",
+  "display": "43 persen terungkap karena ada yang melapor, jauh melampaui audit.",
+  "text": "43 persen terungkap karena ada yang *melapor*, // jauh melampaui audit."
+ },
+ {
+  "id": 64,
+  "scene": "s6",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Dan lebih dari separuh laporan itu datang dari pegawai sendiri.",
+  "display": "Dan lebih dari separuh laporan itu datang dari pegawai sendiri.",
+  "text": "Dan lebih dari separuh laporan itu datang dari pegawai sendiri."
+ },
+ {
+  "id": 65,
+  "scene": "s6",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Umumnya, kecurangan berjalan dua belas bulan sebelum terbongkar. // Makin lama dibiarkan, / makin besar kerugiannya.",
+  "display": "Umumnya, kecurangan berjalan dua belas bulan sebelum terbongkar. Makin lama dibiarkan, makin besar kerugiannya.",
+  "text": "Umumnya, kecurangan berjalan dua belas bulan sebelum terbongkar. // Makin lama dibiarkan, / makin besar kerugiannya."
+ },
+ {
+  "id": 66,
+  "scene": "s7",
+  "tokoh": "udin",
+  "rasa": "heran",
+  "markah": "Pak, kemarin saya dimintai uang di loket. // Bagaimana melaporkannya dengan benar?",
+  "display": "Pak, kemarin saya dimintai uang di loket. Bagaimana melaporkannya dengan benar?",
+  "text": "Pak, kemarin saya dimintai uang di loket. // Bagaimana melaporkannya dengan benar?"
+ },
+ {
+  "id": 67,
+  "scene": "s7",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Mulailah dari fakta, Pak Udin, / bukan kesimpulan. // Jangan tulis: kantor itu korup.",
+  "display": "Mulailah dari fakta, Pak Udin, bukan kesimpulan. Jangan tulis: kantor itu korup.",
+  "text": "Mulailah dari fakta, Pak Udin, / bukan kesimpulan. // Jangan tulis: kantor itu korup."
+ },
+ {
+  "id": 68,
+  "scene": "s7",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Tapi tulis: Senin lalu, petugas loket meminta lima puluh ribu rupiah untuk surat yang seharusnya gratis, / tanpa kuitansi.",
+  "display": "Tapi tulis: Senin lalu, petugas loket meminta lima puluh ribu rupiah untuk surat yang seharusnya gratis, tanpa kuitansi.",
+  "text": "Tapi tulis: Senin lalu, petugas loket meminta lima puluh ribu rupiah untuk surat yang seharusnya gratis, / tanpa kuitansi."
+ },
+ {
+  "id": 69,
+  "scene": "s7",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Formulir menuntun Anda dengan lima pertanyaan: / apa, / di mana, / kapan, / siapa, / dan bagaimana.",
+  "display": "Formulir menuntun Anda dengan lima pertanyaan: apa, di mana, kapan, siapa, dan bagaimana.",
+  "text": "Formulir menuntun Anda dengan lima pertanyaan: / apa, / di mana, / kapan, / siapa, / dan bagaimana."
+ },
+ {
+  "id": 70,
+  "scene": "s7",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Untuk siapa, jabatan atau peran lebih menolong daripada nama. // Sebutkan juga bukti yang Anda punya.",
+  "display": "Untuk siapa, jabatan atau peran lebih menolong daripada nama. Sebutkan juga bukti yang Anda punya.",
+  "text": "Untuk siapa, jabatan atau peran lebih menolong daripada nama. // Sebutkan juga bukti yang Anda punya."
+ },
+ {
+  "id": 71,
+  "scene": "s7",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Lalu, ada empat larangan.",
+  "display": "Lalu, ada empat larangan.",
+  "text": "Lalu, ada empat larangan."
+ },
+ {
+  "id": 72,
+  "scene": "s7",
+  "tokoh": "ardi",
+  "rasa": "tegas",
+  "markah": "Jangan menyelidiki sendiri, / apalagi menjebak. // Jangan mengambil dokumen yang bukan hak Anda.",
+  "display": "Jangan menyelidiki sendiri, apalagi menjebak. Jangan mengambil dokumen yang bukan hak Anda.",
+  "text": "Jangan menyelidiki sendiri, / apalagi menjebak. // Jangan mengambil dokumen yang bukan hak Anda."
+ },
+ {
+  "id": 73,
+  "scene": "s7",
+  "tokoh": "gadis",
+  "rasa": "tegas",
+  "markah": "Jangan memviralkan dulu di media sosial. // Bukti bisa keburu dihilangkan, / dan tuduhan di ruang publik bisa berbalik menjerat Anda.",
+  "display": "Jangan memviralkan dulu di media sosial. Bukti bisa keburu dihilangkan, dan tuduhan di ruang publik bisa berbalik menjerat Anda.",
+  "text": "Jangan memviralkan dulu di media sosial. // Bukti bisa keburu dihilangkan, / dan tuduhan di ruang publik bisa berbalik menjerat Anda."
+ },
+ {
+  "id": 74,
+  "scene": "s7",
+  "tokoh": "syahbandar",
+  "rasa": "tegas",
+  "markah": "Dan jangan pernah *mengarang*. // Laporan palsu merugikan orang yang tidak bersalah, / dan bisa dipidana.",
+  "display": "Dan jangan pernah mengarang. Laporan palsu merugikan orang yang tidak bersalah, dan bisa dipidana.",
+  "text": "Dan jangan pernah *mengarang*. // Laporan palsu merugikan orang yang tidak bersalah, / dan bisa dipidana."
+ },
+ {
+  "id": 75,
+  "scene": "s7",
+  "tokoh": "mercusuar",
+  "rasa": "hangat",
+  "markah": "Satu lagi bila Anda anonim: / detail yang hanya Anda ketahui bisa menunjuk balik ke diri Anda. // Tulis yang perlu diperiksa, / timbang sisanya.",
+  "display": "Satu lagi bila Anda anonim: detail yang hanya Anda ketahui bisa menunjuk balik ke diri Anda. Tulis yang perlu diperiksa, timbang sisanya.",
+  "text": "Satu lagi bila Anda anonim: / detail yang hanya Anda ketahui bisa menunjuk balik ke diri Anda. // Tulis yang perlu diperiksa, / timbang sisanya."
+ },
+ {
+  "id": 76,
+  "scene": "s8",
+  "tokoh": "udin",
+  "rasa": "semangat",
+  "markah": "Baik. Sekarang, / bagaimana caranya?",
+  "display": "Baik. Sekarang, bagaimana caranya?",
+  "text": "Baik. Sekarang, / bagaimana caranya?"
+ },
+ {
+  "id": 77,
+  "scene": "s8",
+  "tokoh": "gadis",
+  "rasa": "riang",
+  "markah": "Pindai kode QR Lapor dengan kamera ponsel. // Halaman Lapor langsung terbuka, / tanpa perlu membuat akun.",
+  "display": "Pindai kode QR Lapor dengan kamera ponsel. Halaman Lapor langsung terbuka, tanpa perlu membuat akun.",
+  "text": "Pindai kode Kiu-Ar Lapor dengan kamera ponsel. // Halaman Lapor langsung terbuka, / tanpa perlu membuat akun."
+ },
+ {
+  "id": 78,
+  "scene": "s8",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Pilih tab Dugaan Kecurangan, / lalu tentukan identitas Anda.",
+  "display": "Pilih tab Dugaan Kecurangan, lalu tentukan identitas Anda.",
+  "text": "Pilih tab Dugaan Kecurangan, / lalu tentukan identitas Anda."
+ },
+ {
+  "id": 79,
+  "scene": "s8",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Terbuka: nama dan kontak tersimpan. // Anonim tetapi bisa dihubungi: nama tidak disimpan, kontak hanya terbaca penindaklanjut. // Anonim penuh: keduanya tidak disimpan sama sekali.",
+  "display": "Terbuka: nama dan kontak tersimpan. Anonim tetapi bisa dihubungi: nama tidak disimpan, kontak hanya terbaca penindaklanjut. Anonim penuh: keduanya tidak disimpan sama sekali.",
+  "text": "Terbuka: nama dan kontak tersimpan. // Anonim tetapi bisa dihubungi: nama tidak disimpan, kontak hanya terbaca penindaklanjut. // Anonim penuh: keduanya tidak disimpan sama sekali."
+ },
+ {
+  "id": 80,
+  "scene": "s8",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Ceritakan kejadiannya lewat lima pertanyaan tadi. // Hanya yang pertama wajib diisi.",
+  "display": "Ceritakan kejadiannya lewat lima pertanyaan tadi. Hanya yang pertama wajib diisi.",
+  "text": "Ceritakan kejadiannya lewat lima pertanyaan tadi. // Hanya yang pertama wajib diisi."
+ },
+ {
+  "id": 81,
+  "scene": "s8",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Bila tahu, lengkapi keterangan tambahan: / Perangkat Daerah, / tahapan proses, / dugaan bentuk kecurangan, / dan perkiraan kerugiannya.",
+  "display": "Bila tahu, lengkapi keterangan tambahan: Perangkat Daerah, tahapan proses, dugaan bentuk kecurangan, dan perkiraan kerugiannya.",
+  "text": "Bila tahu, lengkapi keterangan tambahan: / Perangkat Daerah, / tahapan proses, / dugaan bentuk kecurangan, / dan perkiraan kerugiannya."
+ },
+ {
+  "id": 82,
+  "scene": "s8",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Lampirkan bukti bila ada: / foto atau PDF, paling banyak lima berkas.",
+  "display": "Lampirkan bukti bila ada: foto atau PDF, paling banyak lima berkas.",
+  "text": "Lampirkan bukti bila ada: / foto atau Pe-De-Ef, paling banyak lima berkas."
+ },
+ {
+  "id": 83,
+  "scene": "s8",
+  "tokoh": "udin",
+  "rasa": "tenang",
+  "markah": "Lalu, saya tekan Lapor Dugaan Kecurangan.",
+  "display": "Lalu, saya tekan Lapor Dugaan Kecurangan.",
+  "text": "Lalu, saya tekan Lapor Dugaan Kecurangan."
+ },
+ {
+  "id": 84,
+  "scene": "s8",
+  "tokoh": "gadis",
+  "rasa": "tegas",
+  "markah": "Layar menampilkan nomor tiket dan kode akses. // Catat keduanya sekarang juga. / Kode akses hanya muncul *sekali*.",
+  "display": "Layar menampilkan nomor tiket dan kode akses. Catat keduanya sekarang juga. Kode akses hanya muncul sekali.",
+  "text": "Layar menampilkan nomor tiket dan kode akses. // Catat keduanya sekarang juga. / Kode akses hanya muncul *sekali*."
+ },
+ {
+  "id": 85,
+  "scene": "s9",
+  "tokoh": "udin",
+  "rasa": "cemas",
+  "markah": "Tapi, Pak. / Seberapa aman saya?",
+  "display": "Tapi, Pak. Seberapa aman saya?",
+  "text": "Tapi, Pak. / Seberapa aman saya?"
+ },
+ {
+  "id": 86,
+  "scene": "s9",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Pada mode anonim, nama Anda tidak disimpan. // Bukan disembunyikan: / server *membuangnya*, sekalipun ikut terkirim.",
+  "display": "Pada mode anonim, nama Anda tidak disimpan. Bukan disembunyikan: server membuangnya, sekalipun ikut terkirim.",
+  "text": "Pada mode anonim, nama Anda tidak disimpan. // Bukan disembunyikan: / server *membuangnya*, sekalipun ikut terkirim."
+ },
+ {
+  "id": 87,
+  "scene": "s9",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Foto dibersihkan dari data tersembunyi: / lokasi pengambilan, / jenis ponsel, / dan waktu pemotretan.",
+  "display": "Foto dibersihkan dari data tersembunyi: lokasi pengambilan, jenis ponsel, dan waktu pemotretan.",
+  "text": "Foto dibersihkan dari data tersembunyi: / lokasi pengambilan, / jenis ponsel, / dan waktu pemotretan."
+ },
+ {
+  "id": 88,
+  "scene": "s9",
+  "tokoh": "gadis",
+  "rasa": "serius",
+  "markah": "Tapi PDF tidak bisa dibersihkan, / dan sering memuat nama penyusunnya. // Bila khawatir, kirim tangkapan layarnya sebagai gambar.",
+  "display": "Tapi PDF tidak bisa dibersihkan, dan sering memuat nama penyusunnya. Bila khawatir, kirim tangkapan layarnya sebagai gambar.",
+  "text": "Tapi Pe-De-Ef tidak bisa dibersihkan, / dan sering memuat nama penyusunnya. // Bila khawatir, kirim tangkapan layarnya sebagai gambar."
+ },
+ {
+  "id": 89,
+  "scene": "s9",
+  "tokoh": "mercusuar",
+  "rasa": "tenang",
+  "markah": "Bukti disimpan di penyimpanan tertutup. // Kode akses pun tidak disimpan apa adanya: tak seorang pun bisa membacanya, / termasuk Inspektorat.",
+  "display": "Bukti disimpan di penyimpanan tertutup. Kode akses pun tidak disimpan apa adanya: tak seorang pun bisa membacanya, termasuk Inspektorat.",
+  "text": "Bukti disimpan di penyimpanan tertutup. // Kode akses pun tidak disimpan apa adanya: tak seorang pun bisa membacanya, / termasuk Inspektorat."
+ },
+ {
+  "id": 90,
+  "scene": "s9",
+  "tokoh": "mercusuar",
+  "rasa": "serius",
+  "markah": "Karena itu, / kalau hilang, / tidak bisa dipulihkan.",
+  "display": "Karena itu, kalau hilang, tidak bisa dipulihkan.",
+  "text": "Karena itu, / kalau hilang, / tidak bisa dipulihkan."
+ },
+ {
+  "id": 91,
+  "scene": "s9",
+  "tokoh": "ardi",
+  "rasa": "heran",
+  "markah": "Bagaimana kalau perkaranya sampai ke penegak hukum?",
+  "display": "Bagaimana kalau perkaranya sampai ke penegak hukum?",
+  "text": "Bagaimana kalau perkaranya sampai ke penegak hukum?"
+ },
+ {
+  "id": 92,
+  "scene": "s9",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Undang-Undang Nomor 31 Tahun 2014 tentang Perlindungan Saksi dan Korban menyatakan: / pelapor tidak dapat dituntut, / pidana maupun perdata, / atas laporannya. // LPSK pun dapat memberi perlindungan.",
+  "display": "Undang-Undang Nomor 31 Tahun 2014 tentang Perlindungan Saksi dan Korban menyatakan: pelapor tidak dapat dituntut, pidana maupun perdata, atas laporannya. LPSK pun dapat memberi perlindungan.",
+  "text": "Undang-Undang Nomor 31 Tahun 2014 tentang Perlindungan Saksi dan Korban menyatakan: / pelapor tidak dapat dituntut, / pidana maupun perdata, / atas laporannya. // El-Pe-Es-Ka pun dapat memberi perlindungan."
+ },
+ {
+  "id": 93,
+  "scene": "s9",
+  "tokoh": "syahbandar",
+  "rasa": "tegas",
+  "markah": "Syaratnya satu: / *iktikad baik*. // Perlindungan itu untuk yang jujur, / bukan untuk yang memfitnah.",
+  "display": "Syaratnya satu: iktikad baik. Perlindungan itu untuk yang jujur, bukan untuk yang memfitnah.",
+  "text": "Syaratnya satu: / *iktikad baik*. // Perlindungan itu untuk yang jujur, / bukan untuk yang memfitnah."
+ },
+ {
+  "id": 94,
+  "scene": "s10",
+  "tokoh": "ardi",
+  "rasa": "heran",
+  "markah": "Lalu, apa yang terjadi setelah tombol ditekan?",
+  "display": "Lalu, apa yang terjadi setelah tombol ditekan?",
+  "text": "Lalu, apa yang terjadi setelah tombol ditekan?"
+ },
+ {
+  "id": 95,
+  "scene": "s10",
+  "tokoh": "mercusuar",
+  "rasa": "tenang",
+  "markah": "Laporan Anda ditelaah. // Statusnya bergerak dari Baru, / Diverifikasi, / Ditindaklanjuti, / sampai Selesai.",
+  "display": "Laporan Anda ditelaah. Statusnya bergerak dari Baru, Diverifikasi, Ditindaklanjuti, sampai Selesai.",
+  "text": "Laporan Anda ditelaah. // Statusnya bergerak dari Baru, / Diverifikasi, / Ditindaklanjuti, / sampai Selesai."
+ },
+ {
+  "id": 96,
+  "scene": "s10",
+  "tokoh": "mercusuar",
+  "rasa": "tenang",
+  "markah": "Bila perlu keterangan, penindaklanjut menulis pertanyaan di tiket Anda.",
+  "display": "Bila perlu keterangan, penindaklanjut menulis pertanyaan di tiket Anda.",
+  "text": "Bila perlu keterangan, penindaklanjut menulis pertanyaan di tiket Anda."
+ },
+ {
+  "id": 97,
+  "scene": "s10",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Buka tab Cek Status Laporan, masukkan nomor tiket dan kode akses, / lalu jawab. // Bukti tambahan pun bisa dilampirkan.",
+  "display": "Buka tab Cek Status Laporan, masukkan nomor tiket dan kode akses, lalu jawab. Bukti tambahan pun bisa dilampirkan.",
+  "text": "Buka tab Cek Status Laporan, masukkan nomor tiket dan kode akses, / lalu jawab. // Bukti tambahan pun bisa dilampirkan."
+ },
+ {
+  "id": 98,
+  "scene": "s10",
+  "tokoh": "udin",
+  "rasa": "hangat",
+  "markah": "Tanpa saya pernah menyebut siapa diri saya.",
+  "display": "Tanpa saya pernah menyebut siapa diri saya.",
+  "text": "Tanpa saya pernah menyebut siapa diri saya."
+ },
+ {
+  "id": 99,
+  "scene": "s10",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Bersabarlah. // Pemeriksaan butuh waktu, tidak setiap dugaan terbukti, // dan yang dilaporkan berhak atas asas praduga tak bersalah.",
+  "display": "Bersabarlah. Pemeriksaan butuh waktu, tidak setiap dugaan terbukti, dan yang dilaporkan berhak atas asas praduga tak bersalah.",
+  "text": "Bersabarlah. // Pemeriksaan butuh waktu, tidak setiap dugaan terbukti, // dan yang dilaporkan berhak atas asas praduga tak bersalah."
+ },
+ {
+  "id": 100,
+  "scene": "s10",
+  "tokoh": "syahbandar",
+  "rasa": "hangat",
+  "markah": "Tapi laporan yang belum terbukti pun berguna: / ia menunjukkan *celah*. // Di MR Kabar, celah itu dapat dicatat sebagai risiko kecurangan, / lalu ditutup.",
+  "display": "Tapi laporan yang belum terbukti pun berguna: ia menunjukkan celah. Di MR Kabar, celah itu dapat dicatat sebagai risiko kecurangan, lalu ditutup.",
+  "text": "Tapi laporan yang belum terbukti pun berguna: / ia menunjukkan *celah*. // Di Em-Er Kabar, celah itu dapat dicatat sebagai risiko kecurangan, / lalu ditutup."
+ },
+ {
+  "id": 101,
+  "scene": "s11",
+  "tokoh": "tikus",
+  "rasa": "kesal",
+  "markah": "Huh! Kalau lonceng terus berbunyi, / aku cari kapal lain saja!",
+  "display": "Huh! Kalau lonceng terus berbunyi, aku cari kapal lain saja!",
+  "text": "Huh! Kalau lonceng terus berbunyi, / aku cari kapal lain saja!"
+ },
+ {
+  "id": 102,
+  "scene": "s11",
+  "tokoh": "gadis",
+  "rasa": "hangat",
+  "markah": "Jadi, apa yang kita bawa pulang?",
+  "display": "Jadi, apa yang kita bawa pulang?",
+  "text": "Jadi, apa yang kita bawa pulang?"
+ },
+ {
+  "id": 103,
+  "scene": "s11",
+  "tokoh": "syahbandar",
+  "rasa": "serius",
+  "markah": "Pertama. Kecurangan butuh kesempatan. // Pengawasan, / dan keberanian bicara, / menutupnya.",
+  "display": "Pertama. Kecurangan butuh kesempatan. Pengawasan, dan keberanian bicara, menutupnya.",
+  "text": "Pertama. Kecurangan butuh kesempatan. // Pengawasan, / dan keberanian bicara, / menutupnya."
+ },
+ {
+  "id": 104,
+  "scene": "s11",
+  "tokoh": "gadis",
+  "rasa": "tenang",
+  "markah": "Kedua. Diam tidak pernah netral. // Diam adalah kesempatan terbesar bagi kecurangan.",
+  "display": "Kedua. Diam tidak pernah netral. Diam adalah kesempatan terbesar bagi kecurangan.",
+  "text": "Kedua. Diam tidak pernah netral. // Diam adalah kesempatan terbesar bagi kecurangan."
+ },
+ {
+  "id": 105,
+  "scene": "s11",
+  "tokoh": "ardi",
+  "rasa": "tegas",
+  "markah": "Ketiga. Laporkan fakta, bukan prasangka. // Dengan iktikad baik, / dan dengan hati-hati.",
+  "display": "Ketiga. Laporkan fakta, bukan prasangka. Dengan iktikad baik, dan dengan hati-hati.",
+  "text": "Ketiga. Laporkan fakta, bukan prasangka. // Dengan iktikad baik, / dan dengan hati-hati."
+ },
+ {
+  "id": 106,
+  "scene": "s11",
+  "tokoh": "mercusuar",
+  "rasa": "tenang",
+  "markah": "Aceh Barat telah memiliki Peraturan Bupati Nomor 6 Tahun 2025 tentang Pengendalian Kecurangan, dengan prinsip *toleransi nol*. // Berlaku dari perangkat daerah, BUMD, BLUD, / sampai pemerintahan gampong.",
+  "display": "Aceh Barat telah memiliki Peraturan Bupati Nomor 6 Tahun 2025 tentang Pengendalian Kecurangan, dengan prinsip toleransi nol. Berlaku dari perangkat daerah, BUMD, BLUD, sampai pemerintahan gampong.",
+  "text": "Aceh Barat telah memiliki Peraturan Bupati Nomor 6 Tahun 2025 tentang Pengendalian Kecurangan, dengan prinsip *toleransi nol*. // Berlaku dari perangkat daerah, Be-U-Em-De, Be-El-U-De, / sampai pemerintahan gampong."
+ },
+ {
+  "id": 107,
+  "scene": "s11",
+  "tokoh": "syahbandar",
+  "rasa": "tegas",
+  "markah": "Tapi toleransi nol hanya bermakna, / bila yang melihat, / tidak memilih diam.",
+  "display": "Tapi toleransi nol hanya bermakna, bila yang melihat, tidak memilih diam.",
+  "text": "Tapi toleransi nol hanya bermakna, / bila yang melihat, / tidak memilih diam."
+ },
+ {
+  "id": 108,
+  "scene": "s11",
+  "tokoh": "syahbandar",
+  "rasa": "tenang",
+  "markah": "Video ini disusun Inspektorat Kabupaten Aceh Barat sebagai bahan edukasi pencegahan kecurangan.",
+  "display": "Video ini disusun Inspektorat Kabupaten Aceh Barat sebagai bahan edukasi pencegahan kecurangan.",
+  "text": "Video ini disusun Inspektorat Kabupaten Aceh Barat sebagai bahan edukasi pencegahan kecurangan."
+ },
+ {
+  "id": 109,
+  "scene": "s11",
+  "tokoh": "syahbandar",
+  "rasa": "hangat",
+  "markah": "Laut tidak selalu tenang. /// Tapi kapal yang awaknya berani membunyikan lonceng, // selalu punya kesempatan untuk pulang.",
+  "display": "Laut tidak selalu tenang. Tapi kapal yang awaknya berani membunyikan lonceng, selalu punya kesempatan untuk pulang.",
+  "text": "Laut tidak selalu tenang. /// Tapi kapal yang awaknya berani membunyikan lonceng, // selalu punya kesempatan untuk pulang."
+ },
+ {
+  "id": 110,
+  "scene": "s11",
+  "tokoh": "gadis",
+  "rasa": "bangga",
+  "markah": "MR Kabar. // Risiko TerKabar, Daerah Terjaga.",
+  "display": "MR Kabar. Risiko TerKabar, Daerah Terjaga.",
+  "text": "Em-Er Kabar. // Risiko terkabar, Daerah Terjaga."
+ },
+ {
+  "id": 111,
+  "scene": "s11",
+  "tokoh": "ardi",
+  "rasa": "tenang",
+  "markah": "Copyright © 2026, System Architecture & Development by Nurhikmat Muhammad, Inspektorat Aceh Barat.",
+  "display": "Copyright © 2026, System Architecture & Development by Nurhikmat Muhammad, Inspektorat Aceh Barat.",
+  "text": "Kopirait 2026, Sistem Arkitekcer en Divelopmen bai Nurhikmat Muhammad, Inspektorat Aceh Barat."
+ }
+]

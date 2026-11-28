@@ -233,11 +233,11 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
                     id="video-kecurangan"
                     ikon={<ShieldAlert className="text-destructive h-5 w-5" />}
                     judul="2. Bunyikan Lonceng: Lapor Dugaan Kecurangan"
-                    durasi={kecurangan.bawaan ? '13 menit' : undefined}
+                    durasi={kecurangan.bawaan ? '14 menit' : undefined}
                 >
                     <p className="text-muted-foreground mb-4 text-sm">
                         {kecurangan.bawaan
-                            ? 'Apa itu kecurangan dan mengapa terjadi, tujuh wajah korupsi menurut UU No. 31/1999 jo. UU No. 20/2001, tanda-tandanya, mengapa orang memilih diam, cara melapor yang benar lewat kode QR, bagaimana identitas pelapor dijaga, dan apa yang terjadi setelah laporan terkirim.'
+                            ? 'Animasi paper cut bersama Ardi, Gadis, Pak Syahbandar, dan Si Tikus Bor: apa itu kecurangan dan bedanya dengan kejadian risiko, segitiga kecurangan, tujuh wajah korupsi menurut UU No. 31/1999 jo. UU No. 20/2001, tanda-tandanya, mengapa orang memilih diam, cara melapor yang benar lewat kode QR, bagaimana identitas pelapor dijaga, dan apa yang terjadi setelah laporan terkirim.'
                             : 'Video edukasi lapor dugaan kecurangan.'}
                     </p>
                     <EduVideoPlayer

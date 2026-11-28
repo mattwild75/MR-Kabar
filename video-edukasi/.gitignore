@@ -74,3 +74,18 @@ v7/papan_cerita.html
 v7/perkiraan_durasi.json
 v7/suara_log.txt
 v7/pasang_log.txt
+
+# fraud/v3 (paper cut, mesin v7): aset disalin (huruf & foto dari v7, logo dari
+# public/img, ikon dari fraud/v2, tangkapan layar ponsel dari fraud/v2/shots),
+# frame uji, potongan render, isyarat bunyi & berkas antara.
+fraud/v3/aset/fonts/
+fraud/v3/aset/foto/*.jpg
+fraud/v3/aset/img/
+fraud/v3/aset/layar/
+fraud/v3/aset/ikon.json
+fraud/v3/uji/
+fraud/v3/potongan/
+fraud/v3/isyarat.json
+fraud/v3/lembar.html
+fraud/v3/perkiraan_durasi.json
+fraud/v3/suara_log.txt

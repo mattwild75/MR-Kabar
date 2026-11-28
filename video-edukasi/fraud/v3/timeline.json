@@ -1,0 +1,7926 @@
+{
+ "fps": 30,
+ "total_duration": 847.94,
+ "mula": 2.2,
+ "konstanta": {
+  "KARTU_BABAK": 3.0,
+  "MASUK_SET": 1.1,
+  "EKOR": 13.0,
+  "KARTU_INGAT": 2.6
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "judul": "Pembuka · Laut tenang, kapal bocor",
+   "sasaran": "Semua",
+   "start": 0.0,
+   "kartu": null,
+   "isi": 2.2,
+   "end": 65.981
+  },
+  {
+   "id": "s2",
+   "judul": "Babak 1 · Apa itu kecurangan",
+   "sasaran": "Semua",
+   "start": 65.981,
+   "kartu": {
+    "start": 65.981,
+    "end": 68.981
+   },
+   "isi": 70.081,
+   "ingat": {
+    "start": 138.437,
+    "end": 140.837
+   },
+   "end": 140.837
+  },
+  {
+   "id": "s3",
+   "judul": "Babak 2 · Mengapa orang berbuat curang",
+   "sasaran": "Semua",
+   "start": 140.837,
+   "kartu": {
+    "start": 140.837,
+    "end": 143.837
+   },
+   "isi": 144.937,
+   "ingat": {
+    "start": 208.911,
+    "end": 211.311
+   },
+   "end": 211.311
+  },
+  {
+   "id": "s4",
+   "judul": "Babak 3 · Tujuh wajah korupsi",
+   "sasaran": "Semua",
+   "start": 211.311,
+   "kartu": {
+    "start": 211.311,
+    "end": 214.311
+   },
+   "isi": 215.411,
+   "ingat": {
+    "start": 292.854,
+    "end": 295.254
+   },
+   "end": 295.254
+  },
+  {
+   "id": "s5",
+   "judul": "Babak 4 · Membaca rembesan",
+   "sasaran": "Semua",
+   "start": 295.254,
+   "kartu": {
+    "start": 295.254,
+    "end": 298.254
+   },
+   "isi": 299.354,
+   "ingat": {
+    "start": 361.229,
+    "end": 363.629
+   },
+   "end": 363.629
+  },
+  {
+   "id": "s6",
+   "judul": "Babak 5 · Mengapa kita diam",
+   "sasaran": "Semua",
+   "start": 363.629,
+   "kartu": {
+    "start": 363.629,
+    "end": 366.629
+   },
+   "isi": 367.729,
+   "ingat": {
+    "start": 449.848,
+    "end": 452.248
+   },
+   "end": 452.248
+  },
+  {
+   "id": "s7",
+   "judul": "Babak 6 · Melapor dengan benar",
+   "sasaran": "Semua",
+   "start": 452.248,
+   "kartu": {
+    "start": 452.248,
+    "end": 455.248
+   },
+   "isi": 456.348,
+   "ingat": {
+    "start": 535.24,
+    "end": 537.64
+   },
+   "end": 537.64
+  },
+  {
+   "id": "s8",
+   "judul": "Babak 7 · Cara melapor di MR Kabar",
+   "sasaran": "Semua",
+   "start": 537.64,
+   "kartu": {
+    "start": 537.64,
+    "end": 540.64
+   },
+   "isi": 541.74,
+   "ingat": {
+    "start": 606.612,
+    "end": 609.012
+   },
+   "end": 609.012
+  },
+  {
+   "id": "s9",
+   "judul": "Babak 8 · Seberapa aman?",
+   "sasaran": "Semua",
+   "start": 609.012,
+   "kartu": {
+    "start": 609.012,
+    "end": 612.012
+   },
+   "isi": 613.112,
+   "ingat": {
+    "start": 685.577,
+    "end": 687.977
+   },
+   "end": 687.977
+  },
+  {
+   "id": "s10",
+   "judul": "Babak 9 · Setelah lonceng berbunyi",
+   "sasaran": "Semua",
+   "start": 687.977,
+   "kartu": {
+    "start": 687.977,
+    "end": 690.977
+   },
+   "isi": 692.077,
+   "ingat": {
+    "start": 745.589,
+    "end": 747.989
+   },
+   "end": 747.989
+  },
+  {
+   "id": "s11",
+   "judul": "Penutup · Tiga pelajaran",
+   "sasaran": "Semua",
+   "start": 747.989,
+   "kartu": {
+    "start": 747.989,
+    "end": 750.989
+   },
+   "isi": 752.089,
+   "end": 847.94
+  }
+ ],
+ "lines": [
+  {
+   "id": 1,
+   "scene": "s1",
+   "tokoh": "ardi",
+   "rasa": "riang",
+   "display": "Laut setenang kaca. Hari yang sempurna untuk berlayar!",
+   "start": 2.2,
+   "end": 6.249,
+   "words": [
+    {
+     "t": 2.2,
+     "d": 0.351,
+     "w": "Laut"
+    },
+    {
+     "t": 2.472,
+     "d": 0.34,
+     "w": "setenang"
+    },
+    {
+     "t": 2.812,
+     "d": 0.461,
+     "w": "kaca"
+    },
+    {
+     "t": 4.594,
+     "d": 0.285,
+     "w": "Hari"
+    },
+    {
+     "t": 4.879,
+     "d": 0.088,
+     "w": "yang"
+    },
+    {
+     "t": 4.966,
+     "d": 0.395,
+     "w": "sempurna"
+    },
+    {
+     "t": 5.361,
+     "d": 0.208,
+     "w": "untuk"
+    },
+    {
+     "t": 5.569,
+     "d": 0.625,
+     "w": "berlayar"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "scene": "s1",
+   "tokoh": "gadis",
+   "rasa": "cemas",
+   "display": "Ardi... kakiku basah. Air masuk dari bawah!",
+   "start": 6.489,
+   "end": 11.232,
+   "words": [
+    {
+     "t": 6.489,
+     "d": 0.502,
+     "w": "Ardi"
+    },
+    {
+     "t": 7.324,
+     "d": 0.676,
+     "w": "kakiku"
+    },
+    {
+     "t": 8.0,
+     "d": 0.502,
+     "w": "basah"
+    },
+    {
+     "t": 9.711,
+     "d": 0.297,
+     "w": "Air"
+    },
+    {
+     "t": 10.008,
+     "d": 0.441,
+     "w": "masuk"
+    },
+    {
+     "t": 10.449,
+     "d": 0.215,
+     "w": "dari"
+    },
+    {
+     "t": 10.664,
+     "d": 0.522,
+     "w": "bawah"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "scene": "s1",
+   "tokoh": "badai",
+   "rasa": "heran",
+   "display": "Hei, jangan lihat aku! Langit secerah ini, aku bahkan belum datang.",
+   "start": 11.632,
+   "end": 18.026,
+   "words": [
+    {
+     "t": 11.632,
+     "d": 0.583,
+     "w": "Hei"
+    },
+    {
+     "t": 12.285,
+     "d": 0.375,
+     "w": "jangan"
+    },
+    {
+     "t": 12.66,
+     "d": 0.222,
+     "w": "lihat"
+    },
+    {
+     "t": 12.882,
+     "d": 0.528,
+     "w": "aku"
+    },
+    {
+     "t": 15.041,
+     "d": 0.333,
+     "w": "Langit"
+    },
+    {
+     "t": 15.375,
+     "d": 0.361,
+     "w": "secerah"
+    },
+    {
+     "t": 15.736,
+     "d": 0.528,
+     "w": "ini"
+    },
+    {
+     "t": 16.438,
+     "d": 0.25,
+     "w": "aku"
+    },
+    {
+     "t": 16.688,
+     "d": 0.375,
+     "w": "bahkan"
+    },
+    {
+     "t": 17.062,
+     "d": 0.208,
+     "w": "belum"
+    },
+    {
+     "t": 17.271,
+     "d": 0.583,
+     "w": "datang"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "scene": "s1",
+   "tokoh": "ardi",
+   "rasa": "kaget",
+   "display": "Lubangnya rapi. Bulat. Ini dibor, dari dalam!",
+   "start": 18.766,
+   "end": 24.32,
+   "words": [
+    {
+     "t": 18.766,
+     "d": 0.469,
+     "w": "Lubangnya"
+    },
+    {
+     "t": 19.146,
+     "d": 0.458,
+     "w": "rapi"
+    },
+    {
+     "t": 20.506,
+     "d": 0.625,
+     "w": "Bulat"
+    },
+    {
+     "t": 22.459,
+     "d": 0.212,
+     "w": "Ini"
+    },
+    {
+     "t": 22.671,
+     "d": 0.469,
+     "w": "dibor"
+    },
+    {
+     "t": 23.478,
+     "d": 0.223,
+     "w": "dari"
+    },
+    {
+     "t": 23.701,
+     "d": 0.557,
+     "w": "dalam"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "scene": "s1",
+   "tokoh": "tikus",
+   "rasa": "bisik",
+   "display": "Sssst. Tidak ada yang lihat, kan?",
+   "start": 25.26,
+   "end": 29.321,
+   "words": [
+    {
+     "t": 25.26,
+     "d": 0.918,
+     "w": "Sst"
+    },
+    {
+     "t": 27.696,
+     "d": 0.281,
+     "w": "Tidak"
+    },
+    {
+     "t": 27.977,
+     "d": 0.166,
+     "w": "ada"
+    },
+    {
+     "t": 28.142,
+     "d": 0.128,
+     "w": "yang"
+    },
+    {
+     "t": 28.27,
+     "d": 0.523,
+     "w": "lihat"
+    },
+    {
+     "t": 28.878,
+     "d": 0.395,
+     "w": "kan"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "scene": "s1",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Kapal bisa karam karena badai. Itu risiko, dan pelaut belajar membacanya.",
+   "start": 30.221,
+   "end": 34.943,
+   "words": [
+    {
+     "t": 30.221,
+     "d": 0.348,
+     "w": "Kapal"
+    },
+    {
+     "t": 30.478,
+     "d": 0.232,
+     "w": "bisa"
+    },
+    {
+     "t": 30.71,
+     "d": 0.348,
+     "w": "karam"
+    },
+    {
+     "t": 31.058,
+     "d": 0.271,
+     "w": "karena"
+    },
+    {
+     "t": 31.329,
+     "d": 0.567,
+     "w": "badai"
+    },
+    {
+     "t": 32.04,
+     "d": 0.245,
+     "w": "Itu"
+    },
+    {
+     "t": 32.285,
+     "d": 0.657,
+     "w": "risiko"
+    },
+    {
+     "t": 33.133,
+     "d": 0.258,
+     "w": "dan"
+    },
+    {
+     "t": 33.391,
+     "d": 0.258,
+     "w": "pelaut"
+    },
+    {
+     "t": 33.649,
+     "d": 0.451,
+     "w": "belajar"
+    },
+    {
+     "t": 34.1,
+     "d": 0.773,
+     "w": "membacanya"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "scene": "s1",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Tapi kapal juga bisa karam di laut yang tenang, karena seseorang diam-diam melubangi lambungnya dari dalam.",
+   "start": 35.493,
+   "end": 42.153,
+   "words": [
+    {
+     "t": 35.493,
+     "d": 0.322,
+     "w": "Tapi"
+    },
+    {
+     "t": 35.717,
+     "d": 0.309,
+     "w": "kapal"
+    },
+    {
+     "t": 36.027,
+     "d": 0.223,
+     "w": "juga"
+    },
+    {
+     "t": 36.249,
+     "d": 0.223,
+     "w": "bisa"
+    },
+    {
+     "t": 36.472,
+     "d": 0.26,
+     "w": "karam"
+    },
+    {
+     "t": 36.732,
+     "d": 0.074,
+     "w": "di"
+    },
+    {
+     "t": 36.806,
+     "d": 0.272,
+     "w": "laut"
+    },
+    {
+     "t": 37.079,
+     "d": 0.136,
+     "w": "yang"
+    },
+    {
+     "t": 37.215,
+     "d": 0.495,
+     "w": "tenang"
+    },
+    {
+     "t": 39.259,
+     "d": 0.309,
+     "w": "karena"
+    },
+    {
+     "t": 39.569,
+     "d": 0.458,
+     "w": "seseorang"
+    },
+    {
+     "t": 40.027,
+     "d": 0.433,
+     "w": "diam-diam"
+    },
+    {
+     "t": 40.46,
+     "d": 0.396,
+     "w": "melubangi"
+    },
+    {
+     "t": 40.856,
+     "d": 0.507,
+     "w": "lambungnya"
+    },
+    {
+     "t": 41.363,
+     "d": 0.21,
+     "w": "dari"
+    },
+    {
+     "t": 41.574,
+     "d": 0.532,
+     "w": "dalam"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "scene": "s1",
+   "tokoh": "gadis",
+   "rasa": "serius",
+   "display": "Dan yang lebih berbahaya dari lubang itu: awak yang melihatnya, lalu memilih diam.",
+   "start": 42.553,
+   "end": 48.613,
+   "words": [
+    {
+     "t": 42.553,
+     "d": 0.269,
+     "w": "Dan"
+    },
+    {
+     "t": 42.738,
+     "d": 0.152,
+     "w": "yang"
+    },
+    {
+     "t": 42.89,
+     "d": 0.304,
+     "w": "lebih"
+    },
+    {
+     "t": 43.194,
+     "d": 0.561,
+     "w": "berbahaya"
+    },
+    {
+     "t": 43.755,
+     "d": 0.245,
+     "w": "dari"
+    },
+    {
+     "t": 44.0,
+     "d": 0.339,
+     "w": "lubang"
+    },
+    {
+     "t": 44.339,
+     "d": 0.491,
+     "w": "itu"
+    },
+    {
+     "t": 45.215,
+     "d": 0.524,
+     "w": "awak"
+    },
+    {
+     "t": 45.739,
+     "d": 0.093,
+     "w": "yang"
+    },
+    {
+     "t": 45.832,
+     "d": 0.701,
+     "w": "melihatnya"
+    },
+    {
+     "t": 46.755,
+     "d": 0.629,
+     "w": "lalu"
+    },
+    {
+     "t": 47.384,
+     "d": 0.514,
+     "w": "memilih"
+    },
+    {
+     "t": 47.898,
+     "d": 0.658,
+     "w": "diam"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "scene": "s1",
+   "tokoh": "syahbandar",
+   "rasa": "tegas",
+   "display": "Di pemerintahan, lubang itu bernama kecurangan. Lonceng tanda bahayanya bernama laporan.",
+   "start": 49.013,
+   "end": 55.956,
+   "words": [
+    {
+     "t": 49.013,
+     "d": 0.191,
+     "w": "Di"
+    },
+    {
+     "t": 49.12,
+     "d": 0.816,
+     "w": "pemerintahan"
+    },
+    {
+     "t": 50.141,
+     "d": 0.293,
+     "w": "lubang"
+    },
+    {
+     "t": 50.435,
+     "d": 0.255,
+     "w": "itu"
+    },
+    {
+     "t": 50.69,
+     "d": 0.383,
+     "w": "bernama"
+    },
+    {
+     "t": 51.072,
+     "d": 0.85,
+     "w": "kecurangan"
+    },
+    {
+     "t": 53.486,
+     "d": 0.459,
+     "w": "Lonceng"
+    },
+    {
+     "t": 53.945,
+     "d": 0.242,
+     "w": "tanda"
+    },
+    {
+     "t": 54.188,
+     "d": 0.574,
+     "w": "bahayanya"
+    },
+    {
+     "t": 54.762,
+     "d": 0.395,
+     "w": "bernama"
+    },
+    {
+     "t": 55.157,
+     "d": 0.748,
+     "w": "laporan"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "scene": "s1",
+   "tokoh": "gadis",
+   "rasa": "riang",
+   "display": "Sembilan babak, dari mengenali kecurangan sampai apa yang terjadi setelah Anda melapor lewat MR Kabar.",
+   "start": 60.096,
+   "end": 65.981,
+   "words": [
+    {
+     "t": 60.096,
+     "d": 0.466,
+     "w": "Sembilan"
+    },
+    {
+     "t": 60.495,
+     "d": 0.424,
+     "w": "babak"
+    },
+    {
+     "t": 61.087,
+     "d": 0.254,
+     "w": "dari"
+    },
+    {
+     "t": 61.341,
+     "d": 0.413,
+     "w": "mengenali"
+    },
+    {
+     "t": 61.755,
+     "d": 0.53,
+     "w": "kecurangan"
+    },
+    {
+     "t": 62.284,
+     "d": 0.275,
+     "w": "sampai"
+    },
+    {
+     "t": 62.56,
+     "d": 0.339,
+     "w": "apa"
+    },
+    {
+     "t": 62.899,
+     "d": 0.127,
+     "w": "yang"
+    },
+    {
+     "t": 63.026,
+     "d": 0.456,
+     "w": "terjadi"
+    },
+    {
+     "t": 63.481,
+     "d": 0.35,
+     "w": "setelah"
+    },
+    {
+     "t": 63.831,
+     "d": 0.297,
+     "w": "Anda"
+    },
+    {
+     "t": 64.127,
+     "d": 0.519,
+     "w": "melapor"
+    },
+    {
+     "t": 64.646,
+     "d": 0.318,
+     "w": "lewat"
+    },
+    {
+     "t": 64.964,
+     "d": 0.434,
+     "w": "Em-Er"
+    },
+    {
+     "t": 65.399,
+     "d": 0.54,
+     "w": "Kabar"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "scene": "s2",
+   "tokoh": "gadis",
+   "rasa": "heran",
+   "display": "Pak, sebenarnya apa itu kecurangan?",
+   "start": 70.081,
+   "end": 72.468,
+   "words": [
+    {
+     "t": 70.081,
+     "d": 0.289,
+     "w": "Pak"
+    },
+    {
+     "t": 70.485,
+     "d": 0.637,
+     "w": "sebenarnya"
+    },
+    {
+     "t": 71.121,
+     "d": 0.255,
+     "w": "apa"
+    },
+    {
+     "t": 71.376,
+     "d": 0.278,
+     "w": "itu"
+    },
+    {
+     "t": 71.654,
+     "d": 0.752,
+     "w": "kecurangan"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "scene": "s2",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Kecurangan, atau fraud, adalah perbuatan yang disengaja, dengan tipu daya atau penyalahgunaan kepercayaan, untuk memperoleh keuntungan secara tidak sah.",
+   "start": 72.868,
+   "end": 81.203,
+   "words": [
+    {
+     "t": 72.868,
+     "d": 0.718,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 73.753,
+     "d": 0.297,
+     "w": "atau"
+    },
+    {
+     "t": 74.05,
+     "d": 0.433,
+     "w": "frod"
+    },
+    {
+     "t": 74.659,
+     "d": 0.309,
+     "w": "adalah"
+    },
+    {
+     "t": 74.968,
+     "d": 0.446,
+     "w": "perbuatan"
+    },
+    {
+     "t": 75.414,
+     "d": 0.234,
+     "w": "yang"
+    },
+    {
+     "t": 75.648,
+     "d": 0.705,
+     "w": "disengaja"
+    },
+    {
+     "t": 76.561,
+     "d": 0.272,
+     "w": "dengan"
+    },
+    {
+     "t": 76.833,
+     "d": 0.198,
+     "w": "tipu"
+    },
+    {
+     "t": 77.031,
+     "d": 0.285,
+     "w": "daya"
+    },
+    {
+     "t": 77.316,
+     "d": 0.198,
+     "w": "atau"
+    },
+    {
+     "t": 77.514,
+     "d": 0.619,
+     "w": "penyalahgunaan"
+    },
+    {
+     "t": 78.132,
+     "d": 0.804,
+     "w": "kepercayaan"
+    },
+    {
+     "t": 79.161,
+     "d": 0.248,
+     "w": "untuk"
+    },
+    {
+     "t": 79.408,
+     "d": 0.347,
+     "w": "memperoleh"
+    },
+    {
+     "t": 79.755,
+     "d": 0.446,
+     "w": "keuntungan"
+    },
+    {
+     "t": 80.2,
+     "d": 0.297,
+     "w": "secara"
+    },
+    {
+     "t": 80.497,
+     "d": 0.248,
+     "w": "tidak"
+    },
+    {
+     "t": 80.745,
+     "d": 0.408,
+     "w": "sah"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "scene": "s2",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Sengaja: pelakunya tahu. Tipu daya: ada yang disembunyikan. Tidak sah: ada yang diambil tanpa hak.",
+   "start": 81.603,
+   "end": 90.65,
+   "words": [
+    {
+     "t": 81.603,
+     "d": 0.811,
+     "w": "Sengaja"
+    },
+    {
+     "t": 82.474,
+     "d": 0.597,
+     "w": "pelakunya"
+    },
+    {
+     "t": 83.07,
+     "d": 0.529,
+     "w": "tahu"
+    },
+    {
+     "t": 84.549,
+     "d": 0.327,
+     "w": "Tipu"
+    },
+    {
+     "t": 84.876,
+     "d": 0.529,
+     "w": "daya"
+    },
+    {
+     "t": 85.609,
+     "d": 0.293,
+     "w": "ada"
+    },
+    {
+     "t": 85.901,
+     "d": 0.203,
+     "w": "yang"
+    },
+    {
+     "t": 86.104,
+     "d": 0.991,
+     "w": "disembunyikan"
+    },
+    {
+     "t": 88.05,
+     "d": 0.338,
+     "w": "Tidak"
+    },
+    {
+     "t": 88.387,
+     "d": 0.349,
+     "w": "sah"
+    },
+    {
+     "t": 88.95,
+     "d": 0.27,
+     "w": "ada"
+    },
+    {
+     "t": 89.221,
+     "d": 0.169,
+     "w": "yang"
+    },
+    {
+     "t": 89.389,
+     "d": 0.496,
+     "w": "diambil"
+    },
+    {
+     "t": 89.885,
+     "d": 0.405,
+     "w": "tanpa"
+    },
+    {
+     "t": 90.29,
+     "d": 0.282,
+     "w": "hak"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "scene": "s2",
+   "tokoh": "ardi",
+   "rasa": "heran",
+   "display": "Lalu, apa bedanya dengan kejadian risiko?",
+   "start": 90.89,
+   "end": 93.411,
+   "words": [
+    {
+     "t": 90.89,
+     "d": 0.553,
+     "w": "Lalu"
+    },
+    {
+     "t": 91.554,
+     "d": 0.228,
+     "w": "apa"
+    },
+    {
+     "t": 91.782,
+     "d": 0.361,
+     "w": "bedanya"
+    },
+    {
+     "t": 92.143,
+     "d": 0.204,
+     "w": "dengan"
+    },
+    {
+     "t": 92.347,
+     "d": 0.409,
+     "w": "kejadian"
+    },
+    {
+     "t": 92.756,
+     "d": 0.577,
+     "w": "risiko"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "scene": "s2",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Kejadian risiko terjadi tanpa niat: banjir merendam arsip, server mati.",
+   "start": 93.811,
+   "end": 98.743,
+   "words": [
+    {
+     "t": 93.811,
+     "d": 0.433,
+     "w": "Kejadian"
+    },
+    {
+     "t": 94.201,
+     "d": 0.347,
+     "w": "risiko"
+    },
+    {
+     "t": 94.548,
+     "d": 0.408,
+     "w": "terjadi"
+    },
+    {
+     "t": 94.956,
+     "d": 0.285,
+     "w": "tanpa"
+    },
+    {
+     "t": 95.241,
+     "d": 0.47,
+     "w": "niat"
+    },
+    {
+     "t": 96.171,
+     "d": 0.408,
+     "w": "banjir"
+    },
+    {
+     "t": 96.58,
+     "d": 0.322,
+     "w": "merendam"
+    },
+    {
+     "t": 96.901,
+     "d": 0.47,
+     "w": "arsip"
+    },
+    {
+     "t": 97.757,
+     "d": 0.408,
+     "w": "server"
+    },
+    {
+     "t": 98.166,
+     "d": 0.507,
+     "w": "mati"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "scene": "s2",
+   "tokoh": "badai",
+   "rasa": "jenaka",
+   "display": "Nah! Aku memang tidak pernah sengaja.",
+   "start": 98.983,
+   "end": 101.485,
+   "words": [
+    {
+     "t": 98.983,
+     "d": 0.677,
+     "w": "Nah"
+    },
+    {
+     "t": 99.574,
+     "d": 0.312,
+     "w": "Aku"
+    },
+    {
+     "t": 99.886,
+     "d": 0.3,
+     "w": "memang"
+    },
+    {
+     "t": 100.186,
+     "d": 0.234,
+     "w": "tidak"
+    },
+    {
+     "t": 100.42,
+     "d": 0.247,
+     "w": "pernah"
+    },
+    {
+     "t": 100.667,
+     "d": 0.677,
+     "w": "sengaja"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "scene": "s2",
+   "tokoh": "syahbandar",
+   "rasa": "tegas",
+   "display": "Kecurangan selalu punya niat. Kalau badai itu risiko, lubang yang sengaja dibor itulah kecurangan.",
+   "start": 101.885,
+   "end": 108.924,
+   "words": [
+    {
+     "t": 101.885,
+     "d": 0.574,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 102.37,
+     "d": 0.357,
+     "w": "selalu"
+    },
+    {
+     "t": 102.727,
+     "d": 0.255,
+     "w": "punya"
+    },
+    {
+     "t": 102.982,
+     "d": 0.633,
+     "w": "niat"
+    },
+    {
+     "t": 105.183,
+     "d": 0.217,
+     "w": "Kalau"
+    },
+    {
+     "t": 105.4,
+     "d": 0.242,
+     "w": "badai"
+    },
+    {
+     "t": 105.642,
+     "d": 0.191,
+     "w": "itu"
+    },
+    {
+     "t": 105.834,
+     "d": 0.638,
+     "w": "risiko"
+    },
+    {
+     "t": 106.659,
+     "d": 0.344,
+     "w": "lubang"
+    },
+    {
+     "t": 107.003,
+     "d": 0.115,
+     "w": "yang"
+    },
+    {
+     "t": 107.118,
+     "d": 0.395,
+     "w": "sengaja"
+    },
+    {
+     "t": 107.513,
+     "d": 0.306,
+     "w": "dibor"
+    },
+    {
+     "t": 107.819,
+     "d": 0.319,
+     "w": "itulah"
+    },
+    {
+     "t": 108.138,
+     "d": 0.714,
+     "w": "kecurangan"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "scene": "s2",
+   "tokoh": "gadis",
+   "rasa": "serius",
+   "display": "Salah hitung bukan kecurangan. Tapi menyembunyikan salah hitung supaya ada yang diuntungkan, itu lain cerita.",
+   "start": 109.324,
+   "end": 118.285,
+   "words": [
+    {
+     "t": 109.324,
+     "d": 0.42,
+     "w": "Salah"
+    },
+    {
+     "t": 109.657,
+     "d": 0.421,
+     "w": "hitung"
+    },
+    {
+     "t": 110.078,
+     "d": 0.444,
+     "w": "bukan"
+    },
+    {
+     "t": 110.522,
+     "d": 0.864,
+     "w": "kecurangan"
+    },
+    {
+     "t": 112.945,
+     "d": 0.374,
+     "w": "Tapi"
+    },
+    {
+     "t": 113.319,
+     "d": 0.713,
+     "w": "menyembunyikan"
+    },
+    {
+     "t": 114.031,
+     "d": 0.292,
+     "w": "salah"
+    },
+    {
+     "t": 114.323,
+     "d": 0.339,
+     "w": "hitung"
+    },
+    {
+     "t": 114.662,
+     "d": 0.479,
+     "w": "supaya"
+    },
+    {
+     "t": 115.141,
+     "d": 0.386,
+     "w": "ada"
+    },
+    {
+     "t": 115.527,
+     "d": 0.175,
+     "w": "yang"
+    },
+    {
+     "t": 115.702,
+     "d": 0.771,
+     "w": "diuntungkan"
+    },
+    {
+     "t": 116.788,
+     "d": 0.465,
+     "w": "itu"
+    },
+    {
+     "t": 117.254,
+     "d": 0.421,
+     "w": "lain"
+    },
+    {
+     "t": 117.674,
+     "d": 0.572,
+     "w": "cerita"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "scene": "s2",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Di halaman Lapor, keduanya punya pintu sendiri. Laporan Kejadian Risiko wajib memakai nama Anda, lalu diteruskan ke Perangkat Daerah yang Anda pilih.",
+   "start": 118.685,
+   "end": 128.259,
+   "words": [
+    {
+     "t": 118.685,
+     "d": 0.18,
+     "w": "Di"
+    },
+    {
+     "t": 118.784,
+     "d": 0.309,
+     "w": "halaman"
+    },
+    {
+     "t": 119.093,
+     "d": 0.528,
+     "w": "Lapor"
+    },
+    {
+     "t": 119.814,
+     "d": 0.438,
+     "w": "keduanya"
+    },
+    {
+     "t": 120.252,
+     "d": 0.271,
+     "w": "punya"
+    },
+    {
+     "t": 120.523,
+     "d": 0.245,
+     "w": "pintu"
+    },
+    {
+     "t": 120.768,
+     "d": 0.593,
+     "w": "sendiri"
+    },
+    {
+     "t": 123.013,
+     "d": 0.387,
+     "w": "Laporan"
+    },
+    {
+     "t": 123.4,
+     "d": 0.425,
+     "w": "Kejadian"
+    },
+    {
+     "t": 123.825,
+     "d": 0.348,
+     "w": "Risiko"
+    },
+    {
+     "t": 124.173,
+     "d": 0.374,
+     "w": "wajib"
+    },
+    {
+     "t": 124.547,
+     "d": 0.348,
+     "w": "memakai"
+    },
+    {
+     "t": 124.895,
+     "d": 0.206,
+     "w": "nama"
+    },
+    {
+     "t": 125.101,
+     "d": 0.541,
+     "w": "Anda"
+    },
+    {
+     "t": 125.829,
+     "d": 0.245,
+     "w": "lalu"
+    },
+    {
+     "t": 126.074,
+     "d": 0.49,
+     "w": "diteruskan"
+    },
+    {
+     "t": 126.564,
+     "d": 0.064,
+     "w": "ke"
+    },
+    {
+     "t": 126.628,
+     "d": 0.309,
+     "w": "Perangkat"
+    },
+    {
+     "t": 126.938,
+     "d": 0.361,
+     "w": "Daerah"
+    },
+    {
+     "t": 127.299,
+     "d": 0.168,
+     "w": "yang"
+    },
+    {
+     "t": 127.466,
+     "d": 0.245,
+     "w": "Anda"
+    },
+    {
+     "t": 127.711,
+     "d": 0.49,
+     "w": "pilih"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "scene": "s2",
+   "tokoh": "gadis",
+   "rasa": "tegas",
+   "display": "Jadi kalau Anda menduga ada kesengajaan, pakai pintu Dugaan Kecurangan. Pintu ini hanya dibuka penindaklanjut.",
+   "start": 128.659,
+   "end": 138.237,
+   "words": [
+    {
+     "t": 128.659,
+     "d": 0.486,
+     "w": "Jadi"
+    },
+    {
+     "t": 129.065,
+     "d": 0.301,
+     "w": "kalau"
+    },
+    {
+     "t": 129.366,
+     "d": 0.336,
+     "w": "Anda"
+    },
+    {
+     "t": 129.702,
+     "d": 0.475,
+     "w": "menduga"
+    },
+    {
+     "t": 130.177,
+     "d": 0.289,
+     "w": "ada"
+    },
+    {
+     "t": 130.466,
+     "d": 0.88,
+     "w": "kesengajaan"
+    },
+    {
+     "t": 131.835,
+     "d": 0.336,
+     "w": "pakai"
+    },
+    {
+     "t": 132.171,
+     "d": 0.417,
+     "w": "pintu"
+    },
+    {
+     "t": 132.587,
+     "d": 0.677,
+     "w": "Dugaan"
+    },
+    {
+     "t": 133.264,
+     "d": 0.787,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 135.537,
+     "d": 0.382,
+     "w": "Pintu"
+    },
+    {
+     "t": 135.919,
+     "d": 0.336,
+     "w": "ini"
+    },
+    {
+     "t": 136.255,
+     "d": 0.382,
+     "w": "hanya"
+    },
+    {
+     "t": 136.637,
+     "d": 0.509,
+     "w": "dibuka"
+    },
+    {
+     "t": 137.146,
+     "d": 1.03,
+     "w": "penindaklanjut"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "scene": "s3",
+   "tokoh": "ardi",
+   "rasa": "heran",
+   "display": "Kenapa orang yang tadinya jujur, bisa berbuat curang?",
+   "start": 144.937,
+   "end": 147.908,
+   "words": [
+    {
+     "t": 144.937,
+     "d": 0.264,
+     "w": "Kenapa"
+    },
+    {
+     "t": 145.154,
+     "d": 0.228,
+     "w": "orang"
+    },
+    {
+     "t": 145.382,
+     "d": 0.12,
+     "w": "yang"
+    },
+    {
+     "t": 145.502,
+     "d": 0.324,
+     "w": "tadinya"
+    },
+    {
+     "t": 145.827,
+     "d": 0.565,
+     "w": "jujur"
+    },
+    {
+     "t": 146.808,
+     "d": 0.276,
+     "w": "bisa"
+    },
+    {
+     "t": 147.084,
+     "d": 0.312,
+     "w": "berbuat"
+    },
+    {
+     "t": 147.397,
+     "d": 0.445,
+     "w": "curang"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "scene": "s3",
+   "tokoh": "mercusuar",
+   "rasa": "tenang",
+   "display": "Kriminolog Donald Cressey mewawancarai para narapidana kasus penggelapan, dan menemukan tiga hal yang hampir selalu hadir bersamaan.",
+   "start": 148.308,
+   "end": 158.093,
+   "words": [
+    {
+     "t": 148.308,
+     "d": 0.752,
+     "w": "Kriminolog"
+    },
+    {
+     "t": 148.903,
+     "d": 0.316,
+     "w": "Donald"
+    },
+    {
+     "t": 149.219,
+     "d": 0.485,
+     "w": "Kresi"
+    },
+    {
+     "t": 149.704,
+     "d": 0.728,
+     "w": "mewawancarai"
+    },
+    {
+     "t": 150.432,
+     "d": 0.352,
+     "w": "para"
+    },
+    {
+     "t": 150.784,
+     "d": 0.619,
+     "w": "narapidana"
+    },
+    {
+     "t": 151.403,
+     "d": 0.473,
+     "w": "kasus"
+    },
+    {
+     "t": 151.876,
+     "d": 0.813,
+     "w": "penggelapan"
+    },
+    {
+     "t": 154.199,
+     "d": 0.267,
+     "w": "dan"
+    },
+    {
+     "t": 154.466,
+     "d": 0.582,
+     "w": "menemukan"
+    },
+    {
+     "t": 155.048,
+     "d": 0.388,
+     "w": "tiga"
+    },
+    {
+     "t": 155.437,
+     "d": 0.243,
+     "w": "hal"
+    },
+    {
+     "t": 155.679,
+     "d": 0.158,
+     "w": "yang"
+    },
+    {
+     "t": 155.837,
+     "d": 0.473,
+     "w": "hampir"
+    },
+    {
+     "t": 156.31,
+     "d": 0.4,
+     "w": "selalu"
+    },
+    {
+     "t": 156.711,
+     "d": 0.425,
+     "w": "hadir"
+    },
+    {
+     "t": 157.136,
+     "d": 0.898,
+     "w": "bersamaan"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "scene": "s3",
+   "tokoh": "mercusuar",
+   "rasa": "tenang",
+   "display": "Tekanan: utang, gaya hidup, atau target yang tidak masuk akal. Kesempatan: pengawasan longgar, satu orang memegang semua kunci.",
+   "start": 158.643,
+   "end": 170.138,
+   "words": [
+    {
+     "t": 158.643,
+     "d": 0.704,
+     "w": "Tekanan"
+    },
+    {
+     "t": 159.474,
+     "d": 0.558,
+     "w": "utang"
+    },
+    {
+     "t": 160.257,
+     "d": 0.328,
+     "w": "gaya"
+    },
+    {
+     "t": 160.584,
+     "d": 0.546,
+     "w": "hidup"
+    },
+    {
+     "t": 161.288,
+     "d": 0.267,
+     "w": "atau"
+    },
+    {
+     "t": 161.555,
+     "d": 0.485,
+     "w": "target"
+    },
+    {
+     "t": 162.041,
+     "d": 0.17,
+     "w": "yang"
+    },
+    {
+     "t": 162.211,
+     "d": 0.376,
+     "w": "tidak"
+    },
+    {
+     "t": 162.587,
+     "d": 0.364,
+     "w": "masuk"
+    },
+    {
+     "t": 162.951,
+     "d": 0.607,
+     "w": "akal"
+    },
+    {
+     "t": 165.081,
+     "d": 0.862,
+     "w": "Kesempatan"
+    },
+    {
+     "t": 166.087,
+     "d": 0.637,
+     "w": "pengawasan"
+    },
+    {
+     "t": 166.724,
+     "d": 0.583,
+     "w": "longgar"
+    },
+    {
+     "t": 167.574,
+     "d": 0.588,
+     "w": "satu"
+    },
+    {
+     "t": 168.162,
+     "d": 0.34,
+     "w": "orang"
+    },
+    {
+     "t": 168.502,
+     "d": 0.498,
+     "w": "memegang"
+    },
+    {
+     "t": 169.0,
+     "d": 0.413,
+     "w": "semua"
+    },
+    {
+     "t": 169.412,
+     "d": 0.655,
+     "w": "kunci"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "scene": "s3",
+   "tokoh": "mercusuar",
+   "rasa": "serius",
+   "display": "Dan rasionalisasi: cara pelaku membenarkan dirinya sendiri.",
+   "start": 170.688,
+   "end": 175.547,
+   "words": [
+    {
+     "t": 170.688,
+     "d": 0.437,
+     "w": "Dan"
+    },
+    {
+     "t": 171.022,
+     "d": 1.25,
+     "w": "rasionalisasi"
+    },
+    {
+     "t": 172.65,
+     "d": 0.46,
+     "w": "cara"
+    },
+    {
+     "t": 173.11,
+     "d": 0.518,
+     "w": "pelaku"
+    },
+    {
+     "t": 173.628,
+     "d": 0.644,
+     "w": "membenarkan"
+    },
+    {
+     "t": 174.272,
+     "d": 0.505,
+     "w": "dirinya"
+    },
+    {
+     "t": 174.777,
+     "d": 0.707,
+     "w": "sendiri"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "scene": "s3",
+   "tokoh": "tikus",
+   "rasa": "jenaka",
+   "display": "Cuma pinjam. Nanti dikembalikan.",
+   "start": 176.287,
+   "end": 179.291,
+   "words": [
+    {
+     "t": 176.287,
+     "d": 0.301,
+     "w": "Cuma"
+    },
+    {
+     "t": 176.509,
+     "d": 0.613,
+     "w": "pinjam"
+    },
+    {
+     "t": 178.074,
+     "d": 0.394,
+     "w": "Nanti"
+    },
+    {
+     "t": 178.468,
+     "d": 0.775,
+     "w": "dikembalikan"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "scene": "s3",
+   "tokoh": "tikus",
+   "rasa": "mengejek",
+   "display": "Semua juga begitu.",
+   "start": 179.841,
+   "end": 181.069,
+   "words": [
+    {
+     "t": 179.841,
+     "d": 0.412,
+     "w": "Semua"
+    },
+    {
+     "t": 180.172,
+     "d": 0.25,
+     "w": "juga"
+    },
+    {
+     "t": 180.422,
+     "d": 0.6,
+     "w": "begitu"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "scene": "s3",
+   "tokoh": "tikus",
+   "rasa": "jenaka",
+   "display": "Ini kan cuma uang terima kasih.",
+   "start": 181.619,
+   "end": 183.045,
+   "words": [
+    {
+     "t": 181.619,
+     "d": 0.278,
+     "w": "Ini"
+    },
+    {
+     "t": 181.82,
+     "d": 0.174,
+     "w": "kan"
+    },
+    {
+     "t": 181.993,
+     "d": 0.162,
+     "w": "cuma"
+    },
+    {
+     "t": 182.155,
+     "d": 0.174,
+     "w": "uang"
+    },
+    {
+     "t": 182.329,
+     "d": 0.208,
+     "w": "terima"
+    },
+    {
+     "t": 182.537,
+     "d": 0.498,
+     "w": "kasih"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "scene": "s3",
+   "tokoh": "syahbandar",
+   "rasa": "tegas",
+   "display": "Kalimat paling berbahaya di sebuah kantor, mungkin hanya dua kata: sudah biasa.",
+   "start": 183.445,
+   "end": 189.893,
+   "words": [
+    {
+     "t": 183.445,
+     "d": 0.383,
+     "w": "Kalimat"
+    },
+    {
+     "t": 183.75,
+     "d": 0.23,
+     "w": "paling"
+    },
+    {
+     "t": 183.98,
+     "d": 0.472,
+     "w": "berbahaya"
+    },
+    {
+     "t": 184.452,
+     "d": 0.076,
+     "w": "di"
+    },
+    {
+     "t": 184.528,
+     "d": 0.332,
+     "w": "sebuah"
+    },
+    {
+     "t": 184.86,
+     "d": 0.574,
+     "w": "kantor"
+    },
+    {
+     "t": 185.902,
+     "d": 0.344,
+     "w": "mungkin"
+    },
+    {
+     "t": 186.246,
+     "d": 0.242,
+     "w": "hanya"
+    },
+    {
+     "t": 186.489,
+     "d": 0.191,
+     "w": "dua"
+    },
+    {
+     "t": 186.68,
+     "d": 0.497,
+     "w": "kata"
+    },
+    {
+     "t": 188.751,
+     "d": 0.421,
+     "w": "sudah"
+    },
+    {
+     "t": 189.172,
+     "d": 0.638,
+     "w": "biasa"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "scene": "s3",
+   "tokoh": "gadis",
+   "rasa": "heran",
+   "display": "Dari tiga sisi itu, mana yang bisa kita tutup?",
+   "start": 190.293,
+   "end": 193.742,
+   "words": [
+    {
+     "t": 190.293,
+     "d": 0.312,
+     "w": "Dari"
+    },
+    {
+     "t": 190.524,
+     "d": 0.359,
+     "w": "tiga"
+    },
+    {
+     "t": 190.882,
+     "d": 0.289,
+     "w": "sisi"
+    },
+    {
+     "t": 191.172,
+     "d": 0.475,
+     "w": "itu"
+    },
+    {
+     "t": 192.051,
+     "d": 0.547,
+     "w": "mana"
+    },
+    {
+     "t": 192.599,
+     "d": 0.162,
+     "w": "yang"
+    },
+    {
+     "t": 192.761,
+     "d": 0.278,
+     "w": "bisa"
+    },
+    {
+     "t": 193.039,
+     "d": 0.243,
+     "w": "kita"
+    },
+    {
+     "t": 193.282,
+     "d": 0.394,
+     "w": "tutup"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "scene": "s3",
+   "tokoh": "mercusuar",
+   "rasa": "tegas",
+   "display": "Kesempatan. Dan kesempatan paling sempit ketika pelaku tahu: ada yang melihat, dan yang melihat berani bicara.",
+   "start": 194.142,
+   "end": 205.014,
+   "words": [
+    {
+     "t": 194.142,
+     "d": 1.112,
+     "w": "Kesempatan"
+    },
+    {
+     "t": 196.625,
+     "d": 0.325,
+     "w": "Dan"
+    },
+    {
+     "t": 196.95,
+     "d": 0.575,
+     "w": "kesempatan"
+    },
+    {
+     "t": 197.525,
+     "d": 0.337,
+     "w": "paling"
+    },
+    {
+     "t": 197.862,
+     "d": 0.388,
+     "w": "sempit"
+    },
+    {
+     "t": 198.25,
+     "d": 0.4,
+     "w": "ketika"
+    },
+    {
+     "t": 198.65,
+     "d": 0.388,
+     "w": "pelaku"
+    },
+    {
+     "t": 199.037,
+     "d": 0.55,
+     "w": "tahu"
+    },
+    {
+     "t": 200.125,
+     "d": 0.362,
+     "w": "ada"
+    },
+    {
+     "t": 200.487,
+     "d": 0.188,
+     "w": "yang"
+    },
+    {
+     "t": 200.675,
+     "d": 0.475,
+     "w": "melihat"
+    },
+    {
+     "t": 202.705,
+     "d": 0.35,
+     "w": "dan"
+    },
+    {
+     "t": 203.055,
+     "d": 0.162,
+     "w": "yang"
+    },
+    {
+     "t": 203.217,
+     "d": 0.462,
+     "w": "melihat"
+    },
+    {
+     "t": 203.68,
+     "d": 0.462,
+     "w": "berani"
+    },
+    {
+     "t": 204.142,
+     "d": 0.8,
+     "w": "bicara"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "scene": "s3",
+   "tokoh": "tikus",
+   "rasa": "kaget",
+   "display": "Eh?! Ada yang melihat?",
+   "start": 205.554,
+   "end": 208.711,
+   "words": [
+    {
+     "t": 205.554,
+     "d": 0.523,
+     "w": "Eh"
+    },
+    {
+     "t": 207.807,
+     "d": 0.284,
+     "w": "Ada"
+    },
+    {
+     "t": 208.091,
+     "d": 0.114,
+     "w": "yang"
+    },
+    {
+     "t": 208.204,
+     "d": 0.58,
+     "w": "melihat"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "scene": "s4",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Kecurangan yang paling serius di pemerintahan adalah korupsi. Puluhan pasal dalam undang-undang tindak pidana korupsi dikelompokkan menjadi tujuh bentuk.",
+   "start": 215.411,
+   "end": 224.345,
+   "words": [
+    {
+     "t": 215.411,
+     "d": 0.503,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 215.83,
+     "d": 0.129,
+     "w": "yang"
+    },
+    {
+     "t": 215.959,
+     "d": 0.206,
+     "w": "paling"
+    },
+    {
+     "t": 216.165,
+     "d": 0.412,
+     "w": "serius"
+    },
+    {
+     "t": 216.577,
+     "d": 0.064,
+     "w": "di"
+    },
+    {
+     "t": 216.642,
+     "d": 0.657,
+     "w": "pemerintahan"
+    },
+    {
+     "t": 217.299,
+     "d": 0.348,
+     "w": "adalah"
+    },
+    {
+     "t": 217.647,
+     "d": 0.644,
+     "w": "korupsi"
+    },
+    {
+     "t": 219.923,
+     "d": 0.374,
+     "w": "Puluhan"
+    },
+    {
+     "t": 220.297,
+     "d": 0.387,
+     "w": "pasal"
+    },
+    {
+     "t": 220.683,
+     "d": 0.206,
+     "w": "dalam"
+    },
+    {
+     "t": 220.89,
+     "d": 0.567,
+     "w": "undang-undang"
+    },
+    {
+     "t": 221.457,
+     "d": 0.309,
+     "w": "tindak"
+    },
+    {
+     "t": 221.766,
+     "d": 0.296,
+     "w": "pidana"
+    },
+    {
+     "t": 222.062,
+     "d": 0.425,
+     "w": "korupsi"
+    },
+    {
+     "t": 222.488,
+     "d": 0.644,
+     "w": "dikelompokkan"
+    },
+    {
+     "t": 223.132,
+     "d": 0.387,
+     "w": "menjadi"
+    },
+    {
+     "t": 223.519,
+     "d": 0.335,
+     "w": "tujuh"
+    },
+    {
+     "t": 223.853,
+     "d": 0.464,
+     "w": "bentuk"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "scene": "s4",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Satu, kerugian keuangan negara: volume dikurangi tapi dibayar penuh, harga digelembungkan, kegiatan fiktif.",
+   "start": 224.745,
+   "end": 233.205,
+   "words": [
+    {
+     "t": 224.745,
+     "d": 0.676,
+     "w": "Satu"
+    },
+    {
+     "t": 225.553,
+     "d": 0.473,
+     "w": "kerugian"
+    },
+    {
+     "t": 226.026,
+     "d": 0.439,
+     "w": "keuangan"
+    },
+    {
+     "t": 226.465,
+     "d": 0.586,
+     "w": "negara"
+    },
+    {
+     "t": 227.589,
+     "d": 0.473,
+     "w": "volume"
+    },
+    {
+     "t": 228.062,
+     "d": 0.473,
+     "w": "dikurangi"
+    },
+    {
+     "t": 228.535,
+     "d": 0.394,
+     "w": "tapi"
+    },
+    {
+     "t": 228.929,
+     "d": 0.372,
+     "w": "dibayar"
+    },
+    {
+     "t": 229.301,
+     "d": 0.473,
+     "w": "penuh"
+    },
+    {
+     "t": 230.033,
+     "d": 0.572,
+     "w": "harga"
+    },
+    {
+     "t": 230.604,
+     "d": 0.878,
+     "w": "digelembungkan"
+    },
+    {
+     "t": 231.685,
+     "d": 0.786,
+     "w": "kegiatan"
+    },
+    {
+     "t": 232.471,
+     "d": 0.698,
+     "w": "fiktif"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "scene": "s4",
+   "tokoh": "ardi",
+   "rasa": "tenang",
+   "display": "Dua, suap-menyuap: memberi atau menerima sesuatu, supaya keputusan berpihak.",
+   "start": 233.605,
+   "end": 238.571,
+   "words": [
+    {
+     "t": 233.605,
+     "d": 0.537,
+     "w": "Dua"
+    },
+    {
+     "t": 234.256,
+     "d": 0.806,
+     "w": "suap-menyuap"
+    },
+    {
+     "t": 235.519,
+     "d": 0.292,
+     "w": "memberi"
+    },
+    {
+     "t": 235.811,
+     "d": 0.199,
+     "w": "atau"
+    },
+    {
+     "t": 236.01,
+     "d": 0.315,
+     "w": "menerima"
+    },
+    {
+     "t": 236.325,
+     "d": 0.666,
+     "w": "sesuatu"
+    },
+    {
+     "t": 237.201,
+     "d": 0.397,
+     "w": "supaya"
+    },
+    {
+     "t": 237.598,
+     "d": 0.444,
+     "w": "keputusan"
+    },
+    {
+     "t": 238.042,
+     "d": 0.561,
+     "w": "berpihak"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "scene": "s4",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Tiga, penggelapan dalam jabatan: uang atau barang yang dipercayakan, dipakai sendiri, lalu catatannya dipalsukan.",
+   "start": 238.971,
+   "end": 247.168,
+   "words": [
+    {
+     "t": 238.971,
+     "d": 0.552,
+     "w": "Tiga"
+    },
+    {
+     "t": 239.628,
+     "d": 0.541,
+     "w": "penggelapan"
+    },
+    {
+     "t": 240.169,
+     "d": 0.259,
+     "w": "dalam"
+    },
+    {
+     "t": 240.428,
+     "d": 0.631,
+     "w": "jabatan"
+    },
+    {
+     "t": 241.43,
+     "d": 0.448,
+     "w": "uang"
+    },
+    {
+     "t": 241.878,
+     "d": 0.282,
+     "w": "atau"
+    },
+    {
+     "t": 242.16,
+     "d": 0.338,
+     "w": "barang"
+    },
+    {
+     "t": 242.497,
+     "d": 0.09,
+     "w": "yang"
+    },
+    {
+     "t": 242.587,
+     "d": 0.833,
+     "w": "dipercayakan"
+    },
+    {
+     "t": 243.657,
+     "d": 0.428,
+     "w": "dipakai"
+    },
+    {
+     "t": 244.085,
+     "d": 0.619,
+     "w": "sendiri"
+    },
+    {
+     "t": 244.974,
+     "d": 0.515,
+     "w": "lalu"
+    },
+    {
+     "t": 245.489,
+     "d": 0.642,
+     "w": "catatannya"
+    },
+    {
+     "t": 246.131,
+     "d": 0.98,
+     "w": "dipalsukan"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "scene": "s4",
+   "tokoh": "ardi",
+   "rasa": "serius",
+   "display": "Empat, pemerasan: layanan yang seharusnya gratis, tapi dimintai bayaran.",
+   "start": 247.568,
+   "end": 252.407,
+   "words": [
+    {
+     "t": 247.568,
+     "d": 0.558,
+     "w": "Empat"
+    },
+    {
+     "t": 248.149,
+     "d": 0.68,
+     "w": "pemerasan"
+    },
+    {
+     "t": 249.316,
+     "d": 0.413,
+     "w": "layanan"
+    },
+    {
+     "t": 249.728,
+     "d": 0.109,
+     "w": "yang"
+    },
+    {
+     "t": 249.838,
+     "d": 0.473,
+     "w": "seharusnya"
+    },
+    {
+     "t": 250.311,
+     "d": 0.558,
+     "w": "gratis"
+    },
+    {
+     "t": 251.066,
+     "d": 0.267,
+     "w": "tapi"
+    },
+    {
+     "t": 251.333,
+     "d": 0.4,
+     "w": "dimintai"
+    },
+    {
+     "t": 251.734,
+     "d": 0.619,
+     "w": "bayaran"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "scene": "s4",
+   "tokoh": "gadis",
+   "rasa": "serius",
+   "display": "Lima, perbuatan curang: pemborong atau pengawas sengaja mengurangi mutu, sehingga bangunan membahayakan.",
+   "start": 252.807,
+   "end": 260.437,
+   "words": [
+    {
+     "t": 252.807,
+     "d": 0.584,
+     "w": "Lima"
+    },
+    {
+     "t": 253.464,
+     "d": 0.584,
+     "w": "perbuatan"
+    },
+    {
+     "t": 254.048,
+     "d": 0.549,
+     "w": "curang"
+    },
+    {
+     "t": 255.109,
+     "d": 0.526,
+     "w": "pemborong"
+    },
+    {
+     "t": 255.635,
+     "d": 0.327,
+     "w": "atau"
+    },
+    {
+     "t": 255.962,
+     "d": 0.444,
+     "w": "pengawas"
+    },
+    {
+     "t": 256.406,
+     "d": 0.456,
+     "w": "sengaja"
+    },
+    {
+     "t": 256.861,
+     "d": 0.456,
+     "w": "mengurangi"
+    },
+    {
+     "t": 257.317,
+     "d": 0.514,
+     "w": "mutu"
+    },
+    {
+     "t": 258.135,
+     "d": 0.687,
+     "w": "sehingga"
+    },
+    {
+     "t": 258.822,
+     "d": 0.526,
+     "w": "bangunan"
+    },
+    {
+     "t": 259.348,
+     "d": 1.028,
+     "w": "membahayakan"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "scene": "s4",
+   "tokoh": "ardi",
+   "rasa": "tenang",
+   "display": "Enam, benturan kepentingan dalam pengadaan: pejabat yang ditugasi mengurus pengadaan, tapi ikut bermain di dalamnya.",
+   "start": 260.837,
+   "end": 267.33,
+   "words": [
+    {
+     "t": 260.837,
+     "d": 0.432,
+     "w": "Enam"
+    },
+    {
+     "t": 261.461,
+     "d": 0.35,
+     "w": "benturan"
+    },
+    {
+     "t": 261.811,
+     "d": 0.42,
+     "w": "kepentingan"
+    },
+    {
+     "t": 262.232,
+     "d": 0.175,
+     "w": "dalam"
+    },
+    {
+     "t": 262.407,
+     "d": 0.631,
+     "w": "pengadaan"
+    },
+    {
+     "t": 263.495,
+     "d": 0.432,
+     "w": "pejabat"
+    },
+    {
+     "t": 263.927,
+     "d": 0.105,
+     "w": "yang"
+    },
+    {
+     "t": 264.032,
+     "d": 0.386,
+     "w": "ditugasi"
+    },
+    {
+     "t": 264.418,
+     "d": 0.292,
+     "w": "mengurus"
+    },
+    {
+     "t": 264.71,
+     "d": 0.631,
+     "w": "pengadaan"
+    },
+    {
+     "t": 265.798,
+     "d": 0.234,
+     "w": "tapi"
+    },
+    {
+     "t": 266.031,
+     "d": 0.21,
+     "w": "ikut"
+    },
+    {
+     "t": 266.242,
+     "d": 0.362,
+     "w": "bermain"
+    },
+    {
+     "t": 266.604,
+     "d": 0.07,
+     "w": "di"
+    },
+    {
+     "t": 266.674,
+     "d": 0.596,
+     "w": "dalamnya"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "scene": "s4",
+   "tokoh": "gadis",
+   "rasa": "tegas",
+   "display": "Tujuh, gratifikasi: hadiah yang diterima karena jabatan, sekalipun dibungkus ucapan terima kasih.",
+   "start": 267.73,
+   "end": 275.109,
+   "words": [
+    {
+     "t": 267.73,
+     "d": 0.637,
+     "w": "Tujuh"
+    },
+    {
+     "t": 268.467,
+     "d": 1.03,
+     "w": "gratifikasi"
+    },
+    {
+     "t": 270.022,
+     "d": 0.486,
+     "w": "hadiah"
+    },
+    {
+     "t": 270.508,
+     "d": 0.104,
+     "w": "yang"
+    },
+    {
+     "t": 270.612,
+     "d": 0.417,
+     "w": "diterima"
+    },
+    {
+     "t": 271.028,
+     "d": 0.324,
+     "w": "karena"
+    },
+    {
+     "t": 271.352,
+     "d": 0.671,
+     "w": "jabatan"
+    },
+    {
+     "t": 272.313,
+     "d": 0.813,
+     "w": "sekalipun"
+    },
+    {
+     "t": 273.127,
+     "d": 0.486,
+     "w": "dibungkus"
+    },
+    {
+     "t": 273.613,
+     "d": 0.544,
+     "w": "ucapan"
+    },
+    {
+     "t": 274.157,
+     "d": 0.324,
+     "w": "terima"
+    },
+    {
+     "t": 274.481,
+     "d": 0.59,
+     "w": "kasih"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "scene": "s4",
+   "tokoh": "syahbandar",
+   "rasa": "tegas",
+   "display": "Gratifikasi wajib dilaporkan ke KPK paling lambat tiga puluh hari kerja. Kalau tidak, ia dapat dianggap suap.",
+   "start": 275.509,
+   "end": 283.331,
+   "words": [
+    {
+     "t": 275.509,
+     "d": 0.714,
+     "w": "Gratifikasi"
+    },
+    {
+     "t": 276.152,
+     "d": 0.344,
+     "w": "wajib"
+    },
+    {
+     "t": 276.497,
+     "d": 0.561,
+     "w": "dilaporkan"
+    },
+    {
+     "t": 277.058,
+     "d": 0.089,
+     "w": "ke"
+    },
+    {
+     "t": 277.147,
+     "d": 0.587,
+     "w": "Ka-Pe-Ka"
+    },
+    {
+     "t": 277.734,
+     "d": 0.268,
+     "w": "paling"
+    },
+    {
+     "t": 278.002,
+     "d": 0.306,
+     "w": "lambat"
+    },
+    {
+     "t": 278.308,
+     "d": 0.365,
+     "w": "tiga"
+    },
+    {
+     "t": 278.673,
+     "d": 0.191,
+     "w": "puluh"
+    },
+    {
+     "t": 278.864,
+     "d": 0.153,
+     "w": "hari"
+    },
+    {
+     "t": 279.017,
+     "d": 0.548,
+     "w": "kerja"
+    },
+    {
+     "t": 281.14,
+     "d": 0.242,
+     "w": "Kalau"
+    },
+    {
+     "t": 281.382,
+     "d": 0.548,
+     "w": "tidak"
+    },
+    {
+     "t": 282.03,
+     "d": 0.191,
+     "w": "ia"
+    },
+    {
+     "t": 282.221,
+     "d": 0.293,
+     "w": "dapat"
+    },
+    {
+     "t": 282.515,
+     "d": 0.357,
+     "w": "dianggap"
+    },
+    {
+     "t": 282.872,
+     "d": 0.51,
+     "w": "suap"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "scene": "s4",
+   "tokoh": "ardi",
+   "rasa": "cemas",
+   "display": "Banyak sekali. Harus dihafal semua, Pak?",
+   "start": 283.571,
+   "end": 286.828,
+   "words": [
+    {
+     "t": 283.571,
+     "d": 0.36,
+     "w": "Banyak"
+    },
+    {
+     "t": 283.853,
+     "d": 0.519,
+     "w": "sekali"
+    },
+    {
+     "t": 285.215,
+     "d": 0.318,
+     "w": "Harus"
+    },
+    {
+     "t": 285.532,
+     "d": 0.307,
+     "w": "dihafal"
+    },
+    {
+     "t": 285.84,
+     "d": 0.487,
+     "w": "semua"
+    },
+    {
+     "t": 286.495,
+     "d": 0.392,
+     "w": "Pak"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "scene": "s4",
+   "tokoh": "syahbandar",
+   "rasa": "jenaka",
+   "display": "Tidak perlu. Di formulir laporan, ketujuhnya tersedia sebagai pilihan.",
+   "start": 287.068,
+   "end": 292.654,
+   "words": [
+    {
+     "t": 287.068,
+     "d": 0.348,
+     "w": "Tidak"
+    },
+    {
+     "t": 287.302,
+     "d": 0.481,
+     "w": "perlu"
+    },
+    {
+     "t": 289.364,
+     "d": 0.168,
+     "w": "Di"
+    },
+    {
+     "t": 289.532,
+     "d": 0.385,
+     "w": "formulir"
+    },
+    {
+     "t": 289.917,
+     "d": 0.577,
+     "w": "laporan"
+    },
+    {
+     "t": 290.717,
+     "d": 0.481,
+     "w": "ketujuhnya"
+    },
+    {
+     "t": 291.198,
+     "d": 0.469,
+     "w": "tersedia"
+    },
+    {
+     "t": 291.666,
+     "d": 0.337,
+     "w": "sebagai"
+    },
+    {
+     "t": 292.003,
+     "d": 0.601,
+     "w": "pilihan"
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "scene": "s5",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Kecurangan jarang terlihat langsung. Yang terlihat biasanya rembesannya.",
+   "start": 299.354,
+   "end": 304.666,
+   "words": [
+    {
+     "t": 299.354,
+     "d": 0.532,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 299.8,
+     "d": 0.309,
+     "w": "jarang"
+    },
+    {
+     "t": 300.11,
+     "d": 0.384,
+     "w": "terlihat"
+    },
+    {
+     "t": 300.493,
+     "d": 0.594,
+     "w": "langsung"
+    },
+    {
+     "t": 302.628,
+     "d": 0.235,
+     "w": "Yang"
+    },
+    {
+     "t": 302.863,
+     "d": 0.433,
+     "w": "terlihat"
+    },
+    {
+     "t": 303.297,
+     "d": 0.458,
+     "w": "biasanya"
+    },
+    {
+     "t": 303.755,
+     "d": 0.84,
+     "w": "rembesannya"
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "scene": "s5",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Pekerjaan selesai di atas kertas, tapi tidak di lapangan.",
+   "start": 305.066,
+   "end": 309.185,
+   "words": [
+    {
+     "t": 305.066,
+     "d": 0.687,
+     "w": "Pekerjaan"
+    },
+    {
+     "t": 305.661,
+     "d": 0.484,
+     "w": "selesai"
+    },
+    {
+     "t": 306.145,
+     "d": 0.124,
+     "w": "di"
+    },
+    {
+     "t": 306.269,
+     "d": 0.293,
+     "w": "atas"
+    },
+    {
+     "t": 306.562,
+     "d": 0.563,
+     "w": "kertas"
+    },
+    {
+     "t": 307.584,
+     "d": 0.293,
+     "w": "tapi"
+    },
+    {
+     "t": 307.877,
+     "d": 0.417,
+     "w": "tidak"
+    },
+    {
+     "t": 308.294,
+     "d": 0.135,
+     "w": "di"
+    },
+    {
+     "t": 308.429,
+     "d": 0.698,
+     "w": "lapangan"
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "scene": "s5",
+   "tokoh": "ardi",
+   "rasa": "tenang",
+   "display": "Harga jauh di atas pasaran. Pemenang yang itu-itu saja.",
+   "start": 309.585,
+   "end": 313.53,
+   "words": [
+    {
+     "t": 309.585,
+     "d": 0.35,
+     "w": "Harga"
+    },
+    {
+     "t": 309.844,
+     "d": 0.386,
+     "w": "jauh"
+    },
+    {
+     "t": 310.229,
+     "d": 0.093,
+     "w": "di"
+    },
+    {
+     "t": 310.323,
+     "d": 0.222,
+     "w": "atas"
+    },
+    {
+     "t": 310.544,
+     "d": 0.584,
+     "w": "pasaran"
+    },
+    {
+     "t": 312.108,
+     "d": 0.409,
+     "w": "Pemenang"
+    },
+    {
+     "t": 312.517,
+     "d": 0.105,
+     "w": "yang"
+    },
+    {
+     "t": 312.622,
+     "d": 0.327,
+     "w": "itu-itu"
+    },
+    {
+     "t": 312.949,
+     "d": 0.537,
+     "w": "saja"
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "scene": "s5",
+   "tokoh": "gadis",
+   "rasa": "serius",
+   "display": "Pungutan tanpa kuitansi. Pegawai yang tak pernah mau cuti, dan tak membiarkan siapa pun menyentuh pekerjaannya.",
+   "start": 313.93,
+   "end": 322.914,
+   "words": [
+    {
+     "t": 313.93,
+     "d": 0.631,
+     "w": "Pungutan"
+    },
+    {
+     "t": 314.385,
+     "d": 0.409,
+     "w": "tanpa"
+    },
+    {
+     "t": 314.794,
+     "d": 0.923,
+     "w": "kuitansi"
+    },
+    {
+     "t": 317.27,
+     "d": 0.572,
+     "w": "Pegawai"
+    },
+    {
+     "t": 317.843,
+     "d": 0.187,
+     "w": "yang"
+    },
+    {
+     "t": 318.03,
+     "d": 0.152,
+     "w": "tak"
+    },
+    {
+     "t": 318.182,
+     "d": 0.304,
+     "w": "pernah"
+    },
+    {
+     "t": 318.485,
+     "d": 0.199,
+     "w": "mau"
+    },
+    {
+     "t": 318.684,
+     "d": 0.549,
+     "w": "cuti"
+    },
+    {
+     "t": 319.665,
+     "d": 0.454,
+     "w": "dan"
+    },
+    {
+     "t": 320.119,
+     "d": 0.175,
+     "w": "tak"
+    },
+    {
+     "t": 320.294,
+     "d": 0.514,
+     "w": "membiarkan"
+    },
+    {
+     "t": 320.808,
+     "d": 0.327,
+     "w": "siapa"
+    },
+    {
+     "t": 321.135,
+     "d": 0.245,
+     "w": "pun"
+    },
+    {
+     "t": 321.38,
+     "d": 0.514,
+     "w": "menyentuh"
+    },
+    {
+     "t": 321.894,
+     "d": 0.981,
+     "w": "pekerjaannya"
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "scene": "s5",
+   "tokoh": "mercusuar",
+   "rasa": "serius",
+   "display": "Dan gaya hidup yang jauh melampaui penghasilan. Menurut laporan ACFE tahun 2026, inilah tanda yang paling sering muncul.",
+   "start": 323.314,
+   "end": 334.486,
+   "words": [
+    {
+     "t": 323.314,
+     "d": 0.303,
+     "w": "Dan"
+    },
+    {
+     "t": 323.512,
+     "d": 0.265,
+     "w": "gaya"
+    },
+    {
+     "t": 323.778,
+     "d": 0.455,
+     "w": "hidup"
+    },
+    {
+     "t": 324.232,
+     "d": 0.189,
+     "w": "yang"
+    },
+    {
+     "t": 324.422,
+     "d": 0.442,
+     "w": "jauh"
+    },
+    {
+     "t": 324.863,
+     "d": 0.669,
+     "w": "melampaui"
+    },
+    {
+     "t": 325.533,
+     "d": 0.972,
+     "w": "penghasilan"
+    },
+    {
+     "t": 328.117,
+     "d": 0.48,
+     "w": "Menurut"
+    },
+    {
+     "t": 328.597,
+     "d": 0.53,
+     "w": "laporan"
+    },
+    {
+     "t": 329.128,
+     "d": 0.745,
+     "w": "A-Ce-Ef-E"
+    },
+    {
+     "t": 329.872,
+     "d": 0.442,
+     "w": "tahun"
+    },
+    {
+     "t": 330.314,
+     "d": 1.54,
+     "w": "2026"
+    },
+    {
+     "t": 332.07,
+     "d": 0.391,
+     "w": "inilah"
+    },
+    {
+     "t": 332.462,
+     "d": 0.429,
+     "w": "tanda"
+    },
+    {
+     "t": 332.891,
+     "d": 0.215,
+     "w": "yang"
+    },
+    {
+     "t": 333.106,
+     "d": 0.391,
+     "w": "paling"
+    },
+    {
+     "t": 333.497,
+     "d": 0.316,
+     "w": "sering"
+    },
+    {
+     "t": 333.813,
+     "d": 0.644,
+     "w": "muncul"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "scene": "s5",
+   "tokoh": "mercusuar",
+   "rasa": "tenang",
+   "display": "84 persen pelaku sudah menunjukkan setidaknya satu tanda, sebelum akhirnya ketahuan.",
+   "start": 335.036,
+   "end": 341.625,
+   "words": [
+    {
+     "t": 335.036,
+     "d": 1.092,
+     "w": "84"
+    },
+    {
+     "t": 336.034,
+     "d": 0.303,
+     "w": "persen"
+    },
+    {
+     "t": 336.337,
+     "d": 0.449,
+     "w": "pelaku"
+    },
+    {
+     "t": 336.786,
+     "d": 0.364,
+     "w": "sudah"
+    },
+    {
+     "t": 337.15,
+     "d": 0.631,
+     "w": "menunjukkan"
+    },
+    {
+     "t": 337.781,
+     "d": 0.534,
+     "w": "setidaknya"
+    },
+    {
+     "t": 338.315,
+     "d": 0.364,
+     "w": "satu"
+    },
+    {
+     "t": 338.679,
+     "d": 0.57,
+     "w": "tanda"
+    },
+    {
+     "t": 339.765,
+     "d": 0.425,
+     "w": "sebelum"
+    },
+    {
+     "t": 340.19,
+     "d": 0.558,
+     "w": "akhirnya"
+    },
+    {
+     "t": 340.748,
+     "d": 0.825,
+     "w": "ketahuan"
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "scene": "s5",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "KPK juga memetakan area rawan di pemerintah daerah, antara lain penganggaran, pengadaan barang dan jasa, perizinan, manajemen ASN, dan aset daerah.",
+   "start": 342.025,
+   "end": 352.284,
+   "words": [
+    {
+     "t": 342.025,
+     "d": 0.507,
+     "w": "Ka-Pe-Ka"
+    },
+    {
+     "t": 342.482,
+     "d": 0.223,
+     "w": "juga"
+    },
+    {
+     "t": 342.705,
+     "d": 0.408,
+     "w": "memetakan"
+    },
+    {
+     "t": 343.114,
+     "d": 0.21,
+     "w": "area"
+    },
+    {
+     "t": 343.324,
+     "d": 0.272,
+     "w": "rawan"
+    },
+    {
+     "t": 343.596,
+     "d": 0.074,
+     "w": "di"
+    },
+    {
+     "t": 343.671,
+     "d": 0.371,
+     "w": "pemerintah"
+    },
+    {
+     "t": 344.042,
+     "d": 0.545,
+     "w": "daerah"
+    },
+    {
+     "t": 344.751,
+     "d": 0.297,
+     "w": "antara"
+    },
+    {
+     "t": 345.048,
+     "d": 0.198,
+     "w": "lain"
+    },
+    {
+     "t": 345.246,
+     "d": 0.868,
+     "w": "penganggaran"
+    },
+    {
+     "t": 346.574,
+     "d": 0.421,
+     "w": "pengadaan"
+    },
+    {
+     "t": 346.995,
+     "d": 0.272,
+     "w": "barang"
+    },
+    {
+     "t": 347.267,
+     "d": 0.173,
+     "w": "dan"
+    },
+    {
+     "t": 347.44,
+     "d": 0.557,
+     "w": "jasa"
+    },
+    {
+     "t": 348.457,
+     "d": 0.693,
+     "w": "perizinan"
+    },
+    {
+     "t": 349.41,
+     "d": 0.695,
+     "w": "manajemen"
+    },
+    {
+     "t": 350.105,
+     "d": 0.594,
+     "w": "A-Es-En"
+    },
+    {
+     "t": 351.122,
+     "d": 0.26,
+     "w": "dan"
+    },
+    {
+     "t": 351.382,
+     "d": 0.285,
+     "w": "aset"
+    },
+    {
+     "t": 351.667,
+     "d": 0.569,
+     "w": "daerah"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "scene": "s5",
+   "tokoh": "gadis",
+   "rasa": "tegas",
+   "display": "Satu tanda belum tentu kecurangan. Tapi tanda yang Anda saksikan sendiri, layak dilaporkan.",
+   "start": 352.684,
+   "end": 361.029,
+   "words": [
+    {
+     "t": 352.684,
+     "d": 0.463,
+     "w": "Satu"
+    },
+    {
+     "t": 353.066,
+     "d": 0.405,
+     "w": "tanda"
+    },
+    {
+     "t": 353.471,
+     "d": 0.324,
+     "w": "belum"
+    },
+    {
+     "t": 353.795,
+     "d": 0.405,
+     "w": "tentu"
+    },
+    {
+     "t": 354.2,
+     "d": 0.88,
+     "w": "kecurangan"
+    },
+    {
+     "t": 356.563,
+     "d": 0.359,
+     "w": "Tapi"
+    },
+    {
+     "t": 356.922,
+     "d": 0.359,
+     "w": "tanda"
+    },
+    {
+     "t": 357.281,
+     "d": 0.185,
+     "w": "yang"
+    },
+    {
+     "t": 357.466,
+     "d": 0.347,
+     "w": "Anda"
+    },
+    {
+     "t": 357.813,
+     "d": 0.498,
+     "w": "saksikan"
+    },
+    {
+     "t": 358.311,
+     "d": 0.613,
+     "w": "sendiri"
+    },
+    {
+     "t": 359.213,
+     "d": 0.796,
+     "w": "layak"
+    },
+    {
+     "t": 360.01,
+     "d": 0.949,
+     "w": "dilaporkan"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "scene": "s6",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Kalau tandanya terlihat, kenapa jarang dilaporkan? Biasanya, karena lima alasan ini.",
+   "start": 367.729,
+   "end": 374.11,
+   "words": [
+    {
+     "t": 367.729,
+     "d": 0.272,
+     "w": "Kalau"
+    },
+    {
+     "t": 367.927,
+     "d": 0.347,
+     "w": "tandanya"
+    },
+    {
+     "t": 368.273,
+     "d": 0.631,
+     "w": "terlihat"
+    },
+    {
+     "t": 369.015,
+     "d": 0.322,
+     "w": "kenapa"
+    },
+    {
+     "t": 369.336,
+     "d": 0.26,
+     "w": "jarang"
+    },
+    {
+     "t": 369.596,
+     "d": 0.668,
+     "w": "dilaporkan"
+    },
+    {
+     "t": 371.801,
+     "d": 0.804,
+     "w": "Biasanya"
+    },
+    {
+     "t": 372.789,
+     "d": 0.309,
+     "w": "karena"
+    },
+    {
+     "t": 373.099,
+     "d": 0.223,
+     "w": "lima"
+    },
+    {
+     "t": 373.322,
+     "d": 0.309,
+     "w": "alasan"
+    },
+    {
+     "t": 373.631,
+     "d": 0.433,
+     "w": "ini"
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "scene": "s6",
+   "tokoh": "ardi",
+   "rasa": "cemas",
+   "display": "Takut dibalas.",
+   "start": 374.35,
+   "end": 375.25,
+   "words": [
+    {
+     "t": 374.35,
+     "d": 0.318,
+     "w": "Takut"
+    },
+    {
+     "t": 374.586,
+     "d": 0.593,
+     "w": "dibalas"
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "scene": "s6",
+   "tokoh": "gadis",
+   "rasa": "hangat",
+   "display": "Wajar. Karena itu, Anda boleh melapor tanpa nama.",
+   "start": 375.65,
+   "end": 380.666,
+   "words": [
+    {
+     "t": 375.65,
+     "d": 0.69,
+     "w": "Wajar"
+    },
+    {
+     "t": 377.293,
+     "d": 0.381,
+     "w": "Karena"
+    },
+    {
+     "t": 377.674,
+     "d": 0.488,
+     "w": "itu"
+    },
+    {
+     "t": 378.382,
+     "d": 0.333,
+     "w": "Anda"
+    },
+    {
+     "t": 378.716,
+     "d": 0.357,
+     "w": "boleh"
+    },
+    {
+     "t": 379.073,
+     "d": 0.452,
+     "w": "melapor"
+    },
+    {
+     "t": 379.525,
+     "d": 0.584,
+     "w": "tanpa"
+    },
+    {
+     "t": 380.11,
+     "d": 0.512,
+     "w": "nama"
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "scene": "s6",
+   "tokoh": "ardi",
+   "rasa": "cemas",
+   "display": "Sungkan. Dia atasan saya.",
+   "start": 380.906,
+   "end": 382.737,
+   "words": [
+    {
+     "t": 380.906,
+     "d": 0.646,
+     "w": "Sungkan"
+    },
+    {
+     "t": 381.623,
+     "d": 0.275,
+     "w": "Dia"
+    },
+    {
+     "t": 381.899,
+     "d": 0.328,
+     "w": "atasan"
+    },
+    {
+     "t": 382.227,
+     "d": 0.456,
+     "w": "saya"
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "scene": "s6",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Laporan ini tidak bisa dibuka akun Perangkat Daerah mana pun, termasuk akun kantor tempat Anda bekerja.",
+   "start": 383.137,
+   "end": 389.679,
+   "words": [
+    {
+     "t": 383.137,
+     "d": 0.45,
+     "w": "Laporan"
+    },
+    {
+     "t": 383.505,
+     "d": 0.304,
+     "w": "ini"
+    },
+    {
+     "t": 383.809,
+     "d": 0.259,
+     "w": "tidak"
+    },
+    {
+     "t": 384.068,
+     "d": 0.27,
+     "w": "bisa"
+    },
+    {
+     "t": 384.338,
+     "d": 0.394,
+     "w": "dibuka"
+    },
+    {
+     "t": 384.733,
+     "d": 0.36,
+     "w": "akun"
+    },
+    {
+     "t": 385.093,
+     "d": 0.405,
+     "w": "Perangkat"
+    },
+    {
+     "t": 385.498,
+     "d": 0.383,
+     "w": "Daerah"
+    },
+    {
+     "t": 385.881,
+     "d": 0.248,
+     "w": "mana"
+    },
+    {
+     "t": 386.129,
+     "d": 0.383,
+     "w": "pun"
+    },
+    {
+     "t": 386.793,
+     "d": 0.729,
+     "w": "termasuk"
+    },
+    {
+     "t": 387.523,
+     "d": 0.372,
+     "w": "akun"
+    },
+    {
+     "t": 387.894,
+     "d": 0.349,
+     "w": "kantor"
+    },
+    {
+     "t": 388.243,
+     "d": 0.36,
+     "w": "tempat"
+    },
+    {
+     "t": 388.604,
+     "d": 0.372,
+     "w": "Anda"
+    },
+    {
+     "t": 388.975,
+     "d": 0.676,
+     "w": "bekerja"
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "scene": "s6",
+   "tokoh": "ardi",
+   "rasa": "heran",
+   "display": "Saya belum punya bukti.",
+   "start": 389.919,
+   "end": 391.196,
+   "words": [
+    {
+     "t": 389.919,
+     "d": 0.373,
+     "w": "Saya"
+    },
+    {
+     "t": 390.201,
+     "d": 0.216,
+     "w": "belum"
+    },
+    {
+     "t": 390.417,
+     "d": 0.216,
+     "w": "punya"
+    },
+    {
+     "t": 390.634,
+     "d": 0.517,
+     "w": "bukti"
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "scene": "s6",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Anda pelapor, bukan penyidik. Sampaikan yang Anda ketahui. Membuktikannya, tugas pemeriksa.",
+   "start": 391.596,
+   "end": 399.902,
+   "words": [
+    {
+     "t": 391.596,
+     "d": 0.349,
+     "w": "Anda"
+    },
+    {
+     "t": 391.861,
+     "d": 0.642,
+     "w": "pelapor"
+    },
+    {
+     "t": 392.718,
+     "d": 0.417,
+     "w": "bukan"
+    },
+    {
+     "t": 393.134,
+     "d": 0.552,
+     "w": "penyidik"
+    },
+    {
+     "t": 395.14,
+     "d": 0.732,
+     "w": "Sampaikan"
+    },
+    {
+     "t": 395.872,
+     "d": 0.18,
+     "w": "yang"
+    },
+    {
+     "t": 396.052,
+     "d": 0.383,
+     "w": "Anda"
+    },
+    {
+     "t": 396.435,
+     "d": 0.754,
+     "w": "ketahui"
+    },
+    {
+     "t": 397.345,
+     "d": 1.059,
+     "w": "Membuktikannya"
+    },
+    {
+     "t": 398.567,
+     "d": 0.507,
+     "w": "tugas"
+    },
+    {
+     "t": 399.074,
+     "d": 0.766,
+     "w": "pemeriksa"
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "scene": "s6",
+   "tokoh": "ardi",
+   "rasa": "kecewa",
+   "display": "Percuma. Tidak akan ditindaklanjuti.",
+   "start": 400.142,
+   "end": 402.634,
+   "words": [
+    {
+     "t": 400.142,
+     "d": 0.833,
+     "w": "Percuma"
+    },
+    {
+     "t": 400.96,
+     "d": 0.273,
+     "w": "Tidak"
+    },
+    {
+     "t": 401.234,
+     "d": 0.273,
+     "w": "akan"
+    },
+    {
+     "t": 401.507,
+     "d": 1.081,
+     "w": "ditindaklanjuti"
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "scene": "s6",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Setiap laporan punya nomor tiket, dan status yang bisa Anda pantau sendiri.",
+   "start": 403.034,
+   "end": 408.051,
+   "words": [
+    {
+     "t": 403.034,
+     "d": 0.484,
+     "w": "Setiap"
+    },
+    {
+     "t": 403.44,
+     "d": 0.417,
+     "w": "laporan"
+    },
+    {
+     "t": 403.857,
+     "d": 0.293,
+     "w": "punya"
+    },
+    {
+     "t": 404.15,
+     "d": 0.293,
+     "w": "nomor"
+    },
+    {
+     "t": 404.442,
+     "d": 0.462,
+     "w": "tiket"
+    },
+    {
+     "t": 405.253,
+     "d": 0.391,
+     "w": "dan"
+    },
+    {
+     "t": 405.645,
+     "d": 0.529,
+     "w": "status"
+    },
+    {
+     "t": 406.174,
+     "d": 0.124,
+     "w": "yang"
+    },
+    {
+     "t": 406.298,
+     "d": 0.304,
+     "w": "bisa"
+    },
+    {
+     "t": 406.602,
+     "d": 0.293,
+     "w": "Anda"
+    },
+    {
+     "t": 406.895,
+     "d": 0.484,
+     "w": "pantau"
+    },
+    {
+     "t": 407.379,
+     "d": 0.619,
+     "w": "sendiri"
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "scene": "s6",
+   "tokoh": "ardi",
+   "rasa": "kesal",
+   "display": "Bukan urusan saya.",
+   "start": 408.291,
+   "end": 409.55,
+   "words": [
+    {
+     "t": 408.291,
+     "d": 0.408,
+     "w": "Bukan"
+    },
+    {
+     "t": 408.585,
+     "d": 0.357,
+     "w": "urusan"
+    },
+    {
+     "t": 408.942,
+     "d": 0.561,
+     "w": "saya"
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "scene": "s6",
+   "tokoh": "syahbandar",
+   "rasa": "hangat",
+   "display": "Uang yang hilang itu uang jalan, sekolah, dan puskesmas, milik Anda sendiri.",
+   "start": 409.95,
+   "end": 415.867,
+   "words": [
+    {
+     "t": 409.95,
+     "d": 0.197,
+     "w": "Uang"
+    },
+    {
+     "t": 410.099,
+     "d": 0.118,
+     "w": "yang"
+    },
+    {
+     "t": 410.217,
+     "d": 0.224,
+     "w": "hilang"
+    },
+    {
+     "t": 410.441,
+     "d": 0.224,
+     "w": "itu"
+    },
+    {
+     "t": 410.665,
+     "d": 0.224,
+     "w": "uang"
+    },
+    {
+     "t": 410.889,
+     "d": 0.566,
+     "w": "jalan"
+    },
+    {
+     "t": 411.731,
+     "d": 0.964,
+     "w": "sekolah"
+    },
+    {
+     "t": 413.184,
+     "d": 0.237,
+     "w": "dan"
+    },
+    {
+     "t": 413.421,
+     "d": 0.763,
+     "w": "puskesmas"
+    },
+    {
+     "t": 414.421,
+     "d": 0.556,
+     "w": "milik"
+    },
+    {
+     "t": 414.977,
+     "d": 0.237,
+     "w": "Anda"
+    },
+    {
+     "t": 415.214,
+     "d": 0.605,
+     "w": "sendiri"
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "scene": "s6",
+   "tokoh": "mercusuar",
+   "rasa": "serius",
+   "display": "Padahal, diam itu mahal. Laporan ACFE tahun 2026 mempelajari 2.402 kasus kecurangan di 143 negara.",
+   "start": 416.267,
+   "end": 429.101,
+   "words": [
+    {
+     "t": 416.267,
+     "d": 0.846,
+     "w": "Padahal"
+    },
+    {
+     "t": 417.143,
+     "d": 0.341,
+     "w": "diam"
+    },
+    {
+     "t": 417.484,
+     "d": 0.5,
+     "w": "itu"
+    },
+    {
+     "t": 417.984,
+     "d": 0.644,
+     "w": "mahal"
+    },
+    {
+     "t": 420.241,
+     "d": 0.657,
+     "w": "Laporan"
+    },
+    {
+     "t": 420.898,
+     "d": 0.694,
+     "w": "A-Ce-Ef-E"
+    },
+    {
+     "t": 421.592,
+     "d": 0.442,
+     "w": "tahun"
+    },
+    {
+     "t": 422.034,
+     "d": 1.376,
+     "w": "2026"
+    },
+    {
+     "t": 423.41,
+     "d": 0.619,
+     "w": "mempelajari"
+    },
+    {
+     "t": 424.029,
+     "d": 0.29,
+     "w": "dua"
+    },
+    {
+     "t": 424.319,
+     "d": 0.278,
+     "w": "ribu"
+    },
+    {
+     "t": 424.597,
+     "d": 0.366,
+     "w": "empat"
+    },
+    {
+     "t": 424.963,
+     "d": 0.442,
+     "w": "ratus"
+    },
+    {
+     "t": 425.405,
+     "d": 0.265,
+     "w": "dua"
+    },
+    {
+     "t": 425.67,
+     "d": 0.404,
+     "w": "kasus"
+    },
+    {
+     "t": 426.075,
+     "d": 0.707,
+     "w": "kecurangan"
+    },
+    {
+     "t": 426.782,
+     "d": 0.114,
+     "w": "di"
+    },
+    {
+     "t": 426.895,
+     "d": 1.515,
+     "w": "143"
+    },
+    {
+     "t": 428.41,
+     "d": 0.644,
+     "w": "negara"
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "scene": "s6",
+   "tokoh": "mercusuar",
+   "rasa": "tegas",
+   "display": "43 persen terungkap karena ada yang melapor, jauh melampaui audit.",
+   "start": 429.651,
+   "end": 436.615,
+   "words": [
+    {
+     "t": 429.651,
+     "d": 0.95,
+     "w": "43"
+    },
+    {
+     "t": 430.497,
+     "d": 0.375,
+     "w": "persen"
+    },
+    {
+     "t": 430.872,
+     "d": 0.525,
+     "w": "terungkap"
+    },
+    {
+     "t": 431.397,
+     "d": 0.388,
+     "w": "karena"
+    },
+    {
+     "t": 431.785,
+     "d": 0.412,
+     "w": "ada"
+    },
+    {
+     "t": 432.197,
+     "d": 0.298,
+     "w": "yang"
+    },
+    {
+     "t": 432.495,
+     "d": 0.65,
+     "w": "melapor"
+    },
+    {
+     "t": 434.697,
+     "d": 0.55,
+     "w": "jauh"
+    },
+    {
+     "t": 435.247,
+     "d": 0.687,
+     "w": "melampaui"
+    },
+    {
+     "t": 435.935,
+     "d": 0.563,
+     "w": "audit"
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "scene": "s6",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Dan lebih dari separuh laporan itu datang dari pegawai sendiri.",
+   "start": 437.015,
+   "end": 440.865,
+   "words": [
+    {
+     "t": 437.015,
+     "d": 0.236,
+     "w": "Dan"
+    },
+    {
+     "t": 437.171,
+     "d": 0.36,
+     "w": "lebih"
+    },
+    {
+     "t": 437.531,
+     "d": 0.214,
+     "w": "dari"
+    },
+    {
+     "t": 437.745,
+     "d": 0.439,
+     "w": "separuh"
+    },
+    {
+     "t": 438.184,
+     "d": 0.338,
+     "w": "laporan"
+    },
+    {
+     "t": 438.522,
+     "d": 0.394,
+     "w": "itu"
+    },
+    {
+     "t": 438.916,
+     "d": 0.529,
+     "w": "datang"
+    },
+    {
+     "t": 439.446,
+     "d": 0.259,
+     "w": "dari"
+    },
+    {
+     "t": 439.705,
+     "d": 0.484,
+     "w": "pegawai"
+    },
+    {
+     "t": 440.189,
+     "d": 0.631,
+     "w": "sendiri"
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "scene": "s6",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Umumnya, kecurangan berjalan dua belas bulan sebelum terbongkar. Makin lama dibiarkan, makin besar kerugiannya.",
+   "start": 441.265,
+   "end": 449.648,
+   "words": [
+    {
+     "t": 441.265,
+     "d": 0.67,
+     "w": "Umumnya"
+    },
+    {
+     "t": 442.069,
+     "d": 0.464,
+     "w": "kecurangan"
+    },
+    {
+     "t": 442.533,
+     "d": 0.438,
+     "w": "berjalan"
+    },
+    {
+     "t": 442.971,
+     "d": 0.142,
+     "w": "dua"
+    },
+    {
+     "t": 443.113,
+     "d": 0.232,
+     "w": "belas"
+    },
+    {
+     "t": 443.345,
+     "d": 0.322,
+     "w": "bulan"
+    },
+    {
+     "t": 443.667,
+     "d": 0.348,
+     "w": "sebelum"
+    },
+    {
+     "t": 444.015,
+     "d": 0.722,
+     "w": "terbongkar"
+    },
+    {
+     "t": 446.381,
+     "d": 0.361,
+     "w": "Makin"
+    },
+    {
+     "t": 446.741,
+     "d": 0.193,
+     "w": "lama"
+    },
+    {
+     "t": 446.935,
+     "d": 0.709,
+     "w": "dibiarkan"
+    },
+    {
+     "t": 447.94,
+     "d": 0.542,
+     "w": "makin"
+    },
+    {
+     "t": 448.482,
+     "d": 0.296,
+     "w": "besar"
+    },
+    {
+     "t": 448.779,
+     "d": 0.799,
+     "w": "kerugiannya"
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "scene": "s7",
+   "tokoh": "udin",
+   "rasa": "heran",
+   "display": "Pak, kemarin saya dimintai uang di loket. Bagaimana melaporkannya dengan benar?",
+   "start": 456.348,
+   "end": 462.064,
+   "words": [
+    {
+     "t": 456.348,
+     "d": 0.515,
+     "w": "Pak"
+    },
+    {
+     "t": 456.77,
+     "d": 0.338,
+     "w": "kemarin"
+    },
+    {
+     "t": 457.108,
+     "d": 0.225,
+     "w": "saya"
+    },
+    {
+     "t": 457.333,
+     "d": 0.375,
+     "w": "dimintai"
+    },
+    {
+     "t": 457.708,
+     "d": 0.238,
+     "w": "uang"
+    },
+    {
+     "t": 457.945,
+     "d": 0.075,
+     "w": "di"
+    },
+    {
+     "t": 458.02,
+     "d": 0.513,
+     "w": "loket"
+    },
+    {
+     "t": 460.088,
+     "d": 0.612,
+     "w": "Bagaimana"
+    },
+    {
+     "t": 460.7,
+     "d": 0.638,
+     "w": "melaporkannya"
+    },
+    {
+     "t": 461.338,
+     "d": 0.25,
+     "w": "dengan"
+    },
+    {
+     "t": 461.588,
+     "d": 0.462,
+     "w": "benar"
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "scene": "s7",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Mulailah dari fakta, Pak Udin, bukan kesimpulan. Jangan tulis: kantor itu korup.",
+   "start": 462.464,
+   "end": 469.474,
+   "words": [
+    {
+     "t": 462.464,
+     "d": 0.458,
+     "w": "Mulailah"
+    },
+    {
+     "t": 462.843,
+     "d": 0.186,
+     "w": "dari"
+    },
+    {
+     "t": 463.029,
+     "d": 0.582,
+     "w": "fakta"
+    },
+    {
+     "t": 463.778,
+     "d": 0.173,
+     "w": "Pak"
+    },
+    {
+     "t": 463.952,
+     "d": 0.507,
+     "w": "Udin"
+    },
+    {
+     "t": 464.87,
+     "d": 0.359,
+     "w": "bukan"
+    },
+    {
+     "t": 465.228,
+     "d": 0.73,
+     "w": "kesimpulan"
+    },
+    {
+     "t": 467.498,
+     "d": 0.359,
+     "w": "Jangan"
+    },
+    {
+     "t": 467.856,
+     "d": 0.52,
+     "w": "tulis"
+    },
+    {
+     "t": 468.568,
+     "d": 0.297,
+     "w": "kantor"
+    },
+    {
+     "t": 468.865,
+     "d": 0.186,
+     "w": "itu"
+    },
+    {
+     "t": 469.051,
+     "d": 0.47,
+     "w": "korup"
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "scene": "s7",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Tapi tulis: Senin lalu, petugas loket meminta lima puluh ribu rupiah untuk surat yang seharusnya gratis, tanpa kuitansi.",
+   "start": 469.874,
+   "end": 478.034,
+   "words": [
+    {
+     "t": 469.874,
+     "d": 0.327,
+     "w": "Tapi"
+    },
+    {
+     "t": 470.115,
+     "d": 0.619,
+     "w": "tulis"
+    },
+    {
+     "t": 470.907,
+     "d": 0.304,
+     "w": "Senin"
+    },
+    {
+     "t": 471.211,
+     "d": 0.484,
+     "w": "lalu"
+    },
+    {
+     "t": 471.833,
+     "d": 0.484,
+     "w": "petugas"
+    },
+    {
+     "t": 472.317,
+     "d": 0.349,
+     "w": "loket"
+    },
+    {
+     "t": 472.667,
+     "d": 0.372,
+     "w": "meminta"
+    },
+    {
+     "t": 473.038,
+     "d": 0.327,
+     "w": "lima"
+    },
+    {
+     "t": 473.365,
+     "d": 0.282,
+     "w": "puluh"
+    },
+    {
+     "t": 473.646,
+     "d": 0.225,
+     "w": "ribu"
+    },
+    {
+     "t": 473.872,
+     "d": 0.428,
+     "w": "rupiah"
+    },
+    {
+     "t": 474.299,
+     "d": 0.338,
+     "w": "untuk"
+    },
+    {
+     "t": 474.637,
+     "d": 0.372,
+     "w": "surat"
+    },
+    {
+     "t": 475.009,
+     "d": 0.113,
+     "w": "yang"
+    },
+    {
+     "t": 475.122,
+     "d": 0.552,
+     "w": "seharusnya"
+    },
+    {
+     "t": 475.673,
+     "d": 0.642,
+     "w": "gratis"
+    },
+    {
+     "t": 476.752,
+     "d": 0.394,
+     "w": "tanpa"
+    },
+    {
+     "t": 477.146,
+     "d": 0.833,
+     "w": "kuitansi"
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "scene": "s7",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Formulir menuntun Anda dengan lima pertanyaan: apa, di mana, kapan, siapa, dan bagaimana.",
+   "start": 478.434,
+   "end": 486.377,
+   "words": [
+    {
+     "t": 478.434,
+     "d": 0.421,
+     "w": "Formulir"
+    },
+    {
+     "t": 478.819,
+     "d": 0.347,
+     "w": "menuntun"
+    },
+    {
+     "t": 479.165,
+     "d": 0.272,
+     "w": "Anda"
+    },
+    {
+     "t": 479.438,
+     "d": 0.235,
+     "w": "dengan"
+    },
+    {
+     "t": 479.673,
+     "d": 0.198,
+     "w": "lima"
+    },
+    {
+     "t": 479.871,
+     "d": 0.73,
+     "w": "pertanyaan"
+    },
+    {
+     "t": 481.073,
+     "d": 0.569,
+     "w": "apa"
+    },
+    {
+     "t": 482.09,
+     "d": 0.148,
+     "w": "di"
+    },
+    {
+     "t": 482.239,
+     "d": 0.52,
+     "w": "mana"
+    },
+    {
+     "t": 483.218,
+     "d": 0.582,
+     "w": "kapan"
+    },
+    {
+     "t": 484.035,
+     "d": 0.881,
+     "w": "siapa"
+    },
+    {
+     "t": 485.301,
+     "d": 0.26,
+     "w": "dan"
+    },
+    {
+     "t": 485.561,
+     "d": 0.73,
+     "w": "bagaimana"
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "scene": "s7",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Untuk siapa, jabatan atau peran lebih menolong daripada nama. Sebutkan juga bukti yang Anda punya.",
+   "start": 486.777,
+   "end": 494.706,
+   "words": [
+    {
+     "t": 486.777,
+     "d": 0.349,
+     "w": "Untuk"
+    },
+    {
+     "t": 487.042,
+     "d": 0.597,
+     "w": "siapa"
+    },
+    {
+     "t": 487.852,
+     "d": 0.552,
+     "w": "jabatan"
+    },
+    {
+     "t": 488.404,
+     "d": 0.293,
+     "w": "atau"
+    },
+    {
+     "t": 488.697,
+     "d": 0.282,
+     "w": "peran"
+    },
+    {
+     "t": 488.978,
+     "d": 0.327,
+     "w": "lebih"
+    },
+    {
+     "t": 489.305,
+     "d": 0.507,
+     "w": "menolong"
+    },
+    {
+     "t": 489.811,
+     "d": 0.586,
+     "w": "daripada"
+    },
+    {
+     "t": 490.397,
+     "d": 0.484,
+     "w": "nama"
+    },
+    {
+     "t": 492.345,
+     "d": 0.664,
+     "w": "Sebutkan"
+    },
+    {
+     "t": 493.01,
+     "d": 0.236,
+     "w": "juga"
+    },
+    {
+     "t": 493.246,
+     "d": 0.428,
+     "w": "bukti"
+    },
+    {
+     "t": 493.674,
+     "d": 0.124,
+     "w": "yang"
+    },
+    {
+     "t": 493.798,
+     "d": 0.327,
+     "w": "Anda"
+    },
+    {
+     "t": 494.125,
+     "d": 0.541,
+     "w": "punya"
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "scene": "s7",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Lalu, ada empat larangan.",
+   "start": 494.946,
+   "end": 496.915,
+   "words": [
+    {
+     "t": 494.946,
+     "d": 0.593,
+     "w": "Lalu"
+    },
+    {
+     "t": 495.64,
+     "d": 0.284,
+     "w": "ada"
+    },
+    {
+     "t": 495.923,
+     "d": 0.296,
+     "w": "empat"
+    },
+    {
+     "t": 496.22,
+     "d": 0.644,
+     "w": "larangan"
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "scene": "s7",
+   "tokoh": "ardi",
+   "rasa": "tegas",
+   "display": "Jangan menyelidiki sendiri, apalagi menjebak. Jangan mengambil dokumen yang bukan hak Anda.",
+   "start": 497.315,
+   "end": 503.911,
+   "words": [
+    {
+     "t": 497.315,
+     "d": 0.361,
+     "w": "Jangan"
+    },
+    {
+     "t": 497.605,
+     "d": 0.421,
+     "w": "menyelidiki"
+    },
+    {
+     "t": 498.026,
+     "d": 0.613,
+     "w": "sendiri"
+    },
+    {
+     "t": 498.903,
+     "d": 0.669,
+     "w": "apalagi"
+    },
+    {
+     "t": 499.572,
+     "d": 0.613,
+     "w": "menjebak"
+    },
+    {
+     "t": 501.692,
+     "d": 0.361,
+     "w": "Jangan"
+    },
+    {
+     "t": 502.053,
+     "d": 0.324,
+     "w": "mengambil"
+    },
+    {
+     "t": 502.378,
+     "d": 0.385,
+     "w": "dokumen"
+    },
+    {
+     "t": 502.762,
+     "d": 0.156,
+     "w": "yang"
+    },
+    {
+     "t": 502.918,
+     "d": 0.264,
+     "w": "bukan"
+    },
+    {
+     "t": 503.183,
+     "d": 0.168,
+     "w": "hak"
+    },
+    {
+     "t": 503.351,
+     "d": 0.493,
+     "w": "Anda"
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "scene": "s7",
+   "tokoh": "gadis",
+   "rasa": "tegas",
+   "display": "Jangan memviralkan dulu di media sosial. Bukti bisa keburu dihilangkan, dan tuduhan di ruang publik bisa berbalik menjerat Anda.",
+   "start": 504.311,
+   "end": 514.517,
+   "words": [
+    {
+     "t": 504.311,
+     "d": 0.463,
+     "w": "Jangan"
+    },
+    {
+     "t": 504.689,
+     "d": 0.613,
+     "w": "memviralkan"
+    },
+    {
+     "t": 505.302,
+     "d": 0.451,
+     "w": "dulu"
+    },
+    {
+     "t": 505.754,
+     "d": 0.185,
+     "w": "di"
+    },
+    {
+     "t": 505.939,
+     "d": 0.44,
+     "w": "media"
+    },
+    {
+     "t": 506.379,
+     "d": 0.718,
+     "w": "sosial"
+    },
+    {
+     "t": 508.57,
+     "d": 0.44,
+     "w": "Bukti"
+    },
+    {
+     "t": 509.01,
+     "d": 0.255,
+     "w": "bisa"
+    },
+    {
+     "t": 509.264,
+     "d": 0.382,
+     "w": "keburu"
+    },
+    {
+     "t": 509.646,
+     "d": 0.822,
+     "w": "dihilangkan"
+    },
+    {
+     "t": 510.85,
+     "d": 0.42,
+     "w": "dan"
+    },
+    {
+     "t": 511.27,
+     "d": 0.474,
+     "w": "tuduhan"
+    },
+    {
+     "t": 511.744,
+     "d": 0.104,
+     "w": "di"
+    },
+    {
+     "t": 511.849,
+     "d": 0.255,
+     "w": "ruang"
+    },
+    {
+     "t": 512.103,
+     "d": 0.475,
+     "w": "publik"
+    },
+    {
+     "t": 512.578,
+     "d": 0.324,
+     "w": "bisa"
+    },
+    {
+     "t": 512.902,
+     "d": 0.556,
+     "w": "berbalik"
+    },
+    {
+     "t": 513.457,
+     "d": 0.417,
+     "w": "menjerat"
+    },
+    {
+     "t": 513.874,
+     "d": 0.59,
+     "w": "Anda"
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "scene": "s7",
+   "tokoh": "syahbandar",
+   "rasa": "tegas",
+   "display": "Dan jangan pernah mengarang. Laporan palsu merugikan orang yang tidak bersalah, dan bisa dipidana.",
+   "start": 514.917,
+   "end": 522.146,
+   "words": [
+    {
+     "t": 514.917,
+     "d": 0.281,
+     "w": "Dan"
+    },
+    {
+     "t": 515.103,
+     "d": 0.332,
+     "w": "jangan"
+    },
+    {
+     "t": 515.435,
+     "d": 0.268,
+     "w": "pernah"
+    },
+    {
+     "t": 515.703,
+     "d": 0.71,
+     "w": "mengarang"
+    },
+    {
+     "t": 517.981,
+     "d": 0.434,
+     "w": "Laporan"
+    },
+    {
+     "t": 518.414,
+     "d": 0.306,
+     "w": "palsu"
+    },
+    {
+     "t": 518.72,
+     "d": 0.421,
+     "w": "merugikan"
+    },
+    {
+     "t": 519.141,
+     "d": 0.242,
+     "w": "orang"
+    },
+    {
+     "t": 519.384,
+     "d": 0.14,
+     "w": "yang"
+    },
+    {
+     "t": 519.524,
+     "d": 0.217,
+     "w": "tidak"
+    },
+    {
+     "t": 519.741,
+     "d": 0.638,
+     "w": "bersalah"
+    },
+    {
+     "t": 520.872,
+     "d": 0.242,
+     "w": "dan"
+    },
+    {
+     "t": 521.114,
+     "d": 0.281,
+     "w": "bisa"
+    },
+    {
+     "t": 521.395,
+     "d": 0.689,
+     "w": "dipidana"
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "scene": "s7",
+   "tokoh": "mercusuar",
+   "rasa": "hangat",
+   "display": "Satu lagi bila Anda anonim: detail yang hanya Anda ketahui bisa menunjuk balik ke diri Anda. Tulis yang perlu diperiksa, timbang sisanya.",
+   "start": 522.546,
+   "end": 535.04,
+   "words": [
+    {
+     "t": 522.546,
+     "d": 0.528,
+     "w": "Satu"
+    },
+    {
+     "t": 522.965,
+     "d": 0.412,
+     "w": "lagi"
+    },
+    {
+     "t": 523.377,
+     "d": 0.296,
+     "w": "bila"
+    },
+    {
+     "t": 523.674,
+     "d": 0.399,
+     "w": "Anda"
+    },
+    {
+     "t": 524.073,
+     "d": 0.722,
+     "w": "anonim"
+    },
+    {
+     "t": 525.383,
+     "d": 0.503,
+     "w": "detail"
+    },
+    {
+     "t": 525.885,
+     "d": 0.142,
+     "w": "yang"
+    },
+    {
+     "t": 526.027,
+     "d": 0.309,
+     "w": "hanya"
+    },
+    {
+     "t": 526.336,
+     "d": 0.361,
+     "w": "Anda"
+    },
+    {
+     "t": 526.697,
+     "d": 0.618,
+     "w": "ketahui"
+    },
+    {
+     "t": 527.316,
+     "d": 0.438,
+     "w": "bisa"
+    },
+    {
+     "t": 527.754,
+     "d": 0.464,
+     "w": "menunjuk"
+    },
+    {
+     "t": 528.218,
+     "d": 0.425,
+     "w": "balik"
+    },
+    {
+     "t": 528.643,
+     "d": 0.142,
+     "w": "ke"
+    },
+    {
+     "t": 528.785,
+     "d": 0.322,
+     "w": "diri"
+    },
+    {
+     "t": 529.107,
+     "d": 0.606,
+     "w": "Anda"
+    },
+    {
+     "t": 531.413,
+     "d": 0.49,
+     "w": "Tulis"
+    },
+    {
+     "t": 531.902,
+     "d": 0.155,
+     "w": "yang"
+    },
+    {
+     "t": 532.057,
+     "d": 0.284,
+     "w": "perlu"
+    },
+    {
+     "t": 532.34,
+     "d": 0.76,
+     "w": "diperiksa"
+    },
+    {
+     "t": 533.423,
+     "d": 0.755,
+     "w": "timbang"
+    },
+    {
+     "t": 534.178,
+     "d": 0.812,
+     "w": "sisanya"
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "scene": "s8",
+   "tokoh": "udin",
+   "rasa": "semangat",
+   "display": "Baik. Sekarang, bagaimana caranya?",
+   "start": 541.74,
+   "end": 544.341,
+   "words": [
+    {
+     "t": 541.74,
+     "d": 0.629,
+     "w": "Baik"
+    },
+    {
+     "t": 542.33,
+     "d": 0.592,
+     "w": "Sekarang"
+    },
+    {
+     "t": 543.156,
+     "d": 0.595,
+     "w": "bagaimana"
+    },
+    {
+     "t": 543.751,
+     "d": 0.558,
+     "w": "caranya"
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "scene": "s8",
+   "tokoh": "gadis",
+   "rasa": "riang",
+   "display": "Pindai kode QR Lapor dengan kamera ponsel. Halaman Lapor langsung terbuka, tanpa perlu membuat akun.",
+   "start": 544.581,
+   "end": 552.541,
+   "words": [
+    {
+     "t": 544.581,
+     "d": 0.371,
+     "w": "Pindai"
+    },
+    {
+     "t": 544.872,
+     "d": 0.328,
+     "w": "kode"
+    },
+    {
+     "t": 545.2,
+     "d": 0.328,
+     "w": "Kiu-Ar"
+    },
+    {
+     "t": 545.529,
+     "d": 0.477,
+     "w": "Lapor"
+    },
+    {
+     "t": 546.005,
+     "d": 0.36,
+     "w": "dengan"
+    },
+    {
+     "t": 546.365,
+     "d": 0.381,
+     "w": "kamera"
+    },
+    {
+     "t": 546.747,
+     "d": 0.614,
+     "w": "ponsel"
+    },
+    {
+     "t": 548.653,
+     "d": 0.519,
+     "w": "Halaman"
+    },
+    {
+     "t": 549.172,
+     "d": 0.275,
+     "w": "Lapor"
+    },
+    {
+     "t": 549.448,
+     "d": 0.381,
+     "w": "langsung"
+    },
+    {
+     "t": 549.829,
+     "d": 0.604,
+     "w": "terbuka"
+    },
+    {
+     "t": 550.868,
+     "d": 0.35,
+     "w": "tanpa"
+    },
+    {
+     "t": 551.218,
+     "d": 0.36,
+     "w": "perlu"
+    },
+    {
+     "t": 551.578,
+     "d": 0.35,
+     "w": "membuat"
+    },
+    {
+     "t": 551.927,
+     "d": 0.561,
+     "w": "akun"
+    }
+   ]
+  },
+  {
+   "id": 78,
+   "scene": "s8",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Pilih tab Dugaan Kecurangan, lalu tentukan identitas Anda.",
+   "start": 553.091,
+   "end": 557.465,
+   "words": [
+    {
+     "t": 553.091,
+     "d": 0.405,
+     "w": "Pilih"
+    },
+    {
+     "t": 553.365,
+     "d": 0.248,
+     "w": "tab"
+    },
+    {
+     "t": 553.613,
+     "d": 0.439,
+     "w": "Dugaan"
+    },
+    {
+     "t": 554.052,
+     "d": 0.743,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 555.3,
+     "d": 0.304,
+     "w": "lalu"
+    },
+    {
+     "t": 555.604,
+     "d": 0.496,
+     "w": "tentukan"
+    },
+    {
+     "t": 556.099,
+     "d": 0.743,
+     "w": "identitas"
+    },
+    {
+     "t": 556.842,
+     "d": 0.574,
+     "w": "Anda"
+    }
+   ]
+  },
+  {
+   "id": 79,
+   "scene": "s8",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Terbuka: nama dan kontak tersimpan. Anonim tetapi bisa dihubungi: nama tidak disimpan, kontak hanya terbaca penindaklanjut. Anonim penuh: keduanya tidak disimpan sama sekali.",
+   "start": 557.865,
+   "end": 571.013,
+   "words": [
+    {
+     "t": 557.865,
+     "d": 0.718,
+     "w": "Terbuka"
+    },
+    {
+     "t": 558.691,
+     "d": 0.334,
+     "w": "nama"
+    },
+    {
+     "t": 559.025,
+     "d": 0.186,
+     "w": "dan"
+    },
+    {
+     "t": 559.211,
+     "d": 0.285,
+     "w": "kontak"
+    },
+    {
+     "t": 559.496,
+     "d": 0.718,
+     "w": "tersimpan"
+    },
+    {
+     "t": 561.746,
+     "d": 0.396,
+     "w": "Anonim"
+    },
+    {
+     "t": 562.142,
+     "d": 0.309,
+     "w": "tetapi"
+    },
+    {
+     "t": 562.451,
+     "d": 0.21,
+     "w": "bisa"
+    },
+    {
+     "t": 562.661,
+     "d": 0.644,
+     "w": "dihubungi"
+    },
+    {
+     "t": 563.5,
+     "d": 0.285,
+     "w": "nama"
+    },
+    {
+     "t": 563.784,
+     "d": 0.21,
+     "w": "tidak"
+    },
+    {
+     "t": 563.995,
+     "d": 0.631,
+     "w": "disimpan"
+    },
+    {
+     "t": 564.846,
+     "d": 0.285,
+     "w": "kontak"
+    },
+    {
+     "t": 565.13,
+     "d": 0.186,
+     "w": "hanya"
+    },
+    {
+     "t": 565.316,
+     "d": 0.408,
+     "w": "terbaca"
+    },
+    {
+     "t": 565.724,
+     "d": 0.916,
+     "w": "penindaklanjut"
+    },
+    {
+     "t": 568.167,
+     "d": 0.371,
+     "w": "Anonim"
+    },
+    {
+     "t": 568.538,
+     "d": 0.483,
+     "w": "penuh"
+    },
+    {
+     "t": 569.15,
+     "d": 0.421,
+     "w": "keduanya"
+    },
+    {
+     "t": 569.571,
+     "d": 0.21,
+     "w": "tidak"
+    },
+    {
+     "t": 569.781,
+     "d": 0.408,
+     "w": "disimpan"
+    },
+    {
+     "t": 570.189,
+     "d": 0.21,
+     "w": "sama"
+    },
+    {
+     "t": 570.4,
+     "d": 0.569,
+     "w": "sekali"
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "scene": "s8",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Ceritakan kejadiannya lewat lima pertanyaan tadi. Hanya yang pertama wajib diisi.",
+   "start": 571.413,
+   "end": 578.084,
+   "words": [
+    {
+     "t": 571.413,
+     "d": 0.619,
+     "w": "Ceritakan"
+    },
+    {
+     "t": 571.951,
+     "d": 0.664,
+     "w": "kejadiannya"
+    },
+    {
+     "t": 572.616,
+     "d": 0.36,
+     "w": "lewat"
+    },
+    {
+     "t": 572.976,
+     "d": 0.349,
+     "w": "lima"
+    },
+    {
+     "t": 573.325,
+     "d": 0.653,
+     "w": "pertanyaan"
+    },
+    {
+     "t": 573.978,
+     "d": 0.484,
+     "w": "tadi"
+    },
+    {
+     "t": 575.916,
+     "d": 0.45,
+     "w": "Hanya"
+    },
+    {
+     "t": 576.367,
+     "d": 0.158,
+     "w": "yang"
+    },
+    {
+     "t": 576.524,
+     "d": 0.394,
+     "w": "pertama"
+    },
+    {
+     "t": 576.918,
+     "d": 0.507,
+     "w": "wajib"
+    },
+    {
+     "t": 577.425,
+     "d": 0.631,
+     "w": "diisi"
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "scene": "s8",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Bila tahu, lengkapi keterangan tambahan: Perangkat Daerah, tahapan proses, dugaan bentuk kecurangan, dan perkiraan kerugiannya.",
+   "start": 578.484,
+   "end": 587.171,
+   "words": [
+    {
+     "t": 578.484,
+     "d": 0.235,
+     "w": "Bila"
+    },
+    {
+     "t": 578.681,
+     "d": 0.507,
+     "w": "tahu"
+    },
+    {
+     "t": 579.391,
+     "d": 0.384,
+     "w": "lengkapi"
+    },
+    {
+     "t": 579.774,
+     "d": 0.384,
+     "w": "keterangan"
+    },
+    {
+     "t": 580.158,
+     "d": 0.644,
+     "w": "tambahan"
+    },
+    {
+     "t": 581.261,
+     "d": 0.334,
+     "w": "Perangkat"
+    },
+    {
+     "t": 581.596,
+     "d": 0.532,
+     "w": "Daerah"
+    },
+    {
+     "t": 582.563,
+     "d": 0.346,
+     "w": "tahapan"
+    },
+    {
+     "t": 582.909,
+     "d": 0.557,
+     "w": "proses"
+    },
+    {
+     "t": 583.914,
+     "d": 0.384,
+     "w": "dugaan"
+    },
+    {
+     "t": 584.298,
+     "d": 0.235,
+     "w": "bentuk"
+    },
+    {
+     "t": 584.533,
+     "d": 0.631,
+     "w": "kecurangan"
+    },
+    {
+     "t": 585.624,
+     "d": 0.248,
+     "w": "dan"
+    },
+    {
+     "t": 585.871,
+     "d": 0.47,
+     "w": "perkiraan"
+    },
+    {
+     "t": 586.342,
+     "d": 0.755,
+     "w": "kerugiannya"
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "scene": "s8",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Lampirkan bukti bila ada: foto atau PDF, paling banyak lima berkas.",
+   "start": 587.571,
+   "end": 593.204,
+   "words": [
+    {
+     "t": 587.571,
+     "d": 0.631,
+     "w": "Lampirkan"
+    },
+    {
+     "t": 588.125,
+     "d": 0.349,
+     "w": "bukti"
+    },
+    {
+     "t": 588.474,
+     "d": 0.304,
+     "w": "bila"
+    },
+    {
+     "t": 588.778,
+     "d": 0.507,
+     "w": "ada"
+    },
+    {
+     "t": 589.611,
+     "d": 0.605,
+     "w": "foto"
+    },
+    {
+     "t": 590.216,
+     "d": 0.304,
+     "w": "atau"
+    },
+    {
+     "t": 590.521,
+     "d": 0.709,
+     "w": "Pe-De-Ef"
+    },
+    {
+     "t": 591.354,
+     "d": 0.338,
+     "w": "paling"
+    },
+    {
+     "t": 591.691,
+     "d": 0.417,
+     "w": "banyak"
+    },
+    {
+     "t": 592.108,
+     "d": 0.338,
+     "w": "lima"
+    },
+    {
+     "t": 592.446,
+     "d": 0.698,
+     "w": "berkas"
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "scene": "s8",
+   "tokoh": "udin",
+   "rasa": "tenang",
+   "display": "Lalu, saya tekan Lapor Dugaan Kecurangan.",
+   "start": 593.444,
+   "end": 595.987,
+   "words": [
+    {
+     "t": 593.444,
+     "d": 0.558,
+     "w": "Lalu"
+    },
+    {
+     "t": 594.116,
+     "d": 0.267,
+     "w": "saya"
+    },
+    {
+     "t": 594.383,
+     "d": 0.243,
+     "w": "tekan"
+    },
+    {
+     "t": 594.626,
+     "d": 0.279,
+     "w": "Lapor"
+    },
+    {
+     "t": 594.905,
+     "d": 0.352,
+     "w": "Dugaan"
+    },
+    {
+     "t": 595.257,
+     "d": 0.68,
+     "w": "Kecurangan"
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "scene": "s8",
+   "tokoh": "gadis",
+   "rasa": "tegas",
+   "display": "Layar menampilkan nomor tiket dan kode akses. Catat keduanya sekarang juga. Kode akses hanya muncul sekali.",
+   "start": 596.387,
+   "end": 606.412,
+   "words": [
+    {
+     "t": 596.387,
+     "d": 0.417,
+     "w": "Layar"
+    },
+    {
+     "t": 596.722,
+     "d": 0.602,
+     "w": "menampilkan"
+    },
+    {
+     "t": 597.324,
+     "d": 0.255,
+     "w": "nomor"
+    },
+    {
+     "t": 597.579,
+     "d": 0.509,
+     "w": "tiket"
+    },
+    {
+     "t": 598.088,
+     "d": 0.22,
+     "w": "dan"
+    },
+    {
+     "t": 598.308,
+     "d": 0.347,
+     "w": "kode"
+    },
+    {
+     "t": 598.655,
+     "d": 0.752,
+     "w": "akses"
+    },
+    {
+     "t": 600.89,
+     "d": 0.394,
+     "w": "Catat"
+    },
+    {
+     "t": 601.283,
+     "d": 0.556,
+     "w": "keduanya"
+    },
+    {
+     "t": 601.839,
+     "d": 0.544,
+     "w": "sekarang"
+    },
+    {
+     "t": 602.383,
+     "d": 0.532,
+     "w": "juga"
+    },
+    {
+     "t": 603.887,
+     "d": 0.336,
+     "w": "Kode"
+    },
+    {
+     "t": 604.223,
+     "d": 0.463,
+     "w": "akses"
+    },
+    {
+     "t": 604.686,
+     "d": 0.405,
+     "w": "hanya"
+    },
+    {
+     "t": 605.091,
+     "d": 0.509,
+     "w": "muncul"
+    },
+    {
+     "t": 605.6,
+     "d": 0.77,
+     "w": "sekali"
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "scene": "s9",
+   "tokoh": "udin",
+   "rasa": "cemas",
+   "display": "Tapi, Pak. Seberapa aman saya?",
+   "start": 613.112,
+   "end": 616.149,
+   "words": [
+    {
+     "t": 613.112,
+     "d": 0.559,
+     "w": "Tapi"
+    },
+    {
+     "t": 613.767,
+     "d": 0.406,
+     "w": "Pak"
+    },
+    {
+     "t": 615.044,
+     "d": 0.428,
+     "w": "Seberapa"
+    },
+    {
+     "t": 615.472,
+     "d": 0.164,
+     "w": "aman"
+    },
+    {
+     "t": 615.636,
+     "d": 0.493,
+     "w": "saya"
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "scene": "s9",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Pada mode anonim, nama Anda tidak disimpan. Bukan disembunyikan: server membuangnya, sekalipun ikut terkirim.",
+   "start": 616.549,
+   "end": 625.084,
+   "words": [
+    {
+     "t": 616.549,
+     "d": 0.248,
+     "w": "Pada"
+    },
+    {
+     "t": 616.71,
+     "d": 0.186,
+     "w": "mode"
+    },
+    {
+     "t": 616.895,
+     "d": 0.557,
+     "w": "anonim"
+    },
+    {
+     "t": 617.674,
+     "d": 0.248,
+     "w": "nama"
+    },
+    {
+     "t": 617.922,
+     "d": 0.235,
+     "w": "Anda"
+    },
+    {
+     "t": 618.157,
+     "d": 0.21,
+     "w": "tidak"
+    },
+    {
+     "t": 618.367,
+     "d": 0.656,
+     "w": "disimpan"
+    },
+    {
+     "t": 620.564,
+     "d": 0.309,
+     "w": "Bukan"
+    },
+    {
+     "t": 620.873,
+     "d": 0.829,
+     "w": "disembunyikan"
+    },
+    {
+     "t": 622.187,
+     "d": 0.506,
+     "w": "server"
+    },
+    {
+     "t": 622.693,
+     "d": 0.755,
+     "w": "membuangnya"
+    },
+    {
+     "t": 623.637,
+     "d": 0.532,
+     "w": "sekalipun"
+    },
+    {
+     "t": 624.17,
+     "d": 0.235,
+     "w": "ikut"
+    },
+    {
+     "t": 624.405,
+     "d": 0.619,
+     "w": "terkirim"
+    }
+   ]
+  },
+  {
+   "id": 87,
+   "scene": "s9",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Foto dibersihkan dari data tersembunyi: lokasi pengambilan, jenis ponsel, dan waktu pemotretan.",
+   "start": 625.484,
+   "end": 632.934,
+   "words": [
+    {
+     "t": 625.484,
+     "d": 0.45,
+     "w": "Foto"
+    },
+    {
+     "t": 625.858,
+     "d": 0.631,
+     "w": "dibersihkan"
+    },
+    {
+     "t": 626.489,
+     "d": 0.18,
+     "w": "dari"
+    },
+    {
+     "t": 626.669,
+     "d": 0.282,
+     "w": "data"
+    },
+    {
+     "t": 626.951,
+     "d": 0.8,
+     "w": "tersembunyi"
+    },
+    {
+     "t": 628.066,
+     "d": 0.662,
+     "w": "lokasi"
+    },
+    {
+     "t": 628.727,
+     "d": 0.788,
+     "w": "pengambilan"
+    },
+    {
+     "t": 629.997,
+     "d": 0.338,
+     "w": "jenis"
+    },
+    {
+     "t": 630.335,
+     "d": 0.608,
+     "w": "ponsel"
+    },
+    {
+     "t": 631.38,
+     "d": 0.191,
+     "w": "dan"
+    },
+    {
+     "t": 631.571,
+     "d": 0.417,
+     "w": "waktu"
+    },
+    {
+     "t": 631.988,
+     "d": 0.89,
+     "w": "pemotretan"
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "scene": "s9",
+   "tokoh": "gadis",
+   "rasa": "serius",
+   "display": "Tapi PDF tidak bisa dibersihkan, dan sering memuat nama penyusunnya. Bila khawatir, kirim tangkapan layarnya sebagai gambar.",
+   "start": 633.484,
+   "end": 643.917,
+   "words": [
+    {
+     "t": 633.484,
+     "d": 0.397,
+     "w": "Tapi"
+    },
+    {
+     "t": 633.795,
+     "d": 0.514,
+     "w": "Pe-De-Ef"
+    },
+    {
+     "t": 634.309,
+     "d": 0.292,
+     "w": "tidak"
+    },
+    {
+     "t": 634.601,
+     "d": 0.315,
+     "w": "bisa"
+    },
+    {
+     "t": 634.916,
+     "d": 0.818,
+     "w": "dibersihkan"
+    },
+    {
+     "t": 636.293,
+     "d": 0.222,
+     "w": "dan"
+    },
+    {
+     "t": 636.515,
+     "d": 0.374,
+     "w": "sering"
+    },
+    {
+     "t": 636.889,
+     "d": 0.444,
+     "w": "memuat"
+    },
+    {
+     "t": 637.333,
+     "d": 0.374,
+     "w": "nama"
+    },
+    {
+     "t": 637.706,
+     "d": 0.876,
+     "w": "penyusunnya"
+    },
+    {
+     "t": 640.134,
+     "d": 0.35,
+     "w": "Bila"
+    },
+    {
+     "t": 640.484,
+     "d": 0.689,
+     "w": "khawatir"
+    },
+    {
+     "t": 641.382,
+     "d": 0.304,
+     "w": "kirim"
+    },
+    {
+     "t": 641.686,
+     "d": 0.479,
+     "w": "tangkapan"
+    },
+    {
+     "t": 642.165,
+     "d": 0.549,
+     "w": "layarnya"
+    },
+    {
+     "t": 642.714,
+     "d": 0.526,
+     "w": "sebagai"
+    },
+    {
+     "t": 643.24,
+     "d": 0.643,
+     "w": "gambar"
+    }
+   ]
+  },
+  {
+   "id": 89,
+   "scene": "s9",
+   "tokoh": "mercusuar",
+   "rasa": "tenang",
+   "display": "Bukti disimpan di penyimpanan tertutup. Kode akses pun tidak disimpan apa adanya: tak seorang pun bisa membacanya, termasuk Inspektorat.",
+   "start": 644.317,
+   "end": 655.299,
+   "words": [
+    {
+     "t": 644.317,
+     "d": 0.473,
+     "w": "Bukti"
+    },
+    {
+     "t": 644.692,
+     "d": 0.595,
+     "w": "disimpan"
+    },
+    {
+     "t": 645.286,
+     "d": 0.121,
+     "w": "di"
+    },
+    {
+     "t": 645.408,
+     "d": 0.692,
+     "w": "penyimpanan"
+    },
+    {
+     "t": 646.099,
+     "d": 0.607,
+     "w": "tertutup"
+    },
+    {
+     "t": 648.226,
+     "d": 0.376,
+     "w": "Kode"
+    },
+    {
+     "t": 648.603,
+     "d": 0.4,
+     "w": "akses"
+    },
+    {
+     "t": 649.003,
+     "d": 0.279,
+     "w": "pun"
+    },
+    {
+     "t": 649.282,
+     "d": 0.267,
+     "w": "tidak"
+    },
+    {
+     "t": 649.549,
+     "d": 0.498,
+     "w": "disimpan"
+    },
+    {
+     "t": 650.047,
+     "d": 0.376,
+     "w": "apa"
+    },
+    {
+     "t": 650.423,
+     "d": 0.692,
+     "w": "adanya"
+    },
+    {
+     "t": 651.302,
+     "d": 0.182,
+     "w": "tak"
+    },
+    {
+     "t": 651.484,
+     "d": 0.413,
+     "w": "seorang"
+    },
+    {
+     "t": 651.897,
+     "d": 0.218,
+     "w": "pun"
+    },
+    {
+     "t": 652.115,
+     "d": 0.352,
+     "w": "bisa"
+    },
+    {
+     "t": 652.467,
+     "d": 0.825,
+     "w": "membacanya"
+    },
+    {
+     "t": 653.475,
+     "d": 0.819,
+     "w": "termasuk"
+    },
+    {
+     "t": 654.294,
+     "d": 0.898,
+     "w": "Inspektorat"
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "scene": "s9",
+   "tokoh": "mercusuar",
+   "rasa": "serius",
+   "display": "Karena itu, kalau hilang, tidak bisa dipulihkan.",
+   "start": 655.849,
+   "end": 660.439,
+   "words": [
+    {
+     "t": 655.849,
+     "d": 0.429,
+     "w": "Karena"
+    },
+    {
+     "t": 656.125,
+     "d": 0.543,
+     "w": "itu"
+    },
+    {
+     "t": 657.047,
+     "d": 0.536,
+     "w": "kalau"
+    },
+    {
+     "t": 657.582,
+     "d": 0.619,
+     "w": "hilang"
+    },
+    {
+     "t": 658.699,
+     "d": 0.316,
+     "w": "tidak"
+    },
+    {
+     "t": 659.014,
+     "d": 0.391,
+     "w": "bisa"
+    },
+    {
+     "t": 659.406,
+     "d": 0.985,
+     "w": "dipulihkan"
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "scene": "s9",
+   "tokoh": "ardi",
+   "rasa": "heran",
+   "display": "Bagaimana kalau perkaranya sampai ke penegak hukum?",
+   "start": 660.839,
+   "end": 663.099,
+   "words": [
+    {
+     "t": 660.839,
+     "d": 0.577,
+     "w": "Bagaimana"
+    },
+    {
+     "t": 661.328,
+     "d": 0.192,
+     "w": "kalau"
+    },
+    {
+     "t": 661.52,
+     "d": 0.445,
+     "w": "perkaranya"
+    },
+    {
+     "t": 661.965,
+     "d": 0.276,
+     "w": "sampai"
+    },
+    {
+     "t": 662.241,
+     "d": 0.072,
+     "w": "ke"
+    },
+    {
+     "t": 662.313,
+     "d": 0.276,
+     "w": "penegak"
+    },
+    {
+     "t": 662.59,
+     "d": 0.445,
+     "w": "hukum"
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "scene": "s9",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Undang-Undang Nomor 31 Tahun 2014 tentang Perlindungan Saksi dan Korban menyatakan: pelapor tidak dapat dituntut, pidana maupun perdata, atas laporannya. LPSK pun dapat memberi perlindungan.",
+   "start": 663.499,
+   "end": 677.284,
+   "words": [
+    {
+     "t": 663.499,
+     "d": 0.554,
+     "w": "Undang-Undang"
+    },
+    {
+     "t": 664.017,
+     "d": 0.232,
+     "w": "Nomor"
+    },
+    {
+     "t": 664.249,
+     "d": 0.593,
+     "w": "31"
+    },
+    {
+     "t": 664.842,
+     "d": 0.284,
+     "w": "Tahun"
+    },
+    {
+     "t": 665.125,
+     "d": 0.812,
+     "w": "2014"
+    },
+    {
+     "t": 665.937,
+     "d": 0.296,
+     "w": "tentang"
+    },
+    {
+     "t": 666.233,
+     "d": 0.425,
+     "w": "Perlindungan"
+    },
+    {
+     "t": 666.659,
+     "d": 0.387,
+     "w": "Saksi"
+    },
+    {
+     "t": 667.045,
+     "d": 0.206,
+     "w": "dan"
+    },
+    {
+     "t": 667.252,
+     "d": 0.284,
+     "w": "Korban"
+    },
+    {
+     "t": 667.535,
+     "d": 0.683,
+     "w": "menyatakan"
+    },
+    {
+     "t": 668.747,
+     "d": 0.374,
+     "w": "pelapor"
+    },
+    {
+     "t": 669.121,
+     "d": 0.232,
+     "w": "tidak"
+    },
+    {
+     "t": 669.353,
+     "d": 0.232,
+     "w": "dapat"
+    },
+    {
+     "t": 669.585,
+     "d": 0.593,
+     "w": "dituntut"
+    },
+    {
+     "t": 670.668,
+     "d": 0.361,
+     "w": "pidana"
+    },
+    {
+     "t": 671.029,
+     "d": 0.271,
+     "w": "maupun"
+    },
+    {
+     "t": 671.3,
+     "d": 0.644,
+     "w": "perdata"
+    },
+    {
+     "t": 672.125,
+     "d": 0.568,
+     "w": "atas"
+    },
+    {
+     "t": 672.692,
+     "d": 0.722,
+     "w": "laporannya"
+    },
+    {
+     "t": 675.041,
+     "d": 0.619,
+     "w": "El-Pe-Es-Ka"
+    },
+    {
+     "t": 675.66,
+     "d": 0.245,
+     "w": "pun"
+    },
+    {
+     "t": 675.905,
+     "d": 0.271,
+     "w": "dapat"
+    },
+    {
+     "t": 676.175,
+     "d": 0.258,
+     "w": "memberi"
+    },
+    {
+     "t": 676.433,
+     "d": 0.786,
+     "w": "perlindungan"
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "scene": "s9",
+   "tokoh": "syahbandar",
+   "rasa": "tegas",
+   "display": "Syaratnya satu: iktikad baik. Perlindungan itu untuk yang jujur, bukan untuk yang memfitnah.",
+   "start": 677.834,
+   "end": 685.377,
+   "words": [
+    {
+     "t": 677.834,
+     "d": 0.485,
+     "w": "Syaratnya"
+    },
+    {
+     "t": 678.235,
+     "d": 0.561,
+     "w": "satu"
+    },
+    {
+     "t": 679.374,
+     "d": 0.472,
+     "w": "iktikad"
+    },
+    {
+     "t": 679.846,
+     "d": 0.472,
+     "w": "baik"
+    },
+    {
+     "t": 681.89,
+     "d": 0.459,
+     "w": "Perlindungan"
+    },
+    {
+     "t": 682.349,
+     "d": 0.255,
+     "w": "itu"
+    },
+    {
+     "t": 682.604,
+     "d": 0.204,
+     "w": "untuk"
+    },
+    {
+     "t": 682.808,
+     "d": 0.14,
+     "w": "yang"
+    },
+    {
+     "t": 682.948,
+     "d": 0.574,
+     "w": "jujur"
+    },
+    {
+     "t": 683.777,
+     "d": 0.493,
+     "w": "bukan"
+    },
+    {
+     "t": 684.271,
+     "d": 0.255,
+     "w": "untuk"
+    },
+    {
+     "t": 684.526,
+     "d": 0.115,
+     "w": "yang"
+    },
+    {
+     "t": 684.641,
+     "d": 0.676,
+     "w": "memfitnah"
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "scene": "s10",
+   "tokoh": "ardi",
+   "rasa": "heran",
+   "display": "Lalu, apa yang terjadi setelah tombol ditekan?",
+   "start": 692.077,
+   "end": 694.594,
+   "words": [
+    {
+     "t": 692.077,
+     "d": 0.553,
+     "w": "Lalu"
+    },
+    {
+     "t": 692.743,
+     "d": 0.216,
+     "w": "apa"
+    },
+    {
+     "t": 692.96,
+     "d": 0.108,
+     "w": "yang"
+    },
+    {
+     "t": 693.068,
+     "d": 0.373,
+     "w": "terjadi"
+    },
+    {
+     "t": 693.441,
+     "d": 0.3,
+     "w": "setelah"
+    },
+    {
+     "t": 693.741,
+     "d": 0.264,
+     "w": "tombol"
+    },
+    {
+     "t": 694.005,
+     "d": 0.517,
+     "w": "ditekan"
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "scene": "s10",
+   "tokoh": "mercusuar",
+   "rasa": "tenang",
+   "display": "Laporan Anda ditelaah. Statusnya bergerak dari Baru, Diverifikasi, Ditindaklanjuti, sampai Selesai.",
+   "start": 694.994,
+   "end": 705.495,
+   "words": [
+    {
+     "t": 694.994,
+     "d": 0.558,
+     "w": "Laporan"
+    },
+    {
+     "t": 695.45,
+     "d": 0.461,
+     "w": "Anda"
+    },
+    {
+     "t": 695.911,
+     "d": 0.85,
+     "w": "ditelaah"
+    },
+    {
+     "t": 698.276,
+     "d": 0.74,
+     "w": "Statusnya"
+    },
+    {
+     "t": 699.016,
+     "d": 0.449,
+     "w": "bergerak"
+    },
+    {
+     "t": 699.465,
+     "d": 0.231,
+     "w": "dari"
+    },
+    {
+     "t": 699.696,
+     "d": 0.51,
+     "w": "Baru"
+    },
+    {
+     "t": 700.582,
+     "d": 1.365,
+     "w": "Diverifikasi"
+    },
+    {
+     "t": 702.462,
+     "d": 1.238,
+     "w": "Ditindaklanjuti"
+    },
+    {
+     "t": 704.143,
+     "d": 0.57,
+     "w": "sampai"
+    },
+    {
+     "t": 704.713,
+     "d": 0.74,
+     "w": "Selesai"
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "scene": "s10",
+   "tokoh": "mercusuar",
+   "rasa": "tenang",
+   "display": "Bila perlu keterangan, penindaklanjut menulis pertanyaan di tiket Anda.",
+   "start": 706.045,
+   "end": 710.745,
+   "words": [
+    {
+     "t": 706.045,
+     "d": 0.388,
+     "w": "Bila"
+    },
+    {
+     "t": 706.333,
+     "d": 0.267,
+     "w": "perlu"
+    },
+    {
+     "t": 706.6,
+     "d": 0.728,
+     "w": "keterangan"
+    },
+    {
+     "t": 707.47,
+     "d": 0.878,
+     "w": "penindaklanjut"
+    },
+    {
+     "t": 708.348,
+     "d": 0.437,
+     "w": "menulis"
+    },
+    {
+     "t": 708.785,
+     "d": 0.716,
+     "w": "pertanyaan"
+    },
+    {
+     "t": 709.501,
+     "d": 0.121,
+     "w": "di"
+    },
+    {
+     "t": 709.622,
+     "d": 0.437,
+     "w": "tiket"
+    },
+    {
+     "t": 710.059,
+     "d": 0.631,
+     "w": "Anda"
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "scene": "s10",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Buka tab Cek Status Laporan, masukkan nomor tiket dan kode akses, lalu jawab. Bukti tambahan pun bisa dilampirkan.",
+   "start": 711.145,
+   "end": 720.626,
+   "words": [
+    {
+     "t": 711.145,
+     "d": 0.417,
+     "w": "Buka"
+    },
+    {
+     "t": 711.482,
+     "d": 0.225,
+     "w": "tab"
+    },
+    {
+     "t": 711.707,
+     "d": 0.191,
+     "w": "Cek"
+    },
+    {
+     "t": 711.899,
+     "d": 0.45,
+     "w": "Status"
+    },
+    {
+     "t": 712.349,
+     "d": 0.563,
+     "w": "Laporan"
+    },
+    {
+     "t": 713.135,
+     "d": 0.484,
+     "w": "masukkan"
+    },
+    {
+     "t": 713.619,
+     "d": 0.236,
+     "w": "nomor"
+    },
+    {
+     "t": 713.856,
+     "d": 0.428,
+     "w": "tiket"
+    },
+    {
+     "t": 714.284,
+     "d": 0.169,
+     "w": "dan"
+    },
+    {
+     "t": 714.453,
+     "d": 0.27,
+     "w": "kode"
+    },
+    {
+     "t": 714.723,
+     "d": 0.653,
+     "w": "akses"
+    },
+    {
+     "t": 715.568,
+     "d": 0.549,
+     "w": "lalu"
+    },
+    {
+     "t": 716.117,
+     "d": 0.462,
+     "w": "jawab"
+    },
+    {
+     "t": 718.038,
+     "d": 0.417,
+     "w": "Bukti"
+    },
+    {
+     "t": 718.455,
+     "d": 0.462,
+     "w": "tambahan"
+    },
+    {
+     "t": 718.917,
+     "d": 0.293,
+     "w": "pun"
+    },
+    {
+     "t": 719.21,
+     "d": 0.428,
+     "w": "bisa"
+    },
+    {
+     "t": 719.637,
+     "d": 0.935,
+     "w": "dilampirkan"
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "scene": "s10",
+   "tokoh": "udin",
+   "rasa": "hangat",
+   "display": "Tanpa saya pernah menyebut siapa diri saya.",
+   "start": 721.026,
+   "end": 723.263,
+   "words": [
+    {
+     "t": 721.026,
+     "d": 0.309,
+     "w": "Tanpa"
+    },
+    {
+     "t": 721.25,
+     "d": 0.258,
+     "w": "saya"
+    },
+    {
+     "t": 721.508,
+     "d": 0.271,
+     "w": "pernah"
+    },
+    {
+     "t": 721.778,
+     "d": 0.374,
+     "w": "menyebut"
+    },
+    {
+     "t": 722.152,
+     "d": 0.309,
+     "w": "siapa"
+    },
+    {
+     "t": 722.461,
+     "d": 0.18,
+     "w": "diri"
+    },
+    {
+     "t": 722.642,
+     "d": 0.554,
+     "w": "saya"
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "scene": "s10",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Bersabarlah. Pemeriksaan butuh waktu, tidak setiap dugaan terbukti, dan yang dilaporkan berhak atas asas praduga tak bersalah.",
+   "start": 723.663,
+   "end": 734.123,
+   "words": [
+    {
+     "t": 723.663,
+     "d": 1.044,
+     "w": "Bersabarlah"
+    },
+    {
+     "t": 726.236,
+     "d": 0.541,
+     "w": "Pemeriksaan"
+    },
+    {
+     "t": 726.778,
+     "d": 0.245,
+     "w": "butuh"
+    },
+    {
+     "t": 727.023,
+     "d": 0.58,
+     "w": "waktu"
+    },
+    {
+     "t": 727.782,
+     "d": 0.258,
+     "w": "tidak"
+    },
+    {
+     "t": 728.04,
+     "d": 0.335,
+     "w": "setiap"
+    },
+    {
+     "t": 728.375,
+     "d": 0.335,
+     "w": "dugaan"
+    },
+    {
+     "t": 728.71,
+     "d": 0.67,
+     "w": "terbukti"
+    },
+    {
+     "t": 731.014,
+     "d": 0.271,
+     "w": "dan"
+    },
+    {
+     "t": 731.285,
+     "d": 0.129,
+     "w": "yang"
+    },
+    {
+     "t": 731.413,
+     "d": 0.541,
+     "w": "dilaporkan"
+    },
+    {
+     "t": 731.955,
+     "d": 0.335,
+     "w": "berhak"
+    },
+    {
+     "t": 732.29,
+     "d": 0.258,
+     "w": "atas"
+    },
+    {
+     "t": 732.547,
+     "d": 0.284,
+     "w": "asas"
+    },
+    {
+     "t": 732.831,
+     "d": 0.438,
+     "w": "praduga"
+    },
+    {
+     "t": 733.269,
+     "d": 0.142,
+     "w": "tak"
+    },
+    {
+     "t": 733.411,
+     "d": 0.67,
+     "w": "bersalah"
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "scene": "s10",
+   "tokoh": "syahbandar",
+   "rasa": "hangat",
+   "display": "Tapi laporan yang belum terbukti pun berguna: ia menunjukkan celah. Di MR Kabar, celah itu dapat dicatat sebagai risiko kecurangan, lalu ditutup.",
+   "start": 734.673,
+   "end": 745.389,
+   "words": [
+    {
+     "t": 734.673,
+     "d": 0.276,
+     "w": "Tapi"
+    },
+    {
+     "t": 734.855,
+     "d": 0.395,
+     "w": "laporan"
+    },
+    {
+     "t": 735.25,
+     "d": 0.145,
+     "w": "yang"
+    },
+    {
+     "t": 735.394,
+     "d": 0.184,
+     "w": "belum"
+    },
+    {
+     "t": 735.578,
+     "d": 0.368,
+     "w": "terbukti"
+    },
+    {
+     "t": 735.947,
+     "d": 0.158,
+     "w": "pun"
+    },
+    {
+     "t": 736.105,
+     "d": 0.632,
+     "w": "berguna"
+    },
+    {
+     "t": 737.253,
+     "d": 0.237,
+     "w": "ia"
+    },
+    {
+     "t": 737.49,
+     "d": 0.513,
+     "w": "menunjukkan"
+    },
+    {
+     "t": 738.003,
+     "d": 0.632,
+     "w": "celah"
+    },
+    {
+     "t": 740.351,
+     "d": 0.184,
+     "w": "Di"
+    },
+    {
+     "t": 740.535,
+     "d": 0.25,
+     "w": "Em-Er"
+    },
+    {
+     "t": 740.785,
+     "d": 0.526,
+     "w": "Kabar"
+    },
+    {
+     "t": 741.49,
+     "d": 0.211,
+     "w": "celah"
+    },
+    {
+     "t": 741.701,
+     "d": 0.224,
+     "w": "itu"
+    },
+    {
+     "t": 741.924,
+     "d": 0.25,
+     "w": "dapat"
+    },
+    {
+     "t": 742.174,
+     "d": 0.434,
+     "w": "dicatat"
+    },
+    {
+     "t": 742.608,
+     "d": 0.368,
+     "w": "sebagai"
+    },
+    {
+     "t": 742.977,
+     "d": 0.303,
+     "w": "risiko"
+    },
+    {
+     "t": 743.28,
+     "d": 0.71,
+     "w": "kecurangan"
+    },
+    {
+     "t": 744.48,
+     "d": 0.316,
+     "w": "lalu"
+    },
+    {
+     "t": 744.796,
+     "d": 0.618,
+     "w": "ditutup"
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "scene": "s11",
+   "tokoh": "tikus",
+   "rasa": "kesal",
+   "display": "Huh! Kalau lonceng terus berbunyi, aku cari kapal lain saja!",
+   "start": 752.089,
+   "end": 756.023,
+   "words": [
+    {
+     "t": 752.089,
+     "d": 0.586,
+     "w": "Huh"
+    },
+    {
+     "t": 752.622,
+     "d": 0.273,
+     "w": "Kalau"
+    },
+    {
+     "t": 752.895,
+     "d": 0.352,
+     "w": "lonceng"
+    },
+    {
+     "t": 753.247,
+     "d": 0.208,
+     "w": "terus"
+    },
+    {
+     "t": 753.455,
+     "d": 0.625,
+     "w": "berbunyi"
+    },
+    {
+     "t": 754.594,
+     "d": 0.234,
+     "w": "aku"
+    },
+    {
+     "t": 754.828,
+     "d": 0.182,
+     "w": "cari"
+    },
+    {
+     "t": 755.01,
+     "d": 0.247,
+     "w": "kapal"
+    },
+    {
+     "t": 755.258,
+     "d": 0.156,
+     "w": "lain"
+    },
+    {
+     "t": 755.414,
+     "d": 0.573,
+     "w": "saja"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "scene": "s11",
+   "tokoh": "gadis",
+   "rasa": "hangat",
+   "display": "Jadi, apa yang kita bawa pulang?",
+   "start": 757.663,
+   "end": 760.068,
+   "words": [
+    {
+     "t": 757.663,
+     "d": 0.655,
+     "w": "Jadi"
+    },
+    {
+     "t": 758.454,
+     "d": 0.31,
+     "w": "apa"
+    },
+    {
+     "t": 758.764,
+     "d": 0.167,
+     "w": "yang"
+    },
+    {
+     "t": 758.93,
+     "d": 0.298,
+     "w": "kita"
+    },
+    {
+     "t": 759.228,
+     "d": 0.238,
+     "w": "bawa"
+    },
+    {
+     "t": 759.466,
+     "d": 0.548,
+     "w": "pulang"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "scene": "s11",
+   "tokoh": "syahbandar",
+   "rasa": "serius",
+   "display": "Pertama. Kecurangan butuh kesempatan. Pengawasan, dan keberanian bicara, menutupnya.",
+   "start": 760.468,
+   "end": 768.544,
+   "words": [
+    {
+     "t": 760.468,
+     "d": 0.799,
+     "w": "Pertama"
+    },
+    {
+     "t": 761.279,
+     "d": 0.567,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 761.846,
+     "d": 0.284,
+     "w": "butuh"
+    },
+    {
+     "t": 762.129,
+     "d": 0.76,
+     "w": "kesempatan"
+    },
+    {
+     "t": 764.523,
+     "d": 0.773,
+     "w": "Pengawasan"
+    },
+    {
+     "t": 765.825,
+     "d": 0.271,
+     "w": "dan"
+    },
+    {
+     "t": 766.096,
+     "d": 0.464,
+     "w": "keberanian"
+    },
+    {
+     "t": 766.56,
+     "d": 0.644,
+     "w": "bicara"
+    },
+    {
+     "t": 767.656,
+     "d": 0.825,
+     "w": "menutupnya"
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "scene": "s11",
+   "tokoh": "gadis",
+   "rasa": "tenang",
+   "display": "Kedua. Diam tidak pernah netral. Diam adalah kesempatan terbesar bagi kecurangan.",
+   "start": 768.944,
+   "end": 775.983,
+   "words": [
+    {
+     "t": 768.944,
+     "d": 0.709,
+     "w": "Kedua"
+    },
+    {
+     "t": 769.667,
+     "d": 0.372,
+     "w": "Diam"
+    },
+    {
+     "t": 770.038,
+     "d": 0.315,
+     "w": "tidak"
+    },
+    {
+     "t": 770.354,
+     "d": 0.394,
+     "w": "pernah"
+    },
+    {
+     "t": 770.748,
+     "d": 0.574,
+     "w": "netral"
+    },
+    {
+     "t": 772.792,
+     "d": 0.405,
+     "w": "Diam"
+    },
+    {
+     "t": 773.197,
+     "d": 0.405,
+     "w": "adalah"
+    },
+    {
+     "t": 773.603,
+     "d": 0.541,
+     "w": "kesempatan"
+    },
+    {
+     "t": 774.143,
+     "d": 0.518,
+     "w": "terbesar"
+    },
+    {
+     "t": 774.661,
+     "d": 0.428,
+     "w": "bagi"
+    },
+    {
+     "t": 775.089,
+     "d": 0.845,
+     "w": "kecurangan"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "scene": "s11",
+   "tokoh": "ardi",
+   "rasa": "tegas",
+   "display": "Ketiga. Laporkan fakta, bukan prasangka. Dengan iktikad baik, dan dengan hati-hati.",
+   "start": 776.383,
+   "end": 783.585,
+   "words": [
+    {
+     "t": 776.383,
+     "d": 0.793,
+     "w": "Ketiga"
+    },
+    {
+     "t": 777.197,
+     "d": 0.445,
+     "w": "Laporkan"
+    },
+    {
+     "t": 777.642,
+     "d": 0.565,
+     "w": "fakta"
+    },
+    {
+     "t": 778.409,
+     "d": 0.361,
+     "w": "bukan"
+    },
+    {
+     "t": 778.77,
+     "d": 0.697,
+     "w": "prasangka"
+    },
+    {
+     "t": 780.974,
+     "d": 0.276,
+     "w": "Dengan"
+    },
+    {
+     "t": 781.251,
+     "d": 0.324,
+     "w": "iktikad"
+    },
+    {
+     "t": 781.575,
+     "d": 0.421,
+     "w": "baik"
+    },
+    {
+     "t": 782.424,
+     "d": 0.252,
+     "w": "dan"
+    },
+    {
+     "t": 782.677,
+     "d": 0.192,
+     "w": "dengan"
+    },
+    {
+     "t": 782.869,
+     "d": 0.673,
+     "w": "hati-hati"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "scene": "s11",
+   "tokoh": "mercusuar",
+   "rasa": "tenang",
+   "display": "Aceh Barat telah memiliki Peraturan Bupati Nomor 6 Tahun 2025 tentang Pengendalian Kecurangan, dengan prinsip toleransi nol. Berlaku dari perangkat daerah, BUMD, BLUD, sampai pemerintahan gampong.",
+   "start": 783.985,
+   "end": 800.773,
+   "words": [
+    {
+     "t": 783.985,
+     "d": 0.376,
+     "w": "Aceh"
+    },
+    {
+     "t": 784.264,
+     "d": 0.34,
+     "w": "Barat"
+    },
+    {
+     "t": 784.604,
+     "d": 0.255,
+     "w": "telah"
+    },
+    {
+     "t": 784.859,
+     "d": 0.473,
+     "w": "memiliki"
+    },
+    {
+     "t": 785.332,
+     "d": 0.473,
+     "w": "Peraturan"
+    },
+    {
+     "t": 785.805,
+     "d": 0.498,
+     "w": "Bupati"
+    },
+    {
+     "t": 786.303,
+     "d": 0.34,
+     "w": "Nomor"
+    },
+    {
+     "t": 786.643,
+     "d": 0.376,
+     "w": "6"
+    },
+    {
+     "t": 787.019,
+     "d": 0.34,
+     "w": "Tahun"
+    },
+    {
+     "t": 787.359,
+     "d": 1.323,
+     "w": "2025"
+    },
+    {
+     "t": 788.682,
+     "d": 0.413,
+     "w": "tentang"
+    },
+    {
+     "t": 789.094,
+     "d": 0.534,
+     "w": "Pengendalian"
+    },
+    {
+     "t": 789.628,
+     "d": 0.752,
+     "w": "Kecurangan"
+    },
+    {
+     "t": 790.606,
+     "d": 0.328,
+     "w": "dengan"
+    },
+    {
+     "t": 790.934,
+     "d": 0.534,
+     "w": "prinsip"
+    },
+    {
+     "t": 791.468,
+     "d": 0.765,
+     "w": "toleransi"
+    },
+    {
+     "t": 792.233,
+     "d": 0.461,
+     "w": "nol"
+    },
+    {
+     "t": 794.204,
+     "d": 0.619,
+     "w": "Berlaku"
+    },
+    {
+     "t": 794.823,
+     "d": 0.206,
+     "w": "dari"
+    },
+    {
+     "t": 795.029,
+     "d": 0.461,
+     "w": "perangkat"
+    },
+    {
+     "t": 795.491,
+     "d": 0.607,
+     "w": "daerah"
+    },
+    {
+     "t": 796.304,
+     "d": 0.959,
+     "w": "Be-U-Em-De"
+    },
+    {
+     "t": 797.467,
+     "d": 0.922,
+     "w": "Be-El-U-De"
+    },
+    {
+     "t": 798.869,
+     "d": 0.461,
+     "w": "sampai"
+    },
+    {
+     "t": 799.33,
+     "d": 0.728,
+     "w": "pemerintahan"
+    },
+    {
+     "t": 800.058,
+     "d": 0.752,
+     "w": "gampong"
+    }
+   ]
+  },
+  {
+   "id": 107,
+   "scene": "s11",
+   "tokoh": "syahbandar",
+   "rasa": "tegas",
+   "display": "Tapi toleransi nol hanya bermakna, bila yang melihat, tidak memilih diam.",
+   "start": 801.173,
+   "end": 805.92,
+   "words": [
+    {
+     "t": 801.173,
+     "d": 0.242,
+     "w": "Tapi"
+    },
+    {
+     "t": 801.36,
+     "d": 0.485,
+     "w": "toleransi"
+    },
+    {
+     "t": 801.845,
+     "d": 0.242,
+     "w": "nol"
+    },
+    {
+     "t": 802.087,
+     "d": 0.204,
+     "w": "hanya"
+    },
+    {
+     "t": 802.292,
+     "d": 0.702,
+     "w": "bermakna"
+    },
+    {
+     "t": 803.474,
+     "d": 0.268,
+     "w": "bila"
+    },
+    {
+     "t": 803.742,
+     "d": 0.14,
+     "w": "yang"
+    },
+    {
+     "t": 803.882,
+     "d": 0.497,
+     "w": "melihat"
+    },
+    {
+     "t": 804.783,
+     "d": 0.255,
+     "w": "tidak"
+    },
+    {
+     "t": 805.038,
+     "d": 0.332,
+     "w": "memilih"
+    },
+    {
+     "t": 805.37,
+     "d": 0.485,
+     "w": "diam"
+    }
+   ]
+  },
+  {
+   "id": 108,
+   "scene": "s11",
+   "tokoh": "syahbandar",
+   "rasa": "tenang",
+   "display": "Video ini disusun Inspektorat Kabupaten Aceh Barat sebagai bahan edukasi pencegahan kecurangan.",
+   "start": 807.07,
+   "end": 811.789,
+   "words": [
+    {
+     "t": 807.07,
+     "d": 0.334,
+     "w": "Video"
+    },
+    {
+     "t": 807.323,
+     "d": 0.272,
+     "w": "ini"
+    },
+    {
+     "t": 807.595,
+     "d": 0.396,
+     "w": "disusun"
+    },
+    {
+     "t": 807.991,
+     "d": 0.545,
+     "w": "Inspektorat"
+    },
+    {
+     "t": 808.536,
+     "d": 0.446,
+     "w": "Kabupaten"
+    },
+    {
+     "t": 808.981,
+     "d": 0.235,
+     "w": "Aceh"
+    },
+    {
+     "t": 809.216,
+     "d": 0.309,
+     "w": "Barat"
+    },
+    {
+     "t": 809.526,
+     "d": 0.334,
+     "w": "sebagai"
+    },
+    {
+     "t": 809.86,
+     "d": 0.26,
+     "w": "bahan"
+    },
+    {
+     "t": 810.12,
+     "d": 0.433,
+     "w": "edukasi"
+    },
+    {
+     "t": 810.553,
+     "d": 0.495,
+     "w": "pencegahan"
+    },
+    {
+     "t": 811.048,
+     "d": 0.693,
+     "w": "kecurangan"
+    }
+   ]
+  },
+  {
+   "id": 109,
+   "scene": "s11",
+   "tokoh": "syahbandar",
+   "rasa": "hangat",
+   "display": "Laut tidak selalu tenang. Tapi kapal yang awaknya berani membunyikan lonceng, selalu punya kesempatan untuk pulang.",
+   "start": 812.339,
+   "end": 822.473,
+   "words": [
+    {
+     "t": 812.339,
+     "d": 0.395,
+     "w": "Laut"
+    },
+    {
+     "t": 812.63,
+     "d": 0.237,
+     "w": "tidak"
+    },
+    {
+     "t": 812.867,
+     "d": 0.303,
+     "w": "selalu"
+    },
+    {
+     "t": 813.17,
+     "d": 0.513,
+     "w": "tenang"
+    },
+    {
+     "t": 816.004,
+     "d": 0.289,
+     "w": "Tapi"
+    },
+    {
+     "t": 816.293,
+     "d": 0.329,
+     "w": "kapal"
+    },
+    {
+     "t": 816.622,
+     "d": 0.132,
+     "w": "yang"
+    },
+    {
+     "t": 816.754,
+     "d": 0.46,
+     "w": "awaknya"
+    },
+    {
+     "t": 817.214,
+     "d": 0.355,
+     "w": "berani"
+    },
+    {
+     "t": 817.57,
+     "d": 0.5,
+     "w": "membunyikan"
+    },
+    {
+     "t": 818.07,
+     "d": 0.645,
+     "w": "lonceng"
+    },
+    {
+     "t": 820.42,
+     "d": 0.421,
+     "w": "selalu"
+    },
+    {
+     "t": 820.841,
+     "d": 0.25,
+     "w": "punya"
+    },
+    {
+     "t": 821.091,
+     "d": 0.539,
+     "w": "kesempatan"
+    },
+    {
+     "t": 821.63,
+     "d": 0.237,
+     "w": "untuk"
+    },
+    {
+     "t": 821.867,
+     "d": 0.539,
+     "w": "pulang"
+    }
+   ]
+  },
+  {
+   "id": 110,
+   "scene": "s11",
+   "tokoh": "gadis",
+   "rasa": "bangga",
+   "display": "MR Kabar. Risiko TerKabar, Daerah Terjaga.",
+   "start": 823.513,
+   "end": 828.863,
+   "words": [
+    {
+     "t": 823.513,
+     "d": 0.486,
+     "w": "Em-Er"
+    },
+    {
+     "t": 823.903,
+     "d": 0.637,
+     "w": "Kabar"
+    },
+    {
+     "t": 826.033,
+     "d": 0.509,
+     "w": "Risiko"
+    },
+    {
+     "t": 826.542,
+     "d": 0.718,
+     "w": "terkabar"
+    },
+    {
+     "t": 827.47,
+     "d": 0.509,
+     "w": "Daerah"
+    },
+    {
+     "t": 827.979,
+     "d": 0.845,
+     "w": "Terjaga"
+    }
+   ]
+  },
+  {
+   "id": 111,
+   "scene": "s11",
+   "tokoh": "ardi",
+   "rasa": "tenang",
+   "display": "Copyright © 2026, System Architecture & Development by Nurhikmat Muhammad, Inspektorat Aceh Barat.",
+   "start": 829.263,
+   "end": 834.94,
+   "words": [
+    {
+     "t": 829.263,
+     "d": 0.421,
+     "w": "Kopirait"
+    },
+    {
+     "t": 829.649,
+     "d": 1.005,
+     "w": "2026"
+    },
+    {
+     "t": 830.869,
+     "d": 0.327,
+     "w": "Sistem"
+    },
+    {
+     "t": 831.196,
+     "d": 0.491,
+     "w": "Arkitekcer"
+    },
+    {
+     "t": 831.686,
+     "d": 0.187,
+     "w": "en"
+    },
+    {
+     "t": 831.873,
+     "d": 0.491,
+     "w": "Divelopmen"
+    },
+    {
+     "t": 832.364,
+     "d": 0.187,
+     "w": "bai"
+    },
+    {
+     "t": 832.551,
+     "d": 0.432,
+     "w": "Nurhikmat"
+    },
+    {
+     "t": 832.983,
+     "d": 0.514,
+     "w": "Muhammad"
+    },
+    {
+     "t": 833.66,
+     "d": 0.584,
+     "w": "Inspektorat"
+    },
+    {
+     "t": 834.244,
+     "d": 0.269,
+     "w": "Aceh"
+    },
+    {
+     "t": 834.513,
+     "d": 0.421,
+     "w": "Barat"
+    }
+   ]
+  }
+ ]
+}
