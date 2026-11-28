@@ -1,0 +1,76 @@
+# Konteks Risiko PD dari Renstra 2025-2029 dan P-Renja 2026
+
+Isian awal **KRS PD** (Form II_a, periode `2025-2029`) dan **KRO PD** (Form III_a,
+tahun `2026`) untuk seluruh perangkat daerah, diambil dari dokumen perencanaan
+resmi yang dikumpulkan Bappeda. Masuk ke basis data lewat
+`KonteksRenstraPrenja2026Seeder`, dijalankan migrasi
+`2026_11_28_000001_isi_konteks_renstra_prenja_2026`.
+
+## Sumber
+
+| Bagian | Dokumen | Cakupan |
+| --- | --- | --- |
+| Tujuan, sasaran, indikator, kondisi awal, target 2029 | Renstra PD 2025-2029, tabel "Teknik Merumuskan Tujuan dan Sasaran" (Tabel 3.1) | 48 OPD; Sekretariat Baitul Mal belum punya Renstra |
+| Program, kegiatan, subkegiatan (nama dan kode) | Penjabaran APBK 2026 Perubahan Keempat | semua subkegiatan OPD yang punya Renstra |
+| Indikator dan target 2026 | P-Renja PD 2026, tabel rencana program/kegiatan/subkegiatan (kolom sesudah perubahan) | 33 OPD yang menyerahkan P-Renja |
+
+Dokumen sumber (PDF, xlsx) tidak masuk repo. Yang masuk hanya hasil susunannya:
+`database/seeders/data/konteks2026.json`.
+
+## Keputusan
+
+- **Baseline** = kondisi awal yang tertulis di dokumen (kolom Baseline bila ada,
+  kalau tidak kolom 2025). **Target KRS** = target akhir periode, kolom 2029.
+- **Indikator berganda** dalam satu tujuan/sasaran disimpan berbaris (satu
+  indikator per baris), sejajar dengan baseline, target, dan satuannya — cara
+  yang sama dibaca Form Cetak 2a.
+- **Sasaran RPJMD** memakai rumusan resmi dari 1a (KRS Pemda), termasuk ejaan
+  aslinya. Rumusan dokumen yang berbeda dipadankan di `PADANAN_RPJMD`
+  (`scripts/konteks2026/susun.py`). Bila dokumen mengaitkan beberapa Sasaran
+  RPJMD, dipakai yang pertama.
+- **KRS di bawah sasaran**: program sampai subkegiatan diturunkan dari APBK 2026,
+  karena tabel program Renstra 5 tahunan tidak seragam dan banyak yang tidak
+  terbaca. Indikatornya diambil dari P-Renja bila ada; **target 2029
+  dikosongkan** untuk dilengkapi OPD.
+- **Program ke sasaran**: program penunjang ke sasaran akuntabilitas; program
+  lain menurut kemiripan kata, lalu dikoreksi per OPD (`peta_program.json` di
+  folder kerja, sebagian sampai tingkat kegiatan bila satu program melayani dua
+  sasaran). Sasaran tanpa program di APBK 2026 tidak muncul di KRS PD.
+- **KRO PD**: hanya subkegiatan yang ada di APBK 2026; `SASARAN RENSTRA` sama
+  persis dengan sasaran KRS, sehingga III_a tersambung ke II_a.
+- **Pemilik baris** adalah akun PIC OPD (opd_id dan hak lihat diturunkan dari
+  pemilik). Seeder hanya menambah; rantai yang sudah ada, termasuk yang sudah
+  dihapus ke Data Terhapus, tidak ditambah lagi.
+
+## Cara membaca dokumen
+
+Tabel tujuan/sasaran Renstra dibaca satu per satu dari gambar halaman (format
+antar-OPD terlalu beragam untuk diurai otomatis dengan andal). P-Renja diurai
+otomatis — berjangkar kode rekening (`prenja.py`) atau berjangkar nama APBK
+(`prenja_tabel.py`) — lalu dibersihkan; tiga P-Renja hasil pindaian (Setda,
+BPKD, Dinas Perhubungan) ditranskripsi dari gambar (`prenja_manual.py`).
+Penyusunan akhir: `python -I scripts/konteks2026/susun.py`.
+
+## Tabel gabungan: risiko tetap di OPD sendiri
+
+Seeding ini membuka bug lama di `KrsIrsPdSyncService` dan `KroIroPdSyncService`:
+risiko ditempelkan ke baris konteks hanya lewat teks Sasaran (IRS) atau
+Kegiatan (IRO). Teks itu banyak yang sama antar OPD, sehingga risiko satu OPD
+ikut menempel ke baris OPD lain dan terlihat oleh PIC OPD lain itu; baris KRO
+juga mengambil Tujuan/Sasaran dari baris KRS pertama bertulisan sama, milik OPD
+mana pun. Diukur pada data lokal: tanpa perbaikan, 904 baris KRS-IRS dan 1.053
+baris KRO-IRO berisi risiko OPD lain, 792 baris KRO bersilsilah OPD lain.
+Sebelum seeding pun sudah ada 10 dan 5 baris salah tempel (Disdukcapil dan
+kecamatan, Sekretariat DPRK, DKP).
+
+Sekarang pencocokan di dalam OPD yang sama (`MemetakanPemilikKeOpd::opdSejalan`);
+bila OPD salah satu pihak tak diketahui, kembali ke teks saja. Akibatnya
+risiko yang Kegiatan-nya tidak ada di KRO OPD-nya sendiri tidak tampil di tabel
+gabungan (tetap ada di IRO PD) — dulu tampil, tetapi di bawah OPD yang salah.
+Penjaganya `tests/Feature/RisikoTetapDiOpdSendiriTest.php`.
+
+## Yang belum
+
+- Indikator/target sebagian kecil subkegiatan P-Renja kosong karena tidak
+  terbaca atau memang kosong di dokumen; OPD melengkapinya di halaman KRO PD.
+- 16 OPD belum menyerahkan P-Renja 2026, sehingga KRO PD-nya belum terisi.

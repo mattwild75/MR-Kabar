@@ -20,7 +20,9 @@ use Illuminate\Support\Facades\Schema;
  * TUJUAN_RPJMD/SASARAN_RPJMD/TUJUAN_STRATEGIS_PD/SASARAN_STRATEGIS_PD ke
  * diagram: KRO_PD hanya menyimpan rujukan Sasaran Renstra (ke tbl_krs_pd),
  * jadi perlu look up tbl_krs_pd dulu (dapat Sasaran RPJMD-nya), lalu
- * tbl_krs_pemda (dapat Visi/Misi/Tujuan RPJMD induknya).
+ * tbl_krs_pemda (dapat Visi/Misi/Tujuan RPJMD induknya). Join risiko dan
+ * look up Sasaran Renstra itu keduanya di dalam OPD yang sama: nama Kegiatan
+ * penunjang seperti "Administrasi Keuangan Perangkat Daerah" dipakai semua OPD.
  */
 class KroIroPdSyncService
 {
@@ -69,12 +71,23 @@ class KroIroPdSyncService
         // lengkap, jadi dipakai langsung sebagai sumber label supaya kode
         // hierarki Pemda & PD yang tampil di diagram KRO_IRO_PD konsisten
         // dengan yang tampil di diagram KRS_IRS_Pemda & KRS_IRS_PD.
-        $krsPdBySasaranRenstra = [];
+        //
+        // Petanya per OPD: teks Sasaran yang sama bisa dimiliki banyak OPD,
+        // masing-masing dengan Tujuan dan kode sendiri. "semua" (baris
+        // pertama per teks, tanpa memandang OPD) hanya dipakai bila OPD baris
+        // KRO-nya tak diketahui — perilaku lama.
+        $krsPdBySasaranRenstra = ['opd' => [], 'tanpa_opd' => [], 'semua' => []];
         if (Schema::hasTable('tbl_krs_irs_pd')) {
             foreach (DB::table('tbl_krs_irs_pd')->get() as $krsPd) {
                 $key = $this->matchKey((string) $krsPd->SASARAN_STRATEGIS_PD);
-                if ($key !== '' && ! isset($krsPdBySasaranRenstra[$key])) {
-                    $krsPdBySasaranRenstra[$key] = $krsPd;
+                if ($key === '') {
+                    continue;
+                }
+                $krsPdBySasaranRenstra['semua'][$key] ??= $krsPd;
+                if ($krsPd->opd_id === null) {
+                    $krsPdBySasaranRenstra['tanpa_opd'][$key] ??= $krsPd;
+                } else {
+                    $krsPdBySasaranRenstra['opd'][(int) $krsPd->opd_id][$key] ??= $krsPd;
                 }
             }
         }
@@ -84,7 +97,12 @@ class KroIroPdSyncService
         $insertRows = [];
         foreach ($hierarchy as $item) {
             $kegiatanKeyClean = $this->matchKey($item['kegiatan_deskripsi']);
-            $matches = $iroByKegiatan[$kegiatanKeyClean] ?? [null];
+            // Hanya risiko OPD yang sama — lihat MemetakanPemilikKeOpd::opdSejalan().
+            $opdKro = $this->opdIdBarisKonteks($item['row']);
+            $matches = array_values(array_filter(
+                $iroByKegiatan[$kegiatanKeyClean] ?? [],
+                fn ($iro) => $this->opdSejalan($opdKro, $this->opdIdDariPemilik($iro->user_id ?? null))
+            )) ?: [null];
 
             $nomorUrut = 0;
             foreach ($matches as $iro) {
@@ -186,18 +204,28 @@ class KroIroPdSyncService
 
             // $krsPd di sini adalah baris tbl_krs_irs_pd (sudah berkode
             // lengkap sampai Sasaran Strategis PD), bukan tbl_krs_pd mentah
-            // — lihat komentar di sync() untuk alasannya.
-            $krsPd = $krsPdBySasaranRenstra[$this->matchKey($sasaranRenstraVal)] ?? null;
+            // — lihat komentar di sync() untuk alasannya. Dicari di OPD baris
+            // KRO ini dulu; baris KRS tanpa OPD masih boleh dipakai, baris
+            // KRS milik OPD lain tidak.
+            $opdKro = $this->opdIdBarisKonteks($row);
+            $kunciSasaran = $this->matchKey($sasaranRenstraVal);
+            $krsPd = $opdKro === null
+                ? ($krsPdBySasaranRenstra['semua'][$kunciSasaran] ?? null)
+                : ($krsPdBySasaranRenstra['opd'][$opdKro][$kunciSasaran] ?? $krsPdBySasaranRenstra['tanpa_opd'][$kunciSasaran] ?? null);
             $sasaranRenstraKode = $sasaranRenstraVal;
             if ($krsPd && preg_match('/^Sasaran\s+([\d.]+)\s*:/s', (string) $krsPd->SASARAN_STRATEGIS_PD, $m)) {
                 $sasaranRenstraKode = $m[1];
             }
 
-            if (! isset($sasaranRenstraIndex[$sasaranRenstraVal])) {
-                $sasaranRenstraIndex[$sasaranRenstraVal] = $sasaranRenstraKode;
-                $counters[$sasaranRenstraKode] = ['program' => 1];
+            // Kunci per OPD: Sasaran bertulisan sama di dua OPD bisa berkode
+            // beda. Penghitung program tidak diulang dari 1 bila kodenya
+            // sudah dipakai, supaya nomor program tidak bertabrakan.
+            $kunciIndeks = ($opdKro ?? '').'|'.$sasaranRenstraVal;
+            if (! isset($sasaranRenstraIndex[$kunciIndeks])) {
+                $sasaranRenstraIndex[$kunciIndeks] = $sasaranRenstraKode;
+                $counters[$sasaranRenstraKode] ??= ['program' => 1];
             }
-            $sasaranRenstraNo = $sasaranRenstraIndex[$sasaranRenstraVal];
+            $sasaranRenstraNo = $sasaranRenstraIndex[$kunciIndeks];
 
             $programKey = $sasaranRenstraNo.'|'.$programVal;
             if (! isset($programIndex[$programKey])) {

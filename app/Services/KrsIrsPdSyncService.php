@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\Schema;
  * `tbl_irs_pd` (IRS_PD) berdasarkan Sasaran Strategis PD — analog persis
  * KrsIrsSyncService, tapi join key-nya Sasaran Strategis PD (bukan Sasaran
  * RPJMD) dan hierarkinya lebih dalam dua level: Kegiatan PD dan SubKegiatan
- * PD di bawah Program PD.
+ * PD di bawah Program PD. Join-nya di dalam OPD yang sama: risiko satu OPD
+ * tidak menempel ke Sasaran bertulisan sama milik OPD lain.
  */
 class KrsIrsPdSyncService
 {
@@ -79,7 +80,12 @@ class KrsIrsPdSyncService
         $insertRows = [];
         foreach ($hierarchy as $item) {
             $sasaranKeyClean = $this->matchKey($item['sasaran_deskripsi']);
-            $matches = $irsBySasaran[$sasaranKeyClean] ?? [null];
+            // Hanya risiko OPD yang sama — lihat MemetakanPemilikKeOpd::opdSejalan().
+            $opdKrs = $this->opdIdBarisKonteks($item['row']);
+            $matches = array_values(array_filter(
+                $irsBySasaran[$sasaranKeyClean] ?? [],
+                fn ($irs) => $this->opdSejalan($opdKrs, $this->opdIdDariPemilik($irs->user_id ?? null))
+            )) ?: [null];
 
             $nomorUrut = 0;
             foreach ($matches as $irs) {

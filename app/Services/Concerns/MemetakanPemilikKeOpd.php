@@ -71,4 +71,30 @@ trait MemetakanPemilikKeOpd
 
         return $this->petaNamaOpd[$kunci] ?? null;
     }
+
+    /**
+     * OPD sebuah baris konteks (KRS PD / KRO PD): dari akun pemiliknya, atau
+     * — kalau pemiliknya tak ber-OPD — dari nama OPD-nya. Urutannya sama
+     * dengan `opd_id` yang ditulis ke tabel gabungan. Null = tak diketahui.
+     */
+    private function opdIdBarisKonteks(object $row): ?int
+    {
+        return $this->opdIdDariPemilik($row->user_id ?? null)
+            ?? $this->opdIdDariNama($row->{'OPD PENANGGUNG JAWAB KEGIATAN'} ?? null);
+    }
+
+    /**
+     * Apakah baris risiko boleh ditempelkan ke baris konteks.
+     *
+     * Teks Sasaran dan Kegiatan banyak yang sama persis antar OPD (mis.
+     * "Meningkatnya akuntabilitas kinerja dan keuangan", "Administrasi
+     * Keuangan Perangkat Daerah"), jadi kecocokan teks saja akan menempelkan
+     * risiko satu OPD ke baris OPD lain — dan ikut terlihat oleh PIC OPD lain
+     * itu, karena `opd_id` baris gabungan diambil dari baris konteksnya. Kalau
+     * salah satu pihak tak diketahui OPD-nya, kembali ke kecocokan teks saja.
+     */
+    private function opdSejalan(?int $opdKonteks, ?int $opdRisiko): bool
+    {
+        return $opdKonteks === null || $opdRisiko === null || $opdKonteks === $opdRisiko;
+    }
 }
