@@ -115,6 +115,41 @@ class PdfPrintService
     }
 
     /**
+     * Varian untuk menu Form Cetak > Semua Form: beberapa halaman cetak
+     * dirender satu per satu dengan preset yang sama, lalu disatukan.
+     *
+     * Kuncinya dipegang SEKALI untuk seluruh rangkaian, bukan per form —
+     * kalau dilepas di antara form, permintaan orang lain dapat menyela dan
+     * kedua pencetakan saling berebut Chromium (lihat KUNCI). Batas waktunya
+     * mengikuti jumlah form; satu form terukur sekitar 7 detik.
+     *
+     * @param  array<int, string>  $urls  URL lengkap halaman cetak, berurutan.
+     * @param  callable(array<int, string>): string  $penyatu  Penyatu berkas PDF.
+     */
+    public static function downloadGabungan(Request $request, array $urls, string $filename, callable $penyatu)
+    {
+        $umur = min(self::UMUR_KUNCI + 30 * count($urls), 900);
+        set_time_limit($umur);
+
+        $kunci = Cache::lock(self::KUNCI, $umur);
+
+        if (! $kunci->get()) {
+            abort(response(view('pdf-sibuk'), 503, ['Retry-After' => 30]));
+        }
+
+        try {
+            $berkas = array_map(fn (string $url) => self::render($request, $url), $urls);
+        } finally {
+            $kunci->release();
+        }
+
+        return response($penyatu($berkas), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'.pdf"',
+        ]);
+    }
+
+    /**
      * Penyesuai: ukuran kertas diambil dari `@page` halaman (A4 tegak/mendatar,
      * termasuk halaman bernama untuk orientasi campuran), bukan bawaan
      * Chromium (Letter). Dipakai berkas AREP yang wajib pas satu lembar A4.

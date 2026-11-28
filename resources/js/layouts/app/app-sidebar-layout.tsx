@@ -91,6 +91,20 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
         return () => unsubscribe();
     }, []);
 
+    // Mode sematan (?sematan=1): halaman Form Cetak ditampilkan di dalam
+    // bingkai pratinjau menu Form Cetak > Semua Form. Tanpa sidebar, kepala
+    // halaman, dan toolbar halaman itu sendiri (semuanya print:hidden), jadi
+    // yang tampak mendekati hasil cetaknya.
+    const sematan = new URLSearchParams(page.url.split('?')[1] ?? '').get('sematan') === '1';
+    if (sematan) {
+        return (
+            <div className="mode-sematan min-h-screen bg-white py-4">
+                <style>{'.mode-sematan .print\\:hidden { display: none !important; }'}</style>
+                {children}
+            </div>
+        );
+    }
+
     return (
         <>
             <Head>

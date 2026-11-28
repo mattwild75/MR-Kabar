@@ -1,6 +1,6 @@
 # Daftar Rute MR Kabar
 
-Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
+Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 450 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
 
 | Metode | URI | Nama | Penangan | Middleware |
 |---|---|---|---|---|
@@ -98,6 +98,8 @@ Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunti
 | GET | `cetak/risiko/7` | cetak.risiko.7 | `CetakRtpController@cetak7` | web, auth, menu.permission |
 | GET | `cetak/risiko/7/pdf` | cetak.risiko.7.pdf | `CetakRtpController@pdf7` | web, auth, menu.permission |
 | PATCH | `cetak/risiko/ttd/{dataUmum}` | cetak.risiko.ttd.update | `CetakRisikoController@updateTtd` | web, auth, menu.permission |
+| GET | `cetak/semua-form` | cetak.semua.index | `CetakSemuaFormController@index` | web, auth, menu.permission |
+| GET | `cetak/semua-form/pdf` | cetak.semua.pdf | `CetakSemuaFormController@pdf` | web, auth, menu.permission |
 | GET | `cetak/struktur-pengelolaan-risiko` | cetak.struktur.index | `CetakStrukturPengelolaController@index` | web, auth, menu.permission |
 | POST | `cetak/struktur-pengelolaan-risiko` | cetak.struktur.store | `CetakStrukturPengelolaController@store` | web, auth, menu.permission |
 | GET | `cetak/struktur-pengelolaan-risiko/pdf` | cetak.struktur.pdf | `CetakStrukturPengelolaController@pdf` | web, auth, menu.permission |
@@ -114,22 +116,79 @@ Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunti
 | GET | `dua-faktor` | dua-faktor.tampil | `Auth\DuaFaktorTantanganController@tampil` | web, auth |
 | POST | `dua-faktor` | dua-faktor.kirim | `Auth\DuaFaktorTantanganController@kirim` | web, auth, throttle:6,1 |
 | POST | `dua-faktor/batal` | dua-faktor.batal | `Auth\DuaFaktorTantanganController@batal` | web, auth |
+| GET | `edukasi` | edukasi | `Closure` | web, throttle:halaman-publik |
+| GET | `edukasi/hasil/{pelatihan}` | edukasi.hasil | `Edukasi\TesHasilController@hasil` | web, auth, menu.permission |
+| GET | `edukasi/hasil/{pelatihan}/cetak` | edukasi.hasil.cetak | `Edukasi\TesHasilController@cetak` | web, auth, menu.permission |
+| GET | `edukasi/hasil/{pelatihan}/excel` | edukasi.hasil.excel | `Edukasi\TesHasilController@excel` | web, auth, menu.permission |
+| GET | `edukasi/hasil/{pelatihan}/pdf` | edukasi.hasil.pdf | `Edukasi\TesHasilController@pdf` | web, auth, menu.permission |
+| GET | `edukasi/kelola` | edukasi.kelola | `Edukasi\TesKelolaController@index` | web, auth, menu.permission |
+| POST | `edukasi/kelola/pelatihan` | edukasi.kelola.pelatihan.simpan | `Edukasi\TesKelolaController@simpanPelatihan` | web, auth, menu.permission |
+| DELETE | `edukasi/kelola/pelatihan/{pelatihan}` | edukasi.kelola.pelatihan.hapus | `Edukasi\TesKelolaController@hapusPelatihan` | web, auth, menu.permission |
+| PUT | `edukasi/kelola/pelatihan/{pelatihan}` | edukasi.kelola.pelatihan.ubah | `Edukasi\TesKelolaController@ubahPelatihan` | web, auth, menu.permission |
+| POST | `edukasi/kelola/sesi/{sesi}/atur` | edukasi.kelola.sesi.atur | `Edukasi\TesKelolaController@aturSesi` | web, auth, menu.permission |
+| GET | `edukasi/kelola/soal/ekspor` | edukasi.kelola.soal.ekspor | `Edukasi\TesKelolaController@eksporSoal` | web, auth, menu.permission |
+| POST | `edukasi/kelola/soal/impor` | edukasi.kelola.soal.impor | `Edukasi\TesKelolaController@imporSoal` | web, auth, menu.permission |
+| PUT | `edukasi/kelola/soal/{soal}` | edukasi.kelola.soal.ubah | `Edukasi\TesKelolaController@ubahSoal` | web, auth, menu.permission |
+| DELETE | `edukasi/kelola/video/{jenis}` | edukasi.kelola.video.hapus | `Edukasi\TesKelolaController@hapusVideo` | web, auth, menu.permission |
+| POST | `edukasi/kelola/video/{jenis}` | edukasi.kelola.video.simpan | `Edukasi\TesKelolaController@simpanVideo` | web, auth, menu.permission |
+| GET | `edukasi/kelola/video/{jenis}/putar` | edukasi.kelola.video.putar | `Edukasi\TesKelolaController@putarVideo` | web, auth, menu.permission |
+| GET | `edukasi/pantau/{sesi}` | edukasi.pantau | `Edukasi\TesTayangController@pantau` | web, auth, menu.permission |
+| GET | `edukasi/tayang/{sesi}` | edukasi.tayang | `Edukasi\TesTayangController@tayang` | web, auth, menu.permission |
+| POST | `edukasi/tayang/{sesi}/aksi` | edukasi.tayang.aksi | `Edukasi\TesTayangController@aksi` | web, auth, menu.permission |
+| POST | `edukasi/tayang/{sesi}/peserta/{peserta}/keluarkan` | edukasi.tayang.keluarkan | `Edukasi\TesTayangController@keluarkan` | web, auth, menu.permission |
+| GET | `edukasi/tayang/{sesi}/statistik` | edukasi.tayang.statistik | `Edukasi\TesTayangController@statistik` | web, auth, menu.permission |
+| GET | `edukasi/tes` | edukasi.tes.halaman | `Edukasi\TesPesertaController@halaman` | web, throttle:halaman-publik |
+| POST | `edukasi/tes/biodata` | edukasi.tes.biodata | `Edukasi\TesPesertaController@biodata` | web, throttle:tes-peserta |
+| POST | `edukasi/tes/denyut` | edukasi.tes.denyut | `Edukasi\TesPesertaController@denyut` | web, throttle:tes-peserta |
+| POST | `edukasi/tes/jawab` | edukasi.tes.jawab | `Edukasi\TesPesertaController@jawab` | web, throttle:tes-peserta |
+| POST | `edukasi/tes/lupakan` | edukasi.tes.lupakan | `Edukasi\TesPesertaController@lupakan` | web, throttle:tes-peserta |
+| POST | `edukasi/tes/masuk` | edukasi.tes.masuk | `Edukasi\TesPesertaController@masuk` | web, throttle:halaman-publik |
+| GET | `edukasi/tes/status` | edukasi.tes.status | `Edukasi\TesPesertaController@status` | web, throttle:tes-peserta |
 | POST | `email/verification-notification` | verification.send | `Auth\EmailVerificationNotificationController@store` | web, auth, throttle:6,1 |
 | GET | `erpika/aneva` | erpika.aneva.index | `Erpika\AnevaController@index` | web, auth, menu.permission |
 | GET | `erpika/aneva/cetak` | erpika.aneva.cetak | `Erpika\AnevaController@cetak` | web, auth, menu.permission |
 | GET | `erpika/aneva/cetak/excel` | erpika.aneva.cetak.excel | `Erpika\AnevaController@excel` | web, auth, menu.permission |
 | GET | `erpika/aneva/cetak/preview` | erpika.aneva.cetak.preview | `Erpika\AnevaController@previewCetak` | web, auth, menu.permission |
+| PUT | `erpika/aneva/{penugasan}` | erpika.aneva.simpan | `Erpika\AnevaController@simpanLaporan` | web, auth, menu.permission |
 | GET | `erpika/arep` | erpika.arep | `Closure` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu` | erpika.arep.kendali-mutu.index | `Erpika\KendaliMutuController@index` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/contoh/{no}` | erpika.arep.kendali-mutu.contoh | `Erpika\KendaliMutuController@contoh` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/keputusan/pdf` | erpika.arep.kendali-mutu.keputusan.pdf | `Erpika\KendaliMutuController@keputusanPdf` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/keputusan/preview` | erpika.arep.kendali-mutu.keputusan.preview | `Erpika\KendaliMutuController@keputusanPreview` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/keputusan/word` | erpika.arep.kendali-mutu.keputusan.word | `Erpika\KendaliMutuController@keputusanWord` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/suntingan/{token}` | erpika.arep.kendali-mutu.suntingan | `Erpika\KendaliMutuController@suntingan` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/{penugasan}/excel` | erpika.arep.kendali-mutu.excel | `Erpika\KendaliMutuController@excel` | web, auth, menu.permission |
+| POST | `erpika/arep/kendali-mutu/{penugasan}/excel-suntingan` | erpika.arep.kendali-mutu.excel-suntingan | `Erpika\KendaliMutuController@excelSuntingan` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/{penugasan}/pdf` | erpika.arep.kendali-mutu.pdf | `Erpika\KendaliMutuController@pdf` | web, auth, menu.permission |
+| POST | `erpika/arep/kendali-mutu/{penugasan}/pdf-suntingan` | erpika.arep.kendali-mutu.pdf-suntingan | `Erpika\KendaliMutuController@pdfSuntingan` | web, auth, menu.permission |
+| GET | `erpika/arep/kendali-mutu/{penugasan}/preview` | erpika.arep.kendali-mutu.preview | `Erpika\KendaliMutuController@preview` | web, auth, menu.permission |
+| GET | `erpika/arep/surat-tugas` | erpika.arep.surat-tugas.index | `Erpika\SuratTugasController@index` | web, auth, menu.permission |
+| GET | `erpika/arep/surat-tugas/suntingan/{token}` | erpika.arep.surat-tugas.suntingan | `Erpika\SuratTugasController@suntingan` | web, auth, menu.permission |
+| GET | `erpika/arep/surat-tugas/{penugasan}/pdf` | erpika.arep.surat-tugas.pdf | `Erpika\SuratTugasController@pdf` | web, auth, menu.permission |
+| POST | `erpika/arep/surat-tugas/{penugasan}/pdf-suntingan` | erpika.arep.surat-tugas.pdf-suntingan | `Erpika\SuratTugasController@pdfSuntingan` | web, auth, menu.permission |
+| GET | `erpika/arep/surat-tugas/{penugasan}/preview` | erpika.arep.surat-tugas.preview | `Erpika\SuratTugasController@preview` | web, auth, menu.permission |
+| GET | `erpika/arep/surat-tugas/{penugasan}/word` | erpika.arep.surat-tugas.word | `Erpika\SuratTugasController@word` | web, auth, menu.permission |
+| POST | `erpika/arep/surat-tugas/{penugasan}/word-suntingan` | erpika.arep.surat-tugas.word-suntingan | `Erpika\SuratTugasController@wordSuntingan` | web, auth, menu.permission |
 | GET | `erpika/beban-kerja` | erpika.beban-kerja | `Erpika\AnalisisController@bebanKerja` | web, auth, menu.permission |
 | GET | `erpika/data-terhapus` | erpika.data-terhapus.index | `Erpika\DataTerhapusController@index` | web, auth, menu.permission |
 | DELETE | `erpika/data-terhapus/{type}/{id}` | erpika.data-terhapus.force-delete | `Erpika\DataTerhapusController@forceDelete` | web, auth, menu.permission |
 | PUT | `erpika/data-terhapus/{type}/{id}/restore` | erpika.data-terhapus.restore | `Erpika\DataTerhapusController@restore` | web, auth, menu.permission |
 | GET | `erpika/kalender` | erpika.kalender | `Erpika\AnalisisController@kalender` | web, auth, menu.permission |
-| GET | `erpika/laporan-penugasan` | erpika.laporan-penugasan | `Closure` | web, auth, menu.permission |
+| GET | `erpika/laporan-penugasan/database-lhp` | erpika.lhp.index | `Erpika\LhpController@index` | web, auth, menu.permission |
+| POST | `erpika/laporan-penugasan/database-lhp` | erpika.lhp.store | `Erpika\LhpController@store` | web, auth, menu.permission |
+| GET | `erpika/laporan-penugasan/database-lhp/buat` | erpika.lhp.create | `Erpika\LhpController@create` | web, auth, menu.permission |
+| DELETE | `erpika/laporan-penugasan/database-lhp/{lhp}` | erpika.lhp.destroy | `Erpika\LhpController@destroy` | web, auth, menu.permission |
+| GET | `erpika/laporan-penugasan/database-lhp/{lhp}` | erpika.lhp.show | `Erpika\LhpController@show` | web, auth, menu.permission |
+| PUT | `erpika/laporan-penugasan/database-lhp/{lhp}` | erpika.lhp.update | `Erpika\LhpController@update` | web, auth, menu.permission |
+| GET | `erpika/laporan-penugasan/database-lhp/{lhp}/cetak` | erpika.lhp.cetak | `Erpika\LhpController@cetakPdf` | web, auth, menu.permission |
+| GET | `erpika/laporan-penugasan/database-lhp/{lhp}/cetak/preview` | erpika.lhp.cetak.preview | `Erpika\LhpController@cetakPreview` | web, auth, menu.permission |
+| GET | `erpika/laporan-penugasan/database-lhp/{lhp}/excel` | erpika.lhp.excel | `Erpika\LhpController@excel` | web, auth, menu.permission |
+| GET | `erpika/laporan-penugasan/database-lhp/{lhp}/sunting` | erpika.lhp.edit | `Erpika\LhpController@edit` | web, auth, menu.permission |
 | GET | `erpika/pegawai` | erpika.pegawai.index | `Erpika\PegawaiController@index` | web, auth, menu.permission |
 | POST | `erpika/pegawai` | erpika.pegawai.store | `Erpika\PegawaiController@store` | web, auth, menu.permission |
 | DELETE | `erpika/pegawai/{employee}` | erpika.pegawai.destroy | `Erpika\PegawaiController@destroy` | web, auth, menu.permission |
 | PUT | `erpika/pegawai/{employee}` | erpika.pegawai.update | `Erpika\PegawaiController@update` | web, auth, menu.permission |
+| GET | `erpika/pegawai/{employee}/kalender` | erpika.pegawai.kalender | `Erpika\PegawaiController@kalender` | web, auth, menu.permission |
 | GET | `erpika/pegawai/{employee}/ringkasan` | erpika.pegawai.ringkasan | `Erpika\PegawaiController@ringkasan` | web, auth, menu.permission |
 | GET | `erpika/pemeriksaan` | erpika.pemeriksaan | `Erpika\AnalisisController@pemeriksaan` | web, auth, menu.permission |
 | GET | `files` | files.index | `UserFileController@index` | web, auth, menu.permission |
@@ -155,6 +214,10 @@ Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunti
 | GET | `fraud/rtp` | fraud.rtp | `FraudRisikoController@rtp` | web, auth, menu.permission |
 | DELETE | `fraud/{fraudRisiko}` | fraud.destroy | `FraudRisikoController@destroy` | web, auth, menu.permission |
 | PUT | `fraud/{fraudRisiko}` | fraud.update | `FraudRisikoController@update` | web, auth, menu.permission |
+| GET | `graphify` | graphify.index | `GraphifyController@index` | web, auth, menu.permission |
+| POST | `graphify/bangun` | graphify.bangun | `GraphifyController@bangun` | web, auth, menu.permission |
+| GET | `graphify/data` | graphify.data | `GraphifyController@data` | web, auth, menu.permission |
+| GET | `graphify/unduh/{jenis}` | graphify.unduh | `GraphifyController@unduh` | web, auth, menu.permission |
 | GET | `iro_pd` | iro_pd.index | `IroPdController@index` | web, auth, menu.permission |
 | POST | `iro_pd` | iro_pd.store | `IroPdController@store` | web, auth, menu.permission |
 | DELETE | `iro_pd/{iro_pd}` | iro_pd.destroy | `IroPdController@destroy` | web, auth, menu.permission |
@@ -167,6 +230,7 @@ Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunti
 | POST | `irs_pemda` | irs_pemda.store | `IrsPemdaController@store` | web, auth, menu.permission |
 | DELETE | `irs_pemda/{irs_pemda}` | irs_pemda.destroy | `IrsPemdaController@destroy` | web, auth, menu.permission |
 | PUT | `irs_pemda/{irs_pemda}` | irs_pemda.update | `IrsPemdaController@update` | web, auth, menu.permission |
+| GET | `kebijakan-privasi` | kebijakan-privasi | `\Illuminate\Routing\ViewController` | web |
 | GET | `keterangan-pendukung` | keterangan-pendukung.index | `KeteranganPendukungController@index` | web, auth, menu.permission |
 | POST | `keterangan-pendukung/arahan` | keterangan-pendukung.arahan.store | `KeteranganPendukungController@storeArahan` | web, auth, menu.permission |
 | DELETE | `keterangan-pendukung/arahan/{arahan}` | keterangan-pendukung.arahan.destroy | `KeteranganPendukungController@destroyArahan` | web, auth, menu.permission |
@@ -231,10 +295,12 @@ Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunti
 | POST | `lapor-kejadian` | lapor-kejadian.store | `LaporanKejadianController@store` | web, auth, menu.permission, throttle:lapor-submit |
 | GET | `lapor-kejadian/cari-risiko` | lapor-kejadian.search-risiko | `LaporanKejadianController@searchRisiko` | web, auth, menu.permission, throttle:lapor-cari |
 | GET | `lapor-kejadian/rekap` | lapor-kejadian.index | `LaporanKejadianController@index` | web, auth, menu.permission |
+| GET | `lapor-kejadian/rekap/{laporanKejadianRisiko}/bukti/{media}` | lapor-kejadian.bukti | `LaporanKejadianController@unduhBukti` | web, auth, menu.permission |
 | DELETE | `lapor-kejadian/rekap/{laporanKejadian}` | lapor-kejadian.destroy | `LaporanKejadianController@destroy` | web, auth, menu.permission |
 | PUT | `lapor-kejadian/rekap/{laporanKejadian}/opd` | lapor-kejadian.update-opd | `LaporanKejadianController@updateOpd` | web, auth, menu.permission |
 | PUT | `lapor-kejadian/rekap/{laporanKejadian}/risiko-terdaftar` | lapor-kejadian.update-risiko-terdaftar | `LaporanKejadianController@updateRisikoTerdaftar` | web, auth, menu.permission |
 | PUT | `lapor-kejadian/rekap/{laporanKejadian}/status` | lapor-kejadian.update-status | `LaporanKejadianController@updateStatus` | web, auth, menu.permission |
+| GET | `lapor-kejadian/video-kecurangan` | lapor-kejadian.video-kecurangan | `LaporanKejadianController@videoKecurangan` | web, auth, menu.permission |
 | GET | `login` | login | `Auth\AuthenticatedSessionController@create` | web, guest |
 | POST | `login` |  | `Auth\AuthenticatedSessionController@store` | web, guest |
 | GET | `login/cee-survey` | login.cee-survey | `Auth\CeeSurveyQrLoginController` | web, throttle:qr-login |
@@ -263,6 +329,9 @@ Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunti
 | GET | `panduan-publik/pdf` | panduan.public.pdf | `PanduanController@pdf` | web, throttle:6,1 |
 | POST | `panduan/kuis` | panduan.kuis | `PanduanController@simpanKuis` | web, auth, menu.permission |
 | GET | `pencarian` | pencarian | `PencarianController` | web, auth, menu.permission |
+| DELETE | `penyimpanan` | storage.hapus | `PenyimpananController@hapus` | web, auth, menu.permission |
+| GET | `penyimpanan` | storage.index | `PenyimpananController@index` | web, auth, menu.permission |
+| POST | `penyimpanan/bersihkan-cache` | storage.bersihkan-cache | `PenyimpananController@bersihkanCache` | web, auth, menu.permission |
 | GET | `permissions` | permissions.index | `PermissionController@index` | web, auth, menu.permission |
 | POST | `permissions` | permissions.store | `PermissionController@store` | web, auth, menu.permission |
 | GET | `permissions/create` | permissions.create | `PermissionController@create` | web, auth, menu.permission |
@@ -332,11 +401,18 @@ Dihasilkan otomatis dari pendaftaran rute (2026-09-13, 374 rute). Jangan disunti
 | GET | `roles/{role}/edit` | roles.edit | `RoleController@edit` | web, auth, menu.permission |
 | GET | `rpp` | rpp.index | `RppController@index` | web, auth, menu.permission |
 | POST | `rpp` | rpp.store | `RppController@store` | web, auth, menu.permission |
+| GET | `rpp-cetak/pengantar/suntingan/{token}` | rpp-cetak.pengantar.suntingan | `RppPrintController@pengantarSuntingan` | web, auth, menu.permission |
+| GET | `rpp-cetak/tata-naskah` | rpp-cetak.tata-naskah | `RppPrintController@tataNaskah` | web, auth, menu.permission |
+| GET | `rpp-cetak/tata-naskah/preview` | rpp-cetak.tata-naskah.preview | `RppPrintController@previewTataNaskah` | web, auth, menu.permission |
 | GET | `rpp-cetak/{rpp}/pengantar` | rpp-cetak.pengantar | `RppPrintController@pengantar` | web, auth, menu.permission |
+| POST | `rpp-cetak/{rpp}/pengantar/pdf-suntingan` | rpp-cetak.pengantar.pdf-suntingan | `RppPrintController@pengantarPdfSuntingan` | web, auth, menu.permission |
 | GET | `rpp-cetak/{rpp}/pengantar/preview` | rpp-cetak.pengantar.preview | `RppPrintController@previewPengantar` | web, auth, menu.permission |
+| GET|POST | `rpp-cetak/{rpp}/pengantar/word` | rpp-cetak.pengantar.word | `RppPrintController@pengantarWord` | web, auth, menu.permission |
 | GET | `rpp-cetak/{rpp}/tabel` | rpp-cetak.tabel | `RppPrintController@tabel` | web, auth, menu.permission |
 | GET | `rpp-cetak/{rpp}/tabel/excel` | rpp-cetak.tabel.excel | `RppPrintController@excel` | web, auth, menu.permission |
 | GET | `rpp-cetak/{rpp}/tabel/preview` | rpp-cetak.tabel.preview | `RppPrintController@previewTabel` | web, auth, menu.permission |
+| GET | `rpp-cetak/{rpp}/tata-naskah` | rpp-cetak.rpp.tata-naskah | `RppPrintController@tataNaskah` | web, auth, menu.permission |
+| GET | `rpp-cetak/{rpp}/tata-naskah/preview` | rpp-cetak.rpp.tata-naskah.preview | `RppPrintController@previewTataNaskah` | web, auth, menu.permission |
 | GET | `rpp-pengaturan` | rpp-pengaturan.index | `RppPengaturanController@index` | web, auth, menu.permission |
 | PUT | `rpp-pengaturan` | rpp-pengaturan.update | `RppPengaturanController@updateSetting` | web, auth, menu.permission |
 | GET | `rpp/create` | rpp.create | `RppController@create` | web, auth, menu.permission |

@@ -362,6 +362,20 @@ class MenuSeeder extends Seeder
             ]
         );
 
+        // Semua Form — paling atas di Form Cetak: pratinjau tiap form dan
+        // satu PDF berisi form-form yang dicentang (CetakSemuaFormService).
+        // Ikon FileStack: tumpukan berkas, sesuai isinya yang menggabungkan.
+        Menu::updateOrCreate(
+            ['route' => '/cetak/semua-form'],
+            [
+                'title' => 'Semua Form',
+                'parent_id' => $formCetak->id,
+                'icon' => 'FileStack',
+                'order' => 0,
+                'permission_name' => null,
+            ]
+        );
+
         // Sub-grup: Form Cetak -> CEE -> 1a/1b/1c. Judul menu ringkas
         // ("1a_Rekapitulasi Kuesioner..."); judul LENGKAP sesuai redaksi
         // Perdep ditampilkan di halaman cetaknya masing-masing.

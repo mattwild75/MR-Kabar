@@ -14,6 +14,7 @@ use App\Http\Controllers\CetakLaporanController;
 use App\Http\Controllers\CetakMonitoringEvaluasiController;
 use App\Http\Controllers\CetakRisikoController;
 use App\Http\Controllers\CetakRtpController;
+use App\Http\Controllers\CetakSemuaFormController;
 use App\Http\Controllers\CetakStrukturPengelolaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataRisikoGabunganController;
@@ -658,6 +659,11 @@ Route::middleware(['auth', 'menu.permission'])->group(function () {
     Route::post('monitoring-evaluasi/kemiripan/abaikan', [MonitoringEvaluasiController::class, 'abaikanKemiripan'])->name('monitoring-evaluasi.kemiripan.abaikan');
     Route::get('monitoring-evaluasi/10', [MonitoringEvaluasiController::class, 'form10'])->name('monitoring-evaluasi.form10');
     Route::post('monitoring-evaluasi/10', [MonitoringEvaluasiController::class, 'storeOrUpdate10'])->name('monitoring-evaluasi.form10.store');
+
+    // Form Cetak > Semua Form: pratinjau tiap form dan satu PDF berisi
+    // form-form yang dicentang (CetakSemuaFormService).
+    Route::get('cetak/semua-form', [CetakSemuaFormController::class, 'index'])->name('cetak.semua.index');
+    Route::get('cetak/semua-form/pdf', [CetakSemuaFormController::class, 'pdf'])->name('cetak.semua.pdf');
 
     // Form Cetak CEE 1a/1b/1c (A4, read-only).
     Route::get('cetak/cee/1a', [CetakCeeController::class, 'cetak1a'])->name('cetak.cee.1a');
