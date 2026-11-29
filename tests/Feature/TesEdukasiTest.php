@@ -12,6 +12,7 @@ use App\Models\TesSoal;
 use App\Models\TesVideo;
 use App\Models\User;
 use App\Services\Tes\AnalisisTesService;
+use App\Services\Tes\StatusTesService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -45,19 +46,19 @@ class TesEdukasiTest extends TestCase
         $this->opd = Opd::create(['nama' => 'INSPEKTORAT']);
     }
 
-    /** Bank soal rekaan: kunci pre selalu A, post selalu B. */
-    private function imporBankSoal(): void
+    /** Bank soal rekaan: bawaannya 20 butir, kunci pre selalu A, post selalu B. */
+    private function imporBankSoal(int $jumlah = 20, string $kunciPre = 'A', string $kunciPost = 'B'): void
     {
-        $butir = fn (string $kunci) => collect(range(1, 20))->map(fn ($n) => [
+        $butir = fn (string $kunci) => collect(range(1, $jumlah))->map(fn ($n) => [
             'nomor' => $n,
-            'bagian' => intdiv($n - 1, 4) + 1,
+            'bagian' => intdiv(($n - 1) * 5, $jumlah) + 1,
             'indikator' => 'Indikator '.$n,
             'pertanyaan' => 'Pertanyaan rahasia nomor '.$n,
             'pilihan' => ['A' => 'satu', 'B' => 'dua', 'C' => 'tiga', 'D' => 'empat'],
             'kunci' => $kunci,
             'pembahasan' => 'Pembahasan '.$n,
         ])->all();
-        $berkas = UploadedFile::fake()->createWithContent('bank.json', json_encode(['pre' => $butir('A'), 'post' => $butir('B')]));
+        $berkas = UploadedFile::fake()->createWithContent('bank.json', json_encode(['pre' => $butir($kunciPre), 'post' => $butir($kunciPost)]));
 
         $this->actingAs($this->admin)->post('/edukasi/kelola/soal/impor', ['berkas' => $berkas])->assertSessionHasNoErrors();
     }
@@ -434,7 +435,7 @@ class TesEdukasiTest extends TestCase
         $this->assertTrue($uji['signifikan']);
     }
 
-    public function test_film_bawaan_punya_20_titik_berhenti_yang_terus_naik(): void
+    public function test_film_bawaan_punya_25_titik_berhenti_yang_terus_naik(): void
     {
         foreach (['pre', 'post'] as $jenis) {
             $titik = TesVideo::BAWAAN[$jenis]['isyarat'];
@@ -462,5 +463,112 @@ class TesEdukasiTest extends TestCase
         } else {
             $this->assertNull($bawaan);
         }
+    }
+
+    /** Sesi pre-test yang sudah selesai dengan empat jawaban A. */
+    private function sesiPreSelesai(): TesSesi
+    {
+        $p = $this->buatPelatihan();
+        $pre = $this->sesi($p, 'pre');
+        $this->actingAs($this->admin)->post("/edukasi/kelola/sesi/{$pre->id}/atur", ['aksi' => 'buka']);
+        $ani = $this->pesertaMasuk('Uji Pre 1', '198001012005011001', 'Ani');
+        $this->aksi($pre, 'mulai');
+        for ($n = 1; $n <= 4; $n++) {
+            $this->aksi($pre, 'buka', $n);
+            $this->jawab($ani, $n, 'A')->assertOk();
+            $this->aksi($pre, 'tutup');
+        }
+        $this->aksi($pre, 'selesai');
+
+        return $pre->fresh();
+    }
+
+    public function test_hasil_lama_tetap_dinilai_dengan_soalnya_sendiri_sesudah_bank_soal_diganti(): void
+    {
+        $this->imporBankSoal(20, 'A', 'B');
+        $pre = $this->sesiPreSelesai();
+        $this->assertSame(1, $pre->edisi_soal);
+        $this->assertEquals(20.0, app(AnalisisTesService::class)->nilaiSesi($pre)[0]['nilai']);
+
+        // Bank 25 soal dengan kunci lain: edisi baru, hasil lama tidak berubah.
+        $this->imporBankSoal(25, 'C', 'D');
+        $this->assertSame(2, TesSoal::edisiAktif('pre'));
+        $this->assertSame(20, TesSoal::where('jenis', 'pre')->where('edisi', 1)->count());
+        $this->assertSame(25, TesSoal::where('jenis', 'pre')->where('edisi', 2)->count());
+
+        $pre->refresh();
+        $nilai = app(AnalisisTesService::class)->nilaiSesi($pre)[0];
+        $this->assertEquals(20.0, $nilai['nilai']);
+        $this->assertSame(20, $nilai['jumlah_soal']);
+        $this->assertSame(20, app(StatusTesService::class)->muatan($pre)['total']);
+
+        // Halaman hasil memakai soal edisi sesi itu; Kelola menampilkan edisi aktif.
+        $this->actingAs($this->admin)->get("/edukasi/hasil/{$pre->pelatihan_id}")->assertOk()->assertInertia(fn ($page) => $page
+            ->has('soal.pre', 20)
+            ->where('soal.pre.0.kunci', 'A')
+            ->has('soal.post', 25));
+        $this->actingAs($this->admin)->get('/edukasi/kelola')->assertOk()->assertInertia(fn ($page) => $page
+            ->has('soal.pre', 25)
+            ->where('edisi.pre', 2)
+            ->where('jumlahBaku', 25));
+
+        // Pelatihan baru memakai bank 25 soal, dan terkunci padanya saat Mulai.
+        $this->actingAs($this->admin)->post('/edukasi/kelola/pelatihan', [
+            'nama' => 'Bimtek Kedua', 'token_pre' => 'Pre Dua', 'token_post' => 'post-dua',
+        ])->assertSessionHasNoErrors();
+        $baru = TesPelatihan::where('nama', 'Bimtek Kedua')->firstOrFail()->sesi()->where('jenis', 'pre')->firstOrFail();
+        $this->assertNull($baru->edisi_soal);
+        $this->assertSame(25, $baru->jumlahSoal());
+        $this->actingAs($this->admin)->post("/edukasi/kelola/sesi/{$baru->id}/atur", ['aksi' => 'buka']);
+        $this->aksi($baru, 'mulai');
+        $this->assertSame(2, $baru->fresh()->edisi_soal);
+
+        // Nomor di luar bank sesi lama tidak bisa dibuka.
+        $pre->update(['status' => 'berjalan']);
+        $this->actingAs($this->admin)->postJson("/edukasi/tayang/{$pre->id}/aksi", ['aksi' => 'buka', 'nomor' => 21])->assertStatus(422);
+    }
+
+    public function test_kunci_yang_dikoreksi_memperbaiki_nilai_sesi_yang_memakai_soal_itu(): void
+    {
+        $this->imporBankSoal(20, 'A', 'B');
+        $pre = $this->sesiPreSelesai();
+        $soal = TesSoal::where('jenis', 'pre')->where('edisi', 1)->where('nomor', 1)->firstOrFail();
+
+        $this->actingAs($this->admin)->put("/edukasi/kelola/soal/{$soal->id}", [
+            'bagian' => 1, 'indikator' => 'Indikator 1', 'pertanyaan' => 'Pertanyaan rahasia nomor 1',
+            'pilihan_a' => 'satu', 'pilihan_b' => 'dua', 'pilihan_c' => 'tiga', 'pilihan_d' => 'empat',
+            'kunci' => 'D', 'pembahasan' => null,
+        ])->assertSessionHasNoErrors();
+
+        $this->assertEquals(15.0, app(AnalisisTesService::class)->nilaiSesi($pre)[0]['nilai']);
+    }
+
+    public function test_impor_sebelum_ada_sesi_dimulai_menimpa_edisi_aktif_dan_atur_ulang_melepas_edisi(): void
+    {
+        $this->imporBankSoal(20);
+        $this->imporBankSoal(25);
+        $this->assertSame(1, TesSoal::edisiAktif('pre'));
+        $this->assertSame(25, TesSoal::where('jenis', 'pre')->count());
+
+        $pre = $this->sesiPreSelesai();
+        $this->assertSame(1, $pre->edisi_soal);
+        $this->actingAs($this->admin)->post("/edukasi/kelola/sesi/{$pre->id}/atur", ['aksi' => 'ulang'])->assertSessionHasNoErrors();
+        $this->assertNull($pre->fresh()->edisi_soal);
+    }
+
+    public function test_video_yang_titik_berhentinya_tidak_sama_dengan_jumlah_soal_dilewati(): void
+    {
+        TesVideo::create(['jenis' => 'pre', 'berkas' => 'tes-video/pre.mp4', 'isyarat' => range(10, 29)]);
+
+        $this->assertSame('unggahan', TesVideo::untuk('pre', 20)['sumber'] ?? null);
+        $this->assertNotSame('unggahan', TesVideo::untuk('pre', 25)['sumber'] ?? null);
+        $this->assertNull(TesVideo::untuk('post', 19));
+
+        // Titik berhenti unggahan harus sebanyak soal edisi aktif.
+        $this->imporBankSoal(25);
+        $this->actingAs($this->admin)->post('/edukasi/kelola/video/pre', ['isyarat' => implode(', ', range(10, 29))])
+            ->assertSessionHasErrors('isyarat');
+        $this->actingAs($this->admin)->post('/edukasi/kelola/video/pre', ['isyarat' => implode(', ', range(10, 34))])
+            ->assertSessionHasNoErrors();
     }
 }

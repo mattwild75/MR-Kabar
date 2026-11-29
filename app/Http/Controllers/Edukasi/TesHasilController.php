@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Edukasi;
 
 use App\Http\Controllers\Controller;
 use App\Models\TesPelatihan;
+use App\Models\TesSesi;
 use App\Models\TesSoal;
 use App\Services\PdfPrintService;
 use App\Services\Tes\AnalisisTesService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -61,7 +63,7 @@ class TesHasilController extends Controller
     {
         TesKelolaController::pastikanAdmin($request);
         $a = $this->analisis->lengkap($pelatihan);
-        $soal = ['pre' => $this->analisis->bankSoal('pre'), 'post' => $this->analisis->bankSoal('post')];
+        $soal = ['pre' => $this->bankPelatihan($pelatihan, 'pre'), 'post' => $this->bankPelatihan($pelatihan, 'post')];
 
         $buku = new Spreadsheet;
         $buku->getProperties()->setTitle('Hasil Pre-Test dan Post-Test '.$pelatihan->nama)->setCreator('MR Kabar');
@@ -116,7 +118,8 @@ class TesHasilController extends Controller
             foreach (TesSoal::BAGIAN as $no => $nama) {
                 $kepala[] = 'Bagian '.$no.' benar';
             }
-            for ($n = 1; $n <= 20; $n++) {
+            $nomor = $soal[$jenis]->keys()->all() ?: range(1, TesSesi::JUMLAH_SOAL);
+            foreach ($nomor as $n) {
                 $kepala[] = 'No '.$n.' ('.($soal[$jenis][$n]->kunci ?? '?').')';
             }
             $isi = [$kepala];
@@ -125,7 +128,7 @@ class TesHasilController extends Controller
                 foreach (array_keys(TesSoal::BAGIAN) as $no) {
                     $baris[] = $r['per_bagian'][$no] ?? 0;
                 }
-                for ($n = 1; $n <= 20; $n++) {
+                foreach ($nomor as $n) {
                     $baris[] = isset($r['pilihan'][$n]) ? $r['pilihan'][$n].' ('.round(($r['waktu'][$n] ?? 0) / 1000, 1).' dtk, pukul '.$this->waktu($r['dijawab_pada'][$n] ?? null, 'H.i.s').')' : '-';
                 }
                 $isi[] = $baris;
@@ -168,7 +171,7 @@ class TesHasilController extends Controller
         $pelatihan->load('sesi');
         $soal = [];
         foreach (['pre', 'post'] as $jenis) {
-            $soal[$jenis] = $this->analisis->bankSoal($jenis)->values()->map(fn (TesSoal $s) => [
+            $soal[$jenis] = $this->bankPelatihan($pelatihan, $jenis)->values()->map(fn (TesSoal $s) => [
                 'nomor' => $s->nomor,
                 'bagian' => $s->bagian,
                 'indikator' => $s->indikator,
@@ -190,6 +193,17 @@ class TesHasilController extends Controller
             'soal' => $soal,
             'bagian' => TesSoal::BAGIAN,
         ];
+    }
+
+    /**
+     * Soal yang dipakai sesi satu jenis dalam pelatihan ini (edisinya sendiri),
+     * atau edisi aktif bila sesinya tidak ada.
+     *
+     * @return Collection<int, TesSoal>
+     */
+    private function bankPelatihan(TesPelatihan $pelatihan, string $jenis): Collection
+    {
+        return $pelatihan->sesiJenis($jenis)?->bankSoal() ?? TesSoal::bank($jenis);
     }
 
     /** Tanggal dan jam dalam zona waktu aplikasi (WIB), mis. 21-11-2026 17.44.10. */

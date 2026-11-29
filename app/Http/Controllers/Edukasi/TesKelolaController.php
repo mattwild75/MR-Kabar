@@ -7,6 +7,7 @@ use App\Models\TesPelatihan;
 use App\Models\TesSesi;
 use App\Models\TesSoal;
 use App\Models\TesVideo;
+use App\Services\Tes\BankSoalTesService;
 use App\Services\Tes\StatusTesService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,7 +30,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
  */
 class TesKelolaController extends Controller
 {
-    public function __construct(private StatusTesService $status) {}
+    public function __construct(private StatusTesService $status, private BankSoalTesService $bank) {}
 
     public static function pastikanAdmin(Request $request): void
     {
@@ -60,10 +61,14 @@ class TesKelolaController extends Controller
                     'jumlah_peserta' => (int) $s->jumlah_peserta,
                 ]),
             ]),
+            // Kelola selalu menampilkan dan menyunting edisi aktif; sesi lama
+            // tetap memakai edisinya sendiri.
             'soal' => [
-                'pre' => TesSoal::where('jenis', 'pre')->orderBy('nomor')->get(),
-                'post' => TesSoal::where('jenis', 'post')->orderBy('nomor')->get(),
+                'pre' => TesSoal::bank('pre')->values(),
+                'post' => TesSoal::bank('post')->values(),
             ],
+            'edisi' => ['pre' => TesSoal::edisiAktif('pre'), 'post' => TesSoal::edisiAktif('post')],
+            'jumlahBaku' => TesSesi::JUMLAH_SOAL,
             'bagian' => TesSoal::BAGIAN,
             'video' => [
                 'pre' => $this->infoVideo('pre'),
@@ -177,8 +182,10 @@ class TesKelolaController extends Controller
                     $sesi->jawaban()->delete();
                     $sesi->peserta()->delete();
                 });
+                // Sesi yang dikosongkan lepas dari edisi soalnya: saat dimulai
+                // lagi ia memakai edisi aktif.
                 $this->status->ubah($sesi, [
-                    'status' => 'draf', 'soal_aktif' => null, 'soal_terbuka' => false, 'soal_dibuka_ms' => null,
+                    'status' => 'draf', 'edisi_soal' => null, 'soal_aktif' => null, 'soal_terbuka' => false, 'soal_dibuka_ms' => null,
                     'mulai_pada' => null, 'selesai_pada' => null,
                 ]);
 
@@ -196,20 +203,7 @@ class TesKelolaController extends Controller
             throw ValidationException::withMessages(['berkas' => 'Berkas bukan JSON yang sah.']);
         }
 
-        $jumlah = 0;
-        DB::transaction(function () use ($isi, &$jumlah) {
-            foreach (['pre', 'post'] as $jenis) {
-                foreach ((array) ($isi[$jenis] ?? []) as $i => $butir) {
-                    $baris = $this->normalkanSoal((array) $butir, $jenis, $i);
-                    TesSoal::updateOrCreate(['jenis' => $jenis, 'nomor' => $baris['nomor']], $baris);
-                    $jumlah++;
-                }
-            }
-        });
-
-        if ($jumlah === 0) {
-            throw ValidationException::withMessages(['berkas' => 'Tidak ada soal di berkas. Bentuknya: {"pre": [...], "post": [...]}.']);
-        }
+        $jumlah = $this->bank->impor($isi);
 
         return back()->with('success', $jumlah.' butir soal diimpor.');
     }
@@ -239,7 +233,7 @@ class TesKelolaController extends Controller
 
         $isi = [];
         foreach (['pre', 'post'] as $jenis) {
-            $isi[$jenis] = TesSoal::where('jenis', $jenis)->orderBy('nomor')->get()->map(fn (TesSoal $s) => [
+            $isi[$jenis] = TesSoal::bank($jenis)->values()->map(fn (TesSoal $s) => [
                 'nomor' => $s->nomor,
                 'bagian' => $s->bagian,
                 'indikator' => $s->indikator,
@@ -265,7 +259,7 @@ class TesKelolaController extends Controller
             'berkas' => ['nullable', 'file', 'mimetypes:video/mp4', 'max:409600'],
             'isyarat' => ['required', 'string', 'max:2000'],
         ]);
-        $isyarat = $this->uraikanIsyarat($data['isyarat']);
+        $isyarat = $this->uraikanIsyarat($data['isyarat'], $this->jumlahSoalAktif($jenis));
 
         $video = TesVideo::firstOrNew(['jenis' => $jenis]);
         if ($request->hasFile('berkas')) {
@@ -277,7 +271,7 @@ class TesKelolaController extends Controller
         $video->isyarat = $isyarat;
         $video->save();
 
-        return back()->with('success', 'Video '.($jenis === 'pre' ? 'pre-test' : 'post-test').' dan 20 titik berhentinya disimpan.');
+        return back()->with('success', 'Video '.($jenis === 'pre' ? 'pre-test' : 'post-test').' dan '.count($isyarat).' titik berhentinya disimpan.');
     }
 
     public function hapusVideo(Request $request, string $jenis): RedirectResponse
@@ -304,12 +298,33 @@ class TesKelolaController extends Controller
         ]);
     }
 
-    /** @return array<string, mixed>|null */
+    /**
+     * Video yang akan dipakai sesi baru. Video yang jumlah titik berhentinya
+     * tidak sama dengan jumlah soal edisi aktif dilewati layar tayang.
+     *
+     * @return array<string, mixed>|null
+     */
     private function infoVideo(string $jenis): ?array
     {
-        $video = TesVideo::untuk($jenis);
+        $jumlah = $this->jumlahSoalAktif($jenis);
+        $video = TesVideo::untuk($jenis, $jumlah);
+        $unggahan = TesVideo::where('jenis', $jenis)->first();
+        $unggahanTakCocok = $unggahan?->berkas && count($unggahan->isyarat ?? []) !== $jumlah;
 
-        return $video ? ['isyarat' => $video['isyarat'], 'diperbarui' => $video['diperbarui'], 'sumber' => $video['sumber']] : null;
+        return $video || $unggahanTakCocok ? [
+            'isyarat' => $video['isyarat'] ?? [],
+            'diperbarui' => $video['diperbarui'] ?? null,
+            'sumber' => $video['sumber'] ?? null,
+            'jumlah_soal' => $jumlah,
+            'unggahan_tak_cocok' => $unggahanTakCocok ? count($unggahan->isyarat ?? []) : null,
+        ] : null;
+    }
+
+    private function jumlahSoalAktif(string $jenis): int
+    {
+        $n = TesSoal::where('jenis', $jenis)->where('edisi', TesSoal::edisiAktif($jenis))->count();
+
+        return $n > 0 ? $n : TesSesi::JUMLAH_SOAL;
     }
 
     /** @return array<string, mixed> */
@@ -340,49 +355,12 @@ class TesKelolaController extends Controller
     }
 
     /**
-     * @param  array<string, mixed>  $butir
-     * @return array<string, mixed>
-     */
-    private function normalkanSoal(array $butir, string $jenis, int $urutan): array
-    {
-        $pilihan = (array) ($butir['pilihan'] ?? []);
-        $baris = [
-            'jenis' => $jenis,
-            'nomor' => (int) ($butir['nomor'] ?? $urutan + 1),
-            'bagian' => (int) ($butir['bagian'] ?? 0),
-            'indikator' => trim((string) ($butir['indikator'] ?? '')),
-            'pertanyaan' => trim((string) ($butir['pertanyaan'] ?? '')),
-            'pilihan_a' => trim((string) ($pilihan['A'] ?? $butir['pilihan_a'] ?? '')),
-            'pilihan_b' => trim((string) ($pilihan['B'] ?? $butir['pilihan_b'] ?? '')),
-            'pilihan_c' => trim((string) ($pilihan['C'] ?? $butir['pilihan_c'] ?? '')),
-            'pilihan_d' => trim((string) ($pilihan['D'] ?? $butir['pilihan_d'] ?? '')),
-            'kunci' => strtoupper(trim((string) ($butir['kunci'] ?? ''))),
-            'pembahasan' => isset($butir['pembahasan']) ? trim((string) $butir['pembahasan']) : null,
-        ];
-
-        $label = strtoupper($jenis).' nomor '.$baris['nomor'];
-        $salah = match (true) {
-            $baris['nomor'] < 1 || $baris['nomor'] > TesSesi::JUMLAH_SOAL => 'nomor harus 1 sampai '.TesSesi::JUMLAH_SOAL,
-            ! array_key_exists($baris['bagian'], TesSoal::BAGIAN) => 'bagian harus 1 sampai 5',
-            $baris['indikator'] === '' || $baris['pertanyaan'] === '' => 'indikator dan pertanyaan wajib diisi',
-            in_array('', [$baris['pilihan_a'], $baris['pilihan_b'], $baris['pilihan_c'], $baris['pilihan_d']], true) => 'keempat pilihan A-D wajib diisi',
-            ! in_array($baris['kunci'], TesSoal::PILIHAN, true) => 'kunci harus A, B, C, atau D',
-            default => null,
-        };
-        if ($salah) {
-            throw ValidationException::withMessages(['berkas' => $label.': '.$salah.'.']);
-        }
-
-        return $baris;
-    }
-
-    /**
      * "0:42, 1:15, 2:03 ..." atau detik biasa, dipisah koma, spasi, atau baris
-     * baru. Harus tepat 20 titik dan terus naik.
+     * baru. Harus tepat sebanyak soal edisi aktif dan terus naik.
      *
      * @return list<float>
      */
-    private function uraikanIsyarat(string $teks): array
+    private function uraikanIsyarat(string $teks, int $jumlah): array
     {
         $titik = [];
         foreach (preg_split('/[\s,;]+/', trim($teks)) ?: [] as $bagian) {
@@ -402,8 +380,8 @@ class TesKelolaController extends Controller
             $titik[] = round($detik, 2);
         }
 
-        if (count($titik) !== TesSesi::JUMLAH_SOAL) {
-            throw ValidationException::withMessages(['isyarat' => 'Harus tepat '.TesSesi::JUMLAH_SOAL.' titik berhenti; yang tertulis '.count($titik).'.']);
+        if (count($titik) !== $jumlah) {
+            throw ValidationException::withMessages(['isyarat' => 'Harus tepat '.$jumlah.' titik berhenti, satu per soal; yang tertulis '.count($titik).'.']);
         }
         for ($i = 1; $i < count($titik); $i++) {
             if ($titik[$i] <= $titik[$i - 1]) {

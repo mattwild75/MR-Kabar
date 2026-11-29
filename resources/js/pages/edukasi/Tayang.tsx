@@ -20,7 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
  * Dua mode:
  * - Kartu soal: soal dan empat pilihan bendera ditampilkan dari bank soal.
  *   Dipakai selama video film pendeknya belum diunggah, dan sebagai cadangan.
- * - Video: satu film pendek utuh yang berhenti sendiri pada 20 titik
+ * - Video: satu film pendek utuh yang berhenti sendiri pada 25 titik
  *   (TesVideo.isyarat). Begitu berhenti, soal dibuka untuk ponsel peserta;
  *   pemandu menekan Spasi untuk menutup soal dan melanjutkan cerita. Videonya
  *   dimuat penuh ke laptop lebih dulu supaya tidak tersendat di Wi-Fi aula.
@@ -175,6 +175,11 @@ export default function Tayang({ sesi, soal, video, urlPeserta }: Props) {
             if (r.ok && r.data) {
                 selisihJam.current = r.data.jam_server_ms - Date.now();
                 setStat(r.data);
+                if (nama === 'mulai') {
+                    // Sejak Mulai sesi terkunci pada satu edisi bank soal; muat ulang
+                    // soalnya bila bank soal sempat diganti selama halaman ini terbuka.
+                    router.reload({ only: ['soal'] });
+                }
             } else {
                 setGalat(r.data?.pesan ?? 'Perintah tidak terkirim. Periksa sambungan, lalu coba lagi.');
             }

@@ -365,7 +365,7 @@ export const SECTIONS: Section[] = [
                 <p className="text-foreground mt-2 font-medium">Dashboard — halaman pertama setelah login</p>
                 <p>
                     <code>Dashboard</code> adalah halaman ringkasan lintas-fitur — merangkum data dari Form Input, Form Monitoring &amp; Evaluasi, dan
-                    Lapor Kejadian Risiko ke dalam 16 widget di 6 seksi, tanpa perlu membuka satu-satu menu sumbernya. Lihat penjelasan lengkap tiap
+                    Lapor Kejadian Risiko ke dalam 18 widget di 6 seksi, tanpa perlu membuka satu-satu menu sumbernya. Lihat penjelasan lengkap tiap
                     widget di bagian{' '}
                     <a href="#dashboard" className="text-sky-500 underline underline-offset-2">
                         Dashboard MR Kabar
@@ -483,7 +483,18 @@ export const SECTIONS: Section[] = [
                                 label: 'Risiko 100 Program Bupati',
                                 desc: 'Peta risiko yang mengganggu tiap Program Pembangunan Bupati (Tabel 3.7 RPJM 2025-2029), dikelompokkan per Misi',
                             },
-                            { label: 'Risiko 100 Program Bupati_Cetak', desc: 'Versi cetak/PDF A4 dari halaman di atas, Pemda-wide' },
+                            {
+                                label: 'PKPT Berbasis Risiko',
+                                desc: 'Program Kerja Pengawasan Tahunan Inspektorat berbasis risiko: peta auditan, evaluasi register risiko, kematangan MR, faktor risiko, peringkat, kebijakan pengawasan, sampai cetak F1-F14',
+                            },
+                            {
+                                label: 'MR Fraud',
+                                desc: 'Penilaian risiko kecurangan: identifikasi, analisis, RTP, register, peta, dan kamus risiko kecurangan, rekap Lapor Kejadian Fraud, serta Form Cetak FRA',
+                            },
+                            {
+                                label: 'ERPIKA (Admin)',
+                                desc: 'Perencanaan dan penugasan pengawasan Inspektorat: RPP, Surat Tugas, Kendali Mutu, RPP Aneva, Database LHP, Pegawai',
+                            },
                         ],
                     }}
                 />
@@ -523,6 +534,14 @@ export const SECTIONS: Section[] = [
                     root={{
                         label: 'Form Cetak',
                         children: [
+                            {
+                                label: 'Semua Form',
+                                desc: 'Pratinjau tiap form lewat dropdown, lalu SATU PDF berisi form 1a sampai Struktur Pengelolaan Risiko yang dicentang',
+                            },
+                            {
+                                label: 'CEE',
+                                children: [{ label: '1a/1b/1c', desc: 'Versi cetak/PDF siap tanda tangan' }],
+                            },
                             {
                                 label: 'Risiko',
                                 children: [
@@ -569,20 +588,21 @@ export const SECTIONS: Section[] = [
                                             { label: '10', desc: 'Pencatatan Kejadian Risiko & Pelaksanaan RTP, per-OPD' },
                                         ],
                                     },
-                                    {
-                                        label: 'Laporan',
-                                        desc: 'Form 11/12/13 — Bab IV Pelaporan',
-                                        children: [
-                                            { label: '11', desc: 'Laporan Pelaksanaan Penilaian Risiko, per-OPD/Pemda' },
-                                            { label: '12', desc: 'Laporan Berkala Pengelolaan Risiko, per Triwulan' },
-                                            { label: '13', desc: 'Laporan Pemantauan Unit Kepatuhan, per Triwulan, Pemda-wide' },
-                                        ],
-                                    },
                                 ],
                             },
                             {
-                                label: 'CEE',
-                                children: [{ label: '1a/1b/1c', desc: 'Versi cetak/PDF siap tanda tangan' }],
+                                label: 'Laporan',
+                                desc: 'Form 11/12/13/14 — Bab IV Pelaporan',
+                                children: [
+                                    { label: '11', desc: 'Laporan Pelaksanaan Penilaian Risiko, per-OPD/Pemda' },
+                                    { label: '12', desc: 'Laporan Berkala Pengelolaan Risiko, per Triwulan' },
+                                    { label: '13', desc: 'Laporan Pemantauan Unit Kepatuhan, per Triwulan, Pemda-wide' },
+                                    { label: '14', desc: 'Laporan Pembinaan Komite Pengelolaan Risiko, per Semester atau Tahunan, Pemda-wide' },
+                                ],
+                            },
+                            {
+                                label: 'Struktur Pengelolaan Risiko',
+                                desc: 'Susunan UPR, Koordinator Penyelenggaraan, Unit Kepatuhan, dan Komite per tahun (Lampiran 2 Perdep)',
                             },
                         ],
                     }}
@@ -764,12 +784,12 @@ export const SECTIONS: Section[] = [
                     di bawah.
                 </p>
 
-                <p className="text-foreground mt-3 font-medium">Form Cetak — Risiko: Laporan (11/12/13)</p>
+                <p className="text-foreground mt-3 font-medium">Form Cetak — Laporan (11/12/13/14)</p>
                 <p>
-                    Dokumen laporan naratif berjenjang sesuai Bab IV Pelaporan Perdep — berbeda dari Form 1–10 yang berupa kertas kerja/tabel, ketiga
+                    Dokumen laporan naratif berjenjang sesuai Bab IV Pelaporan Perdep — berbeda dari Form 1–10 yang berupa kertas kerja/tabel, keempat
                     form ini berupa laporan narasi siap tanda tangan. Lihat penjelasan lengkap di bagian{' '}
                     <a href="#laporan" className="text-sky-500 underline underline-offset-2">
-                        Form Cetak: Laporan (11/12/13)
+                        Form Cetak: Laporan (11/12/13/14)
                     </a>{' '}
                     di bawah.
                 </p>
@@ -895,7 +915,11 @@ export const SECTIONS: Section[] = [
                         {
                             title: 'Dashboard & Panduan',
                             tone: 'accent',
-                            items: ['Dashboard', 'Apa itu Manajemen Risiko / MR Kabar (halaman ini)'],
+                            items: [
+                                'Dashboard',
+                                'Apa itu Manajemen Risiko / MR Kabar (halaman ini)',
+                                'Video Edukasi — 3 video, Pre-Test & Post-Test',
+                            ],
                         },
                         {
                             title: 'Form Input',
@@ -931,19 +955,21 @@ export const SECTIONS: Section[] = [
                             title: 'Form Cetak',
                             tone: 'accent',
                             items: [
+                                'Semua Form — pratinjau & satu PDF',
+                                'CEE 1a/1b/1c (cetak)',
                                 '2a/2b/2c — Penetapan Konteks',
                                 '3a/3b/3c — Identifikasi Risiko',
                                 '4/5 — Hasil Analisis & Prioritas',
                                 '6/7 — RTP',
                                 '8/9/10 — Monitoring & Evaluasi',
-                                '11/12/13 — Laporan',
-                                'CEE 1a/1b/1c (cetak)',
+                                '11/12/13/14 — Laporan',
+                                'Struktur Pengelolaan Risiko',
                             ],
                         },
                         {
                             title: 'Miscellaneous',
                             tone: 'accent',
-                            items: ['Risiko 100 Program Bupati', 'Risiko 100 Program Bupati_Cetak'],
+                            items: ['Risiko 100 Program Bupati', 'PKPT Berbasis Risiko', 'MR Fraud', 'ERPIKA (Admin)'],
                         },
                         {
                             title: 'Utilities',
@@ -954,6 +980,8 @@ export const SECTIONS: Section[] = [
                                 'Data Terhapus',
                                 'Lapor Kejadian Risiko',
                                 'Rekap Lapor Kejadian Risiko',
+                                'Storage (Admin)',
+                                'Graphify (Admin)',
                             ],
                         },
                         {
@@ -988,12 +1016,12 @@ export const SECTIONS: Section[] = [
     {
         id: 'dashboard',
         title: 'Dashboard MR Kabar',
-        navLabel: '7. Dashboard (16 Widget)',
+        navLabel: '7. Dashboard (18 Widget)',
         content: (
             <>
                 <p>
                     Halaman pertama setelah login — merangkum data dari seluruh fitur (Form Input, Form Monitoring &amp; Evaluasi, Lapor Kejadian
-                    Risiko) ke dalam <strong>16 widget di 6 seksi</strong>, disusun mengikuti kebutuhan wajib Perdep PPKD No.4/2019 (Matriks Risiko
+                    Risiko) ke dalam <strong>18 widget di 6 seksi</strong>, disusun mengikuti kebutuhan wajib Perdep PPKD No.4/2019 (Matriks Risiko
                     Bab II.D, Daftar Prioritas Bab III Tahap 2, RTP Tahap 3, Pemantauan berjenjang Tahap 5, Pelaporan Bab IV) — bukan sekadar
                     dashboard umum, tapi representasi visual dari kewajiban pelaporan yang sudah ditetapkan Perdep. Judul halamannya sendiri{' '}
                     <strong>&quot;Dashboard MR Kabar&quot;</strong>, dengan subjudul &quot;Manajemen Risiko Pemerintah Kabupaten Aceh Barat&quot; di
@@ -1016,7 +1044,10 @@ export const SECTIONS: Section[] = [
                     items={[
                         { title: 'Seksi 1 — Ringkasan (4 kartu)', desc: 'Total Risiko, Risiko Prioritas, RTP Selesai, Kepatuhan Pelaporan' },
                         { title: 'Seksi 2 — Analisis & Peta Risiko (2 widget)', desc: 'Matriks 5×5, Progres Tahapan per UPR' },
-                        { title: 'Seksi 3 — Distribusi Risiko (3 widget)', desc: 'per Tingkatan, per Kategori, Siklus 4-Skor' },
+                        {
+                            title: 'Seksi 3 — Distribusi Risiko (5 widget)',
+                            desc: 'per Tingkatan, per Kategori, Siklus 4-Skor, per Penyebab Risiko (7M+1E/PESTLE), per Respon Risiko RTP (AAMSA)',
+                        },
                         { title: 'Seksi 4 — Prioritas & Tren (3 widget)', desc: 'Daftar Prioritas, Tren Level, Tren Efektivitas Pengendalian' },
                         {
                             title: 'Seksi 5 — Kinerja UPR (2 widget)',
@@ -1102,6 +1133,14 @@ export const SECTIONS: Section[] = [
                         {
                             title: '3.3 Siklus 4-Skor Risiko (Inheren → Residual → Target → Aktual)',
                             desc: 'Bar bertumpuk per risiko (biru = Residual/Current, merah di ujungnya = Gap ke Inheren), DITAMBAH dua marker: ◆ hijau = Target (sasaran RTP, dari Form Input Risiko) dan ▲ oranye = Aktual (hasil monitoring, dari Form 9 — muncul kalau sudah dimonitor). Diurutkan DESC berdasarkan Gap Inheren→Residual terbesar. HANYA menampilkan risiko yang Skala Inheren-nya sudah diisi (opsional). Arahkan kursor ke satu bar untuk melihat keempat skor sekaligus (Inheren/Residual/Target/Aktual) plus deviasi Aktual-vs-Target; klik untuk membuka rincian.',
+                        },
+                        {
+                            title: '3.4 Distribusi per Penyebab Risiko (7M+1E / PESTLE)',
+                            desc: 'Bar horizontal per kategori penyebab: biru = Internal (7M+1E: Men, Machine, Method, Material, Money, Management, Measurement, Environment), jingga = Eksternal (PESTLE), abu-abu = belum dikategorikan. Satu risiko dihitung di setiap kategori penyebab yang ditulisnya. Klik satu bar untuk membuka daftar risikonya beserta uraian penyebab pada kategori itu.',
+                        },
+                        {
+                            title: '3.5 Distribusi per Respon Risiko RTP (AAMSA)',
+                            desc: 'Bar horizontal per respon yang ditulis pada Rencana Tindak Pengendalian: Avoid, Abate, Mitigate, Share/Transfer, Accept. Satu risiko dihitung di setiap respon RTP-nya. Klik satu bar untuk membuka daftar risiko beserta uraian RTP-nya, sehingga terlihat apakah pilihan respon sudah sejalan dengan tingkat risikonya.',
                         },
                     ]}
                 />
@@ -1952,13 +1991,13 @@ export const SECTIONS: Section[] = [
     // ────────────────────────────────────────────────────────────────────
     {
         id: 'laporan',
-        title: 'Form Cetak: Laporan (11/12/13)',
-        navLabel: '14. Laporan (11/12/13)',
+        title: 'Form Cetak: Laporan (11/12/13/14)',
+        navLabel: '14. Laporan (11/12/13/14)',
         content: (
             <>
                 <p>
-                    Bab IV Pelaporan Perdep PPKD No.4/2019 mewajibkan <strong>3 jenis laporan naratif berjenjang</strong> — berbeda dari Form 1–10
-                    yang berupa kertas kerja/tabel data, ketiga form ini berupa dokumen laporan formal siap tanda tangan, dengan bagian narasi bebas
+                    Bab IV Pelaporan Perdep PPKD No.4/2019 memuat <strong>4 jenis laporan naratif berjenjang</strong> — berbeda dari Form 1–10 yang
+                    berupa kertas kerja/tabel data, keempat form ini berupa dokumen laporan formal siap tanda tangan, dengan bagian narasi bebas
                     (Latar Belakang, Dasar Hukum, Hambatan, dst) yang
                     <strong> otomatis terisi template default</strong> saat pertama dibuka, lalu bisa diedit sesuai kondisi nyata.
                 </p>
@@ -1969,20 +2008,45 @@ export const SECTIONS: Section[] = [
                 />
 
                 <SimpleTable
-                    headers={['', 'Form 11', 'Form 12', 'Form 13']}
+                    headers={['', 'Form 11', 'Form 12', 'Form 13', 'Form 14']}
                     rows={[
-                        ['Nama', 'Laporan Pelaksanaan Penilaian Risiko', 'Laporan Berkala Pengelolaan Risiko', 'Laporan Pemantauan Unit Kepatuhan'],
-                        ['Disusun oleh', 'Unit Pemilik Risiko (UPR)', 'Unit Pemilik Risiko (UPR)', 'Unit Kepatuhan Internal'],
-                        ['Periode', 'Sekali per siklus penilaian (bukan per-triwulan)', 'Per Triwulan I/II/III/IV', 'Per Triwulan I/II/III/IV'],
-                        ['Cakupan', 'Per-OPD atau kompilasi Pemda', 'Per-OPD atau kompilasi Pemda', 'SELALU Pemda-wide (rekap seluruh OPD)'],
-                        ['Siapa boleh edit', 'PIC OPD / Admin', 'PIC OPD / Admin', 'HANYA Admin/Super Admin'],
+                        [
+                            'Nama',
+                            'Laporan Pelaksanaan Penilaian Risiko',
+                            'Laporan Berkala Pengelolaan Risiko',
+                            'Laporan Pemantauan Unit Kepatuhan',
+                            'Laporan Pembinaan Komite Pengelolaan Risiko',
+                        ],
+                        [
+                            'Disusun oleh',
+                            'Unit Pemilik Risiko (UPR)',
+                            'Unit Pemilik Risiko (UPR)',
+                            'Unit Kepatuhan Internal',
+                            'Komite Pengelolaan Risiko',
+                        ],
+                        [
+                            'Periode',
+                            'Sekali per siklus penilaian (bukan per-triwulan)',
+                            'Per Triwulan I/II/III/IV',
+                            'Per Triwulan I/II/III/IV',
+                            'Semester I, Semester II, atau Tahunan',
+                        ],
+                        [
+                            'Cakupan',
+                            'Per-OPD atau kompilasi Pemda',
+                            'Per-OPD atau kompilasi Pemda',
+                            'SELALU Pemda-wide (rekap seluruh OPD)',
+                            'SELALU Pemda-wide',
+                        ],
+                        ['Siapa boleh edit', 'PIC OPD / Admin', 'PIC OPD / Admin', 'HANYA Admin/Super Admin', 'HANYA Admin/Super Admin'],
                     ]}
                 />
 
-                <Kotak title="Laporan 13 — semua bisa lihat, hanya Admin yang bisa edit" tone="accent">
+                <Kotak title="Laporan 13 dan 14 — semua bisa lihat, hanya Admin yang bisa edit" tone="accent">
                     Laporan Pemantauan Unit Kepatuhan bersifat transparan lintas-OPD (mencerminkan tugas Unit Kepatuhan memantau SELURUH UPR) — PIC
                     OPD biasa tetap bisa membuka &amp; mengunduh PDF-nya, tapi tombol &quot;Edit Narasi&quot; hanya muncul untuk Admin/Super Admin,
-                    karena secara Perdep laporan ini disusun Unit Kepatuhan (Asisten Sekda), bukan UPR per-OPD.
+                    karena secara Perdep laporan ini disusun Unit Kepatuhan (Asisten Sekda), bukan UPR per-OPD. Hal yang sama berlaku untuk Laporan
+                    14, yang disusun Komite Pengelolaan Risiko untuk Kepala Daerah cq Sekretaris Daerah.
                 </Kotak>
 
                 <p className="text-foreground mt-3 font-medium">Bagian isi tiap laporan</p>
@@ -1999,6 +2063,10 @@ export const SECTIONS: Section[] = [
                         {
                             title: 'Form 13 — Rekap Kepatuhan Lintas-OPD',
                             desc: 'Sama pola Pendahuluan, ditambah tabel Rekapitulasi Status Pelaporan SELURUH OPD (Lengkap/Sebagian/Belum Lapor, sama basis data dgn widget Dashboard 6.1), Rekomendasi/Feedback bagi UPR, Penutup.',
+                        },
+                        {
+                            title: 'Form 14 — Pembinaan Komite (Semesteran/Tahunan)',
+                            desc: 'Rencana dan Realisasi Kegiatan Pembinaan, Hambatan Pelaksanaan, Hasil Pembinaan, Rekomendasi bagi UPR. Blok tanda tangan mengambil pejabat berperan Komite dari Struktur Pengelolaan Risiko tahun berjalan.',
                         },
                     ]}
                 />
@@ -2775,6 +2843,84 @@ export const SECTIONS: Section[] = [
                         versi lama, database yang sepadan dapat dipulihkan sekaligus. Salinan database{' '}
                         <strong>hanya tersimpan di komputer ini</strong> dan tidak pernah ikut terkirim ke GitHub — hasil unduhan dari GitHub selalu
                         berdatabase kosong untuk diisi sendiri.
+                    </p>
+                </Kotak>
+            </>
+        ),
+    },
+
+    // ────────────────────────────────────────────────────────────────────
+    {
+        id: 'pembaruan-november-2026',
+        title: 'Pembaruan November 2026',
+        navLabel: '20. Pembaruan November 2026',
+        content: (
+            <>
+                <p>
+                    Ringkasan fitur yang ditambahkan atau diubah sepanjang November 2026. Rincian tiap fitur sudah dimasukkan ke bagian panduan yang
+                    bersangkutan di atas; bagian ini memudahkan pengguna lama melihat apa saja yang baru.
+                </p>
+
+                <Kotak title="Form Cetak → Semua Form" tone="accent">
+                    <p>
+                        Menu baru di paling atas Form Cetak. Pilih form pada dropdown untuk melihat pratinjaunya, tentukan{' '}
+                        <strong>OPD/Urusan yang Dinilai</strong> dan <strong>Tahun Penilaian</strong> (ditambah triwulan untuk Laporan 12 dan 13,
+                        serta semester untuk Laporan 14), lalu centang form yang diperlukan: mulai dari 1a sampai Struktur Pengelolaan Risiko. Tombol{' '}
+                        <strong>Unduh PDF</strong> menghasilkan <strong>satu berkas PDF</strong> berisi seluruh form yang dicentang, berurutan.
+                    </p>
+                    <p className="mt-2">
+                        Setiap form diambil satu per satu lalu disatukan di peramban, sehingga unduhan banyak form sekaligus tidak terputus oleh batas
+                        waktu server. PIC OPD otomatis terkunci pada OPD-nya sendiri.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Dashboard: dua widget distribusi baru">
+                    <p>
+                        Seksi 3 kini berisi lima widget. <strong>Distribusi per Penyebab Risiko</strong> mengelompokkan penyebab ke 7M+1E (internal)
+                        dan PESTLE (eksternal); <strong>Distribusi per Respon Risiko RTP</strong> menghitung respon AAMSA (Avoid, Abate, Mitigate,
+                        Share/Transfer, Accept) pada Rencana Tindak Pengendalian. Batang keduanya dapat diklik untuk membuka daftar risiko beserta
+                        uraian penyebab atau RTP-nya. Lihat{' '}
+                        <a href="#dashboard" className="text-sky-500 underline underline-offset-2">
+                            Dashboard MR Kabar
+                        </a>
+                        .
+                    </p>
+                </Kotak>
+
+                <Kotak title="Program Non-Prioritas pada II_a KRS PD dan III_a KRO PD">
+                    <p>
+                        Program yang di I_a KRS Pemda hanya tercatat tanpa Sasaran RPJMD kini juga tampil sebagai kelompok{' '}
+                        <strong>Program Non-Prioritas</strong> pada KRS PD dan KRO PD, mengikuti KRS Pemda. Sasaran yang seluruh programnya
+                        non-prioritas tetap ditampilkan lengkap dengan Tujuan, Sasaran, dan indikator Renstra-nya, sehingga tabel gabungan tidak
+                        kehilangan baris.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Video Edukasi 2: Bunyikan Lonceng — Lapor Dugaan Kecurangan (dibuat ulang)" tone="accent">
+                    <p>
+                        Video kedua dibuat ulang dalam animasi paper cut yang sama dengan video pertama &quot;Berlayar dengan Peta Risiko&quot;: 14
+                        menit, 11 bab, bersama Ardi, Gadis, Pak Syahbandar, dan Si Tikus Bor sebagai simbol kecurangan. Isinya membedakan kecurangan
+                        dari kejadian risiko, segitiga kecurangan, tujuh wajah korupsi, tanda-tandanya, cara melapor yang benar lewat kode QR,
+                        perlindungan identitas pelapor, dan apa yang terjadi sesudah laporan terkirim. Video ini dapat ditonton di bagian atas halaman
+                        ini dan di menu <strong>Video Edukasi</strong>.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Pre-Test dan Post-Test: 25 soal dan film baru">
+                    <p>
+                        Bank soal pre-test dan post-test kini berisi <strong>25 soal per tes</strong>, lima soal untuk setiap bagian: Mengenal Laut,
+                        Awak Kapal, Lima Pelampung, Membaca Peta, dan Membunyikan Lonceng. Bagian kecurangan diperkuat sejalan dengan video kedua.
+                    </p>
+                    <p className="mt-2">
+                        Dua film layar tayang dibuat ulang dalam animasi paper cut yang sama: <strong>Sebelum Lepas Tali</strong> untuk pre-test dan{' '}
+                        <strong>Pulang Membawa Peta</strong> untuk post-test. Film berhenti sendiri pada setiap soal; kartu soal menempati dua pertiga
+                        atas layar, dan pita jawaban serta pembahasan tampil di sepertiga bawah. Kunci jawaban tidak pernah ada di film maupun di
+                        ponsel peserta.
+                    </p>
+                    <p className="mt-2">
+                        Hasil pelatihan yang sudah berjalan tetap dinilai dengan soal yang ditayangkan kepadanya. Setiap sesi yang dimulai terkunci
+                        pada <strong>edisi bank soal</strong> saat itu, sehingga mengganti bank soal sesudahnya tidak mengubah nilai pelatihan lama,
+                        sedangkan kunci yang dikoreksi lewat halaman Kelola tetap memperbaiki nilai setiap sesi yang memakai soal itu.
                     </p>
                 </Kotak>
             </>

@@ -30,7 +30,7 @@ class StatusTesService
             'status' => $sesi->status,
             'soal' => $sesi->soal_aktif,
             'terbuka' => (bool) $sesi->soal_terbuka,
-            'total' => TesSesi::JUMLAH_SOAL,
+            'total' => $sesi->jumlahSoal(),
         ];
     }
 

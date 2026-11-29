@@ -7,7 +7,6 @@ use App\Models\TesPelatihan;
 use App\Models\TesPeserta;
 use App\Models\TesSesi;
 use App\Models\TesSoal;
-use Illuminate\Support\Collection;
 
 /**
  * Nilai, peringkat, dan analisis pre-test/post-test.
@@ -15,8 +14,11 @@ use Illuminate\Support\Collection;
  * - Nilai = benar / jumlah soal x 100. Soal yang tidak dijawab dihitung salah.
  *   Tidak ada batas lulus (keputusan pemilik aplikasi): yang diukur murni
  *   pengetahuan tiap peserta.
- * - Benar/salah selalu dihitung dari kunci bank soal SAAT INI, jadi kunci
- *   yang dikoreksi sesudah tes langsung memperbaiki seluruh nilai.
+ * - Benar/salah selalu dihitung dari kunci SAAT INI pada edisi bank soal
+ *   yang dipakai sesi itu (TesSesi::edisiSoal), jadi kunci yang dikoreksi
+ *   sesudah tes langsung memperbaiki nilai setiap sesi yang memakai soal
+ *   itu, sedangkan bank soal baru yang diimpor kemudian tidak mengubah hasil
+ *   pelatihan lama.
  * - Peringkat: nilai tertinggi; bila nilai sama, jumlah milidetik pada
  *   jawaban yang benar paling sedikit (keputusan pemilik aplikasi); lalu
  *   milidetik seluruh jawaban; lalu yang lebih dulu bergabung.
@@ -33,24 +35,11 @@ class AnalisisTesService
 
     public const BATAS_CUKUP = 50.0;
 
-    /** @return Collection<int, TesSoal> dikunci per nomor */
-    public function bankSoal(string $jenis): Collection
-    {
-        return TesSoal::where('jenis', $jenis)->orderBy('nomor')->get()->keyBy('nomor');
-    }
-
-    public function jumlahSoal(string $jenis): int
-    {
-        $n = TesSoal::where('jenis', $jenis)->count();
-
-        return $n > 0 ? $n : TesSesi::JUMLAH_SOAL;
-    }
-
-    /** @return array<int, int> jumlah soal per bagian */
-    public function jumlahPerBagian(string $jenis): array
+    /** @return array<int, int> jumlah soal per bagian pada edisi soal sesi itu */
+    public function jumlahPerBagian(TesSesi $sesi): array
     {
         $hasil = array_fill_keys(array_keys(TesSoal::BAGIAN), 0);
-        foreach ($this->bankSoal($jenis) as $soal) {
+        foreach ($sesi->bankSoal() as $soal) {
             $hasil[$soal->bagian] = ($hasil[$soal->bagian] ?? 0) + 1;
         }
 
@@ -65,8 +54,8 @@ class AnalisisTesService
      */
     public function nilaiSesi(TesSesi $sesi): array
     {
-        $soal = $this->bankSoal($sesi->jenis);
-        $jumlah = $this->jumlahSoal($sesi->jenis);
+        $soal = $sesi->bankSoal();
+        $jumlah = $soal->count() ?: TesSesi::JUMLAH_SOAL;
 
         $peserta = $sesi->peserta()
             ->whereNotNull('biodata_pada')
@@ -191,7 +180,7 @@ class AnalisisTesService
                 'kategori_ngain' => $kategori,
                 'uji_t' => self::ujiTBerpasangan($selisih),
             ],
-            'bagian' => $this->perBagian($pre, $post),
+            'bagian' => $this->perBagian($pre, $post, $sesiPre, $sesiPost),
             'skpk' => $this->perSkpk($pre, $post, $pasangan),
         ];
     }
@@ -263,7 +252,7 @@ class AnalisisTesService
      */
     public function analisisButir(TesSesi $sesi, array $nilai): array
     {
-        $soal = $this->bankSoal($sesi->jenis);
+        $soal = $sesi->bankSoal();
         $n = count($nilai);
 
         // Kelompok atas dan bawah 27% menurut jumlah benar.
@@ -329,10 +318,10 @@ class AnalisisTesService
      * @param  list<array<string, mixed>>  $post
      * @return list<array<string, mixed>>
      */
-    public function perBagian(array $pre, array $post): array
+    public function perBagian(array $pre, array $post, ?TesSesi $sesiPre = null, ?TesSesi $sesiPost = null): array
     {
-        $jumlahPre = $this->jumlahPerBagian('pre');
-        $jumlahPost = $this->jumlahPerBagian('post');
+        $jumlahPre = $sesiPre ? $this->jumlahPerBagian($sesiPre) : [];
+        $jumlahPost = $sesiPost ? $this->jumlahPerBagian($sesiPost) : [];
 
         $rata = function (array $baris, int $bagian, int $jumlah): ?float {
             if ($baris === [] || $jumlah === 0) {
@@ -423,7 +412,7 @@ class AnalisisTesService
             return null;
         }
 
-        $jumlahPerBagian = $this->jumlahPerBagian($sesi->jenis);
+        $jumlahPerBagian = $this->jumlahPerBagian($sesi);
         $bagian = [];
         foreach (TesSoal::BAGIAN as $nomor => $nama) {
             $jumlah = $jumlahPerBagian[$nomor] ?? 0;

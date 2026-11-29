@@ -3,6 +3,7 @@ import EduVideoQuiz from '@/components/edu-video-quiz';
 import RekapKuisVideo, { type RekapKuis } from '@/components/ui/rekap-kuis-video';
 import AppLayout from '@/layouts/app-layout';
 import { useEduVideo, useVersiVideo } from '@/lib/edu-video';
+import { useKecuranganVideo } from '@/lib/kecurangan-video';
 import { useTutorialVideo, useVersiTutorial } from '@/lib/tutorial-video';
 import { Head } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
@@ -22,6 +23,7 @@ export default function PanduanIndex({ bolehLihatRekap = false, rekapKuis = null
     const [activeId, setActiveId] = useState<string>(SECTIONS[0]?.id ?? '');
     const video = useEduVideo();
     const tutorial = useTutorialVideo();
+    const kecurangan = useKecuranganVideo();
     // Penanda versi ikut ditempel ke tautan unduhan: nama berkasnya tetap,
     // jadi tanpa ini peramban bisa menyerahkan salinan lama dari cache.
     const vEdu = useVersiVideo();
@@ -141,6 +143,32 @@ export default function PanduanIndex({ bolehLihatRekap = false, rekapKuis = null
                                     )}
                                 </div>
                             )}
+                        </section>
+                    )}
+
+                    {/* Video edukasi kedua, langsung di bawah video pertama: keduanya satu
+              rangkaian (risiko lalu kecurangan), dengan pemutar yang sama seperti
+              di /edukasi. */}
+                    {kecurangan.enabled && (
+                        <section id="video-kecurangan" className="bg-card scroll-mt-20 rounded-md border p-5">
+                            <h2 className="mb-1 text-lg font-semibold">Video Edukasi 2: Bunyikan Lonceng — Lapor Dugaan Kecurangan</h2>
+                            <p className="text-muted-foreground mb-3 text-sm">
+                                {kecurangan.bawaan
+                                    ? 'Video 14 menit dalam animasi paper cut yang sama dengan video pertama, bersama Ardi, Gadis, Pak Syahbandar, dan Si Tikus Bor: apa itu kecurangan dan bedanya dengan kejadian risiko, segitiga kecurangan, tujuh wajah korupsi, tanda-tandanya, mengapa orang memilih diam, cara melapor yang benar lewat kode QR, bagaimana identitas pelapor dijaga, dan apa yang terjadi setelah laporan terkirim. Klik judul bab untuk melompat langsung ke bagiannya.'
+                                    : 'Video edukasi lapor dugaan kecurangan.'}
+                            </p>
+                            <EduVideoPlayer
+                                src={kecurangan.src}
+                                stems={kecurangan.stems}
+                                gains={kecurangan.gains}
+                                vtt={kecurangan.vtt}
+                                subtitleEnabled={kecurangan.subtitleEnabled}
+                                subtitleSize={kecurangan.subtitleSize}
+                                chapters={kecurangan.bawaan ? kecurangan.chapters : []}
+                                chapterNav={kecurangan.bawaan}
+                                showChapters={kecurangan.bawaan}
+                                downloads={kecurangan.bawaan ? kecurangan.unduhan : undefined}
+                            />
                         </section>
                     )}
 

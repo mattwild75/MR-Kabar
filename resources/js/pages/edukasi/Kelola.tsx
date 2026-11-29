@@ -70,7 +70,10 @@ interface Soal {
 
 interface Props {
     pelatihan: Pelatihan[];
+    /** Edisi aktif bank soal tiap tes; sesi yang sudah dimulai tetap memakai edisinya sendiri. */
     soal: { pre: Soal[]; post: Soal[] };
+    edisi: { pre: number; post: number };
+    jumlahBaku: number;
     bagian: Record<string, string>;
     video: { pre: InfoVideo | null; post: InfoVideo | null };
 }
@@ -82,7 +85,7 @@ const LABEL_STATUS: Record<Sesi['status'], { teks: string; kelas: string }> = {
     selesai: { teks: 'Selesai', kelas: 'bg-emerald-600 text-white' },
 };
 
-export default function Kelola({ pelatihan, soal, bagian, video }: Props) {
+export default function Kelola({ pelatihan, soal, edisi, jumlahBaku, bagian, video }: Props) {
     const [dialogPelatihan, setDialogPelatihan] = useState<Pelatihan | 'baru' | null>(null);
     const [suntingSoal, setSuntingSoal] = useState<Soal | null>(null);
 
@@ -117,17 +120,17 @@ export default function Kelola({ pelatihan, soal, bagian, video }: Props) {
                     ))}
                 </section>
 
-                <BankSoal soal={soal} bagian={bagian} onUbah={setSuntingSoal} />
+                <BankSoal soal={soal} edisi={edisi} jumlahBaku={jumlahBaku} bagian={bagian} onUbah={setSuntingSoal} />
 
                 <section className="space-y-3">
                     <h2 className="flex items-center gap-2 text-lg font-semibold">
                         <Film className="h-5 w-5" /> Video film pendek
                     </h2>
                     <p className="text-muted-foreground text-sm">
-                        Satu video utuh per tes yang berhenti sendiri pada 20 titik soal. Aplikasi sudah membawa film bawaan untuk kedua tes; video
-                        yang diunggah di sini menggantikannya, disimpan di penyimpanan tertutup, dan hanya bisa diputar admin dan super-admin. Tanpa
-                        video sama sekali, layar tayang memakai kartu soal. Buka layar tayang beberapa menit sebelum tes dimulai supaya film selesai
-                        dimuat ke laptop.
+                        Satu video utuh per tes yang berhenti sendiri pada setiap soal ({jumlahBaku} titik). Aplikasi sudah membawa film bawaan untuk
+                        kedua tes; video yang diunggah di sini menggantikannya, disimpan di penyimpanan tertutup, dan hanya bisa diputar admin dan
+                        super-admin. Tanpa video sama sekali, layar tayang memakai kartu soal. Buka layar tayang beberapa menit sebelum tes dimulai
+                        supaya film selesai dimuat ke laptop.
                     </p>
                     <div className="grid gap-4 md:grid-cols-2">
                         <FormVideo jenis="pre" info={video.pre} />
@@ -425,7 +428,19 @@ function DialogPelatihan({ pelatihan, onTutup }: { pelatihan: Pelatihan | null; 
     );
 }
 
-function BankSoal({ soal, bagian, onUbah }: { soal: Props['soal']; bagian: Record<string, string>; onUbah: (s: Soal) => void }) {
+function BankSoal({
+    soal,
+    edisi,
+    jumlahBaku,
+    bagian,
+    onUbah,
+}: {
+    soal: Props['soal'];
+    edisi: Props['edisi'];
+    jumlahBaku: number;
+    bagian: Record<string, string>;
+    onUbah: (s: Soal) => void;
+}) {
     const [jenis, setJenis] = useState<'pre' | 'post'>('pre');
     const [buka, setBuka] = useState<number | null>(null);
     // Kunci tersembunyi setiap kali halaman dibuka: halaman ini bisa ikut tampil di proyektor.
@@ -444,8 +459,9 @@ function BankSoal({ soal, bagian, onUbah }: { soal: Props['soal']; bagian: Recor
                 <div>
                     <h2 className="text-lg font-semibold">Bank soal</h2>
                     <p className="text-muted-foreground text-sm">
-                        20 soal per tes. Nomor yang sama di pre-test dan post-test mengukur indikator yang sama, dengan kalimat berbeda. Kunci tidak
-                        pernah dikirim ke ponsel peserta.
+                        {jumlahBaku} soal per tes, lima per bagian. Nomor yang sama di pre-test dan post-test mengukur indikator yang sama, dengan
+                        kalimat berbeda. Kunci tidak pernah dikirim ke ponsel peserta. Sesi yang sudah dimulai tetap dinilai dengan soal yang
+                        ditayangkan kepadanya: mengimpor bank soal baru sesudahnya membuat edisi baru, dan hasil pelatihan lama tidak berubah.
                     </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -473,14 +489,15 @@ function BankSoal({ soal, bagian, onUbah }: { soal: Props['soal']; bagian: Recor
             <div className="flex gap-1">
                 {(['pre', 'post'] as const).map((j) => (
                     <Button key={j} size="sm" variant={jenis === j ? 'default' : 'outline'} onClick={() => setJenis(j)}>
-                        {j === 'pre' ? 'Pre-Test' : 'Post-Test'} ({soal[j].length}/20)
+                        {j === 'pre' ? 'Pre-Test' : 'Post-Test'} ({soal[j].length}/{jumlahBaku}) · edisi {edisi[j]}
                     </Button>
                 ))}
             </div>
 
-            {daftar.length < 20 && (
+            {daftar.length < jumlahBaku && (
                 <p className="rounded-md border border-amber-500/60 bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-                    Bank soal {jenis === 'pre' ? 'pre-test' : 'post-test'} baru berisi {daftar.length} dari 20 soal. Impor berkas JSON bank soal.
+                    Bank soal {jenis === 'pre' ? 'pre-test' : 'post-test'} baru berisi {daftar.length} dari {jumlahBaku} soal. Impor berkas JSON bank
+                    soal.
                 </p>
             )}
 
@@ -676,11 +693,16 @@ function DialogSoal({ soal, bagian, onTutup }: { soal: Soal; bagian: Record<stri
     );
 }
 
-/** sumber "bawaan" = film yang ikut aplikasi (public/video); "unggahan" = berkas yang diunggah di sini dan didahulukan. */
+/**
+ * sumber "bawaan" = film yang ikut aplikasi (public/video); "unggahan" = berkas yang diunggah di sini dan didahulukan; null = tidak ada
+ * video yang cocok. Video yang jumlah titik berhentinya tidak sama dengan jumlah soal dilewati layar tayang (unggahan_tak_cocok).
+ */
 interface InfoVideo {
     isyarat: number[];
     diperbarui: string | null;
-    sumber: 'bawaan' | 'unggahan';
+    sumber: 'bawaan' | 'unggahan' | null;
+    jumlah_soal: number;
+    unggahan_tak_cocok: number | null;
 }
 
 function FormVideo({ jenis, info }: { jenis: 'pre' | 'post'; info: InfoVideo | null }) {
@@ -704,14 +726,20 @@ function FormVideo({ jenis, info }: { jenis: 'pre' | 'post'; info: InfoVideo | n
         <form onSubmit={kirim} className="bg-card space-y-3 rounded-lg border p-4">
             <div className="flex items-center justify-between">
                 <p className="font-semibold">{jenis === 'pre' ? 'Pre-Test' : 'Post-Test'}</p>
-                <span className={`rounded px-2 py-0.5 text-xs ${info ? 'bg-emerald-600 text-white' : 'bg-zinc-500 text-white'}`}>
-                    {!info ? 'Belum ada video' : info.sumber === 'bawaan' ? 'Film bawaan aplikasi' : 'Video unggahan terpasang'}
+                <span className={`rounded px-2 py-0.5 text-xs ${info?.sumber ? 'bg-emerald-600 text-white' : 'bg-zinc-500 text-white'}`}>
+                    {!info?.sumber ? 'Belum ada video' : info.sumber === 'bawaan' ? 'Film bawaan aplikasi' : 'Video unggahan terpasang'}
                 </span>
             </div>
             {info?.sumber === 'bawaan' && (
                 <p className="text-muted-foreground text-xs">
-                    Layar tayang sudah memakai film {jenis === 'pre' ? '"Sebelum Lepas Tali"' : '"Pulang Membawa Peta"'} beserta 20 titik berhentinya.
-                    Unggah berkas di bawah hanya bila ingin menggantinya.
+                    Layar tayang sudah memakai film {jenis === 'pre' ? '"Sebelum Lepas Tali"' : '"Pulang Membawa Peta"'} beserta {info.isyarat.length}{' '}
+                    titik berhentinya. Unggah berkas di bawah hanya bila ingin menggantinya.
+                </p>
+            )}
+            {info?.unggahan_tak_cocok != null && (
+                <p className="rounded-md border border-amber-500/60 bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                    Video unggahan punya {info.unggahan_tak_cocok} titik berhenti, sedangkan bank soal berisi {info.jumlah_soal} soal, jadi layar
+                    tayang melewatinya. Simpan ulang dengan {info.jumlah_soal} titik berhenti, atau hapus video unggahan.
                 </p>
             )}
             <div className="space-y-1.5">
@@ -721,7 +749,7 @@ function FormVideo({ jenis, info }: { jenis: 'pre' | 'post'; info: InfoVideo | n
                 <InputError message={errors.berkas} />
             </div>
             <div className="space-y-1.5">
-                <Label>20 titik berhenti (mm:ss, dipisah koma)</Label>
+                <Label>{info?.jumlah_soal ?? 25} titik berhenti, satu per soal (mm:ss, dipisah koma)</Label>
                 <Textarea
                     value={data.isyarat}
                     onChange={(e) => setData('isyarat', e.target.value)}
@@ -735,7 +763,7 @@ function FormVideo({ jenis, info }: { jenis: 'pre' | 'post'; info: InfoVideo | n
                 <Button type="submit" size="sm" disabled={processing}>
                     Simpan
                 </Button>
-                {info?.sumber === 'unggahan' && (
+                {(info?.sumber === 'unggahan' || info?.unggahan_tak_cocok != null) && (
                     <Button type="button" size="sm" variant="ghost" onClick={hapus}>
                         <Trash2 className="h-4 w-4" /> Hapus video unggahan
                     </Button>

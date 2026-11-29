@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 /**
  * Sesi pre-test atau post-test dari satu pelatihan.
@@ -17,15 +18,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * Token disimpan terenkripsi supaya bisa ditampilkan lagi di layar tayang,
  * dan dicocokkan persis (huruf besar/kecil dan spasi berpengaruh, keputusan
  * pemilik aplikasi) lewat sidik SHA-256-nya.
+ *
+ * Saat Mulai ditekan sesi terkunci pada edisi bank soal yang aktif
+ * (`edisi_soal`); sebelum itu ia mengikuti edisi aktif. Jumlah soal sesi =
+ * jumlah butir edisinya.
  */
 class TesSesi extends Model
 {
-    public const JUMLAH_SOAL = 20;
+    /** Jumlah baku butir per tes, juga batas nomor soal yang boleh diimpor. */
+    public const JUMLAH_SOAL = 25;
 
     protected $table = 'tes_sesi';
 
     protected $fillable = [
-        'pelatihan_id', 'jenis', 'token', 'token_hash', 'kunci_publik', 'status', 'soal_aktif',
+        'pelatihan_id', 'jenis', 'token', 'token_hash', 'kunci_publik', 'status', 'edisi_soal', 'soal_aktif',
         'soal_terbuka', 'soal_dibuka_ms', 'tampilkan_jawaban', 'versi', 'mulai_pada', 'selesai_pada',
     ];
 
@@ -36,6 +42,7 @@ class TesSesi extends Model
         'soal_terbuka' => 'boolean',
         'tampilkan_jawaban' => 'boolean',
         'soal_dibuka_ms' => 'integer',
+        'edisi_soal' => 'integer',
         'mulai_pada' => 'datetime',
         'selesai_pada' => 'datetime',
     ];
@@ -67,6 +74,26 @@ class TesSesi extends Model
     public function bolehBergabung(): bool
     {
         return in_array($this->status, ['lobi', 'berjalan'], true);
+    }
+
+    /** Edisi bank soal sesi ini: yang terkunci saat Mulai, atau edisi aktif bila belum dimulai. */
+    public function edisiSoal(): int
+    {
+        return $this->edisi_soal ?: TesSoal::edisiAktif($this->jenis);
+    }
+
+    /** @return Collection<int, TesSoal> soal sesi ini, dikunci per nomor */
+    public function bankSoal(): Collection
+    {
+        return TesSoal::bank($this->jenis, $this->edisiSoal());
+    }
+
+    /** Jumlah soal sesi ini; bank yang masih kosong dianggap berisi jumlah baku. */
+    public function jumlahSoal(): int
+    {
+        $n = TesSoal::where('jenis', $this->jenis)->where('edisi', $this->edisiSoal())->count();
+
+        return $n > 0 ? $n : self::JUMLAH_SOAL;
     }
 
     public function labelJenis(): string

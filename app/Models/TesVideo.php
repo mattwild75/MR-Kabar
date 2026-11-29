@@ -5,7 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Video film pendek pre-test atau post-test beserta 20 titik berhentinya.
+ * Video film pendek pre-test atau post-test beserta titik berhentinya, satu
+ * per soal.
  *
  * Dua sumber, unggahan didahulukan:
  * - unggahan lewat halaman Kelola: penyimpanan privat
@@ -26,9 +27,10 @@ class TesVideo extends Model
     protected $casts = ['isyarat' => 'array'];
 
     /**
-     * Film bawaan (sumber naskah & render di folder video-tes yang tidak ikut
-     * repositori). Titik berhenti = detik frame kartu soal utuh, dari
-     * video-tes/<film>/isyarat.txt. Naikkan "versi" setiap kali berkasnya
+     * Film bawaan v2 (25 soal, animasi paper cut, 29 November 2026; sumber
+     * naskah & render di video-tes/v2 yang tidak ikut repositori). Titik
+     * berhenti = detik tengah frame kartu soal yang sudah diam, dari
+     * video-tes/v2/<film>/isyarat.txt. Naikkan "versi" setiap kali berkasnya
      * diganti supaya peramban tidak memakai salinan lama.
      *
      * @var array<string, array{berkas: string, versi: string, isyarat: list<float>}>
@@ -36,15 +38,15 @@ class TesVideo extends Model
     public const BAWAAN = [
         'pre' => [
             'berkas' => 'video/tes-pre-sebelum-lepas-tali.mp4',
-            'versi' => '2026-11-21-logo',
-            'isyarat' => [107.15, 127.08, 151.45, 180.48, 213.58, 231.25, 250.72, 271.58, 307.62, 337.88,
-                357.35, 376.15, 412.88, 438.28, 462.18, 487.55, 526.05, 554.92, 578.68, 598.35],
+            'versi' => '2026-11-29-v2',
+            'isyarat' => [100.98, 118.12, 139.18, 165.05, 191.25, 220.18, 236.32, 250.95, 272.22, 289.62, 319.82, 347.42, 364.12,
+                383.38, 402.92, 433.45, 453.22, 472.38, 499.22, 518.18, 551.82, 576.68, 593.52, 618.48, 638.05],
         ],
         'post' => [
             'berkas' => 'video/tes-post-pulang-membawa-peta.mp4',
-            'versi' => '2026-11-21-logo',
-            'isyarat' => [82.58, 101.92, 117.95, 144.92, 175.05, 194.85, 217.88, 237.42, 267.82, 292.78,
-                311.22, 331.88, 368.62, 393.92, 412.02, 433.05, 464.88, 490.68, 514.38, 534.82],
+            'versi' => '2026-11-29-v2',
+            'isyarat' => [77.08, 92.98, 105.68, 129.48, 148.62, 173.72, 192.18, 210.08, 230.12, 249.58, 273.62, 295.15, 309.92,
+                329.95, 346.95, 378.18, 397.52, 411.32, 433.98, 456.05, 482.75, 503.95, 519.82, 542.05, 561.58],
         ],
     ];
 
@@ -53,22 +55,29 @@ class TesVideo extends Model
      * kalau tidak film bawaan bila berkasnya benar-benar tersedia (bukan
      * penunjuk Git LFS yang belum diunduh).
      *
+     * Bila $jumlahSoal diberikan, video yang jumlah titik berhentinya berbeda
+     * dilewati (mis. film 25 soal untuk sesi lama yang memakai bank 20 soal):
+     * layar tayang lalu memakai sumber berikutnya, atau kartu soal.
+     *
      * @return array{url: string, isyarat: list<float>, sumber: string, diperbarui: string|null}|null
      */
-    public static function untuk(string $jenis): ?array
+    public static function untuk(string $jenis, ?int $jumlahSoal = null): ?array
     {
+        $cocok = fn (array $titik) => $jumlahSoal === null || count($titik) === $jumlahSoal;
+
         $video = self::where('jenis', $jenis)->first();
-        if ($video?->berkas) {
+        $titik = array_values(array_map('floatval', $video->isyarat ?? []));
+        if ($video?->berkas && $cocok($titik)) {
             return [
                 'url' => '/edukasi/kelola/video/'.$jenis.'/putar?v='.$video->updated_at?->timestamp,
-                'isyarat' => array_values(array_map('floatval', $video->isyarat ?? [])),
+                'isyarat' => $titik,
                 'sumber' => 'unggahan',
                 'diperbarui' => $video->updated_at?->toIso8601String(),
             ];
         }
 
         $bawaan = self::BAWAAN[$jenis] ?? null;
-        if ($bawaan === null) {
+        if ($bawaan === null || ! $cocok($bawaan['isyarat'])) {
             return null;
         }
         $jalur = public_path($bawaan['berkas']);

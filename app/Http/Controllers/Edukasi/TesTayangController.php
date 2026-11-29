@@ -34,11 +34,11 @@ class TesTayangController extends Controller
     {
         TesKelolaController::pastikanAdmin($request);
         $sesi->load('pelatihan');
-        $video = TesVideo::untuk($sesi->jenis);
+        $video = TesVideo::untuk($sesi->jenis, $sesi->jumlahSoal());
 
         return Inertia::render('edukasi/Tayang', [
             'sesi' => $this->infoSesi($sesi) + ['token' => $sesi->token],
-            'soal' => $this->daftarSoal($sesi->jenis),
+            'soal' => $this->daftarSoal($sesi),
             'video' => $video ? ['url' => $video['url'], 'isyarat' => $video['isyarat']] : null,
             'urlPeserta' => url('/edukasi/tes'),
         ]);
@@ -51,7 +51,7 @@ class TesTayangController extends Controller
 
         return Inertia::render('edukasi/Pantau', [
             'sesi' => $this->infoSesi($sesi),
-            'soal' => $this->daftarSoal($sesi->jenis),
+            'soal' => $this->daftarSoal($sesi),
         ]);
     }
 
@@ -67,7 +67,10 @@ class TesTayangController extends Controller
         switch ($data['aksi']) {
             case 'mulai':
                 if ($sesi->status === 'lobi') {
-                    $sesi = $this->status->ubah($sesi, ['status' => 'berjalan', 'mulai_pada' => now(), 'soal_aktif' => null, 'soal_terbuka' => false]);
+                    // Sejak Mulai sesi terkunci pada edisi bank soal yang aktif.
+                    $sesi = $this->status->ubah($sesi, [
+                        'status' => 'berjalan', 'edisi_soal' => $sesi->edisiSoal(), 'mulai_pada' => now(), 'soal_aktif' => null, 'soal_terbuka' => false,
+                    ]);
                 } elseif ($sesi->status !== 'berjalan') {
                     $galat = 'Buka pendaftaran sesi ini dulu di halaman Kelola.';
                 }
@@ -79,6 +82,10 @@ class TesTayangController extends Controller
                     break;
                 }
                 $nomor = (int) $data['nomor'];
+                if ($nomor > $sesi->jumlahSoal()) {
+                    $galat = 'Sesi ini hanya punya '.$sesi->jumlahSoal().' soal.';
+                    break;
+                }
                 // Membuka ulang soal yang sama tidak mengulang jam: waktu
                 // menjawab tetap diukur dari pembukaan pertamanya.
                 $ms = ((int) $sesi->soal_aktif === $nomor && $sesi->soal_dibuka_ms)
@@ -134,7 +141,7 @@ class TesTayangController extends Controller
         $jawabanAktif = $nomor
             ? TesJawaban::where('sesi_id', $sesi->id)->where('nomor', $nomor)->get()->keyBy('peserta_id')
             : collect();
-        $kunci = $nomor ? TesSoal::where('jenis', $sesi->jenis)->where('nomor', $nomor)->value('kunci') : null;
+        $kunci = $nomor ? TesSoal::where('jenis', $sesi->jenis)->where('edisi', $sesi->edisiSoal())->where('nomor', $nomor)->value('kunci') : null;
         $batasTerputus = now()->subSeconds(TesPeserta::BATAS_TERPUTUS);
 
         $daftar = [];
@@ -268,10 +275,10 @@ class TesTayangController extends Controller
         ];
     }
 
-    /** @return list<array<string, mixed>> */
-    private function daftarSoal(string $jenis): array
+    /** @return list<array<string, mixed>> soal edisi yang dipakai sesi ini */
+    private function daftarSoal(TesSesi $sesi): array
     {
-        return TesSoal::where('jenis', $jenis)->orderBy('nomor')->get()->map(fn (TesSoal $s) => [
+        return $sesi->bankSoal()->values()->map(fn (TesSoal $s) => [
             'nomor' => $s->nomor,
             'bagian' => $s->bagian,
             'nama_bagian' => TesSoal::namaBagian($s->bagian),
