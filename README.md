@@ -138,6 +138,8 @@ npm run build   # atau `npm run dev` untuk mode pengembangan
 php artisan serve
 ```
 
+> **Halaman putih di lokal:** `npm run dev` menulis `public/hot` berisi alamat server dev Vite dan menghapusnya saat berhenti dengan wajar. Bila prosesnya dimatikan paksa (terminal ditutup, editor dimuat ulang), berkas itu tertinggal dan setiap halaman tampil putih. Di lingkungan `local`, aplikasi memeriksa server yang ditunjuk `public/hot` dan menghapus berkas itu bila server tidak menjawab (`App\Support\PembersihHotVite`), sehingga halaman kembali memakai hasil `npm run build`. Jalankan `npm run build` sesekali supaya hasil build tidak tertinggal dari kode.
+
 > **Catatan keamanan:** file `.env` tidak disertakan dalam repository (lihat `.gitignore`). Isi setiap variabel kredensial (database, mail, dsb.) sesuai lingkungan Anda sendiri — jangan pernah meng-commit `.env` yang berisi kredensial nyata.
 
 ---

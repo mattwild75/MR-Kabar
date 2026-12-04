@@ -22,6 +22,7 @@ use App\Models\User;
 use App\Observers\GlobalActivityLogger;
 use App\Observers\OpdSyncObserver;
 use App\Observers\UserFolderObserver;
+use App\Support\PembersihHotVite;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -52,6 +53,14 @@ class AppServiceProvider extends ServiceProvider
         // campuran (mixed content) meski diakses lewat https.
         if (config('app.env') !== 'local' || str_contains(config('app.url'), 'https://')) {
             URL::forceScheme('https');
+        }
+
+        // Lokal saja: public/hot yang tertinggal dari `npm run dev` yang
+        // dimatikan paksa membuat seluruh halaman putih. Berkas itu dihapus
+        // bila server dev Vite yang ditunjuknya tidak menjawab, sehingga
+        // halaman kembali memakai hasil `npm run build`.
+        if ($this->app->environment('local') && ! $this->app->runningInConsole()) {
+            PembersihHotVite::bersihkanBilaBasi(public_path('hot'));
         }
 
         // Aturan sandi baku untuk SANDI BARU (ganti sandi, reset, akun baru):
