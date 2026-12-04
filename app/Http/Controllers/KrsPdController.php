@@ -8,6 +8,7 @@ use App\Http\Controllers\Concerns\MenyaringPeriodePenilaian;
 use App\Models\KrsPd;
 use App\Models\KrsPemda;
 use App\Models\Opd;
+use App\Services\IsuRisikoService;
 use App\Services\KrsIrsPdSyncService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -487,6 +488,7 @@ class KrsPdController extends Controller
         )));
 
         return Inertia::render('krs_pd/Index', [
+            'isuRisiko' => app(IsuRisikoService::class)->daftar($request->user(), 'pd', $opdId, $periode),
             'sasaranRpjmds' => $this->buildHierarchy($rows, $this->sasaranRpjmdKodes()),
             'opdOptions' => Opd::orderBy('nama')->pluck('nama'),
             'opdList' => $isAdmin ? Opd::orderBy('nama')->get(['id', 'nama']) : [],

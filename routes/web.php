@@ -35,6 +35,7 @@ use App\Http\Controllers\GraphifyController;
 use App\Http\Controllers\IroPdController;
 use App\Http\Controllers\IrsPdController;
 use App\Http\Controllers\IrsPemdaController;
+use App\Http\Controllers\IsuRisikoController;
 use App\Http\Controllers\KaeresController;
 use App\Http\Controllers\KaeresPdController;
 use App\Http\Controllers\KaeresRoController;
@@ -539,6 +540,7 @@ Route::middleware(['auth', 'menu.permission'])->group(function () {
     Route::put('/lapor-kejadian/rekap/{laporanKejadian}/opd', [LaporanKejadianController::class, 'updateOpd'])->name('lapor-kejadian.update-opd');
     Route::put('/lapor-kejadian/rekap/{laporanKejadian}/risiko-terdaftar', [LaporanKejadianController::class, 'updateRisikoTerdaftar'])->name('lapor-kejadian.update-risiko-terdaftar');
     Route::delete('/lapor-kejadian/rekap/{laporanKejadian}', [LaporanKejadianController::class, 'destroy'])->name('lapor-kejadian.destroy');
+    Route::post('/lapor-kejadian/rekap/{laporanKejadian}/teruskan-isu', [IsuRisikoController::class, 'teruskan'])->name('lapor-kejadian.teruskan-isu');
 
     // Utilities > Storage — pemakaian disk dan penghapusan berkas yang aman
     // (Super Admin, dijaga di controller). Path-nya /penyimpanan, BUKAN
@@ -766,6 +768,9 @@ Route::middleware(['auth', 'menu.permission'])->group(function () {
     // Hapus satu NODE non-leaf beserta SELURUH baris/anak di bawahnya.
     Route::delete('krs_pemda_node/delete', [KrsPemdaController::class, 'deleteNode'])->name('krs_pemda.delete_node');
     Route::delete('krs_pemda/{krs_pemda}', [KrsPemdaController::class, 'destroy'])->name('krs_pemda.destroy');
+    Route::post('krs_pemda/isu-risiko', [IsuRisikoController::class, 'store'])->defaults('tingkat', 'pemda')->name('krs_pemda.isu-risiko.store');
+    Route::put('krs_pemda/isu-risiko/{isuRisiko}', [IsuRisikoController::class, 'update'])->defaults('tingkat', 'pemda')->name('krs_pemda.isu-risiko.update');
+    Route::delete('krs_pemda/isu-risiko/{isuRisiko}', [IsuRisikoController::class, 'destroy'])->defaults('tingkat', 'pemda')->name('krs_pemda.isu-risiko.destroy');
     Route::get('irs_pemda', [IrsPemdaController::class, 'index'])->name('irs_pemda.index');
     Route::post('irs_pemda', [IrsPemdaController::class, 'store'])->name('irs_pemda.store');
     Route::put('irs_pemda/{irs_pemda}', [IrsPemdaController::class, 'update'])->name('irs_pemda.update');
@@ -783,6 +788,9 @@ Route::middleware(['auth', 'menu.permission'])->group(function () {
     Route::put('krs_pd_node/update', [KrsPdController::class, 'updateNode'])->name('krs_pd.update_node');
     Route::delete('krs_pd_node/delete', [KrsPdController::class, 'deleteNode'])->name('krs_pd.delete_node');
     Route::delete('krs_pd/{krs_pd}', [KrsPdController::class, 'destroy'])->name('krs_pd.destroy');
+    Route::post('krs_pd/isu-risiko', [IsuRisikoController::class, 'store'])->defaults('tingkat', 'pd')->name('krs_pd.isu-risiko.store');
+    Route::put('krs_pd/isu-risiko/{isuRisiko}', [IsuRisikoController::class, 'update'])->defaults('tingkat', 'pd')->name('krs_pd.isu-risiko.update');
+    Route::delete('krs_pd/isu-risiko/{isuRisiko}', [IsuRisikoController::class, 'destroy'])->defaults('tingkat', 'pd')->name('krs_pd.isu-risiko.destroy');
     Route::get('irs_pd', [IrsPdController::class, 'index'])->name('irs_pd.index');
     Route::post('irs_pd', [IrsPdController::class, 'store'])->name('irs_pd.store');
     Route::put('irs_pd/{irs_pd}', [IrsPdController::class, 'update'])->name('irs_pd.update');
@@ -802,6 +810,9 @@ Route::middleware(['auth', 'menu.permission'])->group(function () {
     Route::delete('kro_pd_node/delete', [KroPdController::class, 'deleteNode'])->name('kro_pd.delete_node');
     Route::delete('kro_pd/{kro_pd}', [KroPdController::class, 'destroy'])->name('kro_pd.destroy');
     Route::post('kro_pd/import-from-krs-pd', [KroPdController::class, 'importFromKrsPd'])->name('kro_pd.import_from_krs_pd');
+    Route::post('kro_pd/isu-risiko', [IsuRisikoController::class, 'store'])->defaults('tingkat', 'kro')->name('kro_pd.isu-risiko.store');
+    Route::put('kro_pd/isu-risiko/{isuRisiko}', [IsuRisikoController::class, 'update'])->defaults('tingkat', 'kro')->name('kro_pd.isu-risiko.update');
+    Route::delete('kro_pd/isu-risiko/{isuRisiko}', [IsuRisikoController::class, 'destroy'])->defaults('tingkat', 'kro')->name('kro_pd.isu-risiko.destroy');
     Route::get('iro_pd', [IroPdController::class, 'index'])->name('iro_pd.index');
     Route::post('iro_pd', [IroPdController::class, 'store'])->name('iro_pd.store');
     Route::put('iro_pd/{iro_pd}', [IroPdController::class, 'update'])->name('iro_pd.update');

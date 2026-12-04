@@ -52,6 +52,7 @@ interface Laporan {
     ditindaklanjuti_oleh: string | null;
     created_at: string;
     sudah_dicatat_form10: boolean;
+    sudah_diteruskan_isu: boolean;
     bukti: { id: number; nama: string; ukuran: number; mime: string }[];
 }
 
@@ -643,6 +644,43 @@ export default function LaporKejadianRekap({ laporan, filters, opdList, statuses
                                         <FileCheck2 className="mr-1.5 h-3.5 w-3.5" />
                                         {detail.sudah_dicatat_form10 ? 'Lihat di Form 10' : 'Catat ke Form 10'}
                                     </Button>
+                                </div>
+                            )}
+
+                            {isAdminOrSuperAdmin && (
+                                <div className="space-y-2 border-t pt-3">
+                                    <Label>Daftar Isu, Masalah &amp; Kejadian</Label>
+                                    <p className="text-muted-foreground text-xs">
+                                        Teruskan laporan yang sudah diverifikasi ke daftar isu di halaman KRS/KRO sebagai kejadian, tanpa identitas
+                                        pelapor.
+                                    </p>
+                                    {detail.sudah_diteruskan_isu ? (
+                                        <p className="text-sm text-green-700 dark:text-green-400">Sudah diteruskan ke daftar isu.</p>
+                                    ) : (
+                                        <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="outline"
+                                            disabled={detail.status === 'baru'}
+                                            title={detail.status === 'baru' ? 'Verifikasi laporan lebih dulu' : undefined}
+                                            onClick={() =>
+                                                router.post(
+                                                    `/lapor-kejadian/rekap/${detail.id}/teruskan-isu`,
+                                                    {},
+                                                    {
+                                                        preserveScroll: true,
+                                                        onSuccess: () => {
+                                                            setDetail((d) => (d ? { ...d, sudah_diteruskan_isu: true } : d));
+                                                            toast.success('Diteruskan ke daftar isu.');
+                                                        },
+                                                        onError: (e) => toast.error(Object.values(e)[0] ?? 'Gagal meneruskan laporan.'),
+                                                    },
+                                                )
+                                            }
+                                        >
+                                            Teruskan ke daftar isu
+                                        </Button>
+                                    )}
                                 </div>
                             )}
 

@@ -1,6 +1,6 @@
 # Daftar Rute MR Kabar
 
-Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 449 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
+Dihasilkan otomatis dari pendaftaran rute (2026-12-05, 459 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
 
 | Metode | URI | Nama | Penangan | Middleware |
 |---|---|---|---|---|
@@ -259,6 +259,9 @@ Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 449 rute). Jangan disunti
 | GET | `kro_pd` | kro_pd.index | `KroPdController@index` | web, auth, menu.permission |
 | POST | `kro_pd` | kro_pd.store | `KroPdController@store` | web, auth, menu.permission |
 | POST | `kro_pd/import-from-krs-pd` | kro_pd.import_from_krs_pd | `KroPdController@importFromKrsPd` | web, auth, menu.permission |
+| POST | `kro_pd/isu-risiko` | kro_pd.isu-risiko.store | `IsuRisikoController@store` | web, auth, menu.permission |
+| DELETE | `kro_pd/isu-risiko/{isuRisiko}` | kro_pd.isu-risiko.destroy | `IsuRisikoController@destroy` | web, auth, menu.permission |
+| PUT | `kro_pd/isu-risiko/{isuRisiko}` | kro_pd.isu-risiko.update | `IsuRisikoController@update` | web, auth, menu.permission |
 | DELETE | `kro_pd/{kro_pd}` | kro_pd.destroy | `KroPdController@destroy` | web, auth, menu.permission |
 | PUT | `kro_pd/{kro_pd}` | kro_pd.update | `KroPdController@update` | web, auth, menu.permission |
 | DELETE | `kro_pd_node/delete` | kro_pd.delete_node | `KroPdController@deleteNode` | web, auth, menu.permission |
@@ -277,12 +280,18 @@ Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 449 rute). Jangan disunti
 | GET | `krs_irs_pemda_visualisasi/embed` | krs_irs_pemda.visualization.embed | `KaeresController@visualizationEmbed` | web, auth, menu.permission |
 | GET | `krs_pd` | krs_pd.index | `KrsPdController@index` | web, auth, menu.permission |
 | POST | `krs_pd` | krs_pd.store | `KrsPdController@store` | web, auth, menu.permission |
+| POST | `krs_pd/isu-risiko` | krs_pd.isu-risiko.store | `IsuRisikoController@store` | web, auth, menu.permission |
+| DELETE | `krs_pd/isu-risiko/{isuRisiko}` | krs_pd.isu-risiko.destroy | `IsuRisikoController@destroy` | web, auth, menu.permission |
+| PUT | `krs_pd/isu-risiko/{isuRisiko}` | krs_pd.isu-risiko.update | `IsuRisikoController@update` | web, auth, menu.permission |
 | DELETE | `krs_pd/{krs_pd}` | krs_pd.destroy | `KrsPdController@destroy` | web, auth, menu.permission |
 | PUT | `krs_pd/{krs_pd}` | krs_pd.update | `KrsPdController@update` | web, auth, menu.permission |
 | DELETE | `krs_pd_node/delete` | krs_pd.delete_node | `KrsPdController@deleteNode` | web, auth, menu.permission |
 | PUT | `krs_pd_node/update` | krs_pd.update_node | `KrsPdController@updateNode` | web, auth, menu.permission |
 | GET | `krs_pemda` | krs_pemda.index | `KrsPemdaController@index` | web, auth, menu.permission |
 | POST | `krs_pemda` | krs_pemda.store | `KrsPemdaController@store` | web, auth, menu.permission |
+| POST | `krs_pemda/isu-risiko` | krs_pemda.isu-risiko.store | `IsuRisikoController@store` | web, auth, menu.permission |
+| DELETE | `krs_pemda/isu-risiko/{isuRisiko}` | krs_pemda.isu-risiko.destroy | `IsuRisikoController@destroy` | web, auth, menu.permission |
+| PUT | `krs_pemda/isu-risiko/{isuRisiko}` | krs_pemda.isu-risiko.update | `IsuRisikoController@update` | web, auth, menu.permission |
 | DELETE | `krs_pemda/{krs_pemda}` | krs_pemda.destroy | `KrsPemdaController@destroy` | web, auth, menu.permission |
 | PUT | `krs_pemda/{krs_pemda}` | krs_pemda.update | `KrsPemdaController@update` | web, auth, menu.permission |
 | DELETE | `krs_pemda_node/delete` | krs_pemda.delete_node | `KrsPemdaController@deleteNode` | web, auth, menu.permission |
@@ -299,6 +308,7 @@ Dihasilkan otomatis dari pendaftaran rute (2026-11-28, 449 rute). Jangan disunti
 | PUT | `lapor-kejadian/rekap/{laporanKejadian}/opd` | lapor-kejadian.update-opd | `LaporanKejadianController@updateOpd` | web, auth, menu.permission |
 | PUT | `lapor-kejadian/rekap/{laporanKejadian}/risiko-terdaftar` | lapor-kejadian.update-risiko-terdaftar | `LaporanKejadianController@updateRisikoTerdaftar` | web, auth, menu.permission |
 | PUT | `lapor-kejadian/rekap/{laporanKejadian}/status` | lapor-kejadian.update-status | `LaporanKejadianController@updateStatus` | web, auth, menu.permission |
+| POST | `lapor-kejadian/rekap/{laporanKejadian}/teruskan-isu` | lapor-kejadian.teruskan-isu | `IsuRisikoController@teruskan` | web, auth, menu.permission |
 | GET | `lapor-kejadian/video-kecurangan` | lapor-kejadian.video-kecurangan | `LaporanKejadianController@videoKecurangan` | web, auth, menu.permission |
 | GET | `login` | login | `Auth\AuthenticatedSessionController@create` | web, guest |
 | POST | `login` |  | `Auth\AuthenticatedSessionController@store` | web, guest |

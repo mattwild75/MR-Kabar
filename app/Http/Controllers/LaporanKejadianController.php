@@ -6,6 +6,7 @@ use App\Models\FraudRisiko;
 use App\Models\IroPd;
 use App\Models\IrsPd;
 use App\Models\IrsPemda;
+use App\Models\IsuRisiko;
 use App\Models\LaporanKejadianRisiko;
 use App\Models\Opd;
 use App\Models\PencatatanKejadianRisiko;
@@ -273,7 +274,12 @@ class LaporanKejadianController extends Controller
             ->pluck('laporan_kejadian_id')
             ->unique();
 
-        $laporan->getCollection()->transform(function (LaporanKejadianRisiko $l) use ($risikoByTipe, $laporanIdsSudahDicatat) {
+        // Laporan yang sudah diteruskan ke daftar Isu, Masalah & Kejadian (IsuRisikoService).
+        $laporanIdsSudahDiteruskan = IsuRisiko::whereIn('laporan_kejadian_id', $laporan->getCollection()->pluck('id'))
+            ->pluck('laporan_kejadian_id')
+            ->unique();
+
+        $laporan->getCollection()->transform(function (LaporanKejadianRisiko $l) use ($risikoByTipe, $laporanIdsSudahDicatat, $laporanIdsSudahDiteruskan) {
             $risikoTerdaftar = $risikoByTipe->get($l->risiko_terdaftar_tipe)?->get($l->risiko_terdaftar_id);
 
             return [
@@ -310,6 +316,7 @@ class LaporanKejadianController extends Controller
                 'ditindaklanjuti_oleh' => $l->ditindaklanjutiOleh?->name,
                 'created_at' => $l->created_at->locale('id')->translatedFormat('d F Y H:i'),
                 'sudah_dicatat_form10' => $laporanIdsSudahDicatat->contains($l->id),
+                'sudah_diteruskan_isu' => $laporanIdsSudahDiteruskan->contains($l->id),
                 'bukti' => $l->daftarBukti(),
             ];
         });

@@ -10,6 +10,7 @@ use App\Models\CeeSimpulan;
 use App\Models\IroPd;
 use App\Models\IrsPd;
 use App\Models\IrsPemda;
+use App\Models\IsuRisiko;
 use App\Models\KroPd;
 use App\Models\KrsPd;
 use App\Models\KrsPemda;
@@ -186,6 +187,17 @@ class TrashController extends Controller
                 'label' => 'Laporan Kejadian Risiko (Warga)',
                 'title_field' => 'kejadian',
                 'subtitle_fields' => ['nama_lengkap', 'status'],
+                'owned' => false,
+                'opd_scoped' => true,
+                'sync' => null,
+            ],
+            // Isu, Masalah & Kejadian di I_a/II_a/III_a (IsuRisikoService). Kolomnya
+            // opd_id, jadi opd_scoped seperti laporan_kejadian.
+            'isu_risiko' => [
+                'model' => IsuRisiko::class,
+                'label' => 'Isu, Masalah & Kejadian',
+                'title_field' => 'uraian',
+                'subtitle_fields' => ['tingkat', 'sumber'],
                 'owned' => false,
                 'opd_scoped' => true,
                 'sync' => null,

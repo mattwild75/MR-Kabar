@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\MenyaringPeriodePenilaian;
 use App\Models\KrsPemda;
 use App\Models\Opd;
+use App\Services\IsuRisikoService;
 use App\Services\KrsIrsSyncService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -410,6 +411,7 @@ class KrsPemdaController extends Controller
         $rows = $query->get();
 
         return Inertia::render('krs/Index', [
+            'isuRisiko' => app(IsuRisikoService::class)->daftar($request->user(), 'pemda', $opdId, $periode),
             'periode' => $periode,
             'opdId' => $opdId,
             'opdSaringanOptions' => $this->opdOptions($request),

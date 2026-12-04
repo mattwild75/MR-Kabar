@@ -1,3 +1,4 @@
+import { IsuRisikoPanel, IsuRisikoTombol, type IsuRisikoData } from '@/components/isu-risiko-panel';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -207,6 +208,7 @@ interface Program1aEntry {
 }
 
 interface PageProps {
+    isuRisiko: IsuRisikoData;
     sasaranRpjmds: TopLevelItem[];
     opdOptions: string[];
     opdList: { id: number; nama: string }[];
@@ -1210,7 +1212,9 @@ export default function KrsPdIndex({
     periodeOptions,
     opdId,
     opdSaringanOptions,
+    isuRisiko,
 }: PageProps) {
+    const [isuBuka, setIsuBuka] = useState(false);
     const isViewer = useIsViewer();
     const [searchInput, setSearchInput] = useState('');
     const [activeQuery, setActiveQuery] = useState('');
@@ -1533,6 +1537,7 @@ export default function KrsPdIndex({
                     <Button type="button" onClick={runSearch}>
                         Cari
                     </Button>
+                    <IsuRisikoTombol jumlah={isuRisiko.butir.length} terbuka={isuBuka} onClick={() => setIsuBuka((b) => !b)} />
                     {activeQuery && matches.length > 0 && (
                         <div className="flex items-center gap-1">
                             <span className="text-muted-foreground mr-1 text-sm whitespace-nowrap">
@@ -1547,6 +1552,8 @@ export default function KrsPdIndex({
                         </div>
                     )}
                 </div>
+
+                {isuBuka && <IsuRisikoPanel tingkat="pd" data={isuRisiko} periode={periode} />}
 
                 {activeQuery && (
                     <p className="text-muted-foreground text-sm">

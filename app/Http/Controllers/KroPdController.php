@@ -9,6 +9,7 @@ use App\Models\KroPd;
 use App\Models\KrsPd;
 use App\Models\Opd;
 use App\Models\PengaturanPemda;
+use App\Services\IsuRisikoService;
 use App\Services\KroIroPdSyncService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -397,6 +398,7 @@ class KroPdController extends Controller
         )));
 
         return Inertia::render('kro_pd/Index', [
+            'isuRisiko' => app(IsuRisikoService::class)->daftar($request->user(), 'kro', $opdId, null, $tahun),
             'sasaranRenstras' => $this->buildHierarchy($rows, $this->sasaranRenstraKodes()),
             'opdOptions' => Opd::orderBy('nama')->pluck('nama'),
             'opdList' => $isAdmin ? Opd::orderBy('nama')->get(['id', 'nama']) : [],

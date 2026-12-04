@@ -1,3 +1,4 @@
+import { IsuRisikoPanel, IsuRisikoTombol, type IsuRisikoData } from '@/components/isu-risiko-panel';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -179,6 +180,7 @@ function isNonPrioritas(item: TopLevelItem): item is NonPrioritasProgramItem {
 }
 
 interface PageProps {
+    isuRisiko: IsuRisikoData;
     visis: TopLevelItem[];
     opdOptions: string[];
     fieldOptions: Record<string, string[]>;
@@ -1188,7 +1190,18 @@ function NonPrioritasGroup({
     );
 }
 
-export default function KrsIndex({ visis, opdOptions, fieldOptions, isAdmin, periode, periodeOptions, opdId, opdSaringanOptions }: PageProps) {
+export default function KrsIndex({
+    visis,
+    opdOptions,
+    fieldOptions,
+    isAdmin,
+    periode,
+    periodeOptions,
+    opdId,
+    opdSaringanOptions,
+    isuRisiko,
+}: PageProps) {
+    const [isuBuka, setIsuBuka] = useState(false);
     const isViewer = useIsViewer();
     const [searchInput, setSearchInput] = useState('');
     const [activeQuery, setActiveQuery] = useState('');
@@ -1463,6 +1476,7 @@ export default function KrsIndex({ visis, opdOptions, fieldOptions, isAdmin, per
                         <Button type="button" onClick={runSearch}>
                             Cari
                         </Button>
+                        <IsuRisikoTombol jumlah={isuRisiko.butir.length} terbuka={isuBuka} onClick={() => setIsuBuka((b) => !b)} />
                         {activeQuery && matches.length > 0 && (
                             <div className="flex items-center gap-1">
                                 <span className="text-muted-foreground mr-1 text-sm whitespace-nowrap">
@@ -1477,6 +1491,8 @@ export default function KrsIndex({ visis, opdOptions, fieldOptions, isAdmin, per
                             </div>
                         )}
                     </div>
+
+                    {isuBuka && <IsuRisikoPanel tingkat="pemda" data={isuRisiko} periode={periode} />}
 
                     {activeQuery && (
                         <p className="text-muted-foreground text-sm">
