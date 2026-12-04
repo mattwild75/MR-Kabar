@@ -109,6 +109,16 @@ baris hasil seeding. Migrasi 2026_11_28_000004 menyatukannya per OPD:
 tulisan tanpa nomor, lalu yang paling banyak dipakai (nomenklatur APBK);
 Sasaran Renstra KRO mengikuti tulisan Sasaran KRS OPD-nya. Risiko IRS/IRO
 yang merujuk teks lama pada OPD yang sama ikut diganti, jadi tautannya utuh.
+Aturannya sejak 4 Desember 2026 ada di `PenyatuSimpulHierarkiService`.
+
+## Penggolongan ulang oleh RPJMD versi final (4 Desember 2026)
+
+1a KRS Pemda diselaraskan dengan RPJMD V13 (`docs/RPJMD_V13_SELARAS.md`).
+Penggolongan program di KRS PD dan KRO PD mengikuti 1a yang baru dengan aturan
+di atas: program yang menjadi non-prioritas dilepas, dan yang menjadi prioritas
+disambung kembali dari rantai asalnya di `konteks2026.json`. Teks
+`sasaran_rpjmd` di berkas itu ikut diganti ke rumusan V13, supaya seeder tetap
+memakai rumusan resmi 1a.
 
 ## Yang belum
 

@@ -6,25 +6,26 @@ use App\Models\KrsPemda;
 use Illuminate\Database\Seeder;
 
 /**
- * Mengisi 1a KRS Pemda LENGKAP dari tiga tabel RPJMD Kabupaten Aceh Barat
- * 2025-2029:
+ * Mengisi 1a KRS Pemda LENGKAP dari tabel RPJMD Kabupaten Aceh Barat
+ * 2025-2029 versi final (V13):
  *
- *   Tabel 3.3  Cascading RPJM — Visi, Misi, Tujuan, Sasaran berikut indikator,
- *              baseline, target, satuan, dan perangkat daerah pengampunya
+ *   Tabel 3.1/3.3  Cascading RPJM — Visi, Misi, Tujuan, Sasaran berikut
+ *              indikator, baseline, target, satuan, dan perangkat daerah
  *   Tabel 3.5  Cascading Program Prioritas — program yang MENURUN LANGSUNG
  *              dari sebuah Sasaran; inilah yang menjadi baris prioritas
  *   Tabel 4.1  Program Perangkat Daerah — SELURUH program, campuran prioritas
  *              dan non-prioritas; yang tidak ada di 3.5 masuk sebagai
  *              non-prioritas dengan Sasaran dikosongkan
  *
- * MENGAPA DARI BERKAS DATA, BUKAN DIURAI DARI PDF
+ * ASAL BERKAS DATANYA
  *
- * Ketiga tabel itu di PDF RPJMD memakai sel yang membungkus ke banyak baris
- * dengan kolom saling menyisip. Penguraian otomatis atasnya kehilangan
- * sebagian besar isinya — percobaan menarik nama program dari Tabel 3.5 hanya
- * menemukan 2 dari puluhan yang ada. Karena itu isinya disimpan sebagai berkas
- * data yang dihasilkan dari basis data yang sudah dicocokkan dengan ketiga
- * tabel tersebut sepanjang audit.
+ * Sejak 4 Desember 2026 berkas data disusun dari naskah V13 oleh
+ * scripts/rpjmd_v13: tabel dibaca per sel mengikuti garis tabelnya, lalu
+ * potongan nama yang membungkus ke baris berikutnya disambung. Percobaan
+ * lama yang mengurai teks halaman tanpa garis tabel kehilangan sebagian besar
+ * isinya (hanya 2 dari puluhan program Tabel 3.5), sehingga dulu isinya
+ * diambil dari basis data yang sudah dicocokkan sepanjang audit. Konvensi dan
+ * keputusannya di docs/RPJMD_V13_SELARAS.md.
  *
  * MENGAPA SEEDER INI ADA
  *
