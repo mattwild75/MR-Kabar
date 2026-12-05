@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * Form 10: Pencatatan Kejadian Risiko (Risk Event) & Pelaksanaan RTP —
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * (irs_pemda/irs_pd/iro_pd) yang dicatat kejadian & realisasi RTP-nya utk
  * satu tahun penilaian.
  *
- * @property \Illuminate\Support\Carbon|null $tanggal_terjadi
+ * @property Carbon|null $tanggal_terjadi
  */
 class PencatatanKejadianRisiko extends Model
 {
