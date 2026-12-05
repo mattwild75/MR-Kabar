@@ -4,10 +4,16 @@ import { Head } from '@inertiajs/react';
 
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
 import { MultiPenandatanganEditor } from '@/components/cee/multi-penandatangan-editor';
+import { SelSunting, kolomRtpSumber } from '@/components/cetak/sel-sunting';
 import RtpCategoryText from '@/components/ui/rtp-category-text';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
 interface Row {
+    id: number;
+    sumber_tipe: string | null;
+    sumber_id: number | null;
+    triwulan_rencana_pemantauan: string | null;
+    tahun_rencana_pemantauan: number | null;
     kegiatan_pengendalian: string | null;
     metode_pemantauan: string | null;
     penanggung_jawab_pemantauan: string | null;
@@ -116,13 +122,74 @@ function Form9Table({ rows }: { rows: Row[] }) {
                     <tr key={i}>
                         <td className="border border-black p-1 align-top">{i + 1}</td>
                         <td className="border border-black p-1 align-top">
-                            <RtpCategoryText text={clean(r.kegiatan_pengendalian)} />
+                            <SelSunting
+                                sumber={r.sumber_tipe}
+                                id={r.sumber_id}
+                                kolom={kolomRtpSumber(r.sumber_tipe)}
+                                nilai={r.kegiatan_pengendalian}
+                                jenis={r.sumber_tipe === 'cee_rtp' ? 'teks' : 'berkategori'}
+                                label="Kegiatan Pengendalian (RTP)"
+                            >
+                                <RtpCategoryText text={clean(r.kegiatan_pengendalian)} />
+                            </SelSunting>
                         </td>
-                        <td className="border border-black p-1 align-top">{clean(r.metode_pemantauan)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.penanggung_jawab_pemantauan)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.rencana_pemantauan)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.realisasi_pemantauan)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.keterangan_pemantauan)}</td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="metode_pemantauan"
+                                nilai={r.metode_pemantauan}
+                                label="Bentuk/Metode Pemantauan"
+                            >
+                                {clean(r.metode_pemantauan)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="penanggung_jawab_pemantauan"
+                                nilai={r.penanggung_jawab_pemantauan}
+                                label="Penanggung Jawab Pemantauan"
+                            >
+                                {clean(r.penanggung_jawab_pemantauan)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="triwulan_rencana_pemantauan"
+                                nilai={r.triwulan_rencana_pemantauan}
+                                label="Rencana Waktu Pemantauan"
+                                jenis="triwulan"
+                                tahun={r.tahun_rencana_pemantauan}
+                            >
+                                {clean(r.rencana_pemantauan)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="realisasi_waktu_pemantauan"
+                                nilai={r.realisasi_pemantauan}
+                                label="Realisasi Waktu Pemantauan"
+                            >
+                                {clean(r.realisasi_pemantauan)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="keterangan_pemantauan"
+                                nilai={r.keterangan_pemantauan}
+                                label="Keterangan"
+                            >
+                                {clean(r.keterangan_pemantauan)}
+                            </SelSunting>
+                        </td>
                     </tr>
                 ))}
             </tbody>

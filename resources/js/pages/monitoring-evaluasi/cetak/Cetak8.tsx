@@ -4,10 +4,16 @@ import { Head } from '@inertiajs/react';
 
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
 import { MultiPenandatanganEditor } from '@/components/cee/multi-penandatangan-editor';
+import { SelSunting, kolomRtpSumber } from '@/components/cetak/sel-sunting';
 import RtpCategoryText from '@/components/ui/rtp-category-text';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
 interface Row {
+    id: number;
+    sumber_tipe: string | null;
+    sumber_id: number | null;
+    triwulan_rencana_komunikasi: string | null;
+    tahun_rencana_komunikasi: number | null;
     kegiatan_pengendalian: string | null;
     media_komunikasi: string | null;
     penyedia_informasi: string | null;
@@ -122,14 +128,85 @@ function Form8Table({ rows }: { rows: Row[] }) {
                     <tr key={i}>
                         <td className="border border-black p-1 align-top">{i + 1}</td>
                         <td className="border border-black p-1 align-top">
-                            <RtpCategoryText text={clean(r.kegiatan_pengendalian)} />
+                            <SelSunting
+                                sumber={r.sumber_tipe}
+                                id={r.sumber_id}
+                                kolom={kolomRtpSumber(r.sumber_tipe)}
+                                nilai={r.kegiatan_pengendalian}
+                                jenis={r.sumber_tipe === 'cee_rtp' ? 'teks' : 'berkategori'}
+                                label="Kegiatan Pengendalian (RTP)"
+                            >
+                                <RtpCategoryText text={clean(r.kegiatan_pengendalian)} />
+                            </SelSunting>
                         </td>
-                        <td className="border border-black p-1 align-top">{clean(r.media_komunikasi)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.penyedia_informasi)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.penerima_informasi)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.rencana_komunikasi)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.realisasi_komunikasi)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.keterangan_komunikasi)}</td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="media_komunikasi"
+                                nilai={r.media_komunikasi}
+                                label="Media/Bentuk Sarana Pengkomunikasian"
+                            >
+                                {clean(r.media_komunikasi)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="penyedia_informasi"
+                                nilai={r.penyedia_informasi}
+                                label="Penyedia Informasi"
+                            >
+                                {clean(r.penyedia_informasi)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="penerima_informasi"
+                                nilai={r.penerima_informasi}
+                                label="Penerima Informasi"
+                            >
+                                {clean(r.penerima_informasi)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="triwulan_rencana_komunikasi"
+                                nilai={r.triwulan_rencana_komunikasi}
+                                label="Rencana Waktu Pelaksanaan"
+                                jenis="triwulan"
+                                tahun={r.tahun_rencana_komunikasi}
+                            >
+                                {clean(r.rencana_komunikasi)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="realisasi_waktu_komunikasi"
+                                nilai={r.realisasi_komunikasi}
+                                label="Realisasi Waktu Pelaksanaan"
+                            >
+                                {clean(r.realisasi_komunikasi)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="monitoring_rtp"
+                                id={r.id}
+                                kolom="keterangan_komunikasi"
+                                nilai={r.keterangan_komunikasi}
+                                label="Keterangan"
+                            >
+                                {clean(r.keterangan_komunikasi)}
+                            </SelSunting>
+                        </td>
                     </tr>
                 ))}
             </tbody>

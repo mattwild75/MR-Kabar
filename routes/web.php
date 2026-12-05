@@ -66,6 +66,7 @@ use App\Http\Controllers\RppPrintController;
 use App\Http\Controllers\SessionStatusController;
 use App\Http\Controllers\SettingAppController;
 use App\Http\Controllers\StatusController;
+use App\Http\Controllers\SuntingCetakController;
 use App\Http\Controllers\TahunAktifController;
 use App\Http\Controllers\TrashController;
 use App\Http\Controllers\TroubleshootReportController;
@@ -747,6 +748,10 @@ Route::middleware(['auth', 'menu.permission'])->group(function () {
     Route::get('cetak/laporan/4', [CetakLaporanController::class, 'cetak4'])->name('cetak.laporan.4');
     Route::get('cetak/laporan/4/pdf', [CetakLaporanController::class, 'pdf4'])->name('cetak.laporan.4.pdf');
     Route::post('cetak/laporan/4/narasi', [CetakLaporanController::class, 'simpanNarasi4'])->name('cetak.laporan.4.narasi');
+
+    // Sunting langsung dari pratinjau Form Cetak: satu sel = satu kolom data
+    // asal (lihat SuntingCetakService untuk kolom yang boleh disunting).
+    Route::post('cetak/sunting', [SuntingCetakController::class, 'simpan'])->name('cetak.sunting');
 
     // Edit manual isian TTD (tempat/tanggal/jabatan/nama) langsung dari
     // halaman Form Cetak — menyimpan permanen ke Data Umum terkait.

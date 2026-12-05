@@ -2,6 +2,7 @@ import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
 import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
 
+import { SelSunting } from '@/components/cetak/sel-sunting';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
 interface Unsur {
@@ -139,7 +140,17 @@ export default function Cetak1c({ opdOptions, opd, tahun, rows, pemerintahKabkot
                                         {r.simpulan?.simpulan ?? '-'}
                                         {r.bertentangan && r.simpulan && <sup className="ml-0.5">*)</sup>}
                                     </td>
-                                    <td className="border border-black p-1 align-top">{r.simpulan?.penjelasan ?? '-'}</td>
+                                    <td className="border border-black p-1 align-top">
+                                        <SelSunting
+                                            sumber="cee_simpulan"
+                                            id={r.simpulan?.id}
+                                            kolom="penjelasan"
+                                            nilai={r.simpulan?.penjelasan}
+                                            label="Uraian Simpulan"
+                                        >
+                                            {r.simpulan?.penjelasan ?? '-'}
+                                        </SelSunting>
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>

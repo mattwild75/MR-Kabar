@@ -707,6 +707,14 @@ class CetakRisikoController extends Controller
     private function identifikasiRow($row, string $prefix, ?string $konteksLabel, ?string $nomorUrut): array
     {
         return [
+            // id + kunci sumber untuk sunting di pratinjau (SuntingCetakService);
+            // 'sumber' di bawah sudah dipakai kolom Sumber Sebab Risiko.
+            'id' => $row->id,
+            'sumber_data' => match ($prefix) {
+                'RSP' => 'irs_pemda',
+                'RSO' => 'irs_pd',
+                default => 'iro_pd',
+            },
             'konteks' => $konteksLabel,
             'uraian_risiko' => $row->{'URAIAN RISIKO'},
             'kode_risiko' => $this->generateKodeRisiko(

@@ -4,10 +4,17 @@ import { Head } from '@inertiajs/react';
 
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
 import { MultiPenandatanganEditor } from '@/components/cee/multi-penandatangan-editor';
+import { SelSunting } from '@/components/cetak/sel-sunting';
 import PenyebabCategoryText from '@/components/ui/penyebab-category-text';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
 interface Row {
+    id: number;
+    sumber_tipe: string | null;
+    sumber_id: number | null;
+    tanggal_terjadi_iso: string | null;
+    triwulan_rencana_rtp: string | null;
+    tahun_rencana_rtp: number | null;
     uraian_risiko: string | null;
     tanggal_terjadi: string | null;
     sebab_saat_kejadian: string | null;
@@ -133,16 +140,85 @@ function Form10Table({ rows }: { rows: Row[] }) {
                 {rows.map((r, i) => (
                     <tr key={i}>
                         <td className="border border-black p-1 align-top">{i + 1}</td>
-                        <td className="border border-black p-1 align-top">{r.uraian_risiko ?? '-'}</td>
-                        <td className="border border-black p-1 align-top">{r.tanggal_terjadi ?? 'Tidak Terjadi'}</td>
                         <td className="border border-black p-1 align-top">
-                            <PenyebabCategoryText text={clean(r.sebab_saat_kejadian)} />
+                            <SelSunting sumber={r.sumber_tipe} id={r.sumber_id} kolom="URAIAN RISIKO" nilai={r.uraian_risiko} label="Uraian Risiko">
+                                {r.uraian_risiko ?? '-'}
+                            </SelSunting>
                         </td>
-                        <td className="border border-black p-1 align-top">{clean(r.dampak_saat_kejadian)}</td>
-                        <td className="border border-black p-1 align-top">{clean(r.keterangan_kejadian)}</td>
-                        <td className="border border-black p-1 align-top">{r.rencana_rtp ?? '-'}</td>
-                        <td className="border border-black p-1 align-top">{r.realisasi_rtp ?? '-'}</td>
-                        <td className="border border-black p-1 align-top">{r.keterangan_rtp ?? '-'}</td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="pencatatan_kejadian"
+                                id={r.id}
+                                kolom="tanggal_terjadi"
+                                nilai={r.tanggal_terjadi_iso}
+                                label="Tanggal Terjadi"
+                                jenis="tanggal"
+                            >
+                                {r.tanggal_terjadi ?? 'Tidak Terjadi'}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="pencatatan_kejadian"
+                                id={r.id}
+                                kolom="sebab_saat_kejadian"
+                                nilai={r.sebab_saat_kejadian}
+                                label="Sebab Saat Kejadian"
+                            >
+                                <PenyebabCategoryText text={clean(r.sebab_saat_kejadian)} />
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="pencatatan_kejadian"
+                                id={r.id}
+                                kolom="dampak_saat_kejadian"
+                                nilai={r.dampak_saat_kejadian}
+                                label="Dampak Saat Kejadian"
+                            >
+                                {clean(r.dampak_saat_kejadian)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="pencatatan_kejadian"
+                                id={r.id}
+                                kolom="keterangan_kejadian"
+                                nilai={r.keterangan_kejadian}
+                                label="Keterangan Kejadian"
+                            >
+                                {clean(r.keterangan_kejadian)}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="pencatatan_kejadian"
+                                id={r.id}
+                                kolom="triwulan_rencana_rtp"
+                                nilai={r.triwulan_rencana_rtp}
+                                label="Rencana Pelaksanaan RTP"
+                                jenis="triwulan"
+                                tahun={r.tahun_rencana_rtp}
+                            >
+                                {r.rencana_rtp ?? '-'}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting
+                                sumber="pencatatan_kejadian"
+                                id={r.id}
+                                kolom="realisasi_pelaksanaan_rtp"
+                                nilai={r.realisasi_rtp}
+                                label="Realisasi Pelaksanaan RTP"
+                            >
+                                {r.realisasi_rtp ?? '-'}
+                            </SelSunting>
+                        </td>
+                        <td className="border border-black p-1 align-top">
+                            <SelSunting sumber="pencatatan_kejadian" id={r.id} kolom="keterangan_rtp" nilai={r.keterangan_rtp} label="Keterangan RTP">
+                                {r.keterangan_rtp ?? '-'}
+                            </SelSunting>
+                        </td>
                     </tr>
                 ))}
             </tbody>

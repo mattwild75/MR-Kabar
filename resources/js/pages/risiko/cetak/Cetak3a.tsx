@@ -3,9 +3,12 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router } from '@inertiajs/react';
 
+import { SelSunting } from '@/components/cetak/sel-sunting';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
 interface RisikoRow {
+    id?: number;
+    sumber_data?: string;
     konteks: string | null;
     uraian_risiko: string;
     kode_risiko: string | null;
@@ -475,20 +478,72 @@ export function IdentifikasiRisikoTable({
                                         <IndikatorMiniTable rows={entry.indikator_list} />
                                     </td>
                                 ) : null}
-                                <td className="border border-black p-1 align-top">{clean(r.uraian_risiko)}</td>
-                                <td className="border border-black p-1 align-top">{clean(r.kode_risiko)}</td>
-                                <td className="border border-black p-1 align-top">{clean(r.pemilik_risiko)}</td>
                                 <td className="border border-black p-1 align-top">
-                                    <KategoriText value={r.sebab} warnaMap={KATEGORI_5M_WARNA} />
+                                    <SelSunting sumber={r.sumber_data} id={r.id} kolom="URAIAN RISIKO" nilai={r.uraian_risiko} label="Uraian Risiko">
+                                        {clean(r.uraian_risiko)}
+                                    </SelSunting>
+                                </td>
+                                <td className="border border-black p-1 align-top">{clean(r.kode_risiko)}</td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="PEMILIK RISIKO"
+                                        nilai={r.pemilik_risiko}
+                                        label="Pemilik Risiko"
+                                    >
+                                        {clean(r.pemilik_risiko)}
+                                    </SelSunting>
                                 </td>
                                 <td className="border border-black p-1 align-top">
-                                    <KategoriText value={r.sumber} warnaMap={KATEGORI_SUMBER_WARNA} />
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="URAIAN PENYEBAB RISIKO"
+                                        nilai={r.sebab}
+                                        label="Uraian Sebab Risiko"
+                                        jenis="berkategori"
+                                    >
+                                        <KategoriText value={r.sebab} warnaMap={KATEGORI_5M_WARNA} />
+                                    </SelSunting>
+                                </td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="SUMBER SEBAB RISIKO"
+                                        nilai={r.sumber}
+                                        label="Sumber Sebab"
+                                        jenis="berkategori"
+                                    >
+                                        <KategoriText value={r.sumber} warnaMap={KATEGORI_SUMBER_WARNA} />
+                                    </SelSunting>
                                 </td>
                                 <td className="border border-black p-1 align-top">
                                     <KategoriText value={r.c_uc} warnaMap={KATEGORI_CUC_WARNA} />
                                 </td>
-                                <td className="border border-black p-1 align-top">{clean(r.dampak)}</td>
-                                <td className="border border-black p-1 align-top">{clean(r.pihak_terkena)}</td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="URAIAN DAMPAK RISIKO"
+                                        nilai={r.dampak}
+                                        label="Uraian Dampak Risiko"
+                                    >
+                                        {clean(r.dampak)}
+                                    </SelSunting>
+                                </td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="PIHAK YANG TERKENA DAMPAK RISIKO"
+                                        nilai={r.pihak_terkena}
+                                        label="Pihak yang Terkena"
+                                    >
+                                        {clean(r.pihak_terkena)}
+                                    </SelSunting>
+                                </td>
                             </tr>
                         );
                     });

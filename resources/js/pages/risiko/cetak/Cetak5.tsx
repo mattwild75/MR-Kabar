@@ -3,10 +3,13 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router } from '@inertiajs/react';
 
+import { SelSunting } from '@/components/cetak/sel-sunting';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 import { KATEGORI_5M_WARNA, KategoriText } from './Cetak3a';
 
 interface PrioritasRow {
+    id: number;
+    sumber_data: string;
     opd: string | null;
     uraian_risiko: string;
     kode_risiko: string | null;
@@ -142,7 +145,11 @@ function PrioritasTable({ sections, riskLevels }: { sections: PageProps['section
                             <tr key={`${section.key}-${i}`}>
                                 <td className="border border-black p-1 align-top">{i + 1}</td>
                                 <td className="border border-black p-1 align-top">{clean(r.opd)}</td>
-                                <td className="border border-black p-1 align-top">{clean(r.uraian_risiko)}</td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting sumber={r.sumber_data} id={r.id} kolom="URAIAN RISIKO" nilai={r.uraian_risiko} label="Uraian Risiko">
+                                        {clean(r.uraian_risiko)}
+                                    </SelSunting>
+                                </td>
                                 <td className="border border-black p-1 align-top">{clean(r.kode_risiko)}</td>
                                 <td className="border border-black p-1 text-center align-top">
                                     <span
@@ -151,11 +158,40 @@ function PrioritasTable({ sections, riskLevels }: { sections: PageProps['section
                                         {r.skala_risiko ?? '-'}
                                     </span>
                                 </td>
-                                <td className="border border-black p-1 align-top">{clean(r.pemilik_risiko)}</td>
                                 <td className="border border-black p-1 align-top">
-                                    <KategoriText value={r.sebab} warnaMap={KATEGORI_5M_WARNA} />
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="PEMILIK RISIKO"
+                                        nilai={r.pemilik_risiko}
+                                        label="Pemilik Risiko"
+                                    >
+                                        {clean(r.pemilik_risiko)}
+                                    </SelSunting>
                                 </td>
-                                <td className="border border-black p-1 align-top">{clean(r.dampak)}</td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="URAIAN PENYEBAB RISIKO"
+                                        nilai={r.sebab}
+                                        label="Uraian Sebab Risiko"
+                                        jenis="berkategori"
+                                    >
+                                        <KategoriText value={r.sebab} warnaMap={KATEGORI_5M_WARNA} />
+                                    </SelSunting>
+                                </td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber_data}
+                                        id={r.id}
+                                        kolom="URAIAN DAMPAK RISIKO"
+                                        nilai={r.dampak}
+                                        label="Uraian Dampak Risiko"
+                                    >
+                                        {clean(r.dampak)}
+                                    </SelSunting>
+                                </td>
                             </tr>
                         ))}
                     </tbody>

@@ -88,6 +88,12 @@ class CetakRtpController extends Controller
                     'unsur_kode' => $unsur->kode,
                     'unsur_nama' => $unsur->nama,
                     'rows' => $rows->map(fn ($r) => [
+                        // id + nilai mentah untuk sunting di pratinjau (SuntingCetakService).
+                        'id' => $r->id,
+                        'triwulan_target' => $r->triwulan_target,
+                        'tahun_target_penyelesaian' => $r->tahun_target_penyelesaian,
+                        'triwulan_realisasi' => $r->triwulan_realisasi,
+                        'tahun_realisasi_penyelesaian' => $r->tahun_realisasi_penyelesaian,
                         'kondisi_kurang_memadai' => $r->kondisi_kurang_memadai,
                         'rencana_tindak_pengendalian' => $r->rencana_tindak_pengendalian,
                         'penanggung_jawab' => $r->penanggung_jawab,
@@ -167,6 +173,15 @@ class CetakRtpController extends Controller
     private function rtpRow($row, string $prefix, ?string $opdNama, ?string $nomorUrut): array
     {
         return [
+            // id + nilai mentah untuk sunting di pratinjau (SuntingCetakService).
+            'id' => $row->id,
+            'sumber' => match ($prefix) {
+                'RSP' => 'irs_pemda',
+                'RSO' => 'irs_pd',
+                default => 'iro_pd',
+            },
+            'triwulan' => $row->{'TRIWULAN'},
+            'tahun_target' => $row->{'TAHUN TARGET PENYELESAIAN'},
             'opd' => $opdNama,
             'uraian_risiko' => $row->{'URAIAN RISIKO'},
             'kode_risiko' => $this->generateKodeRisiko(

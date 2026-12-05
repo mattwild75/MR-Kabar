@@ -109,6 +109,15 @@ class CetakMonitoringEvaluasiController extends Controller
 
         return $rows->map(function ($m) use ($irsPemdaMap, $irsPdMap, $iroPdMap, $ceeRtpMap) {
             return [
+                // id + nilai mentah untuk sunting langsung di pratinjau
+                // (SuntingCetakService); tidak dicetak.
+                'id' => $m->id,
+                'sumber_tipe' => $m->rtp_sumber_tipe,
+                'sumber_id' => $m->rtp_sumber_id,
+                'triwulan_rencana_komunikasi' => $m->triwulan_rencana_komunikasi,
+                'tahun_rencana_komunikasi' => $m->tahun_rencana_komunikasi,
+                'triwulan_rencana_pemantauan' => $m->triwulan_rencana_pemantauan,
+                'tahun_rencana_pemantauan' => $m->tahun_rencana_pemantauan,
                 'kegiatan_pengendalian' => $this->labelRtpSumber($m, $irsPemdaMap, $irsPdMap, $iroPdMap, $ceeRtpMap),
                 'media_komunikasi' => $m->media_komunikasi,
                 'penyedia_informasi' => $m->penyedia_informasi,
@@ -222,6 +231,12 @@ class CetakMonitoringEvaluasiController extends Controller
 
         return $rows->map(function ($p) use ($irsPemdaMap, $irsPdMap, $iroPdMap) {
             return [
+                'id' => $p->id,
+                'sumber_tipe' => $p->risiko_tipe,
+                'sumber_id' => $p->risiko_id,
+                'tanggal_terjadi_iso' => $p->tanggal_terjadi?->format('Y-m-d'),
+                'triwulan_rencana_rtp' => $p->triwulan_rencana_rtp,
+                'tahun_rencana_rtp' => $p->tahun_rencana_rtp,
                 'uraian_risiko' => $this->labelRisikoSumber($p, $irsPemdaMap, $irsPdMap, $iroPdMap),
                 'tanggal_terjadi' => $p->tanggal_terjadi?->locale('id')->translatedFormat('d F Y'),
                 'sebab_saat_kejadian' => $p->sebab_saat_kejadian,

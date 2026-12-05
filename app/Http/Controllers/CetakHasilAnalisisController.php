@@ -88,6 +88,13 @@ class CetakHasilAnalisisController extends Controller
     private function analisisRow($row, string $prefix, ?string $opdNama, ?string $nomorUrut): array
     {
         return [
+            // id + kunci sumber untuk sunting di pratinjau (SuntingCetakService).
+            'id' => $row->id,
+            'sumber_data' => match ($prefix) {
+                'RSP' => 'irs_pemda',
+                'RSO' => 'irs_pd',
+                default => 'iro_pd',
+            },
             'opd' => $opdNama,
             'uraian_risiko' => $row->{'URAIAN RISIKO'},
             'kode_risiko' => $this->generateKodeRisiko(

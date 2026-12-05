@@ -3,9 +3,12 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router } from '@inertiajs/react';
 
+import { SelSunting } from '@/components/cetak/sel-sunting';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
 interface AnalisisRow {
+    id: number;
+    sumber_data: string;
     opd: string | null;
     uraian_risiko: string;
     kode_risiko: string | null;
@@ -152,7 +155,11 @@ function AnalisisRisikoTable({ sections, riskLevels }: { sections: PageProps['se
                             <tr key={`${section.key}-${i}`}>
                                 <td className="border border-black p-1 align-top">{i + 1}</td>
                                 <td className="border border-black p-1 align-top">{clean(r.opd)}</td>
-                                <td className="border border-black p-1 align-top">{clean(r.uraian_risiko)}</td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting sumber={r.sumber_data} id={r.id} kolom="URAIAN RISIKO" nilai={r.uraian_risiko} label="Uraian Risiko">
+                                        {clean(r.uraian_risiko)}
+                                    </SelSunting>
+                                </td>
                                 <td className="border border-black p-1 align-top">{clean(r.kode_risiko)}</td>
                                 <td className="border border-black p-1 text-center align-top">{r.skala_dampak ?? '-'}</td>
                                 <td className="border border-black p-1 text-center align-top">{r.skala_kemungkinan ?? '-'}</td>

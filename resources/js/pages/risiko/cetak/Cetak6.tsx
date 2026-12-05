@@ -4,10 +4,16 @@ import { Head } from '@inertiajs/react';
 
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
 import { MultiPenandatanganEditor } from '@/components/cee/multi-penandatangan-editor';
+import { SelSunting } from '@/components/cetak/sel-sunting';
 import RtpCategoryText from '@/components/ui/rtp-category-text';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
 interface RtpRow {
+    id: number;
+    triwulan_target: string | null;
+    tahun_target_penyelesaian: number | null;
+    triwulan_realisasi: string | null;
+    tahun_realisasi_penyelesaian: number | null;
     kondisi_kurang_memadai: string;
     rencana_tindak_pengendalian: string | null;
     penanggung_jawab: string | null;
@@ -112,13 +118,59 @@ function RtpCeeTable({ unsurList }: { unsurList: UnsurGroup[] }) {
                     {unsur.rows.map((r, i) => (
                         <tr key={i}>
                             <td className="border border-black p-1 align-top">{i + 1}</td>
-                            <td className="border border-black p-1 align-top">{clean(r.kondisi_kurang_memadai)}</td>
                             <td className="border border-black p-1 align-top">
-                                <RtpCategoryText text={clean(r.rencana_tindak_pengendalian)} />
+                                <SelSunting
+                                    sumber="cee_rtp"
+                                    id={r.id}
+                                    kolom="kondisi_kurang_memadai"
+                                    nilai={r.kondisi_kurang_memadai}
+                                    label="Kondisi Lingkungan Pengendalian yang Kurang Memadai"
+                                >
+                                    {clean(r.kondisi_kurang_memadai)}
+                                </SelSunting>
                             </td>
-                            <td className="border border-black p-1 align-top">{clean(r.penanggung_jawab)}</td>
-                            <td className="border border-black p-1 align-top">{clean(r.target)}</td>
-                            <td className="border border-black p-1 align-top">{clean(r.realisasi)}</td>
+                            <td className="border border-black p-1 align-top">
+                                <SelSunting
+                                    sumber="cee_rtp"
+                                    id={r.id}
+                                    kolom="rencana_tindak_pengendalian"
+                                    nilai={r.rencana_tindak_pengendalian}
+                                    label="Rencana Tindak Pengendalian"
+                                >
+                                    <RtpCategoryText text={clean(r.rencana_tindak_pengendalian)} />
+                                </SelSunting>
+                            </td>
+                            <td className="border border-black p-1 align-top">
+                                <SelSunting sumber="cee_rtp" id={r.id} kolom="penanggung_jawab" nilai={r.penanggung_jawab} label="Penanggung Jawab">
+                                    {clean(r.penanggung_jawab)}
+                                </SelSunting>
+                            </td>
+                            <td className="border border-black p-1 align-top">
+                                <SelSunting
+                                    sumber="cee_rtp"
+                                    id={r.id}
+                                    kolom="triwulan_target"
+                                    nilai={r.triwulan_target}
+                                    label="Target Waktu Penyelesaian"
+                                    jenis="triwulan"
+                                    tahun={r.tahun_target_penyelesaian}
+                                >
+                                    {clean(r.target)}
+                                </SelSunting>
+                            </td>
+                            <td className="border border-black p-1 align-top">
+                                <SelSunting
+                                    sumber="cee_rtp"
+                                    id={r.id}
+                                    kolom="triwulan_realisasi"
+                                    nilai={r.triwulan_realisasi}
+                                    label="Realisasi Waktu Penyelesaian"
+                                    jenis="triwulan"
+                                    tahun={r.tahun_realisasi_penyelesaian}
+                                >
+                                    {clean(r.realisasi)}
+                                </SelSunting>
+                            </td>
                         </tr>
                     ))}
                 </tbody>

@@ -1,6 +1,6 @@
 # Daftar Rute MR Kabar
 
-Dihasilkan otomatis dari pendaftaran rute (2026-12-05, 459 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
+Dihasilkan otomatis dari pendaftaran rute (2026-12-05, 460 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
 
 | Metode | URI | Nama | Penangan | Middleware |
 |---|---|---|---|---|
@@ -105,6 +105,7 @@ Dihasilkan otomatis dari pendaftaran rute (2026-12-05, 459 rute). Jangan disunti
 | POST | `cetak/struktur-pengelolaan-risiko/salin` | cetak.struktur.salin | `CetakStrukturPengelolaController@salinDariTahunLalu` | web, auth, menu.permission |
 | DELETE | `cetak/struktur-pengelolaan-risiko/{struktur}` | cetak.struktur.destroy | `CetakStrukturPengelolaController@destroy` | web, auth, menu.permission |
 | PUT | `cetak/struktur-pengelolaan-risiko/{struktur}` | cetak.struktur.update | `CetakStrukturPengelolaController@update` | web, auth, menu.permission |
+| POST | `cetak/sunting` | cetak.sunting | `SuntingCetakController@simpan` | web, auth, menu.permission |
 | GET | `confirm-password` | password.confirm | `Auth\ConfirmablePasswordController@show` | web, auth |
 | POST | `confirm-password` |  | `Auth\ConfirmablePasswordController@store` | web, auth |
 | GET | `dashboard` | dashboard | `DashboardController@index` | web, auth, menu.permission |

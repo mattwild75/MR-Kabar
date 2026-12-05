@@ -6,6 +6,7 @@ import { Head, router } from '@inertiajs/react';
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
 import { MultiPenandatanganEditor } from '@/components/cee/multi-penandatangan-editor';
 import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
+import { SelSunting } from '@/components/cetak/sel-sunting';
 import RtpCategoryText from '@/components/ui/rtp-category-text';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
 
@@ -47,6 +48,10 @@ function ExistingControlText({ kategori, uraian }: { kategori: string | null; ur
 }
 
 interface RtpRow {
+    id: number;
+    sumber: string;
+    triwulan: string | null;
+    tahun_target: number | null;
     opd: string | null;
     uraian_risiko: string;
     kode_risiko: string | null;
@@ -201,17 +206,70 @@ function RtpTable({ sections }: { sections: PageProps['sections'] }) {
                             <tr key={`${section.key}-${i}`}>
                                 <td className="border border-black p-1 align-top">{i + 1}</td>
                                 <td className="border border-black p-1 align-top">{clean(r.opd)}</td>
-                                <td className="border border-black p-1 align-top">{clean(r.uraian_risiko)}</td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting sumber={r.sumber} id={r.id} kolom="URAIAN RISIKO" nilai={r.uraian_risiko} label="Uraian Risiko">
+                                        {clean(r.uraian_risiko)}
+                                    </SelSunting>
+                                </td>
                                 <td className="border border-black p-1 align-top">{clean(r.kode_risiko)}</td>
                                 <td className="border border-black p-1 align-top">
-                                    <ExistingControlText kategori={r.kategori_existing_control} uraian={clean(r.uraian_pengendalian)} />
+                                    <SelSunting
+                                        sumber={r.sumber}
+                                        id={r.id}
+                                        kolom="URAIAN PENGENDALIAN YANG SUDAH ADA"
+                                        nilai={r.uraian_pengendalian}
+                                        label="Uraian Pengendalian yang Sudah Ada"
+                                    >
+                                        <ExistingControlText kategori={r.kategori_existing_control} uraian={clean(r.uraian_pengendalian)} />
+                                    </SelSunting>
                                 </td>
-                                <td className="border border-black p-1 align-top">{clean(r.celah_pengendalian)}</td>
                                 <td className="border border-black p-1 align-top">
-                                    <RtpCategoryText text={clean(r.rencana_tindak_pengendalian)} />
+                                    <SelSunting
+                                        sumber={r.sumber}
+                                        id={r.id}
+                                        kolom="CELAH PENGENDALIAN"
+                                        nilai={r.celah_pengendalian}
+                                        label="Celah Pengendalian"
+                                    >
+                                        {clean(r.celah_pengendalian)}
+                                    </SelSunting>
                                 </td>
-                                <td className="border border-black p-1 align-top">{clean(r.penanggung_jawab)}</td>
-                                <td className="border border-black p-1 align-top">{clean(r.target)}</td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber}
+                                        id={r.id}
+                                        kolom="RENCANA TINDAK PENGENDALIAN"
+                                        nilai={r.rencana_tindak_pengendalian}
+                                        label="Rencana Tindak Pengendalian"
+                                        jenis="berkategori"
+                                    >
+                                        <RtpCategoryText text={clean(r.rencana_tindak_pengendalian)} />
+                                    </SelSunting>
+                                </td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber}
+                                        id={r.id}
+                                        kolom="PENANGGUNG JAWAB PENGENDALIAN"
+                                        nilai={r.penanggung_jawab}
+                                        label="Pemilik/Penanggung Jawab"
+                                    >
+                                        {clean(r.penanggung_jawab)}
+                                    </SelSunting>
+                                </td>
+                                <td className="border border-black p-1 align-top">
+                                    <SelSunting
+                                        sumber={r.sumber}
+                                        id={r.id}
+                                        kolom="TRIWULAN"
+                                        nilai={r.triwulan}
+                                        label="Target Waktu Penyelesaian"
+                                        jenis="triwulan"
+                                        tahun={r.tahun_target}
+                                    >
+                                        {clean(r.target)}
+                                    </SelSunting>
+                                </td>
                             </tr>
                         ))}
                     </tbody>

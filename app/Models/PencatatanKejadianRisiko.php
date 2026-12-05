@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * Lampiran 5 Perdep PPKD No.4/2019. Satu baris = satu risiko sumber
  * (irs_pemda/irs_pd/iro_pd) yang dicatat kejadian & realisasi RTP-nya utk
  * satu tahun penilaian.
+ *
+ * @property \Illuminate\Support\Carbon|null $tanggal_terjadi
  */
 class PencatatanKejadianRisiko extends Model
 {
