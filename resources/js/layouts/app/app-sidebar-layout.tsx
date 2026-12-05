@@ -99,7 +99,9 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
     if (sematan) {
         return (
             <div className="mode-sematan min-h-screen bg-white py-4">
-                <style>{'.mode-sematan .print\\:hidden { display: none !important; }'}</style>
+                {/* Penyunting penanda tangan (kelas sunting-sematan) tetap tampil supaya
+                    tanda tangan dapat diubah langsung dari pratinjau Semua Form. */}
+                <style>{'.mode-sematan .print\\:hidden:not(.sunting-sematan) { display: none !important; }'}</style>
                 {children}
             </div>
         );

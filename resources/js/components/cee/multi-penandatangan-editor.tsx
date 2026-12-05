@@ -115,7 +115,7 @@ export function MultiPenandatanganEditor({
 
     if (!editing) {
         return (
-            <div className="bg-background text-foreground print:hidden">
+            <div className="sunting-sematan bg-background text-foreground print:hidden">
                 <Button type="button" variant="outline" size="sm" onClick={() => setEditing(true)}>
                     <Pencil className="mr-2 size-3.5" />
                     Edit Penanda Tangan
@@ -125,7 +125,7 @@ export function MultiPenandatanganEditor({
     }
 
     return (
-        <div className="bg-background text-foreground mt-2 space-y-4 rounded-md border p-4 print:hidden">
+        <div className="sunting-sematan bg-background text-foreground mt-2 space-y-4 rounded-md border p-4 print:hidden">
             <div className="space-y-2">
                 <p className="text-sm font-medium">Kepala (kolom paling kanan)</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

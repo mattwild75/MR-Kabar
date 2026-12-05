@@ -77,6 +77,9 @@ export default function SemuaForm({
     };
 
     const formPratinjau = forms.find((f) => f.kode === pratinjau);
+    // Form yang dicentang tampil semua, urut seperti daftar; tanpa centangan,
+    // satu form dari kotak pilihan Form.
+    const daftarPratinjau = dicentang.length > 0 ? forms.filter((f) => dicentang.includes(f.kode)) : formPratinjau ? [formPratinjau] : [];
 
     /**
      * PDF tiap form diambil satu per satu dari tombol unduh per form yang sudah
@@ -115,7 +118,8 @@ export default function SemuaForm({
                 <div>
                     <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Semua Form</h1>
                     <p className="text-muted-foreground text-sm">
-                        Pratinjau tiap Form Cetak, lalu centang form yang ingin diunduh sebagai satu berkas PDF.
+                        Centang form yang ingin diunduh: semuanya tampil berurutan di pratinjau bawah dan dapat disunting langsung, termasuk penanda
+                        tangannya. Tanpa centangan, pratinjau menampilkan form yang dipilih di kotak Form.
                     </p>
                 </div>
 
@@ -259,26 +263,27 @@ export default function SemuaForm({
                     )}
                 </div>
 
-                {formPratinjau && (
-                    <div className="overflow-hidden rounded-md border">
+                {daftarPratinjau.map((f) => (
+                    <div key={f.kode} className="overflow-hidden rounded-md border">
                         <div className="bg-muted/40 flex items-center justify-between gap-2 border-b px-3 py-2 text-sm">
-                            <span className="font-medium">Pratinjau: {formPratinjau.judul}</span>
-                            <a href={alamat(formPratinjau)} className="text-primary text-xs underline-offset-2 hover:underline">
+                            <span className="font-medium">Pratinjau: {f.judul}</span>
+                            <a href={alamat(f)} className="text-primary text-xs underline-offset-2 hover:underline">
                                 Buka halaman form
                             </a>
                         </div>
-                        {dapatDicetak(formPratinjau) ? (
+                        {dapatDicetak(f) ? (
                             <iframe
-                                key={alamat(formPratinjau)}
-                                src={`${alamat(formPratinjau)}&sematan=1`}
-                                title={`Pratinjau ${formPratinjau.judul}`}
+                                key={alamat(f)}
+                                src={`${alamat(f)}&sematan=1`}
+                                title={`Pratinjau ${f.judul}`}
+                                loading="lazy"
                                 className="h-[80vh] w-full bg-white"
                             />
                         ) : (
                             <p className="text-muted-foreground p-6 text-sm">Form ini dicetak per OPD. Pilih OPD untuk melihat pratinjaunya.</p>
                         )}
                     </div>
-                )}
+                ))}
             </div>
         </AppLayout>
     );
