@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\IrsPd;
 use App\Models\Opd;
 use App\Models\User;
 use App\Services\CetakSemuaFormService;
@@ -44,6 +45,34 @@ class CetakSemuaFormTest extends TestCase
         // Laporan 14 per semester, dan halaman cetaknya menamai parameternya 'periode'.
         $this->assertSame(['semester', 'periode'], [$daftar['14']['periode'], $daftar['14']['parameterPeriode']]);
         $this->assertNull($daftar['4']['periode']);
+    }
+
+    /**
+     * Form 3a/4/5 lintas OPD bagi admin, tetapi bila OPD dipilih (Semua Form
+     * meneruskan opd_id) hanya risiko OPD itu yang tampil.
+     */
+    public function test_admin_mempersempit_form_4_ke_opd_terpilih(): void
+    {
+        Role::findOrCreate('admin', 'web');
+        Role::findOrCreate('user', 'web');
+        $opdA = Opd::create(['nama' => 'DINAS UJI A']);
+        $opdB = Opd::create(['nama' => 'DINAS UJI B']);
+        $picA = User::factory()->create(['opd_id' => $opdA->id]);
+        $picA->assignRole('user');
+        $picB = User::factory()->create(['opd_id' => $opdB->id]);
+        $picB->assignRole('user');
+        $admin = User::factory()->create(['opd_id' => null]);
+        $admin->assignRole('admin');
+        IrsPd::create(['user_id' => $picA->id, 'URAIAN RISIKO' => 'Risiko A', 'TAHUN DINILAI RISIKO' => '2026']);
+        IrsPd::create(['user_id' => $picB->id, 'URAIAN RISIKO' => 'Risiko B', 'TAHUN DINILAI RISIKO' => '2026']);
+
+        $this->actingAs($admin)->get("/cetak/risiko/4?tahun=2026&opd_id={$opdA->id}")
+            ->assertOk()
+            ->assertInertia(fn (AssertableInertia $p) => $p->has('sections.strategis_opd', 1)
+                ->where('sections.strategis_opd.0.uraian_risiko', 'Risiko A'));
+
+        $this->actingAs($admin)->get('/cetak/risiko/4?tahun=2026&opd_id=')
+            ->assertInertia(fn (AssertableInertia $p) => $p->has('sections.strategis_opd', 2));
     }
 
     public function test_pic_selalu_terkunci_ke_opd_sendiri(): void

@@ -952,6 +952,12 @@ class CetakRisikoController extends Controller
     {
         $tahun = $request->integer('tahun') ?: (int) PengaturanPemda::current()->tahun_penilaian;
         $opdId = $this->scopedOpdIdPemda($request);
+        // Admin/Super Admin (lintas OPD) boleh mempersempit ke satu OPD lewat
+        // ?opd_id=, sama dengan Form 7; tanpa opd_id tetap seluruh OPD. PIC
+        // biasa tetap terkunci ke OPD akunnya.
+        if ($opdId === null && $request->filled('opd_id')) {
+            $opdId = $request->integer('opd_id');
+        }
         $identifikasi = $this->buildIdentifikasiPemda($tahun, $opdId);
         $pengaturan = $this->pengaturan();
         $pemerintahKabkota = $pengaturan->pemerintah_kabkota ?: 'Pemerintah Kabupaten Aceh Barat';
@@ -975,7 +981,8 @@ class CetakRisikoController extends Controller
     public function pdf3a(Request $request)
     {
         $tahun = $request->integer('tahun') ?: (int) PengaturanPemda::current()->tahun_penilaian;
-        $url = url("/cetak/risiko/3a?tahun={$tahun}");
+        $opdId = $this->scopedOpdIdPemda($request) === null && $request->filled('opd_id') ? $request->integer('opd_id') : null;
+        $url = url("/cetak/risiko/3a?tahun={$tahun}".($opdId ? "&opd_id={$opdId}" : ''));
 
         return PdfPrintService::downloadFromUrl($request, $url, "Form-3a-Identifikasi-Risiko-Strategis-Pemda-{$tahun}");
     }

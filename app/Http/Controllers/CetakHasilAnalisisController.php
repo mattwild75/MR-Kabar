@@ -311,6 +311,12 @@ class CetakHasilAnalisisController extends Controller
      * PIC TIDAK perlu mengirim opd_id sama sekali, cukup opd_id akun
      * loginnya sendiri yg dipakai otomatis.
      */
+    /** '&opd_id=N' untuk PDF bila admin mempersempit ke satu OPD. */
+    private function parameterOpd(Request $request): string
+    {
+        return $this->scopedOpdId($request) === null && $request->filled('opd_id') ? '&opd_id='.$request->integer('opd_id') : '';
+    }
+
     private function scopedOpdId(Request $request): ?int
     {
         $user = $request->user();
@@ -327,6 +333,12 @@ class CetakHasilAnalisisController extends Controller
         $pengaturan = $this->pengaturan();
         $dataUmum = $this->dataUmumPemda($tahun);
         $opdId = $this->scopedOpdId($request);
+        // Admin/Super Admin (lintas OPD) boleh mempersempit ke satu OPD lewat
+        // ?opd_id=, sama dengan Form 7; tanpa opd_id tetap seluruh OPD. PIC
+        // biasa tetap terkunci ke OPD akunnya.
+        if ($opdId === null && $request->filled('opd_id')) {
+            $opdId = $request->integer('opd_id');
+        }
 
         $sections = $this->buildAnalisisRisiko($tahun, $opdId);
 
@@ -358,7 +370,7 @@ class CetakHasilAnalisisController extends Controller
     public function pdf4(Request $request)
     {
         $tahun = $request->integer('tahun') ?: (int) PengaturanPemda::current()->tahun_penilaian;
-        $url = url("/cetak/risiko/4?tahun={$tahun}");
+        $url = url("/cetak/risiko/4?tahun={$tahun}".$this->parameterOpd($request));
 
         return PdfPrintService::downloadFromUrl($request, $url, "Form-4-Hasil-Analisis-Risiko-{$tahun}");
     }
@@ -386,6 +398,12 @@ class CetakHasilAnalisisController extends Controller
         $pengaturan = $this->pengaturan();
         $dataUmum = $this->dataUmumPemda($tahun);
         $opdId = $this->scopedOpdId($request);
+        // Admin/Super Admin (lintas OPD) boleh mempersempit ke satu OPD lewat
+        // ?opd_id=, sama dengan Form 7; tanpa opd_id tetap seluruh OPD. PIC
+        // biasa tetap terkunci ke OPD akunnya.
+        if ($opdId === null && $request->filled('opd_id')) {
+            $opdId = $request->integer('opd_id');
+        }
 
         $sections = $this->buildAnalisisRisiko($tahun, $opdId);
 
@@ -407,7 +425,7 @@ class CetakHasilAnalisisController extends Controller
     public function pdf5(Request $request)
     {
         $tahun = $request->integer('tahun') ?: (int) PengaturanPemda::current()->tahun_penilaian;
-        $url = url("/cetak/risiko/5?tahun={$tahun}");
+        $url = url("/cetak/risiko/5?tahun={$tahun}".$this->parameterOpd($request));
 
         return PdfPrintService::downloadFromUrl($request, $url, "Form-5-Daftar-Risiko-Prioritas-{$tahun}");
     }
