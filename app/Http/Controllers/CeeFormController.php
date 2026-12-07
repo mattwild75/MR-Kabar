@@ -13,6 +13,7 @@ use App\Models\Opd;
 use App\Models\PengaturanPemda;
 use App\Support\SafeUpsert;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -311,8 +312,9 @@ class CeeFormController extends Controller
         $data = $request->validate([
             'opd_id' => ['required', 'exists:opd,id'],
             'tahun' => ['required', 'integer', 'min:2000', 'max:2100'],
-            'responden_nama' => ['required', 'string', 'max:255'],
-            'responden_jabatan' => ['required', 'string', 'max:255'],
+            'anonim' => ['sometimes', 'boolean'],
+            'responden_nama' => ['exclude_if:anonim,true', 'required', 'string', 'max:255'],
+            'responden_jabatan' => ['exclude_if:anonim,true', 'required', 'string', 'max:255'],
             'jawaban' => ['required', 'array'],
             'jawaban.*' => ['required', 'integer', 'min:1', 'max:4'],
         ]);
@@ -324,31 +326,55 @@ class CeeFormController extends Controller
         // sama & modus tetap akurat. Nama disimpan sudah ter-trim supaya
         // cocok dgn indeks unik cee_jawaban_responden_unique; beda
         // kapitalisasi sudah ditangani kolasi *_ci kolomnya.
-        $nama = trim($data['responden_nama']);
+        $anonim = $request->boolean('anonim');
+        $nama = $anonim ? $this->namaAnonim($request) : trim($data['responden_nama']);
+        $jabatan = $anonim ? 'Anonim' : $data['responden_jabatan'];
+        // Jawaban anonim tidak boleh dapat dirunut ke akun pengisinya.
+        $pengisi = $anonim ? null : $request->user()->id;
 
         // Beberapa responden lazim menyimpan bersamaan lewat akun bersama
         // CEE_Survey — dua di antaranya bisa berebut baris yang sama, baik
         // lewat deadlock InnoDB maupun tabrakan indeks unik. Keduanya
         // ditangani SafeUpsert; menyimpan ulang jawaban yang sama tidak
         // mengubah apa pun, jadi pengulangannya aman.
-        SafeUpsert::run(function () use ($data, $request, $nama) {
+        SafeUpsert::run(function () use ($data, $nama, $jabatan, $pengisi) {
             foreach ($data['jawaban'] as $pertanyaanId => $nilai) {
-                CeeJawaban::updateOrCreate([
+                // Baris yang sudah dihapus (soft delete) tetap menempati indeks
+                // unik, jadi harus ikut dicari lalu dipulihkan.
+                $jawaban = CeeJawaban::withTrashed()->firstOrNew([
                     'opd_id' => $data['opd_id'],
                     'tahun_penilaian' => $data['tahun'],
                     'cee_pertanyaan_id' => (int) $pertanyaanId,
                     'responden_nama' => $nama,
-                ], [
-                    'responden_jabatan' => $data['responden_jabatan'],
-                    'submitted_by' => $request->user()->id,
+                ]);
+                $jawaban->fill([
+                    'responden_jabatan' => $jabatan,
+                    'submitted_by' => $pengisi,
                     'nilai' => $nilai,
                 ]);
+                $jawaban->deleted_at = null;
+                $jawaban->save();
             }
         });
 
         return redirect()
             ->route('cee.form1a', ['opd_id' => $data['opd_id'], 'tahun' => $data['tahun']])
             ->with('success', 'Kuesioner CEE berhasil disimpan.');
+    }
+
+    /**
+     * Nama pengganti responden anonim. Harus unik per pengisian: nama yang
+     * sama berarti menimpa jawaban lama. Kode lama dipakai lagi hanya saat
+     * PIC/Admin menyunting jawaban anonim; akun survei bersama tidak boleh.
+     */
+    private function namaAnonim(Request $request): string
+    {
+        $lama = trim((string) $request->input('responden_nama'));
+        if (! $request->user()->hasRole('cee-survey') && preg_match('/^Anonim [A-Z0-9]{6}$/', $lama)) {
+            return $lama;
+        }
+
+        return 'Anonim '.Str::upper(Str::random(6));
     }
 
     /**
@@ -727,12 +753,14 @@ class CeeFormController extends Controller
             }
 
             foreach ($data['simpulan'] as $row) {
-                CeeSimpulan::updateOrCreate(
+                $simpulan = CeeSimpulan::withTrashed()->firstOrNew(
                     [
                         'opd_id' => $data['opd_id'],
                         'tahun_penilaian' => $data['tahun'],
                         'cee_unsur_id' => $row['cee_unsur_id'],
                     ],
+                );
+                $simpulan->fill(
                     [
                         'simpulan' => $row['simpulan'],
                         'penjelasan' => $row['penjelasan'] ?? null,
@@ -743,6 +771,8 @@ class CeeFormController extends Controller
                         'kepala_opd_jabatan' => $kepalaOpdJabatan,
                     ]
                 );
+                $simpulan->deleted_at = null;
+                $simpulan->save();
             }
         });
 

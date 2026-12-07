@@ -2,6 +2,7 @@
 
 namespace App\Observers;
 
+use App\Models\CeeJawaban;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 
@@ -62,9 +63,16 @@ class GlobalActivityLogger
             return;
         }
 
-        activity('global')
-            ->causedBy(Auth::user())
-            ->performedOn($model)
+        $catatan = activity('global');
+        // Jawaban survei anonim: kejadiannya tetap tercatat, pelakunya tidak.
+        // Hanya saat dibuat; suntingan dan penghapusan sesudahnya tetap bernama.
+        if ($action === 'created' && $model instanceof CeeJawaban && $model->submitted_by === null && $model->responden_jabatan === 'Anonim') {
+            $catatan->byAnonymous();
+        } else {
+            $catatan->causedBy(Auth::user());
+        }
+
+        $catatan->performedOn($model)
             ->withProperties($properties)
             ->log("{$action} ".class_basename($model));
     }

@@ -13,6 +13,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -93,8 +94,9 @@ type Form1aData = {
     tahun: number;
     responden_nama: string;
     responden_jabatan: string;
+    anonim: boolean;
     jawaban: Record<number, number>;
-    [key: string]: number | string | null | Record<number, number>;
+    [key: string]: number | string | boolean | null | Record<number, number>;
 };
 
 export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, rekap, respondenList, canEditOrDelete1a }: PageProps) {
@@ -103,6 +105,7 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
         tahun,
         responden_nama: '',
         responden_jabatan: '',
+        anonim: false,
         jawaban: {},
     });
     const [loadingResponden, setLoadingResponden] = useState<string | null>(null);
@@ -129,9 +132,9 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
             preserveScroll: true,
             onSuccess: () => {
                 toast.success('Kuesioner CEE berhasil disimpan.');
-                reset('responden_nama', 'responden_jabatan', 'jawaban');
+                reset('responden_nama', 'responden_jabatan', 'anonim', 'jawaban');
             },
-            onError: () => toast.error('Gagal menyimpan kuesioner.'),
+            onError: (galat) => toast.error(`Gagal menyimpan kuesioner. ${Object.values(galat)[0] ?? ''}`),
         });
     };
 
@@ -148,6 +151,7 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
                 tahun,
                 responden_nama: json.responden_nama,
                 responden_jabatan: json.responden_jabatan,
+                anonim: /^Anonim [A-Z0-9]{6}$/.test(json.responden_nama),
                 jawaban: Object.fromEntries(Object.entries(json.jawaban).map(([k, v]) => [Number(k), Number(v)])),
             });
             toast.success(`Jawaban ${json.responden_nama} dimuat — silakan edit lalu Simpan.`);
@@ -207,6 +211,17 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
                                 <CardTitle className="text-base">Identitas Responden</CardTitle>
                             </CardHeader>
                             <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <div className="space-y-1 sm:col-span-2">
+                                    <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
+                                        <Checkbox checked={data.anonim} onCheckedChange={(v) => setData('anonim', v === true)} />
+                                        Isi sebagai anonim
+                                    </label>
+                                    <p className="text-muted-foreground text-xs">
+                                        {data.anonim
+                                            ? 'Nama, jabatan, dan akun pengisi tidak dicatat pada jawaban ini.'
+                                            : 'Lengkapi identitas, atau centang untuk mengisi tanpa nama.'}
+                                    </p>
+                                </div>
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-1.5">
                                         <Label htmlFor="responden_nama">Nama Lengkap</Label>
@@ -214,7 +229,8 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
                                     </div>
                                     <Input
                                         id="responden_nama"
-                                        value={data.responden_nama}
+                                        value={data.anonim ? '' : data.responden_nama}
+                                        disabled={data.anonim}
                                         onChange={(e) => setData('responden_nama', e.target.value)}
                                     />
                                     {errors.responden_nama && <p className="text-destructive text-sm">{errors.responden_nama}</p>}
@@ -226,9 +242,10 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
                                     </div>
                                     <Input
                                         id="responden_jabatan"
-                                        value={data.responden_jabatan}
+                                        value={data.anonim ? '' : data.responden_jabatan}
+                                        disabled={data.anonim}
                                         onChange={(e) => setData('responden_jabatan', e.target.value)}
-                                        placeholder="mis. Kasubag Umum dan Kepegawaian"
+                                        placeholder={data.anonim ? 'Anonim' : 'mis. Kasubag Umum dan Kepegawaian'}
                                     />
                                     {errors.responden_jabatan && <p className="text-destructive text-sm">{errors.responden_jabatan}</p>}
                                 </div>
