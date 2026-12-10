@@ -133,6 +133,16 @@ Cadangan berjalan tiap hari pukul 01:00 WIB (cron root, di dalam VM) dan
 01:30 WIB (ke Google Drive yang tertaut di halaman Backup), jadi kerugian
 terburuknya adalah pekerjaan satu hari. Timbang itu sebelum melangkah.
 
+Kalau yang bermasalah adalah sebuah deploy, ada cadangan yang jauh lebih
+dekat: **setiap deploy membuat cadangan basis data sesaat sebelum kode
+ditarik**. Lewat tombol, aplikasi membuatnya sendiri; dari terminal
+(`deploy-mrkabar.sh`), skrip memanggil `php artisan cadangan:sebelum-deploy`
+(sejak 10 Desember 2026, sebelumnya deploy dari terminal tidak mencadangkan).
+Cadangan itu adalah berkas zip terbaru di daftar Backup
+(`storage/app/private/<nama aplikasi>/`), dan bisa dipulihkan dari halaman
+Backup. Kartu Deploy di halaman yang sama kini mencatat deploy dari terminal
+juga, berikut log dan baris tempat ia gagal.
+
 **Sejak 12 September 2026 semua cadangan terkunci AES-256** dengan SATU kunci:
 `/etc/mrkabar/kunci-cadangan` (root, 600) = `BACKUP_ARCHIVE_PASSWORD` di
 `.env`. Salinan kuncinya di luar VM ada di `OneDrive\Desktop\MR Kabar\Cadangan\KUNCI-CADANGAN.txt`

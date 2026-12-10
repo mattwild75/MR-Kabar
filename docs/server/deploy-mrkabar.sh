@@ -17,19 +17,35 @@
 # GitHub (berkas berubah, commit lokal, riwayat bercabang) — skrip ini
 # sendiri tetap berhenti pada galat pertama bila dipanggil manual.
 #
-# Langkah: pull --ff-only origin main -> composer install (bila composer.lock
+# Langkah: (dari terminal: cadangan basis data) -> pull --ff-only origin main -> composer install (bila composer.lock
 # berubah) -> migrate --force -> npm install (bila package-lock berubah) ->
 # npm run build -> optimize -> bangun ulang Graphify -> chown -> reload
 # php-fpm. Berhenti pada galat pertama (kecuali Graphify: peta pengetahuan yang
 # gagal dibangun tidak boleh menggagalkan deploy); cadangan basis data dibuat
-# oleh aplikasi SEBELUM skrip ini dipanggil. Tidak menerima argumen apa pun.
-set -euo pipefail
+# oleh aplikasi SEBELUM skrip ini dipanggil (tombol) atau oleh skrip ini
+# sendiri lewat `cadangan:sebelum-deploy` (terminal). Tidak menerima argumen apa pun.
+set -Eeuo pipefail
 export HOME=/root
 APP=/var/www/mrkabar
 LOG=/var/log/deploy-mrkabar.log
 cd "$APP"
 
+# Catatan untuk kartu Deploy di halaman Backup (App\Support\CatatanDeployTerakhir):
+# ditulis di akhir setiap jalan, berhasil maupun gagal, supaya deploy dari
+# terminal juga tercatat — sebelumnya hanya deploy lewat tombol yang tercatat.
+catat_deploy() {
+  php -r '$log = (string) @file_get_contents($argv[1]); $i = strrpos($log, "== deploy "); $blok = $i === false ? $log : substr($log, $i);
+    file_put_contents($argv[2], json_encode(["waktu" => $argv[3], "sukses" => $argv[4] === "1", "log" => mb_substr(trim($blok), -4000), "oleh" => $argv[5]], JSON_UNESCAPED_UNICODE));'     "$LOG" "$APP/storage/app/deploy-terakhir.json" "$(date '+%Y-%m-%d %H:%M:%S')" "$1" "${SUDO_USER:-root}" || true
+  chown www-data:www-data "$APP/storage/app/deploy-terakhir.json" 2>/dev/null || true
+}
+trap 'echo "GAGAL pada baris $LINENO" | tee -a "$LOG"; catat_deploy 0' ERR
+
 echo "== deploy $(date '+%Y-%m-%d %H:%M:%S %Z') oleh ${SUDO_USER:-root} ==" | tee -a "$LOG"
+# Deploy lewat tombol sudah dicadangkan aplikasi sebelum skrip ini dipanggil
+# (SUDO_USER www-data). Dari terminal, cadangkan di sini; gagal = berhenti.
+if [ "${SUDO_USER:-root}" != "www-data" ]; then
+  sudo -u www-data php artisan cadangan:sebelum-deploy 2>&1 | tail -1 | tee -a "$LOG"
+fi
 SEBELUM=$(git rev-parse --short HEAD)
 git fetch --tags origin main 2>&1 | tail -1 | tee -a "$LOG" || true
 git pull --ff-only origin main 2>&1 | tail -2 | tee -a "$LOG"
@@ -59,3 +75,4 @@ php artisan graphify:bangun 2>&1 | tail -1 | tee -a "$LOG" || true
 chown -R www-data:www-data bootstrap/cache public/build storage
 systemctl reload php8.4-fpm
 echo "selesai: $(git log --oneline -1)" | tee -a "$LOG"
+catat_deploy 1

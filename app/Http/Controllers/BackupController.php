@@ -8,6 +8,7 @@ use App\Services\KesehatanServerService;
 use App\Services\PemeriksaanGitService;
 use App\Services\PeringatanServerService;
 use App\Services\VersiSnapshotService;
+use App\Support\CatatanDeployTerakhir;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -139,7 +140,7 @@ class BackupController extends Controller
             'versi' => $this->daftarVersi(),
             'commitSekarang' => $this->versi->commitSekarang(),
             'drive' => $this->drive->ringkasan(),
-            'deployTerakhir' => Cache::get('deploy_terakhir'),
+            'deployTerakhir' => CatatanDeployTerakhir::baca(),
             'adaSkripDeploy' => PHP_OS_FAMILY !== 'Windows' && is_file(self::SKRIP_DEPLOY),
             'arsipTerkunci' => $this->cadangan->arsipTerkunci(),
         ]);

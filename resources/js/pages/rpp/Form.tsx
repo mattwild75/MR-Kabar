@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { useDrafFormulir } from '@/hooks/use-draf-formulir';
+import { pastikanTersimpan, useDrafFormulir } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -435,8 +435,17 @@ export default function RppForm({
         }));
         const opsi = {
             preserveScroll: true,
-            onSuccess: () => hapusDraf(),
-            onError: (e: Record<string, string>) => toast.error(Object.values(e)[0] ?? 'Periksa isian yang ditandai.'),
+            // Simpan yang berhasil selalu berpindah ke daftar RPP. Bila yang
+            // datang halaman lain (mis. masuk ulang karena sesi habis),
+            // datanya belum tersimpan: draf dibiarkan, pengguna diberi tahu.
+            onSuccess: (halaman: { component: string }) => {
+                if (!pastikanTersimpan(halaman, 'rpp/Index')) return;
+                hapusDraf();
+            },
+            onError: (e: Record<string, string>) => {
+                // Pesan galat_server ditampilkan layout untuk semua halaman.
+                if (!e.galat_server) toast.error(Object.values(e)[0] ?? 'Periksa isian yang ditandai.');
+            },
         };
         if (rpp) form.put(`/rpp/${rpp.id}`, opsi);
         else form.post('/rpp', opsi);

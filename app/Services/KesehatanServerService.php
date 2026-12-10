@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\CadanganDrive;
+use App\Support\CatatanDeployTerakhir;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
@@ -163,7 +164,7 @@ class KesehatanServerService
 
     private function deploy(): array
     {
-        $d = Cache::get('deploy_terakhir');
+        $d = CatatanDeployTerakhir::baca();
         if (! $d) {
             return $this->butir('deploy', 'Deploy terakhir', 'tidak_berlaku', 'belum pernah lewat tombol');
         }
