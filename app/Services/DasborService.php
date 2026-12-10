@@ -387,6 +387,31 @@ class DasborService
         return "{$base}?highlight_id={$id}&tahun={$tahun}";
     }
 
+    /**
+     * Tujuan klik tahap risiko di widget Progres Tahapan per UPR.
+     * $belum: baris yg masih kurang — bila ada, langsung ke baris itu
+     * (tersorot). Selain itu ke tabel yg memuat baris $relevan (atau baris
+     * apa pun milik OPD), urutan pilihan IRS PD, IRO PD, IRS Pemda.
+     *
+     * @param  Collection<int, array<string, mixed>>  $rowsOpd
+     */
+    private function urlTahapRisiko(Collection $rowsOpd, int $opdId, int $tahun, ?callable $belum = null, ?callable $relevan = null): string
+    {
+        if ($belum) {
+            $baris = $rowsOpd->first($belum);
+            if ($baris) {
+                return $this->urlKeBarisRisiko($baris['tipe'], (int) $baris['id'], $baris['tahun'])."&opd_id={$opdId}";
+            }
+        }
+
+        $kandidat = $relevan ? $rowsOpd->filter($relevan) : collect();
+        $tipeAda = ($kandidat->isNotEmpty() ? $kandidat : $rowsOpd)->pluck('tipe')->unique();
+        $tipe = collect(['Strategis OPD', 'Operasional OPD', 'Strategis Pemda'])
+            ->first(fn ($t) => $tipeAda->contains($t)) ?? 'Strategis OPD';
+
+        return self::URL_INDEX_BY_TIPE[$tipe]."?opd_id={$opdId}&tahun={$tahun}";
+    }
+
     /** Skala & warna resmi tiap sel matriks, dari RiskMatrixCell (lihat buildMatriks()). */
     public function buildMatrixCells(): array
     {
@@ -469,7 +494,13 @@ class DasborService
             })
             ->keys();
 
+        $rowsPerOpd = $rowsSemuaOpd->filter(fn ($r) => $r['opd_id'] !== null)->groupBy('opd_id');
+        $prioritasTanpaRtp = fn ($r) => $this->riskRef->adalahRisikoPrioritas($r['skala_risiko'] ?? null)
+            && trim((string) ($r['rencana_tindak_pengendalian'] ?? '')) === '';
+        $prioritas = fn ($r) => $this->riskRef->adalahRisikoPrioritas($r['skala_risiko'] ?? null);
+
         return $opds->map(function ($opd) use (
+            $tahun, $rowsPerOpd, $prioritasTanpaRtp, $prioritas,
             $ceeSimpulanCounts, $totalUnsurCee, $ceeKurangMemadaiOpd, $ceeRtpOpd,
             $risikoTeridentifikasiOpd, $skalaTerisiOpd, $rtpRisikoLengkapOpd, $monitoringOpd, $pencatatanOpd
         ) {
@@ -477,23 +508,40 @@ class DasborService
             $ceeSelesai = $totalUnsurCee > 0 && $jumlahSimpulan >= $totalUnsurCee;
             $butuhRtpCee = $ceeKurangMemadaiOpd->contains($opd->id);
 
-            // Tiap tahap py 'url' tujuan (form input terkait, di-query
-            // ?opd_id= supaya Admin/Super Admin diarahkan ke OPD yg benar
-            // saat klik dari widget ini) — dipakai FE utk daftar rincian
-            // saat hover + navigasi saat tahap yg belum selesai diklik.
+            // Tiap tahap py 'url' tujuan (di-query ?opd_id=&tahun= supaya
+            // Admin/Super Admin diarahkan ke OPD & tahun yg benar). Tahap
+            // yg SUDAH selesai membuka isiannya (mis. CEE -> simpulan 1c),
+            // tahap yg belum membuka tempat melengkapinya. Tahap risiko
+            // diarahkan ke tabel tempat risiko OPD itu benar-benar ada
+            // (IRS Pemda / IRS PD / IRO PD), dan bila ada baris yg masih
+            // kurang, langsung ke baris itu (tersorot).
+            $rowsOpd = $rowsPerOpd->get($opd->id, collect());
+            $q = "opd_id={$opd->id}&tahun={$tahun}";
+            $selesaiAnalisis = $skalaTerisiOpd->contains($opd->id);
+            $selesaiRtp = $rtpRisikoLengkapOpd->contains($opd->id);
+            $selesaiRtpCee = $ceeSelesai && (! $butuhRtpCee || $ceeRtpOpd->contains($opd->id));
+
             $tahap = [
-                ['nama' => 'CEE (1a-1c)', 'selesai' => $ceeSelesai, 'url' => "/cee/1a?opd_id={$opd->id}"],
-                ['nama' => 'Identifikasi Risiko', 'selesai' => $risikoTeridentifikasiOpd->contains($opd->id), 'url' => "/irs_pd?opd_id={$opd->id}"],
-                ['nama' => 'Analisis (Skala Dampak/Kemungkinan)', 'selesai' => $skalaTerisiOpd->contains($opd->id), 'url' => "/irs_pd?opd_id={$opd->id}"],
-                ['nama' => 'RTP Risiko Prioritas', 'selesai' => $rtpRisikoLengkapOpd->contains($opd->id), 'url' => "/irs_pd?opd_id={$opd->id}"],
+                ['nama' => 'CEE (1a-1c)', 'selesai' => $ceeSelesai, 'url' => ($ceeSelesai || $jumlahSimpulan > 0 ? '/cee/1c?' : '/cee/1a?').$q],
+                ['nama' => 'Identifikasi Risiko', 'selesai' => $risikoTeridentifikasiOpd->contains($opd->id), 'url' => $this->urlTahapRisiko($rowsOpd, $opd->id, $tahun)],
+                ['nama' => 'Analisis (Skala Dampak/Kemungkinan)', 'selesai' => $selesaiAnalisis, 'url' => $this->urlTahapRisiko(
+                    $rowsOpd, $opd->id, $tahun,
+                    $selesaiAnalisis ? null : fn ($r) => $r['skala_dampak'] === null,
+                    fn ($r) => $r['skala_dampak'] !== null,
+                )],
+                ['nama' => 'RTP Risiko Prioritas', 'selesai' => $selesaiRtp, 'url' => $this->urlTahapRisiko(
+                    $rowsOpd, $opd->id, $tahun,
+                    $selesaiRtp ? null : $prioritasTanpaRtp,
+                    $prioritas,
+                )],
                 // "Tidak butuh RTP CEE" HANYA valid kalau CEE-nya sendiri
                 // sudah selesai dinilai — kalau CEE belum dikerjakan sama
                 // sekali, statusnya belum bisa ditentukan (BUKAN otomatis
                 // "tidak butuh"). Tanpa guard $ceeSelesai ini, OPD yg belum
                 // mulai CEE sama sekali keliru dapat 1 tahap gratis di sini.
-                ['nama' => 'RTP CEE (1d)', 'selesai' => $ceeSelesai && (! $butuhRtpCee || $ceeRtpOpd->contains($opd->id)), 'url' => "/cee/1d?opd_id={$opd->id}"],
-                ['nama' => 'Monitoring RTP (8-9)', 'selesai' => $monitoringOpd->contains($opd->id), 'url' => "/monitoring-evaluasi/8-9?opd_id={$opd->id}"],
-                ['nama' => 'Pencatatan Kejadian (10)', 'selesai' => $pencatatanOpd->contains($opd->id), 'url' => "/monitoring-evaluasi/10?opd_id={$opd->id}"],
+                ['nama' => 'RTP CEE (1d)', 'selesai' => $selesaiRtpCee, 'url' => "/cee/1d?{$q}"],
+                ['nama' => 'Monitoring RTP (8-9)', 'selesai' => $monitoringOpd->contains($opd->id), 'url' => "/monitoring-evaluasi/8-9?{$q}"],
+                ['nama' => 'Pencatatan Kejadian (10)', 'selesai' => $pencatatanOpd->contains($opd->id), 'url' => "/monitoring-evaluasi/10?{$q}"],
             ];
 
             $selesai = collect($tahap)->where('selesai', true)->count();

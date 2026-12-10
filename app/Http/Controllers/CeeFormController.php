@@ -12,6 +12,7 @@ use App\Models\CeeUnsur;
 use App\Models\DataUmum;
 use App\Models\Opd;
 use App\Models\PengaturanPemda;
+use App\Services\StatusPengisianCeeService;
 use App\Support\SafeUpsert;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -68,44 +69,13 @@ class CeeFormController extends Controller
     }
 
     /**
-     * Status pengisian CEE per OPD utk tahun terpilih — dipakai menandai
-     * dropdown "OPD / Urusan yang Dinilai" (badge sudah isi / belum) supaya
-     * pengguna (terutama Admin/Super Admin/CEE_Survey yg lintas OPD) tidak
-     * perlu klik satu-satu tiap OPD utk tahu mana yg sudah/belum mengisi.
-     * "Sudah isi" didefinisikan: sudah ada minimal 1 jawaban 1a ATAU minimal
-     * 1 simpulan 1c utk OPD+tahun itu (longgar — indikator progres, bukan
-     * validasi "lengkap"; kelengkapan 8/8 unsur ditandai terpisah lewat
-     * jumlah_simpulan/total_unsur).
+     * Status pengisian CEE per OPD utk tahun terpilih, diukur menurut form
+     * yg sedang dibuka (1a responden, 1b kelemahan, 1c simpulan, 1d RTP) —
+     * aturannya di StatusPengisianCeeService.
      */
-    private function opdStatus(int $tahun): array
+    private function opdStatus(int $tahun, string $form): array
     {
-        $totalUnsur = CeeUnsur::count();
-
-        $jawabanCounts = CeeJawaban::where('tahun_penilaian', $tahun)
-            ->selectRaw('opd_id, count(distinct responden_nama) as jumlah_responden')
-            ->groupBy('opd_id')
-            ->pluck('jumlah_responden', 'opd_id');
-
-        $simpulanCounts = CeeSimpulan::where('tahun_penilaian', $tahun)
-            ->selectRaw('opd_id, count(*) as jumlah_simpulan')
-            ->groupBy('opd_id')
-            ->pluck('jumlah_simpulan', 'opd_id');
-
-        return Opd::orderBy('nama')
-            ->get(['id'])
-            ->mapWithKeys(function ($opd) use ($jawabanCounts, $simpulanCounts, $totalUnsur) {
-                $jumlahResponden = $jawabanCounts[$opd->id] ?? 0;
-                $jumlahSimpulan = $simpulanCounts[$opd->id] ?? 0;
-
-                return [$opd->id => [
-                    'jumlah_responden' => $jumlahResponden,
-                    'jumlah_simpulan' => $jumlahSimpulan,
-                    'total_unsur' => $totalUnsur,
-                    'lengkap' => $jumlahSimpulan >= $totalUnsur,
-                    'sudah_mulai' => $jumlahResponden > 0 || $jumlahSimpulan > 0,
-                ]];
-            })
-            ->all();
+        return app(StatusPengisianCeeService::class)->perOpd($tahun, $form);
     }
 
     /**
@@ -213,7 +183,7 @@ class CeeFormController extends Controller
 
         return Inertia::render('cee/form/Form1a', [
             'opdOptions' => $this->opdOptions($request),
-            'opdStatus' => $this->opdStatus($tahun),
+            'opdStatus' => $this->opdStatus($tahun, '1a'),
             'opdId' => $opdId,
             'tahun' => $tahun,
             'unsurs' => $unsurs,
@@ -439,7 +409,7 @@ class CeeFormController extends Controller
 
         return Inertia::render('cee/form/Form1b', [
             'opdOptions' => $this->opdOptions($request),
-            'opdStatus' => $this->opdStatus($tahun),
+            'opdStatus' => $this->opdStatus($tahun, '1b'),
             'opdId' => $opdId,
             'tahun' => $tahun,
             'unsurOptions' => CeeUnsur::orderBy('urutan')->get(['id', 'kode', 'nama']),
@@ -597,7 +567,7 @@ class CeeFormController extends Controller
 
         return Inertia::render('cee/form/Form1c', [
             'opdOptions' => $this->opdOptions($request),
-            'opdStatus' => $this->opdStatus($tahun),
+            'opdStatus' => $this->opdStatus($tahun, '1c'),
             'opdId' => $opdId,
             'tahun' => $tahun,
             'unsurs' => $unsurs,
@@ -890,7 +860,7 @@ class CeeFormController extends Controller
 
         return Inertia::render('cee/form/Form1d', [
             'opdOptions' => $this->opdOptions($request),
-            'opdStatus' => $this->opdStatus($tahun),
+            'opdStatus' => $this->opdStatus($tahun, '1d'),
             'opdId' => $opdId,
             'tahun' => $tahun,
             // Dropdown "Tambah RTP" HANYA boleh pilih unsur yg simpulan

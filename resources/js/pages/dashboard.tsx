@@ -397,7 +397,7 @@ function InherenResidualTooltip({ active, payload }: { active?: boolean; payload
     );
 }
 
-/** Baris 1 OPD di widget "Progres Tahapan per UPR" — klik buka daftar 7 tahap, klik salah satu tahap yg belum selesai buka dialog rincian. */
+/** Baris 1 OPD di widget "Progres Tahapan per UPR" — klik buka daftar 7 tahap, klik salah satu tahap (selesai maupun belum) buka dialog rincian. */
 function ProgresTahapanRow({ item, onPilihTahap }: { item: ProgresTahapanItem; onPilihTahap: (tahap: TahapDetailItem) => void }) {
     const [open, setOpen] = useState(false);
 
@@ -426,13 +426,12 @@ function ProgresTahapanRow({ item, onPilihTahap }: { item: ProgresTahapanItem; o
                         <button
                             key={t.nama}
                             type="button"
-                            disabled={t.selesai}
                             onClick={() => {
                                 onPilihTahap(t);
                                 setOpen(false);
                             }}
-                            className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm ${
-                                t.selesai ? 'text-muted-foreground' : 'hover:bg-muted cursor-pointer'
+                            className={`hover:bg-muted flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm ${
+                                t.selesai ? 'text-muted-foreground hover:text-foreground' : ''
                             }`}
                         >
                             {t.selesai ? (
@@ -441,7 +440,7 @@ function ProgresTahapanRow({ item, onPilihTahap }: { item: ProgresTahapanItem; o
                                 <XCircle className="h-4 w-4 shrink-0 text-amber-500" />
                             )}
                             <span className="flex-1">{t.nama}</span>
-                            {!t.selesai && <ChevronRight className="text-muted-foreground h-3.5 w-3.5 shrink-0" />}
+                            <ChevronRight className="text-muted-foreground h-3.5 w-3.5 shrink-0" />
                         </button>
                     ))}
                 </div>
@@ -1618,8 +1617,17 @@ export default function Dashboard({
                         <DialogTitle>{tahapDetail?.tahap.nama}</DialogTitle>
                     </DialogHeader>
                     <p className="text-muted-foreground text-sm">
-                        Tahap ini belum lengkap untuk <span className="text-foreground font-medium">{tahapDetail?.opdNama}</span>. Buka form terkait
-                        untuk melengkapinya.
+                        {tahapDetail?.tahap.selesai ? (
+                            <>
+                                Tahap ini sudah selesai untuk <span className="text-foreground font-medium">{tahapDetail?.opdNama}</span>. Buka form
+                                terkait untuk melihat isiannya.
+                            </>
+                        ) : (
+                            <>
+                                Tahap ini belum lengkap untuk <span className="text-foreground font-medium">{tahapDetail?.opdNama}</span>. Buka form
+                                terkait untuk melengkapinya.
+                            </>
+                        )}
                     </p>
                     <DialogFooter>
                         {tahapDetail && (
@@ -1628,7 +1636,7 @@ export default function Dashboard({
                                     type="button"
                                     className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium"
                                 >
-                                    Buka Form <ChevronRight className="h-4 w-4" />
+                                    {tahapDetail.tahap.selesai ? 'Lihat Isian' : 'Buka Form'} <ChevronRight className="h-4 w-4" />
                                 </button>
                             </a>
                         )}

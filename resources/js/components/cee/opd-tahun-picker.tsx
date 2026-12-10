@@ -16,6 +16,9 @@ interface OpdStatusEntry {
     total_unsur: number;
     lengkap: boolean;
     sudah_mulai: boolean;
+    /** Ringkasan menurut form yg sedang dibuka (1a responden, 1b
+     *  kelemahan, 1c simpulan, 1d RTP) — lihat StatusPengisianCeeService. */
+    keterangan?: string;
 }
 
 interface OpdTahunPickerProps {
@@ -33,7 +36,7 @@ function statusBadge(status: OpdStatusEntry | undefined) {
         return (
             <Badge variant="outline" className="text-muted-foreground gap-1">
                 <Circle className="h-3 w-3" />
-                Belum isi
+                Belum isi{status?.keterangan ? ` (${status.keterangan})` : ''}
             </Badge>
         );
     }
@@ -41,14 +44,14 @@ function statusBadge(status: OpdStatusEntry | undefined) {
         return (
             <Badge className="gap-1 bg-green-600 hover:bg-green-600">
                 <CheckCircle2 className="h-3 w-3" />
-                Lengkap ({status.jumlah_simpulan}/{status.total_unsur} unsur)
+                Lengkap ({status.keterangan ?? `${status.jumlah_simpulan}/${status.total_unsur} unsur`})
             </Badge>
         );
     }
     return (
         <Badge className="gap-1 bg-amber-500 hover:bg-amber-500">
             <CircleDashed className="h-3 w-3" />
-            Proses ({status.jumlah_simpulan}/{status.total_unsur} unsur)
+            Proses ({status.keterangan ?? `${status.jumlah_simpulan}/${status.total_unsur} unsur`})
         </Badge>
     );
 }
@@ -63,7 +66,7 @@ function statusBadge(status: OpdStatusEntry | undefined) {
  * (atau kosong) dan ditolak server.
  *
  * opdStatus menandai tiap opsi OPD di dropdown dgn badge "Belum isi" /
- * "Proses" / "Lengkap" (X/8 unsur) — supaya Admin/Super Admin/CEE_Survey yg
+ * "Proses" / "Lengkap" menurut form yg sedang dibuka — supaya Admin/Super Admin/CEE_Survey yg
  * lintas-OPD tidak perlu klik satu-satu tiap OPD utk tahu progres
  * pengisiannya. Juga ditampilkan ringkas di bawah selector saat OPD dipilih.
  */
@@ -121,11 +124,24 @@ export function OpdTahunPicker({ routeName, opdOptions, opdId, tahun, opdStatus 
                     <summary className="text-muted-foreground hover:text-foreground cursor-pointer">
                         Lihat status pengisian seluruh OPD ({tahun})
                     </summary>
+                    <p className="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="flex items-center gap-1">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-green-600" /> Lengkap
+                        </span>
+                        <span className="flex items-center gap-1">
+                            <CircleDashed className="h-3.5 w-3.5 text-amber-500" /> Proses
+                        </span>
+                        <span className="flex items-center gap-1">
+                            <Circle className="h-3.5 w-3.5" /> Belum isi
+                        </span>
+                        <span>— diukur dari isian form yang sedang dibuka</span>
+                    </p>
                     <div className="bg-muted/30 mt-2 flex flex-wrap gap-2 rounded-md border p-2">
                         {opdOptions.map((opd) => (
                             <button
                                 key={opd.id}
                                 type="button"
+                                title={opdStatus[opd.id]?.keterangan}
                                 onClick={() => navigate(opd.id, tahun)}
                                 className={`bg-background hover:bg-muted flex items-center gap-1.5 rounded border px-2 py-1 text-left ${opd.id === opdId ? 'ring-primary ring-1' : ''}`}
                             >
