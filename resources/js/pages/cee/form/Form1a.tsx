@@ -20,7 +20,7 @@ import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import { CEE_FORM1A_FIELD_INFO } from '@/lib/cee-form1a-field-info';
 import { Head, router, useForm } from '@inertiajs/react';
-import { Check, Pencil, Save, Trash2 } from 'lucide-react';
+import { Check, Eye, EyeOff, Pencil, Save, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
@@ -110,6 +110,8 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
     });
     const [loadingResponden, setLoadingResponden] = useState<string | null>(null);
     const [deletingResponden, setDeletingResponden] = useState<string | null>(null);
+    // Nama responden disembunyikan sampai pengguna sendiri memilih menampilkannya.
+    const [tampilkanResponden, setTampilkanResponden] = useState(false);
 
     const totalPertanyaan = unsurs.reduce((n, u) => n + u.pertanyaan.length, 0);
     const totalTerjawab = Object.keys(data.jawaban).length;
@@ -254,70 +256,82 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
 
                         {respondenList.length > 0 && (
                             <Card>
-                                <CardHeader>
+                                <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0">
                                     <CardTitle className="text-base">Responden yang Sudah Mengisi ({respondenList.length})</CardTitle>
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        size="sm"
+                                        aria-expanded={tampilkanResponden}
+                                        onClick={() => setTampilkanResponden((v) => !v)}
+                                    >
+                                        {tampilkanResponden ? <EyeOff className="mr-1.5 h-3.5 w-3.5" /> : <Eye className="mr-1.5 h-3.5 w-3.5" />}
+                                        {tampilkanResponden ? 'Sembunyikan' : 'Tampilkan'}
+                                    </Button>
                                 </CardHeader>
-                                <CardContent className="space-y-2">
-                                    {respondenList.map((r, i) => (
-                                        <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-2 text-sm">
-                                            <div>
-                                                <p className="font-medium">{r.nama}</p>
-                                                <p className="text-muted-foreground text-xs">{r.jabatan}</p>
-                                            </div>
-                                            <div className="flex items-center gap-3">
-                                                <div className="text-muted-foreground text-right text-xs">
-                                                    {r.diisi_oleh && <p>Diisi lewat akun: {r.diisi_oleh}</p>}
-                                                    {r.terakhir_diisi && <p>Terakhir: {r.terakhir_diisi}</p>}
+                                {tampilkanResponden && (
+                                    <CardContent className="space-y-2">
+                                        {respondenList.map((r, i) => (
+                                            <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-2 text-sm">
+                                                <div>
+                                                    <p className="font-medium">{r.nama}</p>
+                                                    <p className="text-muted-foreground text-xs">{r.jabatan}</p>
                                                 </div>
-                                                {canEditOrDelete1a && (
-                                                    <div className="flex shrink-0 gap-1">
-                                                        <Button
-                                                            type="button"
-                                                            variant="outline"
-                                                            size="sm"
-                                                            disabled={loadingResponden === r.nama}
-                                                            onClick={() => editResponden(r.nama)}
-                                                        >
-                                                            <Pencil className="mr-1.5 h-3.5 w-3.5" />
-                                                            Edit
-                                                        </Button>
-                                                        <AlertDialog>
-                                                            <AlertDialogTrigger asChild>
-                                                                <Button
-                                                                    type="button"
-                                                                    variant="ghost"
-                                                                    size="icon"
-                                                                    disabled={deletingResponden === r.nama}
-                                                                    className="text-muted-foreground hover:text-destructive"
-                                                                >
-                                                                    <Trash2 className="h-4 w-4" />
-                                                                </Button>
-                                                            </AlertDialogTrigger>
-                                                            <AlertDialogContent>
-                                                                <AlertDialogHeader>
-                                                                    <AlertDialogTitle>Hapus jawaban {r.nama}?</AlertDialogTitle>
-                                                                    <AlertDialogDescription>
-                                                                        Seluruh jawaban kuesioner responden ini utk OPD & tahun ini akan dihapus (bisa
-                                                                        dipulihkan lewat menu Data Terhapus).
-                                                                    </AlertDialogDescription>
-                                                                </AlertDialogHeader>
-                                                                <AlertDialogFooter>
-                                                                    <AlertDialogCancel>Batal</AlertDialogCancel>
-                                                                    <AlertDialogAction
-                                                                        onClick={() => deleteResponden(r.nama)}
-                                                                        className="bg-destructive hover:bg-destructive/90"
-                                                                    >
-                                                                        Hapus
-                                                                    </AlertDialogAction>
-                                                                </AlertDialogFooter>
-                                                            </AlertDialogContent>
-                                                        </AlertDialog>
+                                                <div className="flex items-center gap-3">
+                                                    <div className="text-muted-foreground text-right text-xs">
+                                                        {r.diisi_oleh && <p>Diisi lewat akun: {r.diisi_oleh}</p>}
+                                                        {r.terakhir_diisi && <p>Terakhir: {r.terakhir_diisi}</p>}
                                                     </div>
-                                                )}
+                                                    {canEditOrDelete1a && (
+                                                        <div className="flex shrink-0 gap-1">
+                                                            <Button
+                                                                type="button"
+                                                                variant="outline"
+                                                                size="sm"
+                                                                disabled={loadingResponden === r.nama}
+                                                                onClick={() => editResponden(r.nama)}
+                                                            >
+                                                                <Pencil className="mr-1.5 h-3.5 w-3.5" />
+                                                                Edit
+                                                            </Button>
+                                                            <AlertDialog>
+                                                                <AlertDialogTrigger asChild>
+                                                                    <Button
+                                                                        type="button"
+                                                                        variant="ghost"
+                                                                        size="icon"
+                                                                        disabled={deletingResponden === r.nama}
+                                                                        className="text-muted-foreground hover:text-destructive"
+                                                                    >
+                                                                        <Trash2 className="h-4 w-4" />
+                                                                    </Button>
+                                                                </AlertDialogTrigger>
+                                                                <AlertDialogContent>
+                                                                    <AlertDialogHeader>
+                                                                        <AlertDialogTitle>Hapus jawaban {r.nama}?</AlertDialogTitle>
+                                                                        <AlertDialogDescription>
+                                                                            Seluruh jawaban kuesioner responden ini utk OPD & tahun ini akan dihapus
+                                                                            (bisa dipulihkan lewat menu Data Terhapus).
+                                                                        </AlertDialogDescription>
+                                                                    </AlertDialogHeader>
+                                                                    <AlertDialogFooter>
+                                                                        <AlertDialogCancel>Batal</AlertDialogCancel>
+                                                                        <AlertDialogAction
+                                                                            onClick={() => deleteResponden(r.nama)}
+                                                                            className="bg-destructive hover:bg-destructive/90"
+                                                                        >
+                                                                            Hapus
+                                                                        </AlertDialogAction>
+                                                                    </AlertDialogFooter>
+                                                                </AlertDialogContent>
+                                                            </AlertDialog>
+                                                        </div>
+                                                    )}
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </CardContent>
+                                        ))}
+                                    </CardContent>
+                                )}
                             </Card>
                         )}
 
