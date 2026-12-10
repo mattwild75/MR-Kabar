@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Http\Controllers\Concerns\GeneratesKodeRisiko;
 use App\Models\ArahanPenilaianRisiko;
+use App\Models\CeeJawaban;
+use App\Models\CeeKelemahanDokumen;
 use App\Models\CeeRtp;
 use App\Models\CeeSimpulan;
 use App\Models\CeeUnsur;
@@ -26,7 +28,8 @@ use Spatie\Activitylog\Models\Activity;
  * No.4/2019 (bukan katalog widget generik), dikonfirmasi user setelah audit
  * gap data. Enam seksi:
  * 1. Ringkasan (Bab III Tahap 2 & 3, Bab IV Pelaporan)
- * 2. Analisis & Peta Risiko — Matriks 5x5 (Bab II.D), Progres Tahapan (Bab III)
+ * 2. Analisis & Peta Risiko — Matriks 5x5 (Bab II.D), Progres Tahapan (Bab III),
+ *    Lingkungan Pengendalian CEE Form 1a-1d (Bab III Tahap 1)
  * 3. Distribusi Risiko — per Tingkat (Form 2a/2b/2c), per Kategori (Jenis Risiko),
  *    Inheren vs Residual (Pasal 1 angka 10 — Sisa Risiko)
  * 4. Prioritas & Tren — Daftar Risiko Prioritas (Form 5), Tren Skala Risiko per Tahun
@@ -507,6 +510,114 @@ class DasborService
                 'tahap' => $tahap,
             ];
         })->sortByDesc('persen')->values()->all();
+    }
+
+    // ── Seksi 2.3: Lingkungan Pengendalian (CEE 1a-1d) ───────────────────
+
+    /**
+     * Ringkasan CEE (Bab III Tahap 1; Lampiran Form 1a-1d) untuk tahun dan
+     * OPD terpilih: berapa yang sudah mengisi tiap form, lalu per unsur
+     * sebaran jawaban kuesioner, jumlah kelemahan dokumen, simpulan, dan RTP
+     * atas unsur yang Kurang Memadai.
+     *
+     * Aturannya sama dengan halaman CEE dan widget Progres Tahapan: 1c
+     * lengkap bila semua unsur sudah disimpulkan, dan RTP (1d) hanya
+     * dibutuhkan unsur yang simpulan 1c-nya "Kurang Memadai". Jawaban 1a
+     * dihitung dari pertanyaan aktif saja, sama dengan yang tampil di halaman
+     * 1a. Nama responden tidak ikut dikirim; widget ini hanya memuat hitungan.
+     *
+     * Dalam lingkup "Semua OPD", angka simpulan dan RTP per unsur adalah
+     * jumlah OPD; dalam lingkup satu OPD, nilainya 0 atau 1.
+     *
+     * @return array{opd_total: int, total_unsur: int, ringkasan: array<string, int|null>, unsur: list<array<string, mixed>>}
+     */
+    public function buildRingkasanCee(int $tahun, ?int $opdId): array
+    {
+        $unsurs = CeeUnsur::orderBy('urutan')->get(['id', 'kode', 'nama']);
+        $totalUnsur = $unsurs->count();
+        $opdTotal = $opdId ? 1 : Opd::count();
+
+        // 1a. Nama responden unik per OPD dan tahun (indeks
+        // cee_jawaban_responden_unique), jadi jumlah responden dihitung per OPD.
+        $respondenPerOpd = CeeJawaban::where('tahun_penilaian', $tahun)
+            ->when($opdId, fn ($q) => $q->where('opd_id', $opdId))
+            ->selectRaw('opd_id, count(distinct responden_nama) as jumlah')
+            ->groupBy('opd_id')
+            ->pluck('jumlah', 'opd_id');
+
+        $jawaban = CeeJawaban::query()
+            ->join('cee_pertanyaan', 'cee_pertanyaan.id', '=', 'cee_jawaban.cee_pertanyaan_id')
+            ->where('cee_pertanyaan.aktif', true)
+            ->where('cee_jawaban.tahun_penilaian', $tahun)
+            ->when($opdId, fn ($q) => $q->where('cee_jawaban.opd_id', $opdId))
+            ->selectRaw('cee_pertanyaan.cee_unsur_id as unsur_id, cee_jawaban.nilai as nilai, count(*) as jumlah')
+            ->groupBy('cee_pertanyaan.cee_unsur_id', 'cee_jawaban.nilai')
+            ->toBase()
+            ->get();
+
+        // 1b
+        $kelemahan = CeeKelemahanDokumen::where('tahun_penilaian', $tahun)
+            ->when($opdId, fn ($q) => $q->where('opd_id', $opdId))
+            ->get(['opd_id', 'cee_unsur_id']);
+
+        // 1c
+        $simpulan = CeeSimpulan::where('tahun_penilaian', $tahun)
+            ->when($opdId, fn ($q) => $q->where('opd_id', $opdId))
+            ->get(['opd_id', 'cee_unsur_id', 'simpulan']);
+        $kurang = $simpulan->where('simpulan', 'Kurang Memadai');
+        $pasanganKurang = $kurang->map(fn ($s) => $s->opd_id.':'.$s->cee_unsur_id)->flip();
+
+        // 1d. Hanya RTP untuk unsur yang memang Kurang Memadai; baris yang
+        // tertinggal setelah simpulannya berubah menjadi Memadai tidak
+        // dihitung sebagai pemenuhan.
+        $rtp = CeeRtp::where('tahun_penilaian', $tahun)
+            ->when($opdId, fn ($q) => $q->where('opd_id', $opdId))
+            ->get(['opd_id', 'cee_unsur_id', 'tahun_realisasi_penyelesaian'])
+            ->filter(fn ($r) => $pasanganKurang->has($r->opd_id.':'.$r->cee_unsur_id));
+
+        $unsur = $unsurs->map(function ($u) use ($jawaban, $kelemahan, $simpulan, $rtp, $opdTotal) {
+            $sebaran = $jawaban->where('unsur_id', $u->id)->pluck('jumlah', 'nilai');
+            $s = $simpulan->where('cee_unsur_id', $u->id);
+            $memadai = $s->where('simpulan', 'Memadai')->count();
+            $kurangMemadai = $s->where('simpulan', 'Kurang Memadai')->count();
+
+            return [
+                'id' => $u->id,
+                'kode' => $u->kode,
+                'nama' => $u->nama,
+                // Urutan skala Form 1a: 1 Sangat Tidak Setuju .. 4 Sangat Setuju.
+                'jawaban' => array_map(fn ($nilai) => (int) ($sebaran[$nilai] ?? 0), [1, 2, 3, 4]),
+                'kelemahan' => $kelemahan->where('cee_unsur_id', $u->id)->count(),
+                'memadai' => $memadai,
+                'kurang_memadai' => $kurangMemadai,
+                'belum' => max(0, $opdTotal - $memadai - $kurangMemadai),
+                'rtp_tersusun' => $rtp->where('cee_unsur_id', $u->id)->pluck('opd_id')->unique()->count(),
+            ];
+        })->values()->all();
+
+        $totalJawaban = (int) $jawaban->sum('jumlah');
+        $setuju = (int) $jawaban->whereIn('nilai', [3, 4])->sum('jumlah');
+        $simpulanPerOpd = $simpulan->countBy('opd_id');
+
+        return [
+            'opd_total' => $opdTotal,
+            'total_unsur' => $totalUnsur,
+            'ringkasan' => [
+                'responden' => (int) $respondenPerOpd->sum(),
+                'opd_kuesioner' => $respondenPerOpd->filter()->count(),
+                'persen_setuju' => $totalJawaban > 0 ? (int) round($setuju / $totalJawaban * 100) : null,
+                'kelemahan' => $kelemahan->count(),
+                'opd_kelemahan' => $kelemahan->pluck('opd_id')->unique()->count(),
+                'unsur_kelemahan' => $kelemahan->pluck('cee_unsur_id')->unique()->count(),
+                'opd_simpulan_lengkap' => $totalUnsur > 0 ? $simpulanPerOpd->filter(fn ($n) => $n >= $totalUnsur)->count() : 0,
+                'unsur_disimpulkan' => $simpulan->count(),
+                'unsur_kurang_memadai' => $kurang->count(),
+                'rtp_tersusun' => $rtp->map(fn ($r) => $r->opd_id.':'.$r->cee_unsur_id)->unique()->count(),
+                'rtp_baris' => $rtp->count(),
+                'rtp_terealisasi' => $rtp->filter(fn ($r) => filled($r->tahun_realisasi_penyelesaian))->count(),
+            ],
+            'unsur' => $unsur,
+        ];
     }
 
     // ── Seksi 3.1: Distribusi per Tingkatan ──────────────────────────────

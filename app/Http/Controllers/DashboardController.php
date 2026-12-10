@@ -37,7 +37,8 @@ class DashboardController extends Controller
         // IngatanRingkasanService) — dasbor dibuka jauh lebih sering
         // daripada datanya berubah.
         $tabelSumber = ['tbl_irs_pemda', 'tbl_irs_pd', 'tbl_iro_pd', 'monitoring_rtp', 'pencatatan_kejadian_risiko',
-            'cee_simpulan', 'cee_rtp', 'cee_unsur', 'arahan_penilaian_risiko', 'opd', 'risk_levels', 'risk_matrix_cells',
+            'cee_simpulan', 'cee_rtp', 'cee_unsur', 'cee_jawaban', 'cee_kelemahan_dokumen', 'cee_pertanyaan',
+            'arahan_penilaian_risiko', 'opd', 'risk_levels', 'risk_matrix_cells',
             'pengaturan_pemda', 'activity_log', 'users'];
         $widget = $this->ingat->ingat('dasbor', $tabelSumber, ['tahun' => $tahun, 'opd' => $opdId, 'admin' => $isAdmin], function () use ($tahun, $opdId, $isAdmin) {
             $riskRows = $this->dasbor->rowsForTahun($tahun, $opdId);
@@ -74,6 +75,7 @@ class DashboardController extends Controller
                 // menggambarkan batas yang persis sama.
                 'seleraAmbang' => $riskLevels->where('melampaui_selera', true)->min('skala_min'),
                 'progresTahapan' => $this->dasbor->buildProgresTahapan($tahun, $opdId, $ambangTinggi),
+                'ringkasanCee' => $this->dasbor->buildRingkasanCee($tahun, $opdId),
                 'distribusiTingkat' => $this->dasbor->buildDistribusiTingkat($riskRows),
                 'distribusiKategori' => $this->dasbor->buildDistribusiKategori($riskRows),
                 'distribusiPenyebab' => $this->dasbor->buildDistribusiPenyebab($riskRows),

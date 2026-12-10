@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import JadwalPenilaianWidget, { type JadwalArahan } from '@/components/ui/jadwal-penilaian-widget';
+import LingkunganPengendalianWidget, { type RingkasanCee } from '@/components/ui/lingkungan-pengendalian-widget';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import SaatTerlihat from '@/components/ui/saat-terlihat';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -318,6 +319,8 @@ interface PageProps {
     /** Skala terkecil yang sudah di luar Selera Risiko; null = belum ditetapkan. */
     seleraAmbang: number | null;
     progresTahapan: ProgresTahapanItem[];
+    /** Ringkasan CEE Form 1a-1d untuk tahun dan lingkup OPD yang sama. */
+    ringkasanCee: RingkasanCee;
     distribusiTingkat: DistribusiItem[];
     distribusiKategori: DistribusiKategoriItem[];
     distribusiPenyebab?: DistribusiPenyebabItem[];
@@ -545,6 +548,7 @@ export default function Dashboard({
     riskLevels,
     seleraAmbang,
     progresTahapan,
+    ringkasanCee,
     distribusiTingkat,
     distribusiKategori,
     distribusiPenyebab = [],
@@ -847,6 +851,11 @@ export default function Dashboard({
                         </CardContent>
                     </Card>
                 </div>
+
+                {/* Seksi 2.3: Lingkungan Pengendalian (CEE 1a-1d) — tahap pertama
+                    penilaian risiko, ditaruh sesudah Progres Tahapan yang
+                    menghitung CEE sebagai satu langkah. */}
+                <LingkunganPengendalianWidget data={ringkasanCee} opdId={opdId} tahun={tahun} />
 
                 {/* Seksi 3: Distribusi Risiko */}
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
