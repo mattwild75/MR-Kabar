@@ -7,6 +7,7 @@ use App\Models\KrsPd;
 use App\Models\KrsPemda;
 use App\Models\Opd;
 use App\Support\SafeUpsert;
+use App\Support\SebutanOpd;
 
 /**
  * Sinkron otomatis: setiap kali baris KRS_Pemda/KRS_PD/KRO_PD disimpan,
@@ -32,11 +33,11 @@ class OpdSyncObserver
         // menyimpan satu baris berisi 49 perangkat daerah langsung menabrak
         // batas panjang `opd.nama` dan MENGGAGALKAN penyimpanan baris
         // risikonya — observer ikut satu transaksi dengan penyimpanan itu.
-        foreach (preg_split('/\r?\n/', (string) $model->{$column}) as $nama) {
-            $nama = trim($nama);
-            if ($nama === '' || $nama === '-' || mb_strtolower($nama) === 'tidak ada data') {
-                continue;
-            }
+        //
+        // Pemecahan sel memakai SebutanOpd, sama dengan tautan OPD (R-08):
+        // awalan "> " dari kotak centang dibuang, supaya tidak lahir OPD palsu
+        // bernama "> DINAS ...".
+        foreach (SebutanOpd::pecah($model->{$column}) as $nama) {
 
             // Nilai sepanjang ini hampir pasti bukan nama perangkat daerah,
             // melainkan sesuatu yang salah masuk. Melewatinya lebih baik

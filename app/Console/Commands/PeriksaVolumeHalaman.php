@@ -26,6 +26,12 @@ use Illuminate\Support\Facades\DB;
  *
  *   php artisan volume:periksa
  *
+ * AMBANGNYA DIUBAH 11 DESEMBER 2026 dari 3 MB menjadi 15 MB, atas keputusan
+ * pemilik: halaman berat diterima "selama masih di bawah 1 menit". 15 MB
+ * adalah muatan yang habis diunduh dalam 60 detik pada sambungan kantor
+ * lambat 2 Mbps (15 x 1.024 KB x 8 / 2.000 kbps = 61 detik). Ambang lama 3 MB
+ * berasal dari target 1 detik, yang sudah bukan ukuran yang dipakai.
+ *
  * Dasar perhitungan diambil dari pengukuran 22 Agustus 2026 di peramban
  * sungguhan untuk halaman risiko, dan 23 Agustus 2026 dari muatan Inertia
  * sisi server untuk halaman PKPT — lihat catatan pada DASAR, termasuk titik
@@ -35,7 +41,7 @@ use Illuminate\Support\Facades\DB;
  */
 class PeriksaVolumeHalaman extends Command
 {
-    protected $signature = 'volume:periksa {--ambang-kb=3072 : Ambang ukuran halaman dalam KB}';
+    protected $signature = 'volume:periksa {--ambang-kb=15360 : Ambang ukuran halaman dalam KB}';
 
     protected $description = 'Mengukur seberapa dekat halaman terberat dengan ambang yang menuntut paginasi';
 
@@ -55,8 +61,13 @@ class PeriksaVolumeHalaman extends Command
         ['nama' => 'Monitoring 8-9', 'tabel' => ['monitoring_rtp', 'tbl_irs_pemda', 'tbl_irs_pd', 'tbl_iro_pd'], 'baris' => 258, 'kb' => 1530],
         ['nama' => 'Data Risiko Gabungan', 'tabel' => ['tbl_irs_pemda', 'tbl_irs_pd', 'tbl_iro_pd'], 'baris' => 258, 'kb' => 1098],
         ['nama' => 'KRS/IRS Pemda', 'tabel' => ['tbl_krs_pemda'], 'baris' => 372, 'kb' => 975],
-        ['nama' => 'KRO/IRO PD', 'tabel' => ['tbl_kro_pd', 'tbl_iro_pd'], 'baris' => 308, 'kb' => 970],
-        ['nama' => 'KRS/IRS PD', 'tabel' => ['tbl_krs_pd', 'tbl_irs_pd'], 'baris' => 158, 'kb' => 726],
+        // Diukur ulang 11 Desember 2026 (admin, semua OPD): sejak pohon
+        // Renstra/P-Renja 48 OPD masuk, beratnya ditentukan baris KONTEKS,
+        // bukan baris risiko — pasangan lama (konteks + risiko, 158 dan 308
+        // baris) memperkirakan 11,7 MB padahal terukur 6,2 MB. Diukur dari
+        // HTML halaman di sisi server (muatan data-page apa adanya).
+        ['nama' => 'KRO/IRO PD', 'tabel' => ['tbl_kro_pd'], 'baris' => 1484, 'kb' => 2756],
+        ['nama' => 'KRS/IRS PD', 'tabel' => ['tbl_krs_pd'], 'baris' => 2471, 'kb' => 6169],
 
         // --- Halaman PKPT Berbasis Risiko, diukur 23 Agustus 2026 ---------
         //
@@ -121,13 +132,13 @@ class PeriksaVolumeHalaman extends Command
         $this->newLine();
 
         if ($tertinggi >= 100) {
-            $this->error('AMBANG TERLAMPAUI. Saatnya mengerjakan virtualisasi tabel + penyaringan sisi server.');
+            $this->error('AMBANG TERLAMPAUI. Halaman ini bisa makan lebih dari 1 menit untuk terbuka di sambungan lambat — saatnya membicarakan pemecahan halaman dengan pemilik.');
 
             return self::FAILURE;
         }
 
         if ($tertinggi >= 70) {
-            $this->warn('Mendekati ambang. Mulai rencanakan virtualisasi tabel sebelum terlampaui.');
+            $this->warn('Mendekati ambang 1 menit. Pantau; bicarakan dengan pemilik sebelum terlampaui.');
 
             return self::SUCCESS;
         }

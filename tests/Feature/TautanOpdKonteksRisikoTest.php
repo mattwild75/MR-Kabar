@@ -105,6 +105,15 @@ class TautanOpdKonteksRisikoTest extends TestCase
         $this->assertFalse(Opd::whereKey($bebas->id)->exists());
     }
 
+    public function test_awalan_kotak_centang_tidak_melahirkan_opd_palsu(): void
+    {
+        Opd::create(['nama' => 'DINAS A']);
+        $baris = KrsPemda::create(['PROGRAM PRIORITAS' => 'P', 'OPD PENANGGUNGJAWAB PROGRAM' => "> DINAS A\n> DINAS BARU\n> Tidak Ada Data"]);
+
+        $this->assertSame(['DINAS A', 'DINAS BARU'], Opd::orderBy('id')->pluck('nama')->all());
+        $this->assertSame(0, DB::table('krs_pemda_opd')->where('baris_id', $baris->id)->whereNull('opd_id')->count());
+    }
+
     public function test_hapus_permanen_baris_ikut_menghapus_tautannya(): void
     {
         Opd::create(['nama' => 'DINAS A']);
