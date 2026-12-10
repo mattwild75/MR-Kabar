@@ -21,6 +21,7 @@ use App\Models\SettingApp;
 use App\Models\User;
 use App\Observers\GlobalActivityLogger;
 use App\Observers\OpdSyncObserver;
+use App\Observers\RujukanOpdObserver;
 use App\Observers\UserFolderObserver;
 use App\Support\PembersihHotVite;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -98,6 +99,10 @@ class AppServiceProvider extends ServiceProvider
         KrsPemda::observe(OpdSyncObserver::class);
         KrsPd::observe(OpdSyncObserver::class);
         KroPd::observe(OpdSyncObserver::class);
+        // Sesudah OpdSyncObserver: tautan kunci asing ke `opd` (temuan R-08).
+        KrsPemda::observe(RujukanOpdObserver::class);
+        KrsPd::observe(RujukanOpdObserver::class);
+        KroPd::observe(RujukanOpdObserver::class);
 
         $this->daftarkanBatasLaju();
     }

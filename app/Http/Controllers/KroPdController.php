@@ -103,20 +103,24 @@ class KroPdController extends Controller
         // seluruh tahun, dipakai Tahun Aktif Pemda.
         $data['TAHUN PENILAIAN'] = $this->tahunTerpilih($request)
             ?: (int) PengaturanPemda::current()->tahun_penilaian;
+        [$data, $disamakan] = $this->hierarki->samakanTeksSimpul('kro_pd', $data, $data['user_id']);
         KroPd::create($data);
         $sync->sync();
 
-        return redirect()->route('kro_pd.index')->with('success', 'Data berhasil ditambahkan.');
+        return redirect()->route('kro_pd.index')
+            ->with('success', 'Data berhasil ditambahkan.'.$this->hierarki->pesanPenyamaan($disamakan));
     }
 
     public function update(Request $request, KroPd $kro_pd, KroIroPdSyncService $sync)
     {
         $this->authorize('update', $kro_pd);
 
-        $kro_pd->update($this->validated($request));
+        [$data, $disamakan] = $this->hierarki->samakanTeksSimpul('kro_pd', $this->validated($request), $kro_pd->user_id, $kro_pd->id);
+        $kro_pd->update($data);
         $sync->sync();
 
-        return redirect()->route('kro_pd.index')->with('success', 'Data berhasil diperbarui.');
+        return redirect()->route('kro_pd.index')
+            ->with('success', 'Data berhasil diperbarui.'.$this->hierarki->pesanPenyamaan($disamakan));
     }
 
     /** Pemilik baris yang boleh disentuh: null = semua (admin). */

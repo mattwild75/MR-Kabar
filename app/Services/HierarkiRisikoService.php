@@ -1214,6 +1214,117 @@ class HierarkiRisikoService
     }
 
     /* ------------------------------------------------------------------ */
+    /*  Penjaga simpul pecah di titik masuk (temuan audit R-09) */
+    /* ------------------------------------------------------------------ */
+
+    /** Kolom teks simpul non-daun yang mengelompokkan baris di pohon. */
+    private const KOLOM_TEKS_SIMPUL = [
+        'krs_pemda' => ['VISI', 'MISI', 'TUJUAN RPJMD', 'SASARAN RPJMD', 'PROGRAM PRIORITAS'],
+        'krs_pd' => ['SASARAN RPJMD', 'TUJUAN STRATEGIS PD', 'SASARAN STRATEGIS PD', 'PROGRAM PD', 'KEGIATAN PD'],
+        'kro_pd' => ['SASARAN RENSTRA', 'PROGRAM PD', 'KEGIATAN PD'],
+    ];
+
+    /** Kunci kertas kerja untuk sebuah kelas model, atau null bila bukan tabel hierarki. */
+    public function kertasUntukModel(string $model): ?string
+    {
+        foreach (self::KERTAS as $kertas => $k) {
+            if ($k['model'] === $model) {
+                return $kertas;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Hierarki disimpan sebagai teks yang diulang di tiap baris, dan pohon
+     * mengelompokkan baris menurut teks PERSIS. Isian baru yang hanya beda
+     * huruf besar-kecil, spasi, atau label nomor ("Misi 6 : ...") dari simpul
+     * yang sudah ada akan berdiri sebagai simpul kedua — simpulnya pecah tanpa
+     * peringatan (R-09). Di sini teks seperti itu disamakan ke tulisan yang
+     * SUDAH ADA sebelum disimpan.
+     *
+     * Bila tulisan persisnya sudah ada, tidak ada yang diubah. Bila belum,
+     * dipilih tulisan setara yang paling dulu tersimpan (id terkecil), bukan
+     * suara terbanyak: yang disamakan hanya isian baru dan ia mengikuti data
+     * yang sudah ada — tidak ada data lama yang ditulis ulang. Lingkup
+     * pembandingnya seluruh kabupaten untuk I_a (satu hierarki RPJMD), dan
+     * perangkat daerah pemilik baris untuk II_a/III_a, karena tiap OPD
+     * menomori kegiatannya sendiri (lihat hierarki:periksa).
+     *
+     * @param  array<string, mixed>  $data
+     * @return array{0: array<string, mixed>, 1: list<string>} data yang sudah disamakan, dan uraian penyamaannya
+     */
+    public function samakanTeksSimpul(string $kertas, array $data, ?int $pemilik = null, ?int $kecualiId = null): array
+    {
+        $model = self::KERTAS[$kertas]['model'];
+        $disamakan = [];
+
+        foreach (self::KOLOM_TEKS_SIMPUL[$kertas] as $kolom) {
+            $nilai = trim((string) ($data[$kolom] ?? ''));
+            if ($this->kosong($nilai)) {
+                continue;
+            }
+            $kunci = $this->kunci($nilai);
+
+            $query = $model::query()
+                ->whereNotNull($kolom)
+                ->selectRaw('`'.$kolom.'` as teks, MIN(id) as pertama')
+                ->groupBy($kolom)
+                ->orderBy('pertama');
+            if ($kecualiId !== null) {
+                $query->where('id', '!=', $kecualiId);
+            }
+            if ($kertas !== 'krs_pemda') {
+                $this->lingkupOpd($query, $pemilik);
+            }
+
+            $setara = $query->toBase()->get()
+                ->map(fn ($r) => trim((string) $r->teks))
+                ->filter(fn ($t) => $this->kunci($t) === $kunci)
+                ->values();
+            if ($setara->isEmpty() || $setara->contains($nilai)) {
+                continue;
+            }
+
+            $data[$kolom] = $setara->first();
+            $disamakan[] = "{$kolom} \"{$nilai}\" disamakan dengan \"{$setara->first()}\"";
+        }
+
+        return [$data, $disamakan];
+    }
+
+    /**
+     * Batasi ke baris milik perangkat daerah yang sama dengan $pemilik.
+     *
+     * @param  Builder<covariant Model>  $query
+     */
+    private function lingkupOpd(Builder $query, ?int $pemilik): void
+    {
+        if ($pemilik === null) {
+            return;
+        }
+        $opdId = User::whereKey($pemilik)->value('opd_id');
+        if ($opdId) {
+            $query->whereIn('user_id', User::where('opd_id', $opdId)->select('id'));
+        } else {
+            $query->where('user_id', $pemilik);
+        }
+    }
+
+    /**
+     * Kalimat penyerta untuk pesan sukses bila ada teks yang disamakan.
+     *
+     * @param  list<string>  $disamakan
+     */
+    public function pesanPenyamaan(array $disamakan): string
+    {
+        return $disamakan
+            ? ' Supaya simpul tidak pecah, '.implode('; ', $disamakan).'.'
+            : '';
+    }
+
+    /* ------------------------------------------------------------------ */
     /*  Kartu program non-prioritas I_a */
     /* ------------------------------------------------------------------ */
 

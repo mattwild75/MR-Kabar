@@ -100,20 +100,24 @@ class KrsPdController extends Controller
         // melihat seluruh periode, dipakai periode milik pengisinya sendiri.
         $data['PERIODE PENILAIAN'] = $this->periodeTerpilih($request)
             ?: $this->periodeBawaan($request);
+        [$data, $disamakan] = $this->hierarki->samakanTeksSimpul('krs_pd', $data, $data['user_id']);
         KrsPd::create($data);
         $sync->sync();
 
-        return redirect()->route('krs_pd.index')->with('success', 'Data berhasil ditambahkan.');
+        return redirect()->route('krs_pd.index')
+            ->with('success', 'Data berhasil ditambahkan.'.$this->hierarki->pesanPenyamaan($disamakan));
     }
 
     public function update(Request $request, KrsPd $krs_pd, KrsIrsPdSyncService $sync)
     {
         $this->authorize('update', $krs_pd);
 
-        $krs_pd->update($this->validated($request));
+        [$data, $disamakan] = $this->hierarki->samakanTeksSimpul('krs_pd', $this->validated($request), $krs_pd->user_id, $krs_pd->id);
+        $krs_pd->update($data);
         $sync->sync();
 
-        return redirect()->route('krs_pd.index')->with('success', 'Data berhasil diperbarui.');
+        return redirect()->route('krs_pd.index')
+            ->with('success', 'Data berhasil diperbarui.'.$this->hierarki->pesanPenyamaan($disamakan));
     }
 
     /** Pemilik baris yang boleh disentuh: null = semua (admin). */

@@ -2,6 +2,7 @@
 
 namespace App\Services\Excel;
 
+use App\Services\HierarkiRisikoService;
 use App\Services\RiskReferenceDataService;
 use App\Support\RiskExcelRegistry;
 use App\Support\TextNormalizer;
@@ -33,7 +34,10 @@ class RiskExcelImportService
     /** @var array<string, array<string,true>> cache set kunci modul induk per validate() — lihat parentKeySet(). */
     private array $parentKeyCache = [];
 
-    public function __construct(private readonly RiskReferenceDataService $riskRef) {}
+    public function __construct(
+        private readonly RiskReferenceDataService $riskRef,
+        private readonly HierarkiRisikoService $hierarki,
+    ) {}
 
     public function import(UploadedFile $file, int $importingUserId): array
     {
@@ -489,11 +493,18 @@ class RiskExcelImportService
         DB::transaction(function () use ($module, $rows, $importingUserId, &$inserted, &$updated) {
             foreach ($rows as $data) {
                 $attributes = $this->buildAttributes($module, $data);
+                // Teks simpul hierarki (Misi, Sasaran, Program, Kegiatan) yang
+                // hanya beda tulisan dari simpul yang sudah ada disamakan ke
+                // tulisan yang ada, supaya simpul tidak pecah (temuan R-09).
+                $kertas = $this->hierarki->kertasUntukModel($module['model']);
 
                 $rowId = $data['_ROW_ID'] ?? '';
                 if ($rowId !== '') {
                     $existing = $module['model']::query()->find((int) $rowId);
                     if ($existing) {
+                        if ($kertas !== null) {
+                            [$attributes] = $this->hierarki->samakanTeksSimpul($kertas, $attributes, $existing->user_id ?? null, $existing->id);
+                        }
                         // Gabung dgn Skala Inheren/Target YANG SUDAH TERSIMPAN
                         // di baris existing sebelum hitung ulang — Excel tidak
                         // pernah mengirim kolom2 ini (lihat computeScales()),
@@ -518,6 +529,9 @@ class RiskExcelImportService
 
                 if ($module['scope'] === 'owned') {
                     $attributes['user_id'] = $importingUserId;
+                }
+                if ($kertas !== null) {
+                    [$attributes] = $this->hierarki->samakanTeksSimpul($kertas, $attributes, $attributes['user_id'] ?? null);
                 }
                 $module['model']::create($attributes);
                 $inserted++;

@@ -18,6 +18,8 @@ Sama kapitalnya dengan gaya #1, tapi spasi diganti underscore — contoh: `TAHUN
 
 Semua tabel lain (users, opd, cee_*, monitoring_rtp, pencatatan_kejadian_risiko, risk_reference_*, dll) memakai `snake_case` biasa sesuai konvensi Eloquent default.
 
+Termasuk di sini tabel tautan OPD `krs_pemda_opd`, `krs_pd_opd`, `kro_pd_opd` (sejak 11 Desember 2026, temuan R-08): satu baris per nama OPD yang disebut di kolom OPD tabel gaya #1, dengan `opd_id` berkunci asing ke `opd`. Kolom `kolom` di dalamnya menyimpan nama kolom gaya #1 apa adanya (`'OPD PENANGGUNGJAWAB PROGRAM'`). Jangan ditulis langsung — `RujukanOpdService` yang mengisinya.
+
 ## Kenapa tidak dimigrasi jadi seragam?
 
 Gaya #1 & #2 sengaja DIPERTAHANKAN sesuai riwayat sheet Excel/VBA asli (memudahkan audit lintas-sistem terhadap dokumen sumber dan pemetaan Lampiran Perdep PPKD No.4/2019), bukan oversight — jangan "diperbaiki" jadi snake_case tanpa keputusan eksplisit, karena akan memutus kecocokan nama kolom dengan referensi dokumen aslinya.

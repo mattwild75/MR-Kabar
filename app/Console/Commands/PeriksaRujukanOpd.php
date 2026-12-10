@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Services\RujukanOpdService;
+use App\Support\SebutanOpd;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -14,6 +16,12 @@ use Illuminate\Support\Facades\DB;
  * spasi ganda, atau nama OPD yang kemudian diubah di tabel `opd`, semuanya
  * diterima tanpa keluhan. Barisnya tidak hilang — ia hanya berhenti ikut
  * terhitung pada tabel dan diagram gabungan, dan tidak ada galat apa pun.
+ *
+ * SEJAK 11 DESEMBER 2026 kunci asing itu ADA, dipasang di samping: tabel
+ * tautan krs_pemda_opd, krs_pd_opd, kro_pd_opd (lihat RujukanOpdService).
+ * Perintah ini kini juga membangun ulang tautan itu dan melaporkan nama yang
+ * tidak dikenali. Catatan di bawah menjelaskan kenapa kolom namanya sendiri
+ * tidak diganti.
  *
  * KENAPA BUKAN LANGSUNG DIPASANG KUNCI ASING. Kunci asing tidak bisa dipasang
  * ke kolom teks berisi nama; ia menuntut kolom `opd_id` yang belum ada.
@@ -49,14 +57,6 @@ class PeriksaRujukanOpd extends Command
     ];
 
     /**
-     * Penanda "tidak ada isinya" yang ditulis sebagai teks biasa.
-     *
-     * Muncul di kolom berbentuk daftar sebagai satu butir "> Tidak Ada Data".
-     * Bukan nama OPD, dan bukan kerusakan — jangan dilaporkan sebagai yatim.
-     */
-    private const PENANDA_KOSONG = 'tidak ada data';
-
-    /**
      * Collation yang dipaksakan saat membandingkan.
      *
      * Tanpa ini MySQL menolak dengan "Illegal mix of collations": kolom teks
@@ -66,7 +66,7 @@ class PeriksaRujukanOpd extends Command
      */
     private const BANDING = 'utf8mb4_general_ci';
 
-    public function handle(): int
+    public function handle(RujukanOpdService $rujukan): int
     {
         $daftarOpd = DB::table('opd')->pluck('nama');
 
@@ -109,7 +109,7 @@ class PeriksaRujukanOpd extends Command
                 $bedaKapital = [];
 
                 foreach ($baris as $b) {
-                    foreach ($this->sebutanOpd($b->nilai) as $nama) {
+                    foreach (SebutanOpd::pecah($b->nilai) as $nama) {
                         $cocokPersis = $daftarOpd->contains($nama);
                         $cocokAbaiKapital = $daftarOpd->contains(
                             fn ($n) => mb_strtolower($n) === mb_strtolower($nama)
@@ -149,6 +149,20 @@ class PeriksaRujukanOpd extends Command
             }
         }
 
+        // Tautan ber-kunci asing di samping tabel konteks (krs_pemda_opd,
+        // krs_pd_opd, kro_pd_opd) dibangun ulang penuh di sini, supaya
+        // penulisan yang melewati model — migrasi, penyelaras RPJMD — ikut
+        // tertaut. Penyimpanan biasa sudah menautkan lewat observer.
+        $this->newLine();
+        $this->line('Tautan OPD tabel konteks dibangun ulang:');
+        foreach ($rujukan->bangunUlang() as $tabel => $r) {
+            $warna = $r['tidak_dikenal'] === 0 ? 'green' : 'yellow';
+            $this->line("  <fg={$warna}>{$tabel}</> — {$r['tautan']} tautan, {$r['tidak_dikenal']} nama tidak dikenal");
+        }
+        foreach ($rujukan->tidakDikenal() as $t) {
+            $this->line("         tidak dikenal \"{$t->nama_tertulis}\" di {$t->tabel}.{$t->kolom} ({$t->jumlah} baris)");
+        }
+
         $this->newLine();
         $this->line("Diperiksa {$totalDiperiksa} baris terisi.");
 
@@ -173,38 +187,5 @@ class PeriksaRujukanOpd extends Command
         $this->line('Perbaiki lewat halaman OPD atau impor ulang — jangan menyunting basis data langsung.');
 
         return self::FAILURE;
-    }
-
-    /**
-     * Memecah satu sel menjadi nama-nama OPD yang disebutnya.
-     *
-     * Sebagian kolom memuat SATU nama, sebagian lagi memuat DAFTAR: beberapa
-     * baris, masing-masing berawalan "> ". Pemeriksaan pertama sempat membaca
-     * seluruh daftar sebagai satu nama, lalu melaporkan 250 baris "yatim" yang
-     * sebenarnya utuh. Karena itu keduanya diperlakukan sama di sini: pecah per
-     * baris, buang awalan "> ", lalu periksa satu per satu. Sel bernama tunggal
-     * cukup menghasilkan satu butir.
-     *
-     * @return array<int, string>
-     */
-    private function sebutanOpd(string $sel): array
-    {
-        $butir = preg_split('/
-||
-/', $sel) ?: [];
-
-        $bersih = [];
-
-        foreach ($butir as $satu) {
-            $satu = trim(preg_replace('/^\s*>\s*/', '', $satu) ?? '');
-
-            if ($satu === '' || mb_strtolower($satu) === self::PENANDA_KOSONG) {
-                continue;
-            }
-
-            $bersih[] = $satu;
-        }
-
-        return $bersih;
     }
 }

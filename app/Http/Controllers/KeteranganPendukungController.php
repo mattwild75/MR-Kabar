@@ -13,6 +13,7 @@ use App\Models\RiskJenis;
 use App\Models\RiskLevel;
 use App\Models\RiskLikelihoodCriteria;
 use App\Models\RiskMatrixCell;
+use App\Services\RujukanOpdService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -409,6 +410,13 @@ class KeteranganPendukungController extends Controller
     public function destroyOpd(Opd $opd)
     {
         $this->ensureAdmin();
+
+        // OPD yang masih disebut di konteks risiko (I_a, II_a, III_a) ditahan
+        // oleh kunci asing tautan OPD (temuan R-08); beri tahu, jangan galat.
+        $dirujuk = app(RujukanOpdService::class)->jumlahRujukan($opd->id);
+        if ($dirujuk > 0) {
+            return back()->with('error', "OPD {$opd->nama} masih disebut di {$dirujuk} baris konteks risiko, jadi tidak bisa dihapus. Ubah dulu isian OPD di baris-baris itu, atau ganti nama OPD ini.");
+        }
 
         $opd->delete();
 

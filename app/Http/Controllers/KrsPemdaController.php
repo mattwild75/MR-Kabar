@@ -89,17 +89,19 @@ class KrsPemdaController extends Controller
         // melihat seluruh periode, dipakai periode dari Data Umum.
         $data['PERIODE PENILAIAN'] = $this->periodeTerpilih($request)
             ?: $this->periodeBawaan($request);
+        [$data, $disamakan] = $this->hierarki->samakanTeksSimpul('krs_pemda', $data);
         KrsPemda::create($data);
         $sync->sync();
 
-        return redirect()->route('krs_pemda.index')->with('success', 'Data berhasil ditambahkan.');
+        return redirect()->route('krs_pemda.index')
+            ->with('success', 'Data berhasil ditambahkan.'.$this->hierarki->pesanPenyamaan($disamakan));
     }
 
     public function update(Request $request, KrsPemda $krs_pemda, KrsIrsSyncService $sync)
     {
         $this->ensureCanManage($request);
 
-        $data = $this->validated($request);
+        [$data, $disamakan] = $this->hierarki->samakanTeksSimpul('krs_pemda', $this->validated($request), null, $krs_pemda->id);
 
         // Kartu program non-prioritas menggabungkan banyak baris — satu baris
         // per pasangan indikator dan perangkat daerah. Menyimpannya sebagai
@@ -112,7 +114,7 @@ class KrsPemdaController extends Controller
         $sync->sync();
 
         return redirect()->route('krs_pemda.index')
-            ->with('success', 'Data berhasil diperbarui.'.($ringkas ? ' '.$ringkas : ''));
+            ->with('success', 'Data berhasil diperbarui.'.($ringkas ? ' '.$ringkas : '').$this->hierarki->pesanPenyamaan($disamakan));
     }
 
     /**
