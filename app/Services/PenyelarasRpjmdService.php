@@ -202,7 +202,7 @@ class PenyelarasRpjmdService
 
     /**
      * Kode hierarki 1a dan turunannya ("Misi 1", "Sasaran 1.1.1") diberikan menurut urutan ID
-     * (KrsIrsSyncService::buildLabeledHierarchy, KrsPemdaController). Supaya penomorannya sama
+     * (KrsIrsSyncService::buildLabeledHierarchy, HierarkiRisikoService). Supaya penomorannya sama
      * dengan naskah, baris target ke-i menempati ID hidup terkecil ke-i, sisanya ditambah di
      * belakang, dan ID hidup yang tidak terpakai dihapus lunak.
      *

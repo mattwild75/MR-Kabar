@@ -121,12 +121,6 @@ parameters:
 			path: app/Http/Controllers/Erpika/PegawaiController.php
 
 		-
-			message: '#^Parameter \#2 \$value of method Illuminate\\Support\\Collection\<string,int\>\:\:put\(\) expects int, true given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/KroPdController.php
-
-		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
 			identifier: method.notFound
 			count: 2

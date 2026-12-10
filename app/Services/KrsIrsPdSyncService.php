@@ -139,14 +139,14 @@ class KrsIrsPdSyncService
     /**
      * Membangun ulang hierarki SasaranRPJMD(ref)->Tujuan->SasaranPD->
      * Program->Kegiatan->SubKegiatan dari tbl_krs_pd, meregenerasi label
-     * berkode — identik logikanya dengan KrsPdController::buildHierarchy(),
+     * berkode — identik logikanya dengan HierarkiRisikoService::pohonKrsPd(),
      * plus label kode untuk Kegiatan/SubKegiatan yang tidak ada di versi
      * Pemda.
      *
      * PENTING: basis penomoran (Tujuan/Sasaran/Program/Kegiatan/SubKegiatan)
      * memakai KODE ASLI Sasaran RPJMD (mis. "1.1.1" dari
      * tbl_krs_irs_pemda.SASARAN_RPJMD), sama seperti
-     * KrsPdController::buildHierarchy() — supaya satu rantai kode utuh
+     * HierarkiRisikoService::pohonKrsPd() — supaya satu rantai kode utuh
      * dengan I_a_KRS_Pemda, bukan nomor urut lokal 1,2,3.
      */
     private function buildLabeledHierarchy($rows, array $pemdaBySasaran = []): array

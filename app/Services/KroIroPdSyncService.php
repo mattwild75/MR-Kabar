@@ -171,7 +171,7 @@ class KroIroPdSyncService
     /**
      * Membangun ulang hierarki SasaranRenstra(ref)->Program->Kegiatan->
      * SubKegiatan dari tbl_kro_pd, meregenerasi label berkode — identik
-     * logikanya dengan KroPdController::buildHierarchy(), plus lookup ke
+     * logikanya dengan HierarkiRisikoService::pohonKroPd(), plus lookup ke
      * tbl_krs_irs_pd (sudah berkode) untuk membawa naik Visi/Misi/Tujuan
      * RPJMD/Sasaran RPJMD/Tujuan Strategis PD/Sasaran Strategis PD ke
      * diagram.

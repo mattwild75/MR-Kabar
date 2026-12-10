@@ -9,6 +9,7 @@ use App\Models\CeeUnsur;
 use App\Models\DataUmum;
 use App\Models\Opd;
 use App\Models\User;
+use App\Services\CeeSimpulanService;
 use Illuminate\Database\Seeder;
 
 /**
@@ -218,9 +219,12 @@ class CeeContohSeeder extends Seeder
             // Dua sumber simpulan menurut Lampiran 5 Form 1.c: hasil reviu
             // dokumen (ada tidaknya kelemahan pada 1b) dan hasil survei
             // persepsi (modus jawaban 1a, di sini diwakili rata-ratanya).
-            $hasilDokumen = $adaKelemahan ? 'Kurang Memadai' : 'Memadai';
-            $hasilSurvei = $rataRata >= 2.5 ? 'Memadai' : 'Kurang Memadai';
-            $bertentangan = $hasilSurvei !== $hasilDokumen;
+            // Aturan hasil dokumen dan pertentangannya sama dengan Form Input
+            // dan Form Cetak (CeeSimpulanService).
+            $aturan = app(CeeSimpulanService::class);
+            $hasilDokumen = $aturan->hasilDokumen($adaKelemahan ? 1 : 0);
+            $hasilSurvei = $rataRata >= 2.5 ? CeeSimpulanService::MEMADAI : CeeSimpulanService::KURANG_MEMADAI;
+            $bertentangan = $aturan->bertentangan($hasilSurvei, $adaKelemahan ? 1 : 0);
 
             // Perdep kolom (g): bila kedua sumber bertentangan, simpulannya
             // ditarik lewat pendalaman atau professional judgement — dan

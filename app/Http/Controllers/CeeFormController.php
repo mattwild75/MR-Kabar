@@ -12,6 +12,7 @@ use App\Models\CeeUnsur;
 use App\Models\DataUmum;
 use App\Models\Opd;
 use App\Models\PengaturanPemda;
+use App\Services\CeeSimpulanService;
 use App\Services\StatusPengisianCeeService;
 use App\Support\SafeUpsert;
 use Illuminate\Http\Request;
@@ -38,6 +39,8 @@ class CeeFormController extends Controller
 {
     use MembatasiAksesOpd;
     use MengakhiriSesiAkunBersama;
+
+    public function __construct(private CeeSimpulanService $simpulan) {}
 
     /**
      * Sama seperti IrsPdController::TRIWULAN_OPTIONS — Target Waktu &
@@ -179,7 +182,7 @@ class CeeFormController extends Controller
         // Rekapitulasi jawaban yang SUDAH masuk utk OPD+tahun ini — dipakai
         // menghitung modus & simpulan langsung di halaman (live recap),
         // sesuai bentuk Form 1a asli (kolom R1..Rn + Modus + Simpulan).
-        $rekap = $opdId ? $this->hitungRekap1a($opdId, $tahun) : null;
+        $rekap = $opdId ? $this->simpulan->rekap1a($opdId, $tahun) : null;
 
         return Inertia::render('cee/form/Form1a', [
             'opdOptions' => $this->opdOptions($request),
@@ -355,50 +358,6 @@ class CeeFormController extends Controller
         return 'Anonim '.Str::upper(Str::random(6));
     }
 
-    /**
-     * Modus & simpulan per pertanyaan + simpulan per unsur, sesuai keterangan
-     * Form 1a: "Memadai" jika modus 3/4, "Kurang Memadai" jika modus 1/2;
-     * simpulan unsur "Memadai" hanya jika SEMUA pertanyaannya memadai.
-     */
-    private function hitungRekap1a(int $opdId, int $tahun): array
-    {
-        $jawaban = CeeJawaban::where('opd_id', $opdId)
-            ->where('tahun_penilaian', $tahun)
-            ->get()
-            ->groupBy('cee_pertanyaan_id');
-
-        $perPertanyaan = [];
-        foreach ($jawaban as $pertanyaanId => $rows) {
-            $nilaiList = $rows->pluck('nilai')->all();
-            $modus = $this->modus($nilaiList);
-            $perPertanyaan[$pertanyaanId] = [
-                'responden' => $rows->map(fn ($r) => [
-                    'nama' => $r->responden_nama,
-                    'jabatan' => $r->responden_jabatan,
-                    'nilai' => $r->nilai,
-                ])->values(),
-                'modus' => $modus,
-                'simpulan' => $modus !== null ? ($modus >= 3 ? 'Memadai' : 'Kurang Memadai') : null,
-            ];
-        }
-
-        return ['per_pertanyaan' => $perPertanyaan];
-    }
-
-    /** Modus (nilai paling sering muncul); jika seri, ambil yang tertinggi (paling optimis ke arah "Setuju"). */
-    private function modus(array $values): ?int
-    {
-        if (empty($values)) {
-            return null;
-        }
-        $counts = array_count_values($values);
-        arsort($counts);
-        $maxCount = reset($counts);
-        $candidates = array_keys(array_filter($counts, fn ($c) => $c === $maxCount));
-
-        return max($candidates);
-    }
-
     // ── Form 1b: Kelemahan Berdasarkan Dokumen ──────────────────────────
 
     public function form1b(Request $request)
@@ -516,7 +475,7 @@ class CeeFormController extends Controller
         $defaultPenyusun = null;
         $defaultKepalaOpd = null;
         if ($opdId) {
-            $rekap1a = $this->hitungRekap1a($opdId, $tahun)['per_pertanyaan'];
+            $rekap1a = $this->simpulan->rekap1a($opdId, $tahun)['per_pertanyaan'];
             $kelemahan1b = CeeKelemahanDokumen::where('opd_id', $opdId)->where('tahun_penilaian', $tahun)->get();
 
             // Ringkasan per unsur: simpulan 1a (semua pertanyaan memadai?) +
@@ -524,11 +483,9 @@ class CeeFormController extends Controller
             // bagi Sekretaris menyusun simpulan akhir.
             $ringkasan = $unsurs->map(function ($unsur) use ($rekap1a, $kelemahan1b) {
                 $pertanyaanIds = $unsur->pertanyaan()->pluck('id');
-                $simpulanList = $pertanyaanIds
-                    ->map(fn ($pid) => $rekap1a[$pid]['simpulan'] ?? null)
-                    ->filter();
-                $adaKurangMemadai = $simpulanList->contains('Kurang Memadai');
-                $simpulan1a = $simpulanList->isEmpty() ? null : ($adaKurangMemadai ? 'Kurang Memadai' : 'Memadai');
+                $simpulan1a = $this->simpulan->simpulanSurvei(
+                    $pertanyaanIds->map(fn ($pid) => $rekap1a[$pid]['simpulan'] ?? null)
+                );
                 $kelemahanUnsur = $kelemahan1b->where('cee_unsur_id', $unsur->id)->values();
 
                 return [
@@ -540,7 +497,7 @@ class CeeFormController extends Controller
                     // Dihitung di server, bukan di peramban, supaya penanda
                     // yang dilihat pengisi sama persis dengan yang dipakai
                     // store1c() saat mewajibkan penjelasan.
-                    'bertentangan' => self::bertentangan($simpulan1a, $kelemahanUnsur->count()),
+                    'bertentangan' => $this->simpulan->bertentangan($simpulan1a, $kelemahanUnsur->count()),
                 ];
             });
 
@@ -576,61 +533,6 @@ class CeeFormController extends Controller
             'defaultPenyusun' => $defaultPenyusun,
             'defaultKepalaOpd' => $defaultKepalaOpd,
         ]);
-    }
-
-    /**
-     * Apakah kedua sumber simpulan satu sub unsur saling bertentangan.
-     *
-     * Perdep Lampiran 5 Form 1.c kolom (g): "jika hasil antara penilaian awal
-     * dan survei persepsi bertentangan, maka lakukan pendalaman atau lakukan
-     * professional judgement untuk menyimpulkannya". Pertimbangan itu tidak
-     * berguna kalau tidak tertulis — karena itu keadaan ini yang dipakai
-     * mewajibkan Penjelasan, lihat store1c().
-     *
-     * Hasil reviu dokumen (1b) dibaca dari ADA TIDAKNYA kelemahan yang
-     * diklasifikasikan ke sub unsur ini, sama seperti yang dicetak pada Form
-     * 1c. Bila survei persepsi (1a) belum diisi sama sekali, tidak ada yang
-     * dapat dipertentangkan.
-     */
-    /**
-     * Peta cee_unsur_id => apakah kedua sumbernya bertentangan, untuk satu OPD
-     * dan tahun. Dihitung ulang dari data terkini, bukan dari kiriman peramban.
-     *
-     * @return array<int, bool>
-     */
-    private function unsurBertentangan(int $opdId, int $tahun): array
-    {
-        $rekap1a = $this->hitungRekap1a($opdId, $tahun)['per_pertanyaan'];
-        $kelemahan1b = CeeKelemahanDokumen::where('opd_id', $opdId)
-            ->where('tahun_penilaian', $tahun)
-            ->get();
-
-        return CeeUnsur::with('pertanyaan')->get()
-            ->mapWithKeys(function ($unsur) use ($rekap1a, $kelemahan1b) {
-                $simpulanList = $unsur->pertanyaan
-                    ->map(fn ($p) => $rekap1a[$p->id]['simpulan'] ?? null)
-                    ->filter();
-                $simpulanSurvei = $simpulanList->isEmpty()
-                    ? null
-                    : ($simpulanList->contains('Kurang Memadai') ? 'Kurang Memadai' : 'Memadai');
-
-                return [$unsur->id => self::bertentangan(
-                    $simpulanSurvei,
-                    $kelemahan1b->where('cee_unsur_id', $unsur->id)->count()
-                )];
-            })
-            ->all();
-    }
-
-    private static function bertentangan(?string $simpulanSurvei, int $jumlahKelemahan): bool
-    {
-        if ($simpulanSurvei === null) {
-            return false;
-        }
-
-        $hasilDokumen = $jumlahKelemahan === 0 ? 'Memadai' : 'Kurang Memadai';
-
-        return $simpulanSurvei !== $hasilDokumen;
     }
 
     public function store1c(Request $request)
@@ -673,7 +575,7 @@ class CeeFormController extends Controller
         // Diperiksa ULANG di server, bukan cukup di peramban: pertentangan
         // dihitung dari jawaban 1a dan kelemahan 1b milik OPD ybs, yang bisa
         // saja berubah setelah halaman dibuka.
-        $bertentangan = $this->unsurBertentangan((int) $data['opd_id'], (int) $data['tahun']);
+        $bertentangan = $this->simpulan->petaBertentangan((int) $data['opd_id'], (int) $data['tahun']);
         $galat = [];
 
         foreach ($data['simpulan'] as $i => $row) {
@@ -813,7 +715,7 @@ class CeeFormController extends Controller
      * Unsur2 dgn SIMPULAN FINAL 1c "Kurang Memadai" utk OPD+tahun ini —
      * dibaca LANGSUNG dari kolom cee_simpulan.simpulan (kolom (g) Lampiran 5
      * Form 1c, keputusan akhir Sekretaris Dinas/Badan), BUKAN lagi hasil
-     * mentah kuesioner 1a. Sebelumnya method ini salah memakai hitungRekap1a()
+     * mentah kuesioner 1a. Sebelumnya method ini salah memakai rekap 1a (CeeSimpulanService::rekap1a())
      * krn cee_simpulan belum py kolom status eksplisit (ditemukan lewat
      * pertanyaan user: kenapa label "Simpulan (1c)" di Form 1d padahal Form
      * 1c sendiri tidak py toggle penilaian) — sudah diperbaiki dgn menambah

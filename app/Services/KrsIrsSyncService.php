@@ -128,7 +128,7 @@ class KrsIrsSyncService
     }
 
     /**
-     * Sama seperti KrsPemdaController::removeLabel() — hanya
+     * Sama seperti TextNormalizer::removeLabel() — hanya
      * memotong prefix berpola label VBA ("Kata Angka :"), bukan sekadar
      * ambil teks setelah ":" terakhir, supaya konten asli yang mengandung
      * ":" sendiri tidak rusak.
@@ -165,7 +165,7 @@ class KrsIrsSyncService
      * Membangun ulang hierarki Visi->Misi->Tujuan->Sasaran->Program dari
      * tbl_krs_pemda, sekaligus meregenerasi label berkode (mis.
      * "Misi 1 : ...", "Sasaran 1.1.1 : ...") — logika penomoran identik
-     * dengan KrsPemdaController::buildHierarchy(), supaya kode
+     * dengan HierarkiRisikoService::pohonKrsPemda(), supaya kode
      * hierarki yang tampil di tbl_krs_irs_pemda selalu konsisten dengan
      * yang tampil di halaman KRS_Pemda.
      */

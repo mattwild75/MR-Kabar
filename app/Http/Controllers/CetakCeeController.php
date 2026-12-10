@@ -9,6 +9,7 @@ use App\Models\CeeSimpulan;
 use App\Models\CeeUnsur;
 use App\Models\Opd;
 use App\Models\PengaturanPemda;
+use App\Services\CeeSimpulanService;
 use App\Services\PdfPrintService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -21,6 +22,8 @@ use Inertia\Inertia;
 class CetakCeeController extends Controller
 {
     use SharesCetakContext;
+
+    public function __construct(private CeeSimpulanService $simpulan) {}
 
     /**
      * Hanya yang berhak lintas OPD yang melihat seluruh daftar; sisanya
@@ -84,7 +87,8 @@ class CetakCeeController extends Controller
     }
 
     /**
-     * Sama seperti CeeFormController::hitungRekap1a — dipakai jg utk cetak.
+     * Versi cetak dari CeeSimpulanService::rekap1a() — aturan modus dan
+     * simpulannya dari layanan itu, tambahan di sini hanya slot responden.
      * Setiap responden diberi SLOT (R1, R2, ...) yg KONSISTEN di semua baris
      * pertanyaan, berdasarkan urutan dia pertama kali menjawab (opd+tahun
      * yg sama) — sesuai tampilan asli Form 1a Perdep (kolom R1..Rn tetap,
@@ -113,7 +117,7 @@ class CetakCeeController extends Controller
         $perPertanyaan = [];
         foreach ($byPertanyaan as $pertanyaanId => $rows) {
             $nilaiList = $rows->pluck('nilai')->all();
-            $modus = $this->modus($nilaiList);
+            $modus = $this->simpulan->modus($nilaiList);
 
             $nilaiPerSlot = array_fill(0, $jumlahResponden, null);
             foreach ($rows as $r) {
@@ -130,7 +134,7 @@ class CetakCeeController extends Controller
                 'nilai_urut' => $rows->pluck('nilai')->values(),
                 'nilai_per_slot' => $nilaiPerSlot,
                 'modus' => $modus,
-                'simpulan' => $modus !== null ? ($modus >= 3 ? 'Memadai' : 'Kurang Memadai') : null,
+                'simpulan' => $this->simpulan->simpulanPertanyaan($modus),
             ];
         }
 
@@ -138,19 +142,6 @@ class CetakCeeController extends Controller
             'per_pertanyaan' => $perPertanyaan,
             'jumlah_responden' => $jumlahResponden,
         ];
-    }
-
-    private function modus(array $values): ?int
-    {
-        if (empty($values)) {
-            return null;
-        }
-        $counts = array_count_values($values);
-        arsort($counts);
-        $maxCount = reset($counts);
-        $candidates = array_keys(array_filter($counts, fn ($c) => $c === $maxCount));
-
-        return max($candidates);
     }
 
     public function cetak1a(Request $request)
@@ -170,10 +161,9 @@ class CetakCeeController extends Controller
         // Simpulan per unsur: "Memadai" hanya jika SEMUA pertanyaan unsur itu memadai.
         $simpulanUnsur = [];
         foreach ($unsurs as $unsur) {
-            $simpulanList = $unsur->pertanyaan->map(fn ($p) => $rekap[$p->id]['simpulan'] ?? null)->filter();
-            $simpulanUnsur[$unsur->id] = $simpulanList->isEmpty()
-                ? null
-                : ($simpulanList->contains('Kurang Memadai') ? 'Kurang Memadai' : 'Memadai');
+            $simpulanUnsur[$unsur->id] = $this->simpulan->simpulanSurvei(
+                $unsur->pertanyaan->map(fn ($p) => $rekap[$p->id]['simpulan'] ?? null)
+            );
         }
 
         return Inertia::render('cee/cetak/Cetak1a', [
@@ -248,10 +238,9 @@ class CetakCeeController extends Controller
      */
     private function buildRow1c($unsur, array $rekap1a, $kelemahan1b, $simpulan): array
     {
-        $simpulanList = $unsur->pertanyaan->map(fn ($p) => $rekap1a[$p->id]['simpulan'] ?? null)->filter();
-        $hasilSurvei = $simpulanList->isEmpty()
-            ? null
-            : ($simpulanList->contains('Kurang Memadai') ? 'Kurang Memadai' : 'Memadai');
+        $hasilSurvei = $this->simpulan->simpulanSurvei(
+            $unsur->pertanyaan->map(fn ($p) => $rekap1a[$p->id]['simpulan'] ?? null)
+        );
 
         $uraianSurvei = $unsur->pertanyaan
             ->filter(fn ($p) => ($rekap1a[$p->id]['simpulan'] ?? null) === 'Kurang Memadai')
@@ -259,7 +248,7 @@ class CetakCeeController extends Controller
             ->implode('; ');
 
         $kelemahanUnsur = $kelemahan1b->where('cee_unsur_id', $unsur->id)->values();
-        $hasilDokumen = $kelemahanUnsur->isEmpty() ? 'Memadai' : 'Kurang Memadai';
+        $hasilDokumen = $this->simpulan->hasilDokumen($kelemahanUnsur->count());
 
         return [
             'unsur' => $unsur,
@@ -273,7 +262,7 @@ class CetakCeeController extends Controller
             // pendalaman atau professional judgement. Baris semacam itu
             // ditandai supaya pembaca laporan tahu simpulan mana yang bertumpu
             // pada pertimbangan, bukan pada dua sumber yang sudah sepakat.
-            'bertentangan' => $hasilSurvei !== null && $hasilSurvei !== $hasilDokumen,
+            'bertentangan' => $this->simpulan->bertentangan($hasilSurvei, $kelemahanUnsur->count()),
         ];
     }
 
