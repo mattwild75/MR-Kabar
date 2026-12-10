@@ -648,9 +648,24 @@
             // sudah memperhitungkan scale), relatif ke ujung kiri-atas chart.
             const nodeCenterX = (eRect.left - cRect.left) + eRect.width / 2;
             const nodeCenterY = (eRect.top - cRect.top) + eRect.height / 2;
+
+            // Laman kini bisa digulir, jadi kotak diagram bisa sebagian
+            // berada di luar layar (mis. saat tombol Cari di atas masih
+            // terlihat). Node ditaruh di tengah BAGIAN KOTAK YANG TERLIHAT,
+            // bukan tengah kotak — supaya hasil tidak jatuh di bawah layar.
+            // Kalau yang terlihat terlalu sedikit, laman digulir dulu
+            // sampai kotak berada di atas layar.
+            let kRect = container.getBoundingClientRect();
+            if (Math.min(kRect.bottom, window.innerHeight) - Math.max(kRect.top, 0) < 200) {
+                window.scrollTo({ top: window.scrollY + kRect.top - 12 });
+                kRect = container.getBoundingClientRect();
+            }
+            const atasTerlihat = Math.max(kRect.top, 0) - kRect.top;
+            const bawahTerlihat = Math.min(kRect.bottom, window.innerHeight) - kRect.top;
+            const tengahTerlihat = (atasTerlihat + bawahTerlihat) / 2;
             container.scrollTo({
                 left: nodeCenterX - container.clientWidth / 2,
-                top: nodeCenterY - container.clientHeight / 2,
+                top: nodeCenterY - tengahTerlihat,
                 behavior: 'smooth',
             });
         }

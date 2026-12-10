@@ -34,7 +34,7 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="{{ asset('css/hierarchy.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/hierarchy.css') }}?v={{ filemtime(public_path('css/hierarchy.css')) }}">
 </head>
 <body>
     {{-- Halaman ini dimuat di dalam iframe pada halaman visualisasi;
@@ -112,7 +112,7 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/hierarchy.js') }}"></script>
+    <script src="{{ asset('js/hierarchy.js') }}?v={{ filemtime(public_path('js/hierarchy.js')) }}"></script>
     <script>
         window.addEventListener('DOMContentLoaded', function() {
             const data = @json($hierarchyData);
