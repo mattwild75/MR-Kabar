@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\BackupController;
 use App\Models\User;
+use App\Services\OperasiGitService;
 use App\Services\VersiSnapshotService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
@@ -308,10 +309,7 @@ class VersiSnapshotTest extends TestCase
 
     public function test_versi_yang_sudah_ada_tidak_dapat_dipakai_ulang(): void
     {
-        $tagAda = app(BackupController::class);
-        $adaTag = (new \ReflectionClass($tagAda))->getMethod('listGitTags');
-        $adaTag->setAccessible(true);
-        $daftar = $adaTag->invoke($tagAda);
+        $daftar = app(OperasiGitService::class)->daftarTag();
 
         if (empty($daftar)) {
             $this->markTestSkipped('Repository ini belum punya tag, tidak ada yang bisa ditabrakkan.');

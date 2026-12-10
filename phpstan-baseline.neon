@@ -19,70 +19,10 @@ parameters:
 			path: app/Http/Controllers/CadanganDriveController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CeeJawaban\>\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/CeeFormController.php
-
-		-
-			message: '#^Cannot call method locale\(\) on string\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Http/Controllers/CetakLaporanController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\MonitoringRtp\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/CetakLaporanController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\PencatatanKejadianRisiko\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/CetakLaporanController.php
-
-		-
 			message: '#^Method App\\Http\\Controllers\\CetakRtpController\:\:ambangPrioritas\(\) never returns null so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
 			path: app/Http/Controllers/CetakRtpController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\StrukturPengelolaRisiko\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/CetakStrukturPengelolaController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:peranTampil\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: app/Http/Controllers/Erpika/AnalisisController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\RppPenugasan\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/Erpika/AnalisisController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/Erpika/AnalisisController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:peranTampil\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Http/Controllers/Erpika/AnevaController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 3
-			path: app/Http/Controllers/Erpika/AnevaController.php
 
 		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,App\\Models\\RppLaporan\>\:\:filter\(\) expects \(callable\(App\\Models\\RppLaporan, int\)\: bool\)\|null, Closure\(mixed\)\: \(string\|null\) given\.$#'
@@ -97,18 +37,6 @@ parameters:
 			path: app/Http/Controllers/Erpika/DataTerhapusController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\RppPenugasan\>\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/Erpika/PegawaiController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\RppPenugasan\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/Erpika/PegawaiController.php
-
-		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
 			identifier: method.notFound
 			count: 2
@@ -121,12 +49,6 @@ parameters:
 			path: app/Http/Controllers/KrsPicExcelController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\LaporanKecurangan\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/LaporanKecuranganController.php
-
-		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{dari\: string, isi\: string, pada\: string\|null\}, Closure\(App\\Models\\PesanLaporanKecurangan\)\: array\{dari\: string, isi\: string, pada\: string\|null\} given\.$#'
 			identifier: argument.type
 			count: 2
@@ -135,24 +57,6 @@ parameters:
 		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
 			identifier: method.notFound
-			count: 1
-			path: app/Http/Controllers/LaporanKejadianController.php
-
-		-
-			message: '#^Cannot call method format\(\) on string\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Http/Controllers/LaporanKejadianController.php
-
-		-
-			message: '#^Cannot call method locale\(\) on string\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: app/Http/Controllers/LaporanKejadianController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),App\\Models\\LaporanKejadianRisiko\>\:\:transform\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
 			count: 1
 			path: app/Http/Controllers/LaporanKejadianController.php
 
@@ -173,18 +77,6 @@ parameters:
 			identifier: method.notFound
 			count: 1
 			path: app/Http/Controllers/MediaFolderController.php
-
-		-
-			message: '#^Parameter \#1 \$array of function usort contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 2
-			path: app/Http/Controllers/MonitoringEvaluasiController.php
-
-		-
-			message: '#^Parameter \#2 \$callback of function usort contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 2
-			path: app/Http/Controllers/MonitoringEvaluasiController.php
 
 		-
 			message: '#^Match expression does not handle remaining value\: string$#'
@@ -211,12 +103,6 @@ parameters:
 			path: app/Http/Controllers/Pkpt/PkptFaktorRisikoController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Pkpt\\PkptPenilaian\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/Pkpt/PkptPenilaianController.php
-
-		-
 			message: '#^Parameter \#1 \$periode of method App\\Http\\Controllers\\Pkpt\\PkptPenilaianController\:\:pastikanPeriodeTerbuka\(\) expects App\\Models\\Pkpt\\PkptPeriode, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -235,82 +121,10 @@ parameters:
 			path: app/Http/Controllers/Pkpt/PkptPetaAuditanController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Pkpt\\PkptPenilaian\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/Pkpt/PkptRencanaController.php
-
-		-
 			message: '#^Parameter \#1 \$periode of method App\\Http\\Controllers\\Pkpt\\PkptRencanaController\:\:pastikanPeriodeTerbuka\(\) expects App\\Models\\Pkpt\\PkptPeriode, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
 			identifier: argument.type
 			count: 2
 			path: app/Http/Controllers/Pkpt/PkptRencanaController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\ProgramBupatiRisikoUsulan\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\ProgramPembangunanBupati\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: \(array\{pivot_id\: int, tipe\: string, id\: int\<0, max\>, kode_risiko\: string\|null, uraian_risiko\: string, opd_penanggung_jawab\: mixed, skala_risiko\: int\<0, max\>\|null, url\: non\-falsy\-string, program_semua\: Illuminate\\Support\\Collection\<int, array\{nomor\: int, pivot_id\: mixed\}\>\}\|null\), Closure\(App\\Models\\ProgramBupatiRisiko\)\: \(array\{pivot_id\: int, tipe\: string, id\: int\<0, max\>, kode_risiko\: string\|null, uraian_risiko\: string, opd_penanggung_jawab\: mixed, skala_risiko\: int\<0, max\>\|null, url\: non\-falsy\-string, program_semua\: Illuminate\\Support\\Collection\<int, array\{nomor\: int, pivot_id\: mixed\}\>\}\|null\) given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:filter\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:sortBy\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:sortByDesc\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$value of function collect contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#2 \$program of method App\\Http\\Controllers\\ProgramBupatiRisikoController\:\:catatUsulan\(\) expects App\\Models\\ProgramPembangunanBupati, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/ProgramBupatiRisikoController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Spatie\\MediaLibrary\\MediaCollections\\Models\\Media\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/RiskEvidenceController.php
 
 		-
 			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:notify\(\)\.$#'
@@ -325,78 +139,6 @@ parameters:
 			path: app/Http/Controllers/RiskExcelController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Spatie\\Activitylog\\Models\\Activity\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/RiwayatBarisController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:laporans\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:obriks\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:teamMembers\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Rpp\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 3
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{employee_id\: int\<0, max\>\|null, role\: ''anggota_tim''\|''ketua_tim''\|''koordinator''\|''ppj'', peran_teks\: string\|null, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, hari_kantor\: int\<0, max\>\|null, hari_lapangan\: int\<0, max\>\|null, tarif_per_hari\: int\<0, max\>\|null\}, Closure\(App\\Models\\RppTeamMember\)\: array\{employee_id\: int\<0, max\>\|null, role\: ''anggota_tim''\|''ketua_tim''\|''koordinator''\|''ppj'', peran_teks\: string\|null, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, hari_kantor\: int\<0, max\>\|null, hari_lapangan\: int\<0, max\>\|null, tarif_per_hari\: int\<0, max\>\|null\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{id\: int, urutan\: int\<0, max\>, uraian\: string\|null, obriks\: array\<mixed\>, sifat\: string\|null, lokasi\: string, tarif_sppd\: int, biaya_sppd\: int, jumlah_laporan\: int\<0, max\>\|null, tmt\: string\|null, nomor_st\: string\|null, status\: ''draft''\|''lhp_terbit''\|''selesai''\|''st_terbit'', ketua_tim\: mixed, tim\: array\<int, array\{nama\: string, peran\: string, hari\: int\<0, max\>\}\>\}, Closure\(App\\Models\\RppPenugasan\)\: array\{id\: int, urutan\: int\<0, max\>, uraian\: string\|null, obriks\: array\<mixed\>, sifat\: string\|null, lokasi\: string, tarif_sppd\: int, biaya_sppd\: int, jumlah_laporan\: int\<0, max\>\|null, tmt\: string\|null, nomor_st\: string\|null, status\: ''draft''\|''lhp_terbit''\|''selesai''\|''st_terbit'', ketua_tim\: mixed, tim\: array\<int, array\{nama\: string, peran\: string, hari\: int\<0, max\>\}\>\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{nama\: string, peran\: string, hari\: int\<0, max\>\}, Closure\(App\\Models\\RppTeamMember\)\: array\{nama\: string, peran\: string, hari\: int\<0, max\>\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{urutan\: int\<0, max\>, uraian\: string\|null, sifat\: string\|null, lokasi\: ''dalam''\|''luar''\|null, jumlah_laporan\: int\<0, max\>\|null, tmt_teks\: string\|null, nomor_sp\: string\|null, nomor_st\: string\|null, nomor_kp\: string\|null, capaian_output\: string\|null, status\: ''draft''\|''lhp_terbit''\|''selesai''\|''st_terbit'', masa_tugas_mulai\: string\|null, masa_tugas_selesai\: string\|null, tanggal_st\: string\|null, obriks\: array\<mixed\>, tim\: array\<int, array\{employee_id\: int\<0, max\>\|null, role\: ''anggota_tim''\|''ketua_tim''\|''koordinator''\|''ppj'', peran_teks\: string\|null, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, hari_kantor\: int\<0, max\>\|null, hari_lapangan\: int\<0, max\>\|null, tarif_per_hari\: int\<0, max\>\|null\}\>, laporans\: array\<int, array\{nomor_laporan\: mixed, tanggal_laporan\: mixed\}\>\}, Closure\(App\\Models\\RppPenugasan\)\: array\{urutan\: int\<0, max\>, uraian\: string\|null, sifat\: string\|null, lokasi\: ''dalam''\|''luar''\|null, jumlah_laporan\: int\<0, max\>\|null, tmt_teks\: string\|null, nomor_sp\: string\|null, nomor_st\: string\|null, nomor_kp\: string\|null, capaian_output\: string\|null, status\: ''draft''\|''lhp_terbit''\|''selesai''\|''st_terbit'', masa_tugas_mulai\: string\|null, masa_tugas_selesai\: string\|null, tanggal_st\: string\|null, obriks\: array\<mixed\>, tim\: array\<int, array\{employee_id\: int\<0, max\>\|null, role\: ''anggota_tim''\|''ketua_tim''\|''koordinator''\|''ppj'', peran_teks\: string\|null, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, hari_kantor\: int\<0, max\>\|null, hari_lapangan\: int\<0, max\>\|null, tarif_per_hari\: int\<0, max\>\|null\}\>, laporans\: array\<int, array\{nomor_laporan\: mixed, tanggal_laporan\: mixed\}\>\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/RppController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{no\: int, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, peran\: string, dk\: int\<0, max\>, lk\: int\<0, max\>\}, Closure\(App\\Models\\RppTeamMember, int\)\: array\{no\: int, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, peran\: string, dk\: int\<0, max\>, lk\: int\<0, max\>\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/RppPrintController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{urutan\: int\<0, max\>, uraian\: string\|null, obriks\: array\<mixed\>, sifat\: string\|null, jumlah_laporan\: int\<0, max\>\|null, tmt\: string\|null, tim\: array\<int, array\{no\: int, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, peran\: string, dk\: int\<0, max\>, lk\: int\<0, max\>\}\>\}, Closure\(App\\Models\\RppPenugasan\)\: array\{urutan\: int\<0, max\>, uraian\: string\|null, obriks\: array\<mixed\>, sifat\: string\|null, jumlah_laporan\: int\<0, max\>\|null, tmt\: string\|null, tim\: array\<int, array\{no\: int, nama\: string, nip\: string\|null, pangkat\: string\|null, golongan\: string\|null, peran\: string, dk\: int\<0, max\>, lk\: int\<0, max\>\}\>\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Http/Controllers/RppPrintController.php
-
-		-
 			message: '#^Call to an undefined static method Illuminate\\Database\\Eloquent\\Model\:\:onlyTrashed\(\)\.$#'
 			identifier: staticMethod.notFound
 			count: 1
@@ -409,34 +151,10 @@ parameters:
 			path: app/Http/Controllers/TroubleshootReportController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),App\\Models\\TroubleshootReport\>\:\:transform\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/TroubleshootReportController.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Spatie\\MediaLibrary\\MediaCollections\\Models\\Media\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Http/Controllers/UserFileController.php
-
-		-
 			message: '#^Property App\\Models\\Menu\:\:\$children is not writable\.$#'
 			identifier: assign.propertyReadOnly
 			count: 1
 			path: app/Http/Middleware/ShareMenus.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:biayaSppd\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Models/Rpp.php
-
-		-
-			message: '#^Offset ''anggota_tim''\|''ketua_tim''\|''koordinator''\|''ppj'' on array\{pj\: ''Penanggung Jawab'', wpj\: ''Wakil Penanggung…'', dalnis\: ''Pengendali Teknis'', kt\: ''Ketua Tim'', at\: ''Anggota Tim''\} on left side of \?\? does not exist\.$#'
-			identifier: nullCoalesce.offset
-			count: 1
-			path: app/Models/RppTeamMember.php
 
 		-
 			message: '#^Offset ''draft''\|''lhp_terbit''\|''selesai''\|''st_terbit'' on array\{lhp_terbit\: array\{''M'', ''FF00B050''\}, nomor_diminta\: array\{''N'', ''FFFFFF00''\}, st_terbit\: array\{''O'', ''FFFF0000''\}, draft\: array\{''O'', ''FFFF0000''\}, selesai\: array\{''O'', ''FFFF0000''\}\} in isset\(\) always exists and is not nullable\.$#'
@@ -455,9 +173,3 @@ parameters:
 			identifier: method.notFound
 			count: 1
 			path: app/Services/Pkpt/PkptPerhitunganService.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:tmtTampil\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Services/RppExcelService.php

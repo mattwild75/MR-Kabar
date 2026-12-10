@@ -18,15 +18,15 @@ Dua belas controller terberat menampung **hampir separuh** seluruh baris:
 | --- | ---: | --- |
 | ~~CetakRisikoController~~ | ~~1.174~~ → 355 | **SELESAI 10 Des 2026** — lihat butir 3 |
 | ~~DashboardController~~ | ~~1.082~~ → 103 | **SELESAI 12 Sep 2026** — 16 pembangun widget kini di `DasborService` (1.006 baris) |
-| BackupController | 1.066 | git, snapshot, pemulihan — sebagian sudah di `VersiSnapshotService` |
+| ~~BackupController~~ | ~~748~~ → 583 | **SELESAI 11 Des 2026** — perintah git ke `OperasiGitService`, isi halaman ke `PanelCadanganService`; urutan pengaman (kunci, cadangan dulu, pemeriksaan GitHub) sengaja tetap di controller |
 | CeeFormController | ~~949~~ → 859 | **aturan simpulan SELESAI 10 Des 2026** — lihat butir 4; sisanya penyimpanan form |
 | ~~KrsPemdaController~~ | ~~818~~ → 185 | **SELESAI 10 Des 2026** — lihat butir 1 di bawah |
-| MonitoringEvaluasiController | 809 | skor target/aktual, efektivitas |
+| ~~MonitoringEvaluasiController~~ | ~~809~~ → 288 | **SELESAI 11 Des 2026** — `MonitoringEvaluasiService` |
 | ~~KrsPdController~~ | ~~787~~ → 187 | **SELESAI 10 Des 2026** |
 | ~~KroPdController~~ | ~~772~~ → 200 | **SELESAI 10 Des 2026** |
 | Pkpt/CetakPkptController | 644 | sebagian sudah di `PkptPerhitunganService` |
-| CetakLaporanController | 609 | narasi Form 11–13 |
-| ProgramBupatiRisikoController | 594 | pengaitan risiko ↔ program |
+| ~~CetakLaporanController~~ | ~~609~~ → 316 | **SELESAI 11 Des 2026** — `CetakLaporanService` |
+| ~~ProgramBupatiRisikoController~~ | ~~594~~ → 270 | **SELESAI 11 Des 2026** — `ProgramBupatiRisikoService` |
 | KaeresRoController | 482 | — |
 
 ## Yang sudah benar, dan menjadi contoh
@@ -93,6 +93,19 @@ banyak duplikatnya** — di situ pemisahan langsung mengurangi pekerjaan:
    bukan aturan aplikasi; menyamakannya mengubah isi data contoh, jadi rilis
    tersendiri bila diperlukan.
 
+5. ~~**MonitoringEvaluasi, CetakLaporan, ProgramBupatiRisiko, Backup**~~ —
+   **selesai 11 Desember 2026.** Masing-masing ke satu layanan
+   (`MonitoringEvaluasiService`, `CetakLaporanService`,
+   `ProgramBupatiRisikoService`, serta `OperasiGitService` +
+   `PanelCadanganService` untuk Backup), dipindah apa adanya. Diverifikasi:
+   JSON prop 51 kombinasi halaman (Form 8-9 dan 10, Cetak Laporan 11-14,
+   Risiko 100 Program Bupati, pencarian risiko, Backup; sebagai super-admin,
+   admin, dan PIC) identik byte-per-byte sebelum/sesudah. Karena data
+   monitoring, kejadian, dan RTP CEE di lokal kosong, perekamnya memasang data
+   uji (258 monitoring, 86 kejadian, 9 RTP CEE, id dan waktu tetap) di dalam
+   transaksi yang dibatalkan sesudahnya. Relasi model Program Bupati kini
+   bertipe generik, sehingga 48 entri baseline PHPStan yang basi ikut hilang.
+
 Sisanya menyusul dengan pola yang sama. Satu controller per rilis, tes lulus
 sebelum dan sesudah, tidak ada perubahan perilaku yang disengaja di rilis
 yang sama dengan pemisahannya.
@@ -112,3 +125,4 @@ Angka awal: **21.390** baris controller, **13** layanan.
 | 12 Sep 2026 | 20.948 | 14 | DashboardController → DasborService (−979); sementara itu masuk modul RPP/ERPIKA (+~1.100) |
 | 10 Des 2026 | 23.010 | 38 | KrsPemda/KrsPd/KroPd → HierarkiRisikoService (−1.819); kenaikan sejak September dari modul ERPIKA, AREP, PKPT, MR Fraud |
 | 11 Des 2026 | 22.058 | 40 | + CeeSimpulanService, CetakRisikoService (CetakRisiko −835, CeeForm/CetakCee −~140) |
+| 11 Des 2026 (sore) | 20.773 | 54 | + MonitoringEvaluasi/CetakLaporan/ProgramBupatiRisiko/Backup ke lima layanan (−1.303); RujukanOpdService dari R-08 |

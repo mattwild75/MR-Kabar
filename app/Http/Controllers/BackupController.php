@@ -5,26 +5,25 @@ namespace App\Http\Controllers;
 use App\Models\SettingApp;
 use App\Services\CadanganService;
 use App\Services\KesehatanServerService;
+use App\Services\OperasiGitService;
+use App\Services\PanelCadanganService;
 use App\Services\PemeriksaanGitService;
 use App\Services\PeringatanServerService;
 use App\Services\VersiSnapshotService;
 use App\Support\CatatanDeployTerakhir;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Process;
 use Inertia\Inertia;
 
 class BackupController extends Controller
 {
-    /** Skrip deploy milik root di server produksi (docs/server/deploy-mrkabar.sh). */
-    private const SKRIP_DEPLOY = '/usr/local/bin/deploy-mrkabar.sh';
-
     public function __construct(
         private readonly VersiSnapshotService $versi,
         private readonly CadanganService $cadangan,
         private readonly CadanganDriveController $drive,
+        private readonly OperasiGitService $git,
+        private readonly PanelCadanganService $panel,
     ) {}
 
     /**
@@ -104,149 +103,21 @@ class BackupController extends Controller
     {
         $this->ensureSuperAdmin();
 
-        $realPath = $this->cadangan->folderCadangan();
-
-        $files = File::exists($realPath) ? File::files($realPath) : [];
-
-        // Sidik jari tiap snapshot versi, dipakai mengenali backup harian yang
-        // isinya ternyata sama persis dengan snapshot sebuah versi (memang
-        // demikian tepat setelah "Tandai Versi", karena keduanya berasal dari
-        // satu dump yang sama). Tanpa penandaan ini operator melihat sederet
-        // berkas bertanggal tanpa tahu mana yang bersejarah.
-        $sidikVersi = collect($this->versi->manifes())
-            ->filter(fn ($baris) => ! empty($baris['sidik_jari']))
-            ->mapWithKeys(fn ($baris) => [$baris['sidik_jari'] => $baris['tag']]);
-
-        $backups = collect($files)
-            ->filter(fn ($file) => $file->getExtension() === 'zip')
-            ->map(fn ($file) => [
-                'name' => $file->getFilename(),
-                'size' => $file->getSize(),
-                'last_modified' => $file->getMTime(),
-                'download_url' => route('backup.download', ['file' => $file->getFilename()]),
-                'versi' => $sidikVersi->get(hash_file('sha256', $file->getPathname())),
-            ])
-            ->sortByDesc('last_modified')
-            ->values();
-
         return Inertia::render('backup/Index', [
-            'backups' => $backups,
+            'backups' => $this->panel->daftarCadangan(),
             'canPushGit' => true,
             'gitSyncEnabled' => (bool) SettingApp::cached()?->git_sync_enabled,
-            'gitTags' => $this->listGitTags(),
-            'penjadwal' => $this->statusPenjadwal(),
+            'gitTags' => $this->git->daftarTag(),
+            'penjadwal' => $this->panel->statusPenjadwal(),
             'kesehatan' => Cache::get('kesehatan_server_terakhir'),
-            'pemeriksaan' => $this->statusPemeriksaan(),
-            'versi' => $this->daftarVersi(),
+            'pemeriksaan' => $this->panel->statusPemeriksaan(),
+            'versi' => $this->panel->daftarVersi(),
             'commitSekarang' => $this->versi->commitSekarang(),
             'drive' => $this->drive->ringkasan(),
             'deployTerakhir' => CatatanDeployTerakhir::baca(),
-            'adaSkripDeploy' => PHP_OS_FAMILY !== 'Windows' && is_file(self::SKRIP_DEPLOY),
+            'adaSkripDeploy' => $this->git->adaSkripDeploy(),
             'arsipTerkunci' => $this->cadangan->arsipTerkunci(),
         ]);
-    }
-
-    /**
-     * Daftar versi yang punya snapshot database, digabung dengan tag git yang
-     * ada di repo tetapi BELUM punya snapshot. Tag tanpa snapshot sengaja
-     * tetap ditampilkan dan diberi tanda — itulah tag lama yang dibuat sebelum
-     * fitur ini ada, dan operator perlu tahu bahwa rollback ke sana hanya akan
-     * memundurkan kode tanpa data yang sepadan.
-     */
-    private function daftarVersi(): array
-    {
-        $manifes = collect($this->versi->manifes())->keyBy('tag');
-
-        return collect($this->listGitTags())
-            ->map(function (string $tag) use ($manifes) {
-                $catatan = $manifes->get($tag);
-
-                return [
-                    'tag' => $tag,
-                    'commit' => $catatan['commit'] ?? null,
-                    'dibuat' => $catatan['dibuat'] ?? null,
-                    'ukuran' => $catatan['ukuran'] ?? null,
-                    'migrasi_terakhir' => $catatan['migrasi_terakhir'] ?? null,
-                    'jumlah_migrasi' => $catatan['jumlah_migrasi'] ?? null,
-                    'cacah_tabel' => $catatan['cacah_tabel'] ?? null,
-                    'catatan' => $catatan['catatan'] ?? null,
-                    'ada_snapshot' => $this->versi->snapshotAda($tag),
-                    'unduh_url' => route('backup.versi.unduh', ['tag' => $tag]),
-                ];
-            })
-            ->values()
-            ->all();
-    }
-
-    /**
-     * Keadaan penjadwal tugas berkala, dibaca dari detak yang ditulis tiap
-     * menit di routes/console.php.
-     *
-     * Ditaruh di halaman Backup karena di sinilah pemeliharaan server
-     * dilihat, dan halaman ini sudah khusus super-admin. Toleransinya satu
-     * jam, jauh di atas selang satu menit — supaya server yang sesaat sibuk
-     * atau baru saja di-restart tidak langsung dituduh mati penjadwalnya.
-     */
-    private function statusPenjadwal(): array
-    {
-        $detak = Cache::get('penjadwal_detak_terakhir');
-
-        return [
-            'terakhir' => $detak ? Carbon::createFromTimestamp($detak)->toDateTimeString() : null,
-            'menitLalu' => $detak ? (int) Carbon::createFromTimestamp($detak)->diffInMinutes(now(), true) : null,
-            'sehat' => $detak !== null && Carbon::createFromTimestamp($detak)->greaterThan(now()->subHour()),
-        ];
-    }
-
-    /**
-     * Hasil pemeriksaan keutuhan data mingguan (lihat routes/console.php).
-     *
-     * Tiga pemeriksaan — rujukan OPD, hierarki, dan volume halaman — masing
-     * masing menjawab satu temuan audit yang gejalanya TIDAK terlihat oleh
-     * pengguna. Karena itu hasilnya harus punya tempat untuk ditampilkan;
-     * pemeriksaan yang jalan tiap Senin tetapi tak pernah dibaca sama tidak
-     * berguna dengan pemeriksaan yang tak pernah jalan.
-     *
-     * Kembali array kosong kalau belum pernah ada tik mingguan yang lewat —
-     * halaman Backup menampilkannya sebagai "belum pernah diperiksa", bukan
-     * sebagai sehat.
-     *
-     * @return array<int, array{judul: string, sehat: bool, terakhir: string, hariLalu: int}>
-     */
-    private function statusPemeriksaan(): array
-    {
-        return collect(Cache::get('pemeriksaan_keutuhan', []))
-            ->map(fn (array $h) => [
-                'judul' => $h['judul'],
-                'sehat' => $h['sehat'],
-                'terakhir' => Carbon::createFromTimestamp($h['waktu'])->toDateTimeString(),
-                'hariLalu' => (int) Carbon::createFromTimestamp($h['waktu'])->diffInDays(now(), true),
-            ])
-            ->sortBy('judul')
-            ->values()
-            ->all();
-    }
-
-    /**
-     * Daftar tag git yang ada di repo lokal server ini (mis. v1.0.0,
-     * v1.0.1) — dipakai dropdown "Checkout ke Versi Tag" di halaman
-     * Backup. Diurutkan versi terbaru dulu (`--sort=-v:refname`, git native
-     * semver-aware sort, bukan sort string biasa supaya v1.0.10 tidak
-     * muncul sebelum v1.0.2). Tidak melempar error kalau git tidak
-     * tersedia/bukan repo — cukup kembalikan array kosong supaya halaman
-     * Backup tetap bisa dibuka.
-     */
-    private function listGitTags(): array
-    {
-        $result = Process::timeout(15)->run([
-            'git', '-C', base_path(), 'tag', '-l', '--sort=-v:refname',
-        ]);
-
-        if (! $result->successful()) {
-            return [];
-        }
-
-        return array_values(array_filter(array_map('trim', explode("\n", $result->output()))));
     }
 
     /**
@@ -283,23 +154,9 @@ class BackupController extends Controller
             // Langkah 2: commit + push kode.
             $message = trim((string) $request->input('message')) ?: 'Backup kode via aplikasi — '.now()->toDateTimeString();
 
-            $base = base_path();
-            $steps = [
-                ['git', '-C', $base, 'add', '-A'],
-                ['git', '-C', $base, 'commit', '-m', $message, '--allow-empty-message'],
-                ['git', '-C', $base, 'push', 'origin', 'HEAD'],
-            ];
-
-            foreach ($steps as $cmd) {
-                $result = Process::timeout(120)->run($cmd);
-
-                // "nothing to commit" bukan kegagalan — lanjut ke push spt biasa.
-                if (! $result->successful() && ! str_contains($result->errorOutput(), 'nothing to commit')) {
-                    return redirect()->back()->with(
-                        'error',
-                        'Backup database berhasil, tapi git push gagal: '.trim($result->errorOutput() ?: $result->output())
-                    );
-                }
+            $galat = $this->git->commitDanPush($message);
+            if ($galat !== null) {
+                return redirect()->back()->with('error', 'Backup database berhasil, tapi git push gagal: '.$galat);
             }
 
             return redirect()->back()->with('success', 'Backup database (lokal) & push kode ke GitHub berhasil.');
@@ -425,23 +282,15 @@ class BackupController extends Controller
                 return redirect()->back()->with('error', 'Backup database gagal, deploy dibatalkan: '.$e->getMessage());
             }
 
-            $skrip = self::SKRIP_DEPLOY;
-            if (PHP_OS_FAMILY !== 'Windows' && is_file($skrip)) {
-                $result = Process::timeout(900)->run(['sudo', '-n', $skrip]);
-            } else {
-                $result = Process::timeout(120)->run(['git', '-C', base_path(), 'pull', '--tags', 'origin', 'HEAD']);
-            }
-
-            $log = trim($result->output().'
-'.$result->errorOutput());
+            ['sukses' => $sukses, 'log' => $log] = $this->git->jalankanDeploy();
             Cache::forever('deploy_terakhir', [
                 'waktu' => now()->toDateTimeString(),
-                'sukses' => $result->successful(),
+                'sukses' => $sukses,
                 'log' => mb_substr($log, -4000),
                 'oleh' => auth()->user()?->name,
             ]);
 
-            if (! $result->successful()) {
+            if (! $sukses) {
                 return redirect()->back()->with('error', 'Deploy gagal — lihat log di kartu Deploy. Backup sebelum deploy tersimpan di daftar backup.');
             }
 
@@ -480,7 +329,7 @@ class BackupController extends Controller
             'pulihkan_database' => ['nullable', 'boolean'],
         ]);
 
-        $availableTags = $this->listGitTags();
+        $availableTags = $this->git->daftarTag();
         if (! in_array($data['tag'], $availableTags, true)) {
             return redirect()->back()->with('error', 'Tag "'.$data['tag'].'" tidak ditemukan di repository ini.');
         }
@@ -492,14 +341,9 @@ class BackupController extends Controller
                 return redirect()->back()->with('error', 'Backup database gagal, checkout tag dibatalkan: '.$e->getMessage());
             }
 
-            $base = base_path();
-            $result = Process::timeout(60)->run(['git', '-C', $base, 'reset', '--hard', $data['tag']]);
-
-            if (! $result->successful()) {
-                return redirect()->back()->with(
-                    'error',
-                    'Checkout ke tag "'.$data['tag'].'" gagal: '.trim($result->errorOutput() ?: $result->output())
-                );
+            $galat = $this->git->resetKeTag($data['tag']);
+            if ($galat !== null) {
+                return redirect()->back()->with('error', 'Checkout ke tag "'.$data['tag'].'" gagal: '.$galat);
             }
 
             // Kode sudah mundur. Kalau operator memilih memulihkan datanya
@@ -576,7 +420,7 @@ class BackupController extends Controller
             'tag.regex' => 'Nama versi harus berbentuk v<angka>.<angka>.<angka>, misalnya v1.0.4.',
         ]);
 
-        if (in_array($data['tag'], $this->listGitTags(), true)) {
+        if (in_array($data['tag'], $this->git->daftarTag(), true)) {
             return redirect()->back()->with(
                 'error',
                 'Versi '.$data['tag'].' sudah ada. Memindahkan tag yang sudah dipublikasikan akan membuat '
@@ -590,32 +434,23 @@ class BackupController extends Controller
         }
 
         return $this->cadangan->denganKunci(function () use ($data, $wajibPush) {
-            $base = base_path();
             $pesanCommit = 'Tandai versi '.$data['tag'].($data['catatan'] ? ' — '.$data['catatan'] : '');
 
             // Langkah 1: pastikan tidak ada perubahan yang tertinggal di luar
             // versi ini. "nothing to commit" bukan kegagalan — artinya working
             // tree memang sudah bersih dan tag akan menunjuk HEAD apa adanya.
-            foreach ([['git', '-C', $base, 'add', '-A'], ['git', '-C', $base, 'commit', '-m', $pesanCommit]] as $cmd) {
-                $hasil = Process::timeout(120)->run($cmd);
-                if (! $hasil->successful() && ! str_contains($hasil->output().$hasil->errorOutput(), 'nothing to commit')) {
-                    return redirect()->back()->with(
-                        'error',
-                        'Gagal menyimpan perubahan sebelum menandai versi: '.trim($hasil->errorOutput() ?: $hasil->output())
-                    );
-                }
+            $galat = $this->git->commitSemua($pesanCommit);
+            if ($galat !== null) {
+                return redirect()->back()->with('error', 'Gagal menyimpan perubahan sebelum menandai versi: '.$galat);
             }
 
             // Langkah 2: buat tag beranotasi (bukan tag ringan) supaya
             // pembuatnya, waktunya, dan catatannya ikut tersimpan di dalam
             // objek tag itu sendiri, bukan cuma di manifes aplikasi.
             $anotasi = $data['catatan'] ?: 'Versi '.$data['tag'];
-            $hasilTag = Process::timeout(60)->run(['git', '-C', $base, 'tag', '-a', $data['tag'], '-m', $anotasi]);
-            if (! $hasilTag->successful()) {
-                return redirect()->back()->with(
-                    'error',
-                    'Gagal membuat tag '.$data['tag'].': '.trim($hasilTag->errorOutput() ?: $hasilTag->output())
-                );
+            $galat = $this->git->buatTag($data['tag'], $anotasi);
+            if ($galat !== null) {
+                return redirect()->back()->with('error', 'Gagal membuat tag '.$data['tag'].': '.$galat);
             }
 
             // Langkah 3: snapshot database. Gagal di sini berarti tag dibatalkan.
@@ -623,7 +458,7 @@ class BackupController extends Controller
                 $catatan = $this->versi->rekam($data['tag'], $this->cadangan->folderCadangan(), $data['catatan'] ?? null);
                 $this->cadangan->simpanHanyaTerbaru();
             } catch (\Throwable $e) {
-                Process::timeout(60)->run(['git', '-C', $base, 'tag', '-d', $data['tag']]);
+                $this->git->hapusTag($data['tag']);
 
                 return redirect()->back()->with(
                     'error',
@@ -635,11 +470,11 @@ class BackupController extends Controller
                 .round($catatan['ukuran'] / 1024).' KB pada '.$catatan['jumlah_migrasi'].' migrasi.';
 
             if ($wajibPush) {
-                $hasilPush = Process::timeout(180)->run(['git', '-C', $base, 'push', '--follow-tags', 'origin', 'HEAD']);
-                if (! $hasilPush->successful()) {
+                $galat = $this->git->pushDenganTag();
+                if ($galat !== null) {
                     return redirect()->back()->with(
                         'warning',
-                        $pesan.' Tetapi push ke GitHub gagal: '.trim($hasilPush->errorOutput() ?: $hasilPush->output())
+                        $pesan.' Tetapi push ke GitHub gagal: '.$galat
                         .' — versi tetap tersimpan di lokal dan bisa di-push ulang.'
                     );
                 }

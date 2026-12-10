@@ -30,6 +30,7 @@ class ProgramPembangunanBupati extends Model
         'misi_urutan',
     ];
 
+    /** @return HasMany<ProgramBupatiRisiko, $this> */
     public function risikoTerkait(): HasMany
     {
         return $this->hasMany(ProgramBupatiRisiko::class, 'program_pembangunan_bupati_id');

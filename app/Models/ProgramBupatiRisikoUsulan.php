@@ -48,18 +48,27 @@ class ProgramBupatiRisikoUsulan extends Model
         'iro_pd' => IroPd::class,
     ];
 
+    /** @return BelongsTo<ProgramPembangunanBupati, $this> */
     public function program(): BelongsTo
     {
         return $this->belongsTo(ProgramPembangunanBupati::class, 'program_pembangunan_bupati_id');
     }
 
-    /** Pengusul (PIC OPD). */
+    /**
+     * Pengusul (PIC OPD).
+     *
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /** Admin/Super Admin yang memutuskan. */
+    /**
+     * Admin/Super Admin yang memutuskan.
+     *
+     * @return BelongsTo<User, $this>
+     */
     public function peninjau(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');

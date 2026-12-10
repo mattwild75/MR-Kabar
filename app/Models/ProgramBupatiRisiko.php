@@ -33,6 +33,7 @@ class ProgramBupatiRisiko extends Model
         'iro_pd' => IroPd::class,
     ];
 
+    /** @return BelongsTo<ProgramPembangunanBupati, $this> */
     public function program(): BelongsTo
     {
         return $this->belongsTo(ProgramPembangunanBupati::class, 'program_pembangunan_bupati_id');
