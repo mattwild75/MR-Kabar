@@ -4,6 +4,7 @@ import HighlightText from '@/components/ui/highlight-text';
 import { Input } from '@/components/ui/input';
 import OpdFillStatusPanel from '@/components/ui/opd-fill-status-panel';
 import OpdPicker from '@/components/ui/opd-picker';
+import PeriodeTahunPicker from '@/components/ui/periode-tahun-picker';
 import RtpCategoryText from '@/components/ui/rtp-category-text';
 import { useRowSearch, type FieldMatch } from '@/hooks/use-row-search';
 import AppLayout from '@/layouts/app-layout';
@@ -59,6 +60,9 @@ interface PageProps {
     opdTerpilih: string | null;
     /** Perangkat daerah yang sedang dipilih di penyaring; null = semua. */
     opdId: number | null;
+    /** Tahun Dinilai Risiko yang sedang dilihat; null = semua tahun. */
+    tahun: number | null;
+    tahunOptions: number[];
     opdFillStatus: {
         irsPemda: Record<number, OpdFillStatusEntry>;
         irsPd: Record<number, OpdFillStatusEntry>;
@@ -241,6 +245,8 @@ export default function DataRisikoGabungan({
     opdFillStatus,
     opdTerpilih,
     opdId,
+    tahun,
+    tahunOptions,
 }: PageProps) {
     // Nama OPD yg TERAKHIR diklik lewat panel "Lihat status pengisian seluruh
     // OPD" — TERPISAH dari searchInput biasa (search box global), supaya
@@ -350,7 +356,14 @@ export default function DataRisikoGabungan({
             bekerja di server berdasarkan pemilik barisnya, jadi hasilnya
             benar-benar hanya milik perangkat daerah itu. */}
                 <div className="flex flex-wrap items-end gap-3">
-                    <OpdPicker routeName="/data-risiko-gabungan" options={opdList} nilai={opdId} />
+                    <OpdPicker routeName="/data-risiko-gabungan" options={opdList} nilai={opdId} tambahan={{ tahun: tahun ?? 'semua' }} />
+                    <PeriodeTahunPicker
+                        routeName="/data-risiko-gabungan"
+                        jenis="tahun"
+                        options={tahunOptions}
+                        nilai={tahun}
+                        tambahan={{ opd_id: opdId ?? 'semua' }}
+                    />
                 </div>
 
                 <div className="flex items-center gap-2">

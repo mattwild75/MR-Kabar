@@ -93,7 +93,7 @@ class DataRisikoGabunganController extends Controller
         return $this->opdTerpilih($request) ?? $this->scopedOpdId();
     }
 
-    private function buildSection(string $modelClass, string $groupField, ?int $opdId): Collection
+    private function buildSection(string $modelClass, string $groupField, ?int $opdId, ?int $tahun): Collection
     {
         $rows = $modelClass::whereHas('user')
             ->select([...self::KOLOM_UMUM, $groupField])
@@ -109,8 +109,12 @@ class DataRisikoGabunganController extends Controller
         // penanda internal tanpa penjelasan apapun di frontend.
         $programBupatiMap = $this->programBupatiNomorMap(self::RISIKO_TIPE_BY_MODEL[$modelClass]);
 
+        // Tahun disaring SESUDAH nomor urut dihitung. Nomor urut sudah
+        // dikelompokkan per tahun (lihat nomorUrutFor), jadi nomornya tetap
+        // sama dengan yang tampil di laman Form Input aslinya.
         return $rows
             ->filter(fn ($r) => ! $opdId || $r->user?->opd_id === $opdId)
+            ->filter(fn ($r) => $tahun === null || (int) trim((string) $r->{'TAHUN DINILAI RISIKO'}) === $tahun)
             ->map(fn ($r) => [
                 'id' => $r->id,
                 'no' => $nomorUrut[$r->id] ?? null,
@@ -136,6 +140,9 @@ class DataRisikoGabunganController extends Controller
         $isAdmin = auth()->user()?->canViewAllOpd() ?? false;
         $opdDipilih = $this->opdTerpilih($request);
         $opdId = $this->opdSaringan($request);
+        // Bawaannya Tahun Aktif, sama dengan ketiga laman Form Input aslinya
+        // (keputusan pemilik 11 Des 2026); "semua" menampilkan seluruh tahun.
+        $tahun = $this->tahunTerpilih($request);
 
         return Inertia::render('risiko/DataRisikoGabungan', [
             // Perangkat daerah yang sedang dipilih di penyaring. Daftar
@@ -153,9 +160,16 @@ class DataRisikoGabunganController extends Controller
             // tiba bersama halamannya, baik lewat kunjungan Inertia maupun
             // saat alamatnya dibuka langsung.
             'opdTerpilih' => $request->query('opd'),
-            'irsPemda' => $this->buildSection(IrsPemda::class, 'SASARAN RPJMD', $opdId),
-            'irsPd' => $this->buildSection(IrsPd::class, 'SASARAN RENSTRA', $opdId),
-            'iroPd' => $this->buildSection(IroPd::class, 'KEGIATAN PD', $opdId),
+            'tahun' => $tahun,
+            // Gabungan tahun yang ada di ketiga tabel.
+            'tahunOptions' => collect([
+                ...$this->tahunOptions(IrsPemda::class, 'TAHUN DINILAI RISIKO'),
+                ...$this->tahunOptions(IrsPd::class, 'TAHUN DINILAI RISIKO'),
+                ...$this->tahunOptions(IroPd::class, 'TAHUN DINILAI RISIKO'),
+            ])->unique()->sortDesc()->values()->all(),
+            'irsPemda' => $this->buildSection(IrsPemda::class, 'SASARAN RPJMD', $opdId, $tahun),
+            'irsPd' => $this->buildSection(IrsPd::class, 'SASARAN RENSTRA', $opdId, $tahun),
+            'iroPd' => $this->buildSection(IroPd::class, 'KEGIATAN PD', $opdId, $tahun),
             // Terkunci pada perangkat daerahnya sendiri — DIHITUNG DARI HAK
             // AKSES, bukan dari $opdId, yang kini juga bisa terisi karena
             // admin menyempitkan pandangannya sendiri lewat penyaring.
