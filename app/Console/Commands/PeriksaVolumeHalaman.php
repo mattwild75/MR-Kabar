@@ -113,9 +113,9 @@ class PeriksaVolumeHalaman extends Command
             // Bita per baris dianggap tetap. Kasar, dan memang tidak persis —
             // tetapi cukup untuk menjawab satu pertanyaan: sudah waktunya
             // khawatir atau belum.
-            $perBaris = $d['baris'] > 0 ? $d['kb'] / $d['baris'] : 0;
+            $perBaris = $d['kb'] / $d['baris'];
             $perkiraan = (int) round($perBaris * $sekarang);
-            $persen = $ambang > 0 ? $perkiraan / $ambang * 100 : 0;
+            $persen = $perkiraan / $ambang * 100;
             $tertinggi = max($tertinggi, $persen);
 
             $baris[] = [
