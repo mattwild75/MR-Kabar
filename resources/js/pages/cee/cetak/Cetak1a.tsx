@@ -47,8 +47,27 @@ interface PageProps {
     pemerintahKabkota: string;
 }
 
+/**
+ * A4 tegak hanya memuat sekian kolom responden dengan angka yang masih
+ * terbaca. Lebih dari itu, kolom R dipecah menjadi beberapa blok tabel yang
+ * sama besarnya; Modus dan Simpulan (dihitung dari semua responden) tampil
+ * di blok terakhir. Sampai batas itu, tabel tetap satu seperti semula.
+ */
+const MAKS_KOLOM_RESPONDEN_PER_BLOK = 12;
+
+function bagiKolomResponden(jumlah: number): number[][] {
+    const jumlahBlok = Math.ceil(jumlah / MAKS_KOLOM_RESPONDEN_PER_BLOK);
+    const perBlok = Math.ceil(jumlah / jumlahBlok);
+    const blok: number[][] = [];
+    for (let awal = 0; awal < jumlah; awal += perBlok) {
+        blok.push(Array.from({ length: Math.min(perBlok, jumlah - awal) }, (_, i) => awal + i));
+    }
+    return blok;
+}
+
 export default function Cetak1a({ opdOptions, opd, tahun, unsurs, rekap, jumlahResponden, simpulanUnsur, pemerintahKabkota }: PageProps) {
     const kolomResponden = Math.max(jumlahResponden, 1);
+    const blok = bagiKolomResponden(kolomResponden);
     return (
         <AppLayout>
             <Head title="Cetak 1a Rekapitulasi Kuesioner CEE" />
@@ -74,87 +93,113 @@ export default function Cetak1a({ opdOptions, opd, tahun, unsurs, rekap, jumlahR
                     <p className="text-muted-foreground text-center text-xs uppercase">{opd.nama}</p>
                     <p className="mt-2 text-sm">Tahun Penilaian : {tahun}</p>
 
-                    <table className="mt-3 w-full border-collapse border border-black text-xs">
-                        <thead>
-                            <tr>
-                                <th className="w-8 border border-black p-1" rowSpan={2}>
-                                    No.
-                                </th>
-                                <th className="border border-black p-1" rowSpan={2}>
-                                    Pertanyaan / Kuesioner
-                                </th>
-                                <th className="border border-black p-1" colSpan={kolomResponden}>
-                                    Jawaban Responden (R)
-                                </th>
-                                <th className="w-14 border border-black p-1" rowSpan={2}>
-                                    Modus
-                                </th>
-                                <th className="w-24 border border-black p-1" rowSpan={2}>
-                                    Simpulan Kuesioner CEE
-                                </th>
-                            </tr>
-                            <tr>
-                                {Array.from({ length: kolomResponden }, (_, i) => (
-                                    <th key={i} className="w-8 border border-black p-1">
-                                        R{i + 1}
-                                    </th>
-                                ))}
-                            </tr>
-                            <tr className="bg-muted/40">
-                                <th className="border border-black p-1 font-normal">a</th>
-                                <th className="border border-black p-1 font-normal">b</th>
-                                <th className="border border-black p-1 font-normal" colSpan={kolomResponden + 1}>
-                                    c
-                                </th>
-                                <th className="border border-black p-1 font-normal">d</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {unsurs.map((unsur) => (
-                                <>
-                                    <tr key={`u-${unsur.id}`} style={{ backgroundColor: '#fff9c4' }}>
-                                        <td className="border border-black p-1 font-bold" colSpan={2 + kolomResponden}>
-                                            {unsur.kode}. {unsur.nama.toUpperCase()}
-                                        </td>
-                                        <td className="border border-black p-1 text-center font-bold" colSpan={2}>
-                                            {simpulanUnsur[unsur.id] ?? '-'}
-                                        </td>
-                                    </tr>
-                                    {unsur.pertanyaan.map((p, idx) => {
-                                        const r = rekap[p.id];
-                                        const slots = r?.nilai_per_slot ?? [];
-                                        const kurangMemadai = r?.simpulan === 'Kurang Memadai';
-                                        return (
-                                            <tr key={p.id}>
-                                                <td className="border border-black p-1 text-center align-top">{idx + 1}</td>
-                                                <td className="border border-black p-1 align-top">{p.pertanyaan}</td>
-                                                {Array.from({ length: kolomResponden }, (_, i) => {
-                                                    const nilai = slots[i];
-                                                    const lemah = nilai === 1 || nilai === 2;
-                                                    return (
-                                                        <td
-                                                            key={i}
-                                                            className="border border-black p-1 text-center align-top"
-                                                            style={lemah ? { backgroundColor: '#ffcc80' } : undefined}
-                                                        >
-                                                            {nilai ?? ''}
+                    {blok.map((kolom, nomorBlok) => {
+                        const terakhir = nomorBlok === blok.length - 1;
+                        const lebarBlok = kolom.length;
+                        return (
+                            <div key={nomorBlok} className={nomorBlok > 0 ? 'mt-6 break-before-page' : undefined}>
+                                {blok.length > 1 && (
+                                    <p className="mt-3 text-xs font-semibold">
+                                        Bagian {nomorBlok + 1} dari {blok.length}: Jawaban Responden R{kolom[0] + 1} s.d. R{kolom[lebarBlok - 1] + 1}
+                                        {terakhir ? ' beserta Modus dan Simpulan seluruh responden' : ''}
+                                    </p>
+                                )}
+                                <table className="mt-3 w-full border-collapse border border-black text-xs">
+                                    <thead>
+                                        <tr>
+                                            <th className="w-8 border border-black p-1" rowSpan={2}>
+                                                No.
+                                            </th>
+                                            <th className="border border-black p-1" rowSpan={2}>
+                                                Pertanyaan / Kuesioner
+                                            </th>
+                                            <th className="border border-black p-1" colSpan={lebarBlok}>
+                                                Jawaban Responden (R)
+                                            </th>
+                                            {terakhir && (
+                                                <>
+                                                    <th className="w-14 border border-black p-1" rowSpan={2}>
+                                                        Modus
+                                                    </th>
+                                                    <th className="w-24 border border-black p-1" rowSpan={2}>
+                                                        Simpulan Kuesioner CEE
+                                                    </th>
+                                                </>
+                                            )}
+                                        </tr>
+                                        <tr>
+                                            {kolom.map((i) => (
+                                                <th key={i} className="w-8 border border-black p-1">
+                                                    R{i + 1}
+                                                </th>
+                                            ))}
+                                        </tr>
+                                        <tr className="bg-muted/40">
+                                            <th className="border border-black p-1 font-normal">a</th>
+                                            <th className="border border-black p-1 font-normal">b</th>
+                                            <th className="border border-black p-1 font-normal" colSpan={terakhir ? lebarBlok + 1 : lebarBlok}>
+                                                c
+                                            </th>
+                                            {terakhir && <th className="border border-black p-1 font-normal">d</th>}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {unsurs.map((unsur) => (
+                                            <>
+                                                <tr key={`u-${unsur.id}`} style={{ backgroundColor: '#fff9c4' }}>
+                                                    <td className="border border-black p-1 font-bold" colSpan={2 + lebarBlok}>
+                                                        {unsur.kode}. {unsur.nama.toUpperCase()}
+                                                    </td>
+                                                    {terakhir && (
+                                                        <td className="border border-black p-1 text-center font-bold" colSpan={2}>
+                                                            {simpulanUnsur[unsur.id] ?? '-'}
                                                         </td>
+                                                    )}
+                                                </tr>
+                                                {unsur.pertanyaan.map((p, idx) => {
+                                                    const r = rekap[p.id];
+                                                    const slots = r?.nilai_per_slot ?? [];
+                                                    const kurangMemadai = r?.simpulan === 'Kurang Memadai';
+                                                    return (
+                                                        <tr key={p.id}>
+                                                            <td className="border border-black p-1 text-center align-top">{idx + 1}</td>
+                                                            <td className="border border-black p-1 align-top">{p.pertanyaan}</td>
+                                                            {kolom.map((i) => {
+                                                                const nilai = slots[i];
+                                                                const lemah = nilai === 1 || nilai === 2;
+                                                                return (
+                                                                    <td
+                                                                        key={i}
+                                                                        className="border border-black p-1 text-center align-top"
+                                                                        style={lemah ? { backgroundColor: '#ffcc80' } : undefined}
+                                                                    >
+                                                                        {nilai ?? ''}
+                                                                    </td>
+                                                                );
+                                                            })}
+                                                            {terakhir && (
+                                                                <>
+                                                                    <td className="border border-black p-1 text-center align-top font-semibold">
+                                                                        {r?.modus ?? ''}
+                                                                    </td>
+                                                                    <td
+                                                                        className="border border-black p-1 text-center align-top font-medium"
+                                                                        style={kurangMemadai ? { backgroundColor: '#ffcc80' } : undefined}
+                                                                    >
+                                                                        {r?.simpulan ?? '-'}
+                                                                    </td>
+                                                                </>
+                                                            )}
+                                                        </tr>
                                                     );
                                                 })}
-                                                <td className="border border-black p-1 text-center align-top font-semibold">{r?.modus ?? ''}</td>
-                                                <td
-                                                    className="border border-black p-1 text-center align-top font-medium"
-                                                    style={kurangMemadai ? { backgroundColor: '#ffcc80' } : undefined}
-                                                >
-                                                    {r?.simpulan ?? '-'}
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </>
-                            ))}
-                        </tbody>
-                    </table>
+                                            </>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        );
+                    })}
 
                     <div className="mt-4 text-[10px] leading-tight">
                         <p className="font-semibold">Keterangan:</p>
