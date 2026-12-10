@@ -103,6 +103,16 @@ Route::get('/login/cee-survey', CeeSurveyQrLoginController::class)
     ->middleware('throttle:qr-login')
     ->name('login.cee-survey');
 
+// Tujuan akun bersama (CEE_Survey, LAPOR) sesudah kirimannya tersimpan: sesinya
+// sudah diakhiri (lihat MengakhiriSesiAkunBersama), jadi halaman ini terbuka
+// tanpa login. Ia hanya membaca flash sekali jalan, termasuk nomor tiket dan
+// kode akses laporan kecurangan. Seperti /panduan-publik, `setting` dan daftar
+// rute Ziggy tidak dikirim ke sini.
+Route::get('/terima-kasih/{jenis}', fn (string $jenis) => Inertia::render('terima-kasih/Index', ['jenis' => $jenis]))
+    ->whereIn('jenis', ['cee', 'lapor'])
+    ->middleware('throttle:halaman-publik')
+    ->name('terima-kasih');
+
 // Versi PUBLIK halaman Panduan — TANPA login, diakses siapa saja (link
 // "Apa itu MR Kabar / Manajemen Risiko?" di form login). SENGAJA di luar
 // middleware 'auth' & 'menu.permission', dan SENGAJA TIDAK memakai

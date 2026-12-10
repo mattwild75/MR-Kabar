@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\MengakhiriSesiAkunBersama;
 use App\Models\FraudRisiko;
 use App\Models\IroPd;
 use App\Models\IrsPd;
@@ -15,6 +16,7 @@ use App\Models\User;
 use App\Notifications\LaporanKejadianRisikoStatusChanged;
 use App\Notifications\LaporanKejadianRisikoSubmitted;
 use App\Services\PembersihMetadataGambar;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
@@ -25,6 +27,8 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class LaporanKejadianController extends Controller
 {
+    use MengakhiriSesiAkunBersama;
+
     /** Map tipe risiko terdaftar -> model, dipakai form pencarian & risikoTerdaftar(). */
     private const RISIKO_MODELS = [
         'irs_pemda' => IrsPemda::class,
@@ -162,7 +166,7 @@ class LaporanKejadianController extends Controller
             // laporannya sudah masuk beberapa detik lalu. Menampilkan galat
             // di sini hanya akan membuatnya mengira laporannya tidak terkirim
             // lalu mencoba lagi.
-            return back()->with('success', 'Laporan kejadian risiko berhasil dikirim. Terima kasih.');
+            return $this->terkirim($request);
         }
 
         $laporan = LaporanKejadianRisiko::create([
@@ -193,7 +197,20 @@ class LaporanKejadianController extends Controller
 
         Notification::send($penerima, new LaporanKejadianRisikoSubmitted($laporan));
 
-        return back()->with('success', 'Laporan kejadian risiko berhasil dikirim. Terima kasih.');
+        return $this->terkirim($request);
+    }
+
+    /**
+     * Jawaban untuk kiriman yang berhasil. Akun bersama LAPOR keluar di sini
+     * (lihat MengakhiriSesiAkunBersama); akun pribadi kembali ke formulirnya.
+     */
+    private function terkirim(Request $request): RedirectResponse
+    {
+        $pesan = 'Laporan kejadian risiko berhasil dikirim. Terima kasih.';
+
+        return $this->akunBersama($request)
+            ? $this->keluarkanAkunBersama($request, 'lapor', ['success' => $pesan])
+            : back()->with('success', $pesan);
     }
 
     /**

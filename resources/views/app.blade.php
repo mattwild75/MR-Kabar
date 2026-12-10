@@ -72,7 +72,8 @@
         '/login' apa adanya, bukan route('login'), karena Ziggy hanya tersedia
         di peramban (lihat komentarnya di berkas itu).
     --}}
-    @unless (request()->routeIs('panduan.public') || (request()->routeIs('edukasi', 'edukasi.tes.*') && ! auth()->check()))
+    {{-- /terima-kasih juga: tujuan akun bersama sesudah sesinya diakhiri. --}}
+    @unless (request()->routeIs('panduan.public', 'terima-kasih') || (request()->routeIs('edukasi', 'edukasi.tes.*') && ! auth()->check()))
         @routes
     @endunless
     @viteReactRefresh

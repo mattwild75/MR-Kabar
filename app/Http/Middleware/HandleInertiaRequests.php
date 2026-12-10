@@ -119,7 +119,9 @@ class HandleInertiaRequests extends Middleware
             // memerlukannya untuk logo, nama aplikasi, dan video pembuka —
             // jadi penyaringnya berdasarkan nama rute, bukan "sudah login
             // atau belum".
-            'setting' => fn () => $request->routeIs('panduan.public') || ($request->routeIs('edukasi', 'edukasi.tes.*') && ! $request->user())
+            // /terima-kasih (tujuan akun bersama sesudah keluar) ikut disaring
+            // dengan alasan yang sama: terbuka tanpa login.
+            'setting' => fn () => $request->routeIs('panduan.public', 'terima-kasih') || ($request->routeIs('edukasi', 'edukasi.tes.*') && ! $request->user())
                 ? null
                 : SettingApp::cached(),
             // Penanda versi berkas video edukasi bawaan, ditempelkan sebagai

@@ -1,3 +1,4 @@
+import KotakTiketBaru, { type TiketBaru } from '@/components/lapor-kejadian/kotak-tiket-baru';
 import UnggahBukti from '@/components/lapor-kejadian/unggah-bukti';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { useKecuranganVideo } from '@/lib/kecurangan-video';
 import { Link, useForm, usePage } from '@inertiajs/react';
-import { Copy, PlayCircle, ShieldAlert } from 'lucide-react';
+import { PlayCircle, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface OpdOption {
@@ -67,7 +68,7 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
     // di server cuma hashnya dan tidak ada cara memulihkannya.
     // Tombol video ikut hilang kalau Admin mematikan videonya di /settingsapp.
     const videoAktif = useKecuranganVideo().enabled;
-    const tiketBaru = (usePage().props as unknown as { flash?: { tiketBaru?: { nomor_tiket: string; kode_akses: string } } }).flash?.tiketBaru;
+    const tiketBaru = (usePage().props as unknown as { flash?: { tiketBaru?: TiketBaru } }).flash?.tiketBaru;
 
     const { data, setData, post, processing, errors, reset } = useForm({
         mode_pelapor: 'terbuka' as 'terbuka' | 'anonim_kontak' | 'anonim_penuh',
@@ -104,41 +105,7 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
 
     return (
         <form onSubmit={kirim} className="mx-auto max-w-2xl space-y-4">
-            {tiketBaru && (
-                <div className="rounded-md border-2 border-emerald-500/60 bg-emerald-50 p-4 dark:bg-emerald-950/30">
-                    <p className="font-semibold text-emerald-900 dark:text-emerald-200">Laporan terkirim. Simpan dua baris ini sekarang.</p>
-                    <dl className="mt-3 space-y-2">
-                        <div>
-                            <dt className="text-xs text-emerald-800 dark:text-emerald-300">Nomor Tiket</dt>
-                            <dd className="font-mono text-lg font-bold tracking-wider">{tiketBaru.nomor_tiket}</dd>
-                        </div>
-                        <div>
-                            <dt className="text-xs text-emerald-800 dark:text-emerald-300">Kode Akses</dt>
-                            <dd className="font-mono text-lg font-bold tracking-widest">{tiketBaru.kode_akses}</dd>
-                        </div>
-                    </dl>
-                    <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="mt-3"
-                        onClick={() => {
-                            navigator.clipboard
-                                ?.writeText(`${tiketBaru.nomor_tiket} / ${tiketBaru.kode_akses}`)
-                                .then(() => toast.success('Tersalin.'))
-                                .catch(() => toast.error('Gagal menyalin. Catat manual.'));
-                        }}
-                    >
-                        <Copy className="mr-2 h-4 w-4" />
-                        Salin
-                    </Button>
-                    <p className="mt-3 text-xs text-emerald-900 dark:text-emerald-300">
-                        Kode akses <strong>tidak bisa dipulihkan</strong> kalau hilang — memulihkannya menuntut identitas Anda, dan itu persis yang
-                        sedang dijaga. Pakai keduanya di tab <strong>Cek Status Laporan</strong> untuk melihat perkembangan dan menjawab pertanyaan
-                        penindaklanjut.
-                    </p>
-                </div>
-            )}
+            {tiketBaru && <KotakTiketBaru tiket={tiketBaru} />}
 
             <div className="flex items-start gap-2">
                 <ShieldAlert className="text-destructive mt-0.5 h-6 w-6 shrink-0" />

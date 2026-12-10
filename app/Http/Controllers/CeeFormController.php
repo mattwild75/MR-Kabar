@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\MembatasiAksesOpd;
+use App\Http\Controllers\Concerns\MengakhiriSesiAkunBersama;
 use App\Models\CeeJawaban;
 use App\Models\CeeKelemahanDokumen;
 use App\Models\CeeRtp;
@@ -35,6 +36,7 @@ use Inertia\Inertia;
 class CeeFormController extends Controller
 {
     use MembatasiAksesOpd;
+    use MengakhiriSesiAkunBersama;
 
     /**
      * Sama seperti IrsPdController::TRIWULAN_OPTIONS — Target Waktu &
@@ -356,6 +358,12 @@ class CeeFormController extends Controller
                 $jawaban->save();
             }
         });
+
+        // Akun survei bersama keluar begitu kuesionernya tersimpan, supaya
+        // orang berikutnya di perangkat yang sama tidak mewarisi sesi ini.
+        if ($this->akunBersama($request)) {
+            return $this->keluarkanAkunBersama($request, 'cee', ['success' => 'Kuesioner CEE berhasil disimpan.']);
+        }
 
         return redirect()
             ->route('cee.form1a', ['opd_id' => $data['opd_id'], 'tahun' => $data['tahun']])

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\MengakhiriSesiAkunBersama;
 use App\Models\FraudRisiko;
 use App\Models\LaporanKecurangan;
 use App\Models\Opd;
@@ -27,6 +28,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 class LaporanKecuranganController extends Controller
 {
+    use MengakhiriSesiAkunBersama;
+
     /**
      * Aturan berkas bukti, sama dengan bukti dukung risiko: gambar dan PDF
      * saja, 10 MB per berkas.
@@ -122,11 +125,15 @@ class LaporanKecuranganController extends Controller
         $this->lampirkanBukti($request, $laporan);
 
         // Dititipkan ke sesi sekali jalan: pelapor harus menyalinnya sekarang,
-        // karena tidak ada cara memulihkannya nanti.
-        return back()->with('tiketBaru', [
-            'nomor_tiket' => $data['nomor_tiket'],
-            'kode_akses' => $kode,
-        ]);
+        // karena tidak ada cara memulihkannya nanti. Akun bersama LAPOR
+        // keluar lebih dulu, dan tiketnya ikut pindah ke halaman terima kasih.
+        $tiket = ['nomor_tiket' => $data['nomor_tiket'], 'kode_akses' => $kode];
+
+        if ($this->akunBersama($request)) {
+            return $this->keluarkanAkunBersama($request, 'lapor', ['tiketBaru' => $tiket]);
+        }
+
+        return back()->with('tiketBaru', $tiket);
     }
 
     /**

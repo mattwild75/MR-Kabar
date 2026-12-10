@@ -1,6 +1,6 @@
 # Daftar Rute MR Kabar
 
-Dihasilkan otomatis dari pendaftaran rute (2026-12-05, 460 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
+Dihasilkan otomatis dari pendaftaran rute (2026-12-10, 461 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
 
 | Metode | URI | Nama | Penangan | Middleware |
 |---|---|---|---|---|
@@ -446,6 +446,7 @@ Dihasilkan otomatis dari pendaftaran rute (2026-12-05, 460 rute). Jangan disunti
 | GET | `sitemap.xml` | sitemap | `Closure` | web |
 | GET | `status` | status | `StatusController` | web |
 | POST | `tahun-aktif` | tahun-aktif.update | `TahunAktifController@update` | web, auth, menu.permission |
+| GET | `terima-kasih/{jenis}` | terima-kasih | `Closure` | web, throttle:halaman-publik |
 | GET | `trash` | trash.index | `TrashController@index` | web, auth, menu.permission |
 | PUT | `trash/{type}/batch/{batch}/restore` | trash.restore-batch | `TrashController@restoreBatch` | web, auth, menu.permission |
 | DELETE | `trash/{type}/{id}` | trash.force-delete | `TrashController@forceDelete` | web, auth, menu.permission |
