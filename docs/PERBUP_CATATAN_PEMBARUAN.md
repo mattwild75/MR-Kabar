@@ -85,6 +85,17 @@ Struktur Heading 1 sampai 3 aktif sehingga Panel Navigasi dan Daftar Isi otomati
 Word berfungsi. Penomoran gambar dan tabel memakai medan SEQ, jadi menyisipkan
 gambar atau tabel baru tidak merusak penomoran berikutnya.
 
+**Status 10 Desember 2026:** naskah sedang diharmonisasi di Kemenkumham.
+Pada tanggal yang sama batas kriteria di Lampiran IV (dampak) dan Lampiran V
+(kemungkinan) dibetulkan, sama dengan aplikasi (migrasi
+`2026_12_10_000003_perbaiki_batas_kriteria_risiko`): reputasi level 1
+"≤ 3 kali" (sebelumnya "≥ 3 kali", bertumpang dengan level 2), kerugian
+level 1 "≤ Rp10.000.000", kinerja level 2 "diatas 80% s.d kurang dari 100%"
+dan level 5 "≤ 25%", probabilitas level 3–4 "Diatas", frekuensi level 2–4
+tanpa kata "Kurang". Isi kriteria tidak berubah. Salinan naskah sebelum
+perbaikan ada di `Desktop\MR Kabar\Cadangan`. Bila Kumham mengembalikan naskah
+untuk revisi, pastikan perbaikan ini ikut terbawa.
+
 ## Penyusun naskah
 
 Naskah dibangun oleh sekumpulan skrip Python yang menghasilkan berkas .docx secara

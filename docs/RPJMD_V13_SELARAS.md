@@ -118,12 +118,21 @@ Modal.
 - **Dua rujukan PKPT dikosongkan** karena programnya tidak ada di V13: Program
   Pelayanan Izin Usaha Simpan Pinjam dan Program Pengelolaan Permuseuman. Nama
   area pengawasannya tetap; tautan ke 1a yang kosong.
+  **Disambungkan 10 Desember 2026** (migrasi `2026_12_10_000005`): Simpan
+  Pinjam ke "Program Penilaian Kesehatan KSP/USP Koperasi" (non-prioritas,
+  jadi Sasarannya tetap isian lama), Permuseuman ke "Program Pelestarian dan
+  Pengelolaan Cagar Budaya".
 - **Dua baris KRS PD tidak bisa disambung kembali**: programnya tidak ada di
   Renstra OPD itu dalam `konteks2026.json`. Keduanya baris isian OPD sendiri:
   BLUD RSUD Cut Nyak Dhien (Program Peningkatan Kapasitas SDM Kesehatan) dan
   Dinas Pangan (Program Pengelolaan Sumber Daya Ekonomi untuk Kedaulatan dan
   Kemandirian Pangan). Keduanya tetap di kelompok non-prioritas sampai PIC
   mengaitkannya ke Sasaran PD.
+  **Disambungkan 10 Desember 2026** (migrasi yang sama): rantai Sasaran
+  RPJMD, Tujuan, dan Sasaran PD disalin dari baris lain OPD yang sama — RSUD
+  ke "Terpenuhinya Mutu Pelayanan Kesehatan sesuai Standar Nasional dan
+  Akreditasi Rumah Sakit", Dinas Pangan ke "Meningkatnya Ketersediaan Pangan
+  yang Berkualitas".
 - Program yang sama sekali tidak ada di 1a tidak diubah, sesuai aturan
   28 November. KRO PD 2025 tidak digolongkan ulang; hanya tulisannya yang
   diseragamkan bila bertemu simpul 2026 yang sama (awalan "1.2 " dibuang, atau

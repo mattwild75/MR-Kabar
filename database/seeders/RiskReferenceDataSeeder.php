@@ -36,8 +36,8 @@ class RiskReferenceDataSeeder extends Seeder
         $rows = [
             1 => [
                 'label' => 'Tidak Signifikan',
-                'kerugian_negara' => '< Rp 10.000.000',
-                'penurunan_reputasi' => 'Keluhan Stakeholder Secara Lisan / Tulisan ke Organisasi, ≥ 3 Kali Dalam Satu Periode',
+                'kerugian_negara' => '≤ Rp 10.000.000',
+                'penurunan_reputasi' => 'Keluhan Stakeholder Secara Lisan / Tulisan ke Organisasi, ≤ 3 Kali Dalam Satu Periode',
                 'penurunan_kinerja' => 'Pencapaian Target Kinerja ≥ 100%',
                 'gangguan_pelayanan' => 'Pelayanan Tertunda ≤ 1 Hari',
                 'tuntutan_hukum' => '≤ 5 Kali Dalam Satu Periode',
@@ -46,7 +46,7 @@ class RiskReferenceDataSeeder extends Seeder
                 'label' => 'Minor',
                 'kerugian_negara' => '> Rp10.000.000 s.d. Rp50.000.000',
                 'penurunan_reputasi' => 'Keluhan Stakeholder Secara Lisan / Tulisan ke Organisasi, > 3 Kali Dalam Satu Periode',
-                'penurunan_kinerja' => 'Pencapaian Target Kinerja diatas 80% s.d 100%',
+                'penurunan_kinerja' => 'Pencapaian Target Kinerja diatas 80% s.d kurang dari 100%',
                 'gangguan_pelayanan' => 'Pelayanan Tertunda diatas 1 Hari s.d 5 hari',
                 'tuntutan_hukum' => 'Diatas 5 Kali s.d 15 Kali Dalam Satu Periode',
             ],
@@ -70,7 +70,7 @@ class RiskReferenceDataSeeder extends Seeder
                 'label' => 'Sangat Signifikan',
                 'kerugian_negara' => '> Rp 500.000.000',
                 'penurunan_reputasi' => 'Pemberitaan Negatif di Media Massa Internasional',
-                'penurunan_kinerja' => 'Pencapaian Target Kinerja < 25%',
+                'penurunan_kinerja' => 'Pencapaian Target Kinerja ≤ 25%',
                 'gangguan_pelayanan' => 'Pelayanan Tertunda Lebih Dari 30 Hari',
                 'tuntutan_hukum' => 'Diatas 50 Kali Dalam Satu Periode',
             ],
@@ -85,9 +85,9 @@ class RiskReferenceDataSeeder extends Seeder
     {
         $rows = [
             1 => ['nama' => 'Hampir Tidak Terjadi', 'probabilitas' => 'Terjadi Kurang dari 5% dari Kejadian Transaksi', 'frekuensi' => 'Terjadi Sangat Jarang, Kurang Dari 2 Kali', 'toleransi' => '1 Kejadian dalam 5 Tahun Terakhir'],
-            2 => ['nama' => 'Jarang Terjadi', 'probabilitas' => 'Terjadi Antara 5% s.d 10% dari Kejadian Transaksi', 'frekuensi' => 'Terjadi Jarang, Kurang 2 Kali s.d 10 Kali', 'toleransi' => '1 Kejadian dalam 4 Tahun Terakhir'],
-            3 => ['nama' => 'Terjadi', 'probabilitas' => 'Terjadi Antara 10% s.d 20% dari Kejadian Transaksi', 'frekuensi' => 'Terjadi Cukup Sering, Kurang 10 Kali s.d 18 Kali', 'toleransi' => '1 Kejadian dalam 3 Tahun Terakhir'],
-            4 => ['nama' => 'Sering Terjadi', 'probabilitas' => 'Terjadi Antara 20% s.d 50% dari Kejadian Transaksi', 'frekuensi' => 'Terjadi Sering, Kurang 18 Kali s.d 26 Kali', 'toleransi' => '1 Kejadian dalam 2 Tahun Terakhir'],
+            2 => ['nama' => 'Jarang Terjadi', 'probabilitas' => 'Terjadi Antara 5% s.d 10% dari Kejadian Transaksi', 'frekuensi' => 'Terjadi Jarang, 2 Kali s.d 10 Kali', 'toleransi' => '1 Kejadian dalam 4 Tahun Terakhir'],
+            3 => ['nama' => 'Terjadi', 'probabilitas' => 'Terjadi Diatas 10% s.d 20% dari Kejadian Transaksi', 'frekuensi' => 'Terjadi Cukup Sering, Diatas 10 Kali s.d 18 Kali', 'toleransi' => '1 Kejadian dalam 3 Tahun Terakhir'],
+            4 => ['nama' => 'Sering Terjadi', 'probabilitas' => 'Terjadi Diatas 20% s.d 50% dari Kejadian Transaksi', 'frekuensi' => 'Terjadi Sering, Diatas 18 Kali s.d 26 Kali', 'toleransi' => '1 Kejadian dalam 2 Tahun Terakhir'],
             5 => ['nama' => 'Hampir Pasti Terjadi', 'probabilitas' => 'Terjadi Lebih Dari 50% Kejadian Transaksi', 'frekuensi' => 'Terjadi Sangat Sering, Lebih Dari 26 Kali', 'toleransi' => '1 Kejadian dalam 1 Tahun Terakhir'],
         ];
 
