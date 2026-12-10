@@ -1,6 +1,6 @@
 # Daftar Rute MR Kabar
 
-Dihasilkan otomatis dari pendaftaran rute (2026-12-10, 461 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
+Dihasilkan otomatis dari pendaftaran rute (2026-12-10, 464 rute). Jangan disunting tangan; jalankan `php artisan rute:dokumen` untuk memperbarui.
 
 | Metode | URI | Nama | Penangan | Middleware |
 |---|---|---|---|---|
@@ -113,6 +113,9 @@ Dihasilkan otomatis dari pendaftaran rute (2026-12-10, 461 rute). Jangan disunti
 | GET | `data-umum` | data-umum.index | `DataUmumController@index` | web, auth, menu.permission |
 | POST | `data-umum` | data-umum.store | `DataUmumController@store` | web, auth, menu.permission |
 | PATCH | `data-umum/{dataUmum}/penandatangan` | data-umum.penandatangan.update | `DataUmumController@updatePenandatangan` | web, auth, menu.permission |
+| DELETE | `draf-formulir/{kunci}` | draf-formulir.hapus | `DrafFormulirController@hapus` | web, auth, throttle:draf-formulir |
+| GET | `draf-formulir/{kunci}` | draf-formulir.show | `DrafFormulirController@show` | web, auth, throttle:draf-formulir |
+| PUT | `draf-formulir/{kunci}` | draf-formulir.simpan | `DrafFormulirController@simpan` | web, auth, throttle:draf-formulir |
 | GET | `dua-faktor` | dua-faktor.tampil | `Auth\DuaFaktorTantanganController@tampil` | web, auth |
 | POST | `dua-faktor` | dua-faktor.kirim | `Auth\DuaFaktorTantanganController@kirim` | web, auth, throttle:6,1 |
 | POST | `dua-faktor/batal` | dua-faktor.batal | `Auth\DuaFaktorTantanganController@batal` | web, auth |

@@ -9,6 +9,7 @@ use App\Http\Middleware\RestrictLaporRisikoRole;
 use App\Http\Middleware\ShareMenus;
 use App\Http\Middleware\ViewerReadOnly;
 use App\Http\Middleware\WajibDuaFaktor;
+use App\Support\GalatKirimanFormulir;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -98,6 +99,15 @@ return Application::configure(basePath: dirname(__DIR__))
             $status = $response->getStatusCode();
             if ($request->expectsJson() || (config('app.debug') && $status >= 500)) {
                 return $response;
+            }
+            // Kiriman formulir Inertia yang gagal kembali ke formulirnya dengan
+            // pesan galat, bukan halaman galat atau pesan kilat yang oleh
+            // Inertia dianggap berhasil (draf terhapus, toast "berhasil"
+            // palsu). Lihat GalatKirimanFormulir.
+            if (GalatKirimanFormulir::berlaku($request, $status)) {
+                $kembali = back()->withErrors(GalatKirimanFormulir::pesan($e, $request, $status));
+
+                return $status === 419 ? $kembali->with('error', 'Sesi Anda sudah kedaluwarsa, silakan ulangi.') : $kembali;
             }
             if ($status === 419) {
                 return back()->with('error', 'Sesi Anda sudah kedaluwarsa, silakan ulangi.');

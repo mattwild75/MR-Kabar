@@ -1,4 +1,5 @@
 import { RiwayatBaris } from '@/components/riwayat-baris';
+import { PesanGalatServer, StatusDraf } from '@/components/status-draf';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -34,7 +35,7 @@ import SkorTargetAktualSection from '@/components/ui/skor-target-aktual-section'
 import SortableTh from '@/components/ui/sortable-th';
 import StrukturPengelolaanRisikoInfo from '@/components/ui/struktur-pengelolaan-risiko-info';
 import TahunAktifBadge from '@/components/ui/tahun-aktif-badge';
-import { useDrafFormulir } from '@/hooks/use-draf-formulir';
+import { pastikanTersimpan, useDrafFormulir } from '@/hooks/use-draf-formulir';
 import { useRowSearch } from '@/hooks/use-row-search';
 import { useSortableRows } from '@/hooks/use-sortable-rows';
 import { useIsViewer } from '@/hooks/use-viewer';
@@ -54,7 +55,7 @@ import {
 import { canManageRow } from '@/lib/ownership';
 import { periksaIsianRisiko } from '@/lib/periksa-isian-risiko';
 import { riskLevelClassNameWithHover } from '@/lib/risk-level';
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { ChevronDown, ChevronUp, Edit, Grid3x3, Plus, Search, Trash2, X } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
 import { toast } from 'sonner';
@@ -224,9 +225,16 @@ export default function IrsPdIndex({
     // penilaian manual petugas), banner mengingatkan supaya tidak terlewat.
     const [prefillFromLaporan, setPrefillFromLaporan] = useState(false);
 
-    const { data, setData, post, put, processing, reset, errors } = useForm<FormData>(emptyForm());
-    // Draf otomatis per baris (localStorage) selama dialog terbuka; dihapus setelah tersimpan.
-    const { hapusDraf } = useDrafFormulir('irs-pd-' + (editing?.id ?? 'baru'), data, (d) => setData(d), dialogOpen);
+    const { data, setData, post, put, processing, reset, errors, clearErrors } = useForm<FormData>(emptyForm());
+    // Draf otomatis per baris selama dialog terbuka, di peramban dan di sistem
+    // (keputusan pemilik 10 Des 2026: isian tidak boleh hilang walau simpan
+    // gagal); dihapus setelah tersimpan.
+    const { hapusDraf, statusDraf } = useDrafFormulir('irs-pd-' + (editing?.id ?? 'baru'), data, (d) => setData(d), dialogOpen, {
+        server: !isViewer,
+    });
+    const komponenHalaman = usePage().component;
+    // Pesan dari GalatKirimanFormulir (app/Support) bila penyimpanan gagal di server.
+    const galatServer = (errors as Record<string, string | undefined>).galat_server;
     const isianKurang = periksaIsianRisiko(data, {
         kolomKonteks: 'SASARAN RENSTRA',
         labelKonteks: 'Sasaran Renstra',
@@ -283,6 +291,7 @@ export default function IrsPdIndex({
     const openCreate = () => {
         setEditing(null);
         setCobaSimpan(false);
+        clearErrors();
         setPrefillFromLaporan(false);
         reset();
         const values = emptyForm();
@@ -318,6 +327,7 @@ export default function IrsPdIndex({
 
     const openEdit = (row: IrsRow) => {
         setCobaSimpan(false);
+        clearErrors();
         setPrefillFromLaporan(false);
         setEditing(row);
         const values = emptyForm();
@@ -339,16 +349,18 @@ export default function IrsPdIndex({
 
         if (editing) {
             put(`/irs_pd/${editing.id}`, {
-                onSuccess: () => {
+                onSuccess: (halaman) => {
+                    if (!pastikanTersimpan(halaman, komponenHalaman)) return;
                     toast.success('Data berhasil diperbarui.');
                     hapusDraf();
                     setDialogOpen(false);
                 },
-                onError: () => toast.error('Gagal memperbarui data.'),
+                onError: (galat) => toast.error(galat.galat_server ?? 'Gagal memperbarui data.'),
             });
         } else {
             post('/irs_pd', {
                 onSuccess: (halaman) => {
+                    if (!pastikanTersimpan(halaman, komponenHalaman)) return;
                     toast.success('Data berhasil ditambahkan.');
                     hapusDraf();
                     setDialogOpen(false);
@@ -357,7 +369,7 @@ export default function IrsPdIndex({
                     // pengisinya perlu membuka barisnya lagi.
                     unggahTertunda('irs_pd', (halaman?.props as { flash?: { createdRiskId?: number } })?.flash?.createdRiskId);
                 },
-                onError: () => toast.error('Gagal menambahkan data.'),
+                onError: (galat) => toast.error(galat.galat_server ?? 'Gagal menambahkan data.'),
             });
         }
     };
@@ -1048,7 +1060,10 @@ export default function IrsPdIndex({
                             </div>
                         )}
 
+                        {!isViewer && <PesanGalatServer pesan={galatServer} />}
+
                         <DialogFooter>
+                            {!isViewer && <StatusDraf status={statusDraf} className="mt-2 sm:mt-0 sm:mr-auto" />}
                             <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                                 Batal
                             </Button>

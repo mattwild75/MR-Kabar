@@ -167,5 +167,10 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by($r->session()->getId()),
             Limit::perMinute(20)->by($r->ip()),
         ]);
+
+        // Draf formulir IRS/IRO di server: hook useDrafFormulir mengirim paling
+        // sering sekali per 3 detik selama orang mengetik (20 per menit), jadi
+        // 120 per menit per pengguna cukup longgar tanpa membuka banjir.
+        RateLimiter::for('draf-formulir', fn (Request $r) => Limit::perMinute(120)->by('draf:'.($r->user()?->id ?? $r->ip())));
     }
 }

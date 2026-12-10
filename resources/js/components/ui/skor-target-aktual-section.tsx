@@ -98,6 +98,7 @@ export default function SkorTargetAktualSection({
             categories={KATEGORI_EFEKTIVITAS_OPTIONS}
             uraianPlaceholder="Uraian proyeksi efektivitas RTP (opsional)..."
           />
+          {errors['KATEGORI PROYEKSI RTP'] && <p className="text-sm text-destructive">{errors['KATEGORI PROYEKSI RTP']}</p>}
           {(previewTarget || previewDampakTarget) && (
             <p className="text-xs text-sky-700 dark:text-sky-400">
               {previewTarget && (

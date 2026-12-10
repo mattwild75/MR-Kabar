@@ -19,6 +19,7 @@ use App\Http\Controllers\CetakStrukturPengelolaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DataRisikoGabunganController;
 use App\Http\Controllers\DataUmumController;
+use App\Http\Controllers\DrafFormulirController;
 use App\Http\Controllers\Edukasi\TesHasilController;
 use App\Http\Controllers\Edukasi\TesKelolaController;
 use App\Http\Controllers\Edukasi\TesPesertaController;
@@ -74,6 +75,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserFileController;
 use App\Models\SettingApp;
 use App\Models\TesPelatihan;
+use App\Services\DrafFormulirService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -256,6 +258,16 @@ Route::middleware('auth')->group(function () {
         ->name('dua-faktor.kirim');
     Route::post('dua-faktor/batal', [DuaFaktorTantanganController::class, 'batal'])->name('dua-faktor.batal');
 });
+
+// Draf formulir IRS Pemda, IRS PD, dan IRO PD di server (DrafFormulirService):
+// hanya milik pengguna yang masuk, jadi tidak lewat izin menu. Kunci di luar
+// pola formulir IRS/IRO langsung 404.
+Route::middleware(['auth', 'throttle:draf-formulir'])->prefix('draf-formulir')->name('draf-formulir.')
+    ->controller(DrafFormulirController::class)->group(function () {
+        Route::get('{kunci}', 'show')->where('kunci', DrafFormulirService::POLA_KUNCI)->name('show');
+        Route::put('{kunci}', 'simpan')->where('kunci', DrafFormulirService::POLA_KUNCI)->name('simpan');
+        Route::delete('{kunci}', 'hapus')->where('kunci', DrafFormulirService::POLA_KUNCI)->name('hapus');
+    });
 
 Route::middleware(['auth', 'menu.permission'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
