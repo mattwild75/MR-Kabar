@@ -37,11 +37,14 @@ export default function SkorTargetAktualSection({
   setData,
   errors,
   info,
+  batasKarakter = {},
 }: {
   data: Record<string, string>;
   setData: (field: string, value: string) => void;
   errors: Record<string, string | undefined>;
   info: Record<string, string>;
+  /** Panjang maksimum kolom varchar, dari prop halaman (BatasKarakterRisiko di server). */
+  batasKarakter?: Record<string, number>;
 }) {
   const kemungkinanInheren = Number(data['SKALA KEMUNGKINAN INHEREN']) || null;
   const dampakInheren = Number(data['SKALA DAMPAK INHEREN']) || null;
@@ -97,6 +100,8 @@ export default function SkorTargetAktualSection({
             onChange={(val) => setData('KATEGORI PROYEKSI RTP', val)}
             categories={KATEGORI_EFEKTIVITAS_OPTIONS}
             uraianPlaceholder="Uraian proyeksi efektivitas RTP (opsional)..."
+            batasKarakter={batasKarakter['KATEGORI PROYEKSI RTP']}
+            namaIsian="Kategori Proyeksi Efektivitas RTP"
           />
           {errors['KATEGORI PROYEKSI RTP'] && <p className="text-sm text-destructive">{errors['KATEGORI PROYEKSI RTP']}</p>}
           {(previewTarget || previewDampakTarget) && (

@@ -13,6 +13,7 @@ use App\Models\Opd;
 use App\Models\PengaturanPemda;
 use App\Services\KrsIrsPdSyncService;
 use App\Services\RiskReferenceDataService;
+use App\Support\BatasKarakterRisiko;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -187,6 +188,7 @@ class IrsPdController extends Controller
             'opdId' => $opdId,
             'opdSaringanOptions' => $this->opdOptions($request),
             'tahunOptions' => $this->tahunOptions(IrsPd::class, 'TAHUN DINILAI RISIKO'),
+            'batasKarakter' => BatasKarakterRisiko::KOLOM,
         ]);
     }
 
@@ -230,10 +232,10 @@ class IrsPdController extends Controller
         $rules['SKALA DAMPAK INHEREN'] = ['nullable', 'integer', 'min:1', 'max:5'];
         $rules['SKALA KEMUNGKINAN INHEREN'] = ['nullable', 'integer', 'min:1', 'max:5'];
         // Skor Target & Aktual — sama pola dgn IrsPemdaController::validated().
-        $rules['KATEGORI PROYEKSI RTP'] = ['nullable', 'string'];
+        $rules['KATEGORI PROYEKSI RTP'] = BatasKarakterRisiko::aturan('KATEGORI PROYEKSI RTP');
         $rules['SKALA DAMPAK TARGET'] = ['nullable', 'integer', 'min:1', 'max:5'];
         $rules['SKALA KEMUNGKINAN TARGET'] = ['nullable', 'integer', 'min:1', 'max:5'];
-        $rules['KATEGORI EXISTING CONTROL AKTUAL'] = ['nullable', 'string'];
+        $rules['KATEGORI EXISTING CONTROL AKTUAL'] = BatasKarakterRisiko::aturan('KATEGORI EXISTING CONTROL AKTUAL');
         $rules['SKALA DAMPAK AKTUAL'] = ['nullable', 'integer', 'min:1', 'max:5'];
         $rules['SKALA KEMUNGKINAN AKTUAL'] = ['nullable', 'integer', 'min:1', 'max:5'];
         // Tersimpan bare "C"/"UC" (CategorizedTextarea dgn hideUraian) —

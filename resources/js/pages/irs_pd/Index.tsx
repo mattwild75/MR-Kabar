@@ -165,6 +165,7 @@ interface PageProps {
     tahunOptions: number[];
     opdId: number | null;
     opdSaringanOptions: OpdOption[];
+    batasKarakter: Record<string, number>;
 }
 
 const EXTRA_SCALE_FIELDS = [
@@ -210,6 +211,7 @@ export default function IrsPdIndex({
     tahunOptions,
     opdId,
     opdSaringanOptions,
+    batasKarakter,
 }: PageProps) {
     const isViewer = useIsViewer();
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -1052,7 +1054,13 @@ export default function IrsPdIndex({
                             );
                         })}
 
-                        <SkorTargetAktualSection data={data} setData={setData} errors={errors} info={IRS_PD_FIELD_INFO} />
+                        <SkorTargetAktualSection
+                            data={data}
+                            setData={setData}
+                            errors={errors}
+                            info={IRS_PD_FIELD_INFO}
+                            batasKarakter={batasKarakter}
+                        />
 
                         {cobaSimpan && !isViewer && (
                             <div id="daftar-isian-wajib" className="scroll-mt-14">

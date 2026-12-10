@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\GalatKirimanFormulir;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use RuntimeException;
 use Tests\TestCase;
@@ -26,6 +27,11 @@ use Tests\TestCase;
  *      dengan batas dan panjang isian, dan tidak ada yang tersimpan.
  *   3. Sesi kedaluwarsa (419) juga kembali ke formulir sebagai galat.
  *   4. Permintaan baca (GET) dan kiriman bukan Inertia tidak berubah.
+ *
+ * Sejak 10 Desember 2026 formulir IRS/IRO menolak isian kepanjangan lewat
+ * validasi (BatasKarakterRisiko, diuji di BatasKarakterIrsIroTest). Jalur
+ * galat basis data di sini tetap dijaga untuk kolom yang belum divalidasi
+ * panjangnya, memakai rute uji yang menulis langsung ke tabel.
  */
 class GalatKirimanFormulirTest extends TestCase
 {
@@ -40,24 +46,31 @@ class GalatKirimanFormulirTest extends TestCase
         config(['app.debug' => false]);
     }
 
-    /** @return array<string, string> */
-    private function isianRudy(int $panjangKategori = 300): array
+    /** Rute uji yang menulis ke tbl_irs_pemda tanpa validasi panjang. */
+    private function ruteTulisLangsung(): void
     {
-        return [
-            'URAIAN RISIKO' => 'Realisasi belanja modal terlambat',
-            'SKALA DAMPAK INHEREN' => '3',
-            'SKALA KEMUNGKINAN INHEREN' => '3',
-            'TAHUN DINILAI RISIKO' => '2026',
-            'KATEGORI PROYEKSI RTP' => 'KE ('.str_repeat('a', $panjangKategori - 5).')',
-        ];
+        Route::middleware('web')->match(['post', 'put'], '/uji-kolom-kepanjangan', function (Request $request) {
+            DB::table('tbl_irs_pemda')->insert([
+                'URAIAN RISIKO' => 'Uji tulis langsung',
+                'KATEGORI PROYEKSI RTP' => $request->input('KATEGORI PROYEKSI RTP'),
+            ]);
+
+            return back();
+        });
+    }
+
+    private function kategori(int $panjang): string
+    {
+        return 'KE ('.str_repeat('a', $panjang - 5).')';
     }
 
     public function test_isian_kepanjangan_kembali_ke_formulir_dengan_pesan_di_kolomnya(): void
     {
+        $this->ruteTulisLangsung();
         $pic = User::factory()->create();
 
         $jawab = $this->actingAs($pic)->from('/irs_pemda')->withHeaders(self::KEPALA_INERTIA)
-            ->post('/irs_pemda', $this->isianRudy());
+            ->post('/uji-kolom-kepanjangan', ['KATEGORI PROYEKSI RTP' => $this->kategori(300)]);
 
         $jawab->assertRedirect('/irs_pemda');
         $jawab->assertSessionHasErrors(['KATEGORI PROYEKSI RTP', GalatKirimanFormulir::KUNCI_UMUM]);
@@ -67,18 +80,17 @@ class GalatKirimanFormulirTest extends TestCase
         $this->assertSame(0, IrsPemda::count());
     }
 
-    public function test_perbarui_dengan_isian_kepanjangan_tidak_mengubah_baris(): void
+    public function test_kiriman_put_kepanjangan_kembali_dengan_303(): void
     {
+        $this->ruteTulisLangsung();
         $pic = User::factory()->create();
-        $this->actingAs($pic)->post('/irs_pemda', $this->isianRudy(200))->assertRedirect();
-        $baris = IrsPemda::firstOrFail();
 
         $jawab = $this->actingAs($pic)->from('/irs_pemda')->withHeaders(self::KEPALA_INERTIA)
-            ->put('/irs_pemda/'.$baris->id, [...$this->isianRudy(256), 'URAIAN RISIKO' => 'Uraian baru']);
+            ->put('/uji-kolom-kepanjangan', ['KATEGORI PROYEKSI RTP' => $this->kategori(256)]);
 
         $jawab->assertStatus(303);
         $jawab->assertSessionHasErrors(['KATEGORI PROYEKSI RTP', GalatKirimanFormulir::KUNCI_UMUM]);
-        $this->assertSame('Realisasi belanja modal terlambat', $baris->fresh()->{'URAIAN RISIKO'});
+        $this->assertSame(0, IrsPemda::count());
     }
 
     public function test_galat_server_lain_kembali_ke_formulir_dengan_pesan_umum(): void
