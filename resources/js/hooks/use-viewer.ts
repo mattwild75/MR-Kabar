@@ -31,6 +31,18 @@ export function useIsApip(): boolean {
 }
 
 /**
+ * True untuk akun demo DEMO_MRKABAR (peran `demo`). Tampilannya sama dengan
+ * PIC dan formulirnya boleh diisi untuk latihan; server menolak semua
+ * penyimpanan (ViewerReadOnly), jadi halaman cukup menjelaskannya lewat pita
+ * dan tidak menyimpan draf ke sistem.
+ */
+export function useIsDemo(): boolean {
+    const { props } = usePage();
+    const auth = props?.auth as { isDemo?: boolean } | undefined;
+    return Boolean(auth?.isDemo);
+}
+
+/**
  * True untuk akun bersama LAPOR (masuk lewat kode QR). Dashboard baginya
  * hanya untuk dilihat: pemilih tahun tetap bisa dipakai, isi widget tidak
  * bisa diklik. Server tetap menolak halaman lain lewat RestrictLaporRisikoRole.

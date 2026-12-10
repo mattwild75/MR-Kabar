@@ -423,11 +423,15 @@ diperintahkan siapa pun.
 
 ## D. Yang khas di aplikasi ini
 
-**Tiga akun bersama.** `CEE_Survey`, `LAPOR`, dan `mrkabarvip` memang dipakai
-banyak orang sekaligus. Sandi dua yang pertama harus sinkron antara `.env`
-dan basis data. Ketiganya tidak bisa mengubah profil/sandinya sendiri dari
-dalam aplikasi — itu disengaja, karena satu orang yang mengubahnya akan
-mengunci semua yang lain. Pengelolaannya lewat menu Users oleh Admin.
+**Empat akun bersama.** `CEE_Survey`, `LAPOR`, `mrkabarvip`, dan
+`DEMO_MRKABAR` memang dipakai banyak orang sekaligus. Sandi dua yang pertama
+harus sinkron antara `.env` dan basis data. `DEMO_MRKABAR` dibuat migrasi
+dengan sandi acak; sandinya diatur Admin lewat menu Users dan tidak pernah
+ditulis di repositori. Akun itu bertampilan PIC Inspektorat tetapi tidak
+dapat menyimpan apa pun (lihat `AkunDemoService`). Keempatnya tidak bisa
+mengubah profil/sandinya sendiri dari dalam aplikasi — itu disengaja, karena
+satu orang yang mengubahnya akan mengunci semua yang lain. Pengelolaannya
+lewat menu Users oleh Admin.
 
 **Cetak PDF dibatasi satu pada satu waktu.** Permintaan yang datang saat ada
 pencetakan lain ditolak cepat dengan halaman penjelasan, bukan diantrekan.

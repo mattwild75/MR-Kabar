@@ -124,6 +124,16 @@ class User extends Authenticatable implements HasMedia
         return $this->hasAnyRole(['eksekutif', 'apip']);
     }
 
+    /**
+     * Akun demo (AkunDemoService): menu dan tampilannya sama dengan PIC,
+     * formulir boleh diisi untuk latihan, tetapi semua penyimpanan ditolak
+     * ViewerReadOnly.
+     */
+    public function isDemo(): bool
+    {
+        return $this->hasRole('demo');
+    }
+
     /** Peran yang hak tulisnya terbatas pada modul PKPT saja. */
     public function isApip(): bool
     {

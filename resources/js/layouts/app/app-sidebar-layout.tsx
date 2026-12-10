@@ -8,10 +8,10 @@ import KerangkaPemuatan from '@/components/kerangka-pemuatan';
 import { LoginSplash } from '@/components/login-splash';
 import { SessionTimeoutWarning } from '@/components/session-timeout-warning';
 import { Toaster } from '@/components/ui/sonner';
-import { useIsApip, useIsViewer } from '@/hooks/use-viewer';
+import { useIsApip, useIsDemo, useIsViewer } from '@/hooks/use-viewer';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router, usePage } from '@inertiajs/react';
-import { Eye } from 'lucide-react';
+import { Eye, Presentation } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { toast } from 'sonner';
 
@@ -26,6 +26,7 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
     const { props } = page;
     const isViewer = useIsViewer();
     const isApip = useIsApip();
+    const isDemo = useIsDemo();
 
     const flash = (props?.flash as { success?: string; error?: string; warning?: string; justLoggedIn?: boolean }) ?? {};
     const setting = props?.setting as {
@@ -72,9 +73,19 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
         }
     }, [rilis]);
 
+    // Pesan galat kiriman formulir dari server (GalatKirimanFormulir,
+    // ViewerReadOnly) ditampilkan di halaman mana pun, tidak hanya di halaman
+    // yang menampilkannya sendiri. Id dari isi pesan: pesan yang sama dari
+    // flash error dan dari galat ini tampil sekali saja.
+    const galat = props?.errors as Record<string, string> | undefined;
+    useEffect(() => {
+        const pesan = galat?.galat_server;
+        if (pesan) toast.error(pesan, { id: 'pesan:' + pesan, duration: 10000 });
+    }, [galat]);
+
     useEffect(() => {
         if (flash.success) toast.success(flash.success);
-        if (flash.error) toast.error(flash.error);
+        if (flash.error) toast.error(flash.error, { id: 'pesan:' + flash.error });
         // Peringatan sengaja diberi durasi panjang: isinya selalu tentang bagian
         // yang TIDAK jadi dikerjakan, jadi harus sempat terbaca sampai habis.
         if (flash.warning) toast.warning(flash.warning, { duration: 12000 });
@@ -188,6 +199,17 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
                                                 dapat menambah, mengubah, atau menghapus apa pun.
                                             </>
                                         )}
+                                    </span>
+                                </div>
+                            )}
+                            {isDemo && (
+                                // Permanen, seperti pita peninjau: peserta peragaan perlu tahu
+                                // sejak awal bahwa isiannya tidak akan tersimpan.
+                                <div className="mx-4 mt-3 flex items-center gap-2 rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-sm text-sky-800 dark:text-sky-300 print:hidden">
+                                    <Presentation className="size-4 shrink-0" />
+                                    <span>
+                                        <span className="font-medium">Akun Demo</span> — menu dan formulir sama dengan akun PIC, memakai data
+                                        Inspektorat. Silakan mencoba mengisi; isian tidak disimpan dan data MR Kabar tidak berubah.
                                     </span>
                                 </div>
                             )}

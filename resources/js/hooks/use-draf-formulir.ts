@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -20,6 +21,10 @@ import { toast } from 'sonner';
  * `rpp-form-12`), supaya draf baris lain tidak tercampur; dengan opsi
  * `server`, kunci juga harus cocok dengan DrafFormulirService::POLA_KUNCI.
  * Simpan hanya ketika `aktif` (formulir sedang terbuka).
+ *
+ * Draf peramban dipisah per akun (`draf:<id pengguna>:<kunci>`): satu
+ * komputer bisa dipakai bergantian, mis. laptop bimtek atau akun demo, dan
+ * draf satu akun tidak boleh muncul di akun lain.
  */
 
 export type StatusDraf =
@@ -103,7 +108,14 @@ const detik = (waktu: string) => Math.floor(Date.parse(waktu) / 1000);
 
 export function useDrafFormulir<T extends object>(kunci: string, data: T, setData: (data: T) => void, aktif = true, opsi: OpsiDraf = {}) {
     const server = opsi.server ?? false;
-    const namaKunci = 'draf:' + kunci;
+    const auth = (usePage().props as { auth?: { user?: { id?: number } | null; isDemo?: boolean } }).auth;
+    const idPengguna = auth?.user?.id;
+    // Kunci sebelum draf dipisah per akun (10 Desember 2026).
+    const namaKunciLama = 'draf:' + kunci;
+    const namaKunci = idPengguna ? `draf:${idPengguna}:${kunci}` : namaKunciLama;
+    // Draf lama tanpa pemilik dipindahkan sekali ke akun yang pertama membuka
+    // formulirnya, kecuali akun demo: akun itu dipakai siapa saja.
+    const bolehAmbilDrafLama = namaKunci !== namaKunciLama && !auth?.isDemo;
     const [statusDraf, setStatusDraf] = useState<StatusDraf>({ keadaan: 'kosong' });
 
     // Berapa perubahan isian berikutnya yang bukan ketikan (isian awal, draf
@@ -255,7 +267,18 @@ export function useDrafFormulir<T extends object>(kunci: string, data: T, setDat
             });
         };
 
-        const lokal = bacaLokal<T>(namaKunci);
+        let lokal = bacaLokal<T>(namaKunci);
+        if (!lokal && bolehAmbilDrafLama) {
+            lokal = bacaLokal<T>(namaKunciLama);
+            if (lokal) {
+                try {
+                    localStorage.setItem(namaKunci, JSON.stringify(lokal));
+                    localStorage.removeItem(namaKunciLama);
+                } catch {
+                    // abaikan: draf tetap dipulihkan dari kunci lama kali ini
+                }
+            }
+        }
         let setelahPulih = awal;
         if (lokal && !sama(gabung(awal, lokal.data), awal)) {
             terapkan(lokal, false);

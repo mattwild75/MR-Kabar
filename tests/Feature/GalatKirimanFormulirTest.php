@@ -93,6 +93,20 @@ class GalatKirimanFormulirTest extends TestCase
         $this->assertSame(0, IrsPemda::count());
     }
 
+    public function test_hapus_data_yang_sudah_tidak_ada_dijawab_303(): void
+    {
+        // Pengikatan rute gagal sebelum HandleInertiaRequests, jadi 303-nya
+        // harus diberikan sendiri; dengan 302 peramban mengulang DELETE.
+        $pic = User::factory()->create();
+
+        $jawab = $this->actingAs($pic)->from('/irs_pemda')->withHeaders(self::KEPALA_INERTIA)
+            ->delete('/irs_pemda/999999');
+
+        $jawab->assertStatus(303);
+        $jawab->assertRedirect('/irs_pemda');
+        $this->assertStringContainsString('sudah tidak ada', session('errors')->getBag('default')->first(GalatKirimanFormulir::KUNCI_UMUM));
+    }
+
     public function test_galat_server_lain_kembali_ke_formulir_dengan_pesan_umum(): void
     {
         Route::middleware('web')->post('/uji-galat-kiriman', fn () => throw new RuntimeException('rusak'));

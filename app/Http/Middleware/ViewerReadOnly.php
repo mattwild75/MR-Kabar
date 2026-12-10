@@ -2,13 +2,16 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\GalatKirimanFormulir;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Penjaga tunggal untuk peran `eksekutif`: boleh melihat SELURUH data, tidak
- * boleh mengubah apa pun.
+ * boleh mengubah apa pun. Akun demo (peran `demo`, lihat AkunDemoService)
+ * ikut dijaga di sini: tampilannya PIC, tetapi tidak satu pun isiannya
+ * tersimpan.
  *
  * Sengaja ditegakkan di SATU titik (seluruh metode yang mengubah state
  * ditolak), bukan dengan menyunting pengecekan peran di 40-an controller.
@@ -62,7 +65,7 @@ class ViewerReadOnly
     {
         $user = $request->user();
 
-        if (! $user || ! $user->isViewerOnly()) {
+        if (! $user || ! ($user->isViewerOnly() || $user->isDemo())) {
             return $next($request);
         }
 
@@ -84,8 +87,12 @@ class ViewerReadOnly
             return $next($request);
         }
 
+        $akunSendiri = in_array($rute, self::ACCOUNT_ROUTES, true);
         $pesan = match (true) {
-            in_array($rute, self::ACCOUNT_ROUTES, true) => $user->isApip()
+            $user->isDemo() => $akunSendiri
+                ? 'Akun demo dipakai bersama, jadi profil dan kata sandinya hanya dapat diubah oleh Admin.'
+                : 'Ini akun demo: isian tidak disimpan. Silakan mencoba formulir dan menu lain; data MR Kabar tidak berubah.',
+            $akunSendiri => $user->isApip()
                 ? 'Profil dan kata sandi akun APIP hanya dapat diubah oleh Admin.'
                 : 'Akun peninjau dipakai bersama, jadi profil dan kata sandinya hanya dapat diubah oleh Admin.',
             $user->isApip() => 'Akun APIP hanya dapat mengubah data pada menu PKPT Berbasis Risiko. '
@@ -97,6 +104,14 @@ class ViewerReadOnly
             return response()->json(['message' => $pesan], 403);
         }
 
-        return back()->with('error', $pesan);
+        $kembali = back()->with('error', $pesan);
+
+        // Kiriman formulir Inertia dijawab sebagai galat formulir: onError
+        // yang terpanggil, jadi dialog tetap terbuka dan isian tidak dianggap
+        // tersimpan. Tanpa ini Inertia memproses redirect balik sebagai
+        // keberhasilan dan formulir akun demo menampilkan "berhasil".
+        return $request->header('X-Inertia') !== null
+            ? $kembali->withErrors([GalatKirimanFormulir::KUNCI_UMUM => $pesan])
+            : $kembali;
     }
 }

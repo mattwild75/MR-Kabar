@@ -105,7 +105,8 @@ return Application::configure(basePath: dirname(__DIR__))
             // Inertia dianggap berhasil (draf terhapus, toast "berhasil"
             // palsu). Lihat GalatKirimanFormulir.
             if (GalatKirimanFormulir::berlaku($request, $status)) {
-                $kembali = back()->withErrors(GalatKirimanFormulir::pesan($e, $request, $status));
+                $kembali = back(GalatKirimanFormulir::statusKembali($request))
+                    ->withErrors(GalatKirimanFormulir::pesan($e, $request, $status));
 
                 return $status === 419 ? $kembali->with('error', 'Sesi Anda sudah kedaluwarsa, silakan ulangi.') : $kembali;
             }

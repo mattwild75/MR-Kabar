@@ -34,6 +34,18 @@ final class GalatKirimanFormulir
             && ($status >= 500 || in_array($status, [403, 404, 419, 429], true));
     }
 
+    /**
+     * 303 untuk PUT, PATCH, dan DELETE; 302 selebihnya. Galat yang terjadi
+     * sebelum HandleInertiaRequests (data tidak ditemukan saat pengikatan
+     * rute, token CSRF kedaluwarsa) tidak melewati pengubah 302 ke 303 milik
+     * Inertia, padahal dengan 302 peramban mengulang PUT atau DELETE ke
+     * halaman tujuan dan formulirnya menerima galat 405, bukan pesan ini.
+     */
+    public static function statusKembali(Request $request): int
+    {
+        return in_array($request->method(), ['PUT', 'PATCH', 'DELETE'], true) ? 303 : 302;
+    }
+
     /** @return array<string, string> */
     public static function pesan(Throwable $e, Request $request, int $status): array
     {
