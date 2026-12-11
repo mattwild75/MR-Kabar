@@ -17,8 +17,10 @@ Tiga dokumen pendamping, supaya isinya tidak diulang di sini:
 
 ### A1. Ambil berkasnya — pasang git-lfs DULU
 
-`public/video` berisi **622 MB** video & audio — edukasi, tutorial pengisian,
-dan tutorial lapor kejadian risiko — yang dilacak lewat Git LFS. Kalau `git clone`/`git pull` dijalankan di server yang belum
+`public/video` berisi **sekitar 1,4 GB** video & audio (22 berkas) — video
+edukasi, video kecurangan, tutorial aplikasi, film pre-test/post-test, klip
+per tahap, beserta stem narasi, musik, dan efek suaranya — yang dilacak lewat
+Git LFS. Kalau `git clone`/`git pull` dijalankan di server yang belum
 punya git-lfs, yang turun bukan videonya melainkan berkas teks penunjuk
 beberapa baris — dan video edukasi di halaman Panduan serta di kartu login
 tidak akan jalan, tanpa pesan galat yang menjelaskan kenapa.
@@ -32,8 +34,8 @@ cd /var/www/mrkabar && git lfs pull
 Pastikan benar:
 
 ```bash
-git lfs ls-files | wc -l     # harus 10
-du -sh public/video          # harus ratusan MB, bukan beberapa KB
+git lfs ls-files | wc -l     # harus 22
+du -sh public/video          # harus sekitar 1,4 GB, bukan beberapa KB
 ```
 
 ### A2. Dependensi
@@ -45,8 +47,9 @@ npm run build
 ```
 
 `npm ci` (tanpa `--omit=dev`) memang disengaja: proses `npm run build`
-membutuhkan devDependencies. Paket `puppeteer` sendiri ada di
-`dependencies`, dan dialah yang menyediakan Chromium untuk cetak PDF.
+membutuhkan devDependencies, dan paket `puppeteer` — yang menyediakan
+Chromium untuk cetak PDF — juga ada di `devDependencies`. Dengan
+`--omit=dev`, build gagal dan cetak PDF kehilangan Chromium-nya.
 
 ### A3. Isi `.env`
 
@@ -81,11 +84,35 @@ head -c 3 .env | xxd     # kalau muncul "efbb bf", itu BOM — buang baris itu
 ```bash
 php artisan migrate --force
 php artisan db:seed --force      # HANYA pada pemasangan baru
+php artisan db:seed --class=CeeSeeder --force
+php artisan db:seed --class=LaporanKejadianSeeder --force
 php artisan storage:link
 ```
 
-**`db:seed` mengisi izin, menu, dan satu akun admin — beserta data referensi
-Risiko bila tabelnya masih kosong.** Enam tabel referensi (matriks 5×5, level
+**`db:seed` mengisi izin, menu, dan satu akun super-admin awal — beserta data
+referensi Risiko bila tabelnya masih kosong.** Akun awal hanya dibuat bila
+tabel pengguna masih kosong: username `superadmin`, peran `super-admin`, sandi
+sementara acak yang dicetak **satu kali** di keluaran perintah. Catat, masuk,
+ganti sandinya, lalu pasang dua faktor — super-admin dipantulkan ke halaman
+profil sampai dua faktornya aktif ([DUA_FAKTOR.md](DUA_FAKTOR.md)). Akun
+admin, APIP, dan eksekutif dibuat sesudahnya oleh super-admin lewat menu
+Users; satu akun PIC per OPD dapat dibuat sekaligus dengan
+`php artisan db:seed --class=PicOpdSeeder --force` sesudah tabel OPD terisi
+(sandi sementara tiap akun dicetak satu kali).
+
+**`CeeSeeder` dan `LaporanKejadianSeeder` WAJIB, bukan data contoh.**
+Keduanya membuat delapan unsur dan 37 pertanyaan kuesioner CEE, peran
+`cee-survey` dan `lapor-risiko`, serta akun bersama `CEE_Survey` dan `LAPOR`
+yang dipakai QR code. `DatabaseSeeder` tidak memanggil keduanya. Jalankan
+**sesudah** `LAPOR_ACCOUNT_PASSWORD` dan `CEE_SURVEY_ACCOUNT_PASSWORD` terisi
+di `.env`. Keduanya membaca sandi lewat `config()`, sama dengan pengendali QR;
+bila konfigurasi sudah di-cache sebelum `.env` diisi, jalankan
+`php artisan config:clear` dulu supaya nilai terbarunya terbaca. Sandi yang
+kosong di `.env` membuat akunnya terbentuk dengan sandi acak, dan kedua QR
+memantul ke halaman masuk. Menjalankan ulang seeder tidak memperbaiki sandi
+akun yang sudah ada (`firstOrCreate`); jalan keluarnya di bagian C nomor 3.
+(Sampai 11 Desember 2026 kedua seeder membaca `env()` langsung, sehingga
+konfigurasi yang sudah di-cache selalu menghasilkan sandi acak.) Enam tabel referensi (matriks 5×5, level
 Risiko berikut Selera Risiko, kriteria dampak, kriteria kemungkinan, 41 Jenis
 Risiko, Entitas Penilai) **tidak dibentuk berisi oleh migrasi mana pun** —
 migrasinya hanya membuat tabel kosong. Tanpa isinya, matriks analisis kosong
@@ -100,7 +127,7 @@ diam-diam.
 **Jangan pernah menjalankan seeder data contoh di produksi.** Yang berikut ini
 membuat data Tahun Penilaian 2025 buatan, bukan pengisian SKPK sungguhan:
 `Set2025Seeder` (dan ketujuh yang dipanggilnya), `RegisterRisiko2025Seeder`,
-`CeeContoh*Seeder`, `DataUmumContohSeeder`, `LaporanKejadianSeeder`,
+`CeeContoh*Seeder`, `DataUmumContohSeeder`,
 `KrsKroPdVariasiSeeder`, `ProgramNonPrioritasSeeder`,
 `PencatatanKejadianRisikoDinkesSeeder`, dan
 `PenanggungJawabPengendalianContohSeeder`. Tidak satu pun dipanggil
@@ -110,7 +137,13 @@ Beri hak tulis pada pengguna web server (`www-data` atau setara):
 
 ```bash
 sudo chown -R www-data:www-data storage bootstrap/cache
+sudo install -d -o www-data -g www-data /var/www/.config /var/www/.config/psysh
 ```
+
+Baris kedua untuk `php artisan tinker`. Rumah `www-data` adalah `/var/www`
+milik root, sehingga tanpa folder itu `sudo -u www-data php artisan tinker`
+berhenti dengan *Writing to directory /var/www/.config/psysh is not allowed*
+— padahal tinker jalan keluar untuk sandi akun bersama (C3) dan lupa sandi.
 
 **Dua tabel warisan akan terbentuk kosong.** `tbl_krs_pemda` dan
 `tbl_krs_irs_pemda` terbawa dari berkas Excel bermakro yang lama dan sampai
@@ -318,10 +351,24 @@ fastcgi_busy_buffers_size 32k;
 > Setel di `/etc/php/8.4/fpm/php.ini`, lalu **restart** (bukan reload):
 >
 > ```ini
-> upload_max_filesize = 10M   ; sama dengan yang divalidasi aplikasi (max:10240)
+> upload_max_filesize = 50M   ; video di App Settings dan zip Impor cadangan
 > post_max_size = 60M         ; lima berkas sekaligus plus isian formulirnya
 > max_file_uploads = 30
 > ```
+>
+> Batas per berkas yang divalidasi aplikasi berbeda-beda: bukti dukung dan
+> impor Excel 10 MB, video di App Settings dan unggahan File Manager 50 MB, zip
+> cadangan di Backup → Impor 500 MB. Yang benar-benar membatasi adalah angka
+> PHP ini. Produksi induk memakai 10M sampai 11 Desember 2026, padahal zip
+> basis datanya sudah sekitar 12 MB — Impor zip itu ditolak sebelum sampai ke
+> aplikasi. Sejak itu 50M.
+>
+> Batas unggah bukan satu-satunya penghalang pemulihan lewat web. Keempat
+> jalur pulih di halaman Backup (Impor, Pulihkan dari Drive, Pulihkan versi,
+> checkout tag) memuat seluruh isi SQL ke memori PHP-FPM (`memory_limit`
+> 128M), sedangkan SQL induk sudah sekitar 150 MB — pemulihannya berhenti
+> kehabisan memori sebelum basis data disentuh. Untuk basis data sebesar itu
+> pakai jalur terminal di [PEMULIHAN_RILIS.md](PEMULIHAN_RILIS.md) bagian 4.
 >
 > ```bash
 > systemctl restart php8.4-fpm
@@ -365,6 +412,14 @@ php artisan optimize                      # cache config + route + view
 sudo systemctl reload php8.4-fpm          # sesuaikan versi PHP-nya
 ```
 
+Di produksi induk, urutan di atas (ditambah cadangan basis data lebih dulu
+dan bangun ulang Graphify) sudah dibungkus skrip root
+[`docs/server/deploy-mrkabar.sh`](server/deploy-mrkabar.sh), terpasang di
+`/usr/local/bin/deploy-mrkabar.sh`. Super-admin menjalankannya lewat tombol
+**Deploy dari GitHub** di halaman Backup; tombol itu menolak bila kode di
+server berbeda dari GitHub (berkas berubah, commit lokal, riwayat bercabang).
+Aturan sudoers yang dibutuhkannya tertulis di kepala skrip.
+
 `php artisan optimize` aman dijalankan: seluruh nilai dari `.env` yang
 dipakai aplikasi ini sudah dibaca lewat `config/mrkabar.php`, bukan `env()`
 langsung. (Sebelum perbaikan itu, perintah ini akan mematikan kedua QR login
@@ -405,13 +460,22 @@ curl -s -o /dev/null -w '%{http_code}\n' https://<domain>/up            # 1
 php artisan tinker --execute="echo (time()-\Cache::get('penjadwal_detak_terakhir')).' detik'"   # 2
 curl -s -o /dev/null -w '%{redirect_url}\n' https://<domain>/login/cee-survey        # 3
 curl -s -o /tmp/u.pdf -w '%{http_code}\n' https://<domain>/panduan-publik/pdf        # 4
-curl -sI https://<domain>/video/video-edukasi-mr-kabar-720p.mp4 | head -1            # 5
+curl -sI https://<domain>/video/video-edukasi-mr-kabar-720p.mp4 | grep -i '^content-length'   # 5
 ```
 
 Nomor 3 harus mengalihkan ke `/cee/1a` (dan `/lapor-kejadian` untuk yang satu
 lagi) — kalau ia balik ke `/login`, sandi di `.env` tidak cocok dengan yang di
-basis data. Nomor 5 harus menyebut ukuran ratusan MB; kalau hanya beberapa KB,
-berkas LFS belum tertarik.
+basis data. Nomor 5 harus menyebut sekitar 110 juta bita; kalau hanya
+sekitar 130 bita, yang tersaji berkas penunjuk LFS — videonya belum tertarik.
+
+**Memperbaiki nomor 3.** Menjalankan ulang `CeeSeeder` atau
+`LaporanKejadianSeeder` tidak menolong: keduanya memakai `firstOrCreate`
+dan tidak menyentuh sandi akun yang sudah ada. Samakan sandi akun dengan
+`.env` lewat tinker (sesudah `.env` benar dan `php artisan optimize`):
+
+```bash
+sudo -u www-data php artisan tinker --execute='foreach (["CEE_Survey" => config("mrkabar.akun_bersama.cee_survey"), "LAPOR" => config("mrkabar.akun_bersama.lapor")] as $u => $s) { $a = App\Models\User::where("username", $u)->first(); if ($a === null) { echo "$u: akun belum ada, jalankan seedernya".PHP_EOL; continue; } if ($s === "") { echo "$u: sandi di .env kosong, isi dulu".PHP_EOL; continue; } if (! Hash::check($s, $a->password)) { $a->password = $s; $a->save(); echo "$u: sandi disamakan dengan .env".PHP_EOL; } else { echo "$u: sudah cocok".PHP_EOL; } }'
+```
 
 Satu hal yang **bukan** kegagalan: widget **Jadwal Penilaian Risiko** pada
 Dasbor tampil kosong sampai Arahan dan Kebijakan Penilaian Risiko tahun

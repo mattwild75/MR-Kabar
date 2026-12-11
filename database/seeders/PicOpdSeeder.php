@@ -25,8 +25,11 @@ use Spatie\Permission\Models\Role;
  * 'admin-instansi' — cuma label penamaan, hak aksesnya SAMA dgn role 'user',
  * lihat MenuSeeder) dan SUDAH ADA DATA RISIKO NYATA menempel (mis.
  * PIC_DinasKesehatan, PIC_DinasSosial, PIC_Inspektorat, PIC_RSUDCutNyakDhien).
- * OPD-OPD itu di-SKIP total lewat daftar eksplisit di bawah — bukan heuristik
- * kata kunci (pernah salah & bikin akun duplikat _2, lihat riwayat perbaikan).
+ * OPD-OPD itu dilewati lewat daftar eksplisit di bawah — bukan heuristik
+ * kata kunci (pernah salah & bikin akun duplikat _2, lihat riwayat perbaikan)
+ * — TETAPI hanya bila akun lamanya memang ada. Di basis data lain (pemasangan
+ * baru, kabupaten lain) akun lama itu tidak pernah ada; dulu keempat OPD
+ * tetap dilewati di sana dan tidak pernah memperoleh akun PIC sama sekali.
  *
  * Idempotent: SATU-SATUNYA sumber kebenaran "sudah dibuat" adalah exact
  * username hasil buildUsername() (TANPA suffix _N) — jika sudah ada,
@@ -35,9 +38,10 @@ use Spatie\Permission\Models\Role;
 class PicOpdSeeder extends Seeder
 {
     /**
-     * OPD (nama PERSIS sesuai tabel `opd`) yang SUDAH punya akun PIC lama —
-     * jangan buatkan akun baru untuk OPD ini sama sekali. Username akun lama
-     * dipetakan manual di sini supaya opd_id-nya tetap bisa di-backfill.
+     * OPD (nama PERSIS sesuai tabel `opd`) yang di induk SUDAH punya akun PIC
+     * lama — selama akun itu ada, jangan buatkan akun baru untuk OPD ini.
+     * Username akun lama dipetakan manual di sini supaya opd_id-nya tetap
+     * bisa di-backfill.
      */
     private const SUDAH_PUNYA_AKUN = [
         'DINAS KESEHATAN' => 'PIC_DinasKesehatan',
@@ -54,9 +58,10 @@ class PicOpdSeeder extends Seeder
         $createdCredentials = [];
 
         foreach (Opd::orderBy('nama')->get() as $opd) {
-            if (array_key_exists($opd->nama, self::SUDAH_PUNYA_AKUN)) {
+            $akunLama = self::SUDAH_PUNYA_AKUN[$opd->nama] ?? null;
+            if ($akunLama !== null && User::where('username', $akunLama)->exists()) {
                 // Backfill opd_id akun lama (dibuat sebelum kolom ini ada).
-                User::where('username', self::SUDAH_PUNYA_AKUN[$opd->nama])
+                User::where('username', $akunLama)
                     ->whereNull('opd_id')
                     ->update(['opd_id' => $opd->id]);
                 $dilewati++;

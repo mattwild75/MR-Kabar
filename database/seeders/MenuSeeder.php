@@ -1208,13 +1208,18 @@ class MenuSeeder extends Seeder
             ]
         );
 
+        // Hirarki dan ketiga diagramnya menu data MR Kabar, terbuka bagi setiap
+        // peran yang melihat grup Visualisasi (fail-open, sama dengan menu data
+        // lain). Penggantian massal izin pada 17 September 2026 ikut menguncinya
+        // dengan izin modul lain, sehingga pemasangan baru kehilangan menu ini;
+        // di induk barisnya sudah lama NULL. Dijaga PemasanganBaruTest.
         $visualisasiHirarki = Menu::updateOrCreate(
             ['title' => 'Hirarki', 'parent_id' => $visualisasi->id],
             [
                 'icon' => 'GitBranch',
                 'route' => '#',
                 'order' => 1,
-                'permission_name' => 'erpika-view',
+                'permission_name' => null,
             ]
         );
 
@@ -1225,7 +1230,7 @@ class MenuSeeder extends Seeder
                 'parent_id' => $visualisasiHirarki->id,
                 'icon' => 'BarChart',
                 'order' => 1,
-                'permission_name' => 'erpika-view',
+                'permission_name' => null,
             ]
         );
 
@@ -1236,7 +1241,7 @@ class MenuSeeder extends Seeder
                 'parent_id' => $visualisasiHirarki->id,
                 'icon' => 'BarChart',
                 'order' => 2,
-                'permission_name' => 'erpika-view',
+                'permission_name' => null,
             ]
         );
 
@@ -1247,7 +1252,7 @@ class MenuSeeder extends Seeder
                 'parent_id' => $visualisasiHirarki->id,
                 'icon' => 'BarChart',
                 'order' => 3,
-                'permission_name' => 'erpika-view',
+                'permission_name' => null,
             ]
         );
 

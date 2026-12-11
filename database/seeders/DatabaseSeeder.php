@@ -33,13 +33,22 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // Akun admin awal hanya dibuat pada basis data yang benar-benar masih
+        // Akun awal hanya dibuat pada basis data yang benar-benar masih
         // kosong. Sebelumnya pencariannya lewat alamat surel `admin@admin.com`
         // saja, sehingga di basis data yang adminnya memakai surel lain tetapi
         // nama pengguna 'admin' — keadaan yang justru lazim — seeder ini
         // membuat pengguna kedua dan gagal dengan galat kunci ganda
         // `users.users_username_unique`. Gejalanya tidak menyebut soal admin
         // sama sekali, dan `db:seed` jadi tidak bisa diulang.
+        //
+        // Akun awal ini SUPER-ADMIN, bukan admin: hanya super-admin yang dapat
+        // membuka Permissions, Roles, Menu Manager, Backup, dan Audit Logs.
+        // Sebelumnya akun awal berperan admin, dan pemasangan baru tidak punya
+        // jalan masuk ke area itu tanpa tinker. Peran super-admin wajib dua
+        // faktor (DUA_FAKTOR_PERAN_WAJIB), jadi pada masuk pertama akun ini
+        // dipantulkan ke halaman profil sampai dua faktornya terpasang. Akun
+        // lain dibuat sesudahnya lewat menu Users, atau PicOpdSeeder untuk
+        // satu akun PIC per OPD.
         //
         // Password SENGAJA acak, bukan tebakan-mudah semacam "admin123":
         // seeder ini bisa saja terlanjur dijalankan di lingkungan yang dapat
@@ -49,17 +58,17 @@ class DatabaseSeeder extends Seeder
             $tempPassword = Str::password(16);
 
             $user = User::create([
-                'name' => 'Admin',
-                'username' => 'admin',
-                'email' => 'admin@admin.com',
+                'name' => 'Super Admin',
+                'username' => 'superadmin',
+                'email' => 'superadmin@mrkabar.local',
                 'password' => Hash::make($tempPassword),
             ]);
-            $user->assignRole('admin');
+            $user->assignRole('super-admin');
 
-            $this->command?->warn("Akun admin awal dibuat: username 'admin' / password sementara: {$tempPassword}");
-            $this->command?->warn('Segera catat password di atas dan/atau ganti setelah login pertama — tidak akan ditampilkan lagi.');
+            $this->command?->warn("Akun super-admin awal dibuat: username 'superadmin' / password sementara: {$tempPassword}");
+            $this->command?->warn('Segera catat password di atas dan ganti setelah login pertama — tidak akan ditampilkan lagi. Login pertama meminta pemasangan dua faktor.');
         } else {
-            $this->command?->info('Sudah ada pengguna di basis data — akun admin awal tidak dibuat.');
+            $this->command?->info('Sudah ada pengguna di basis data — akun super-admin awal tidak dibuat.');
         }
 
         $this->call([

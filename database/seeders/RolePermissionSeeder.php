@@ -10,6 +10,14 @@ class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
+        // Peran tertinggi. Tidak diberi izin apa pun secara eksplisit:
+        // Gate::before di AuthServiceProvider meloloskan pemegangnya dari
+        // setiap pengecekan. Sebelumnya tidak ada seeder yang membuatnya,
+        // sehingga pemasangan baru tidak punya super-admin sama sekali dan
+        // Permissions, Roles, Menu Manager, Backup, serta Audit Logs tidak
+        // dapat dibuka siapa pun sampai peran ini dibuat lewat tinker.
+        Role::firstOrCreate(['name' => 'super-admin']);
+
         // Buat role admin dan user jika belum ada
         $admin = Role::firstOrCreate(['name' => 'admin']);
         $user = Role::firstOrCreate(['name' => 'user']);

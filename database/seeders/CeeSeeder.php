@@ -15,7 +15,8 @@ use Spatie\Permission\Models\Role;
  * Risiko Pada Pemerintah Daerah. Idempotent (updateOrCreate).
  *
  * Juga menyiapkan role 'cee-survey' + akun bersama CEE_Survey (password dari
- * env CEE_SURVEY_ACCOUNT_PASSWORD, lihat CeeSurveyQrLoginController)
+ * CEE_SURVEY_ACCOUNT_PASSWORD lewat config('mrkabar.akun_bersama.cee_survey'),
+ * lihat CeeSurveyQrLoginController)
  * yang dipakai bergantian oleh seluruh pegawai lintas OPD untuk
  * mengisi Form Input CEE 1a/1b/1c — dibatasi HANYA ke menu CEE oleh middleware
  * RestrictCeeSurveyRole (bukan lewat permission_name menu, krn banyak menu
@@ -141,7 +142,13 @@ class CeeSeeder extends Seeder
             [
                 'name' => 'Survei CEE (Akun Bersama)',
                 'email' => 'cee-survey@mrkabar.local',
-                'password' => env('CEE_SURVEY_ACCOUNT_PASSWORD', (string) str()->random(32)),
+                // Lewat config(), sama dengan CeeSurveyQrLoginController: env()
+                // di luar config/ mengembalikan kosong begitu konfigurasi
+                // di-cache, dan akun lalu terbentuk dengan sandi acak yang
+                // tidak cocok dengan QR.
+                'password' => filled(config('mrkabar.akun_bersama.cee_survey'))
+                    ? (string) config('mrkabar.akun_bersama.cee_survey')
+                    : (string) str()->random(32),
             ]
         );
         if (! $user->hasRole('cee-survey')) {

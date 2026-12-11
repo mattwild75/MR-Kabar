@@ -8,8 +8,9 @@ use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 /**
- * Seed role 'lapor-risiko' + akun bersama LAPOR (password dari env
- * LAPOR_ACCOUNT_PASSWORD, lihat .env.example) yang dipakai bergantian oleh
+ * Seed role 'lapor-risiko' + akun bersama LAPOR (password dari
+ * LAPOR_ACCOUNT_PASSWORD lewat config('mrkabar.akun_bersama.lapor'), lihat
+ * .env.example) yang dipakai bergantian oleh
  * siapa saja (publik, lewat QR code di /panduan) untuk melaporkan kejadian
  * risiko — dibatasi HANYA ke /lapor-kejadian oleh middleware
  * RestrictLaporRisikoRole, sama pola dengan CeeSeeder/RestrictCeeSurveyRole.
@@ -38,7 +39,13 @@ class LaporanKejadianSeeder extends Seeder
             [
                 'name' => 'Lapor Kejadian Risiko (Akun Bersama)',
                 'email' => 'lapor-risiko@mrkabar.local',
-                'password' => env('LAPOR_ACCOUNT_PASSWORD', (string) str()->random(32)),
+                // Lewat config(), sama dengan LaporQrLoginController: env() di
+                // luar config/ mengembalikan kosong begitu konfigurasi
+                // di-cache, dan akun lalu terbentuk dengan sandi acak yang
+                // tidak cocok dengan QR.
+                'password' => filled(config('mrkabar.akun_bersama.lapor'))
+                    ? (string) config('mrkabar.akun_bersama.lapor')
+                    : (string) str()->random(32),
             ]
         );
 

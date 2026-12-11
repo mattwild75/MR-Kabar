@@ -165,6 +165,9 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass file:/etc/mrkabar/kunci-c
 #     Drive" → Pulihkan (ketik TIMPA); atau unduh zip dari Drive lalu Import.
 #     Zip dari halaman Backup dibuka dengan sandi yang sama (aplikasi
 #     melakukannya sendiri bila BACKUP_ARCHIVE_PASSWORD terisi).
+#     PERHATIAN: jalur web memuat seluruh SQL ke memori PHP-FPM (128M).
+#     SQL produksi sudah sekitar 150 MB (11 Desember 2026), jadi jalur ini
+#     berhenti kehabisan memori sebelum basis data disentuh — pakai langkah 3.
 
 # 4. Kembalikan kode ke versi yang sejalan dengan cadangan itu
 git reset --hard <commit-tujuan>

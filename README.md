@@ -125,25 +125,42 @@ Sebagian besar widget Dasbor dapat ditelusuri: sel Peta Risiko membuka daftar ri
 
 ## Instalasi (Pengembangan Lokal)
 
+Pengembangan lokal memakai **Laravel Herd** (PHP 8.4) dengan MySQL, bukan
+`php artisan serve`. Pasang Git LFS lebih dulu (`git lfs install`, sekali per
+komputer) supaya berkas video ikut terunduh.
+
 ```bash
-# Clone repository
-git clone https://github.com/mattwild75/MR-Kabar.git
-cd MR-Kabar
+# Clone ke dalam folder situs Herd (bawaan: %USERPROFILE%\Herd)
+git clone https://github.com/mattwild75/MR-Kabar.git mrkabar
+cd mrkabar
 
 # Backend
 composer install
 cp .env.example .env
 php artisan key:generate
 
-# Sesuaikan kredensial database & variabel lain di .env, lalu:
+# Isi di .env: APP_URL=https://mrkabar.test, kredensial database,
+# LAPOR_ACCOUNT_PASSWORD dan CEE_SURVEY_ACCOUNT_PASSWORD, lalu:
 php artisan migrate --seed
+php artisan db:seed --class=CeeSeeder
+php artisan db:seed --class=LaporanKejadianSeeder
 
 # Frontend
 npm install
 npm run build   # atau `npm run dev` untuk mode pengembangan
-
-php artisan serve
 ```
+
+Di Herd, folder `mrkabar` otomatis tersaji sebagai `mrkabar.test`; aktifkan
+**Secure** pada situs itu supaya terbuka lewat `https://mrkabar.test`, sama
+dengan `APP_URL`.
+
+> **Akun pertama:** `migrate --seed` pada basis data kosong membuat satu akun
+> `superadmin` (peran super-admin) dengan sandi sementara yang dicetak **satu
+> kali** di terminal. Catat, masuk, lalu ganti sandinya. Super-admin wajib
+> memasang dua faktor pada masuk pertama (lihat [docs/DUA_FAKTOR.md](docs/DUA_FAKTOR.md)).
+> `CeeSeeder` dan `LaporanKejadianSeeder` membuat akun bersama `CEE_Survey` dan
+> `LAPOR` yang dipakai lewat QR code; sandinya diambil dari `.env` saat akun
+> dibuat.
 
 > **Halaman putih di lokal:** `npm run dev` menulis `public/hot` berisi alamat server dev Vite dan menghapusnya saat berhenti dengan wajar. Bila prosesnya dimatikan paksa (terminal ditutup, editor dimuat ulang), berkas itu tertinggal dan setiap halaman tampil putih. Di lingkungan `local`, aplikasi memeriksa server yang ditunjuk `public/hot` dan menghapus berkas itu bila server tidak menjawab (`App\Support\PembersihHotVite`), sehingga halaman kembali memakai hasil `npm run build`. Jalankan `npm run build` sesekali supaya hasil build tidak tertinggal dari kode.
 

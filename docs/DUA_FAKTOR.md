@@ -6,14 +6,33 @@ ponsel (Google Authenticator, Authy, atau yang sejenis).
 
 ## Siapa yang wajib
 
-Peran `super-admin` dan `admin`. Daftarnya ada di
-[`config/mrkabar.php`](../config/mrkabar.php) pada `dua_faktor.peran_wajib`.
+Bakunya hanya peran `super-admin`. Daftarnya dibaca
+[`config/mrkabar.php`](../config/mrkabar.php) pada `dua_faktor.peran_wajib`
+dari `DUA_FAKTOR_PERAN_WAJIB` di `.env`, dipisah koma; bila kunci itu tidak
+ada, berlaku `super-admin`.
 
-Sengaja **tidak** dapat diatur lewat `.env`: kalau daftarnya bisa ditentukan
-dari berkas lingkungan, satu salah ketik di server sungguhan akan mematikan
-lapisan kedua tanpa suara.
+Sampai 13 November 2026 `admin` ikut wajib. Kewajibannya dilepas karena akun
+`admin` belum dipegang orang tertentu, sehingga belum ada ponsel yang bisa
+memegang kodenya. Begitu pemegangnya ditetapkan, nyalakan lagi:
 
-Peran lain — PIC perangkat daerah, akun bersama LAPOR dan CEE_Survey — tidak
+```env
+DUA_FAKTOR_PERAN_WAJIB=super-admin,admin
+```
+
+lalu `php artisan optimize` supaya nilai barunya terbaca. Periksa isinya
+sesudah mengubah: satu salah ketik nama peran membuat peran itu lolos dari
+lapisan kedua tanpa pesan galat apa pun.
+
+```bash
+php artisan tinker --execute='echo implode(",", config("mrkabar.dua_faktor.peran_wajib")).PHP_EOL;'
+```
+
+Pada pemasangan baru, akun pertama yang dibuat `db:seed` (username
+`superadmin`) sudah berperan `super-admin`, sehingga ia dipantulkan ke halaman
+pemasangan dua faktor pada masuk pertama.
+
+Peran yang tidak tercantum — PIC perangkat daerah, peninjau, akun bersama
+LAPOR dan CEE_Survey, dan `admin` selama belum dinyalakan lagi — tidak
 terkena. Mereka boleh memasangnya sendiri kalau mau, dan boleh mencabutnya
 sendiri; yang wajib tidak boleh mencabut sendiri.
 
@@ -57,8 +76,11 @@ Jalan keluar terakhir, dijalankan dari baris perintah **di mesin server**:
 
 ```bash
 php artisan duafaktor:matikan <username>
-php artisan duafaktor:matikan memet --paksa   # tanpa bertanya konfirmasi
+php artisan duafaktor:matikan <username> --paksa   # tanpa bertanya konfirmasi
 ```
+
+Di server produksi jalankan sebagai pengguna web server dari folder aplikasi:
+`cd /var/www/mrkabar && sudo -u www-data php artisan duafaktor:matikan <username>`.
 
 Sesudah itu akunnya bisa masuk dengan sandi saja. **Segera pasang kembali**
 begitu pemiliknya punya ponsel pengganti.
@@ -79,9 +101,10 @@ Setiap pemakaiannya dicatat ke `storage/logs/laravel.log` dengan tingkat
 
 ## Yang perlu diketahui pengelola server
 
-- **Kunci dan kode pemulihan dienkripsi** dengan `APP_KEY`. Snapshot database
-  disalin ke OneDrive tiap hari, jadi ia berpindah ke tempat yang tidak
-  sepenuhnya kita kuasai; kalau dumpnya bocor, yang terbaca cuma teks acak.
+- **Kunci dan kode pemulihan dienkripsi** dengan `APP_KEY`. Cadangan basis
+  data dikirim ke Google Drive tiap hari (`cadangan:drive`) dan disimpan di
+  server oleh cron root, jadi ia berpindah ke tempat yang tidak sepenuhnya
+  kita kuasai; kalau dumpnya bocor, yang terbaca cuma teks acak.
 - **Karena itu `APP_KEY` tidak boleh berganti.** Mengganti `APP_KEY` membuat
   seluruh kunci 2FA yang tersimpan tidak dapat dibaca lagi, dan tiap akun yang
   memakainya harus dibuka lewat `duafaktor:matikan` lalu dipasang ulang.
@@ -99,4 +122,4 @@ Setiap pemakaiannya dicatat ke `storage/logs/laravel.log` dengan tingkat
 | [`app/Http/Controllers/Auth/DuaFaktorTantanganController.php`](../app/Http/Controllers/Auth/DuaFaktorTantanganController.php) | layar tantangan saat masuk |
 | [`app/Http/Controllers/Settings/DuaFaktorController.php`](../app/Http/Controllers/Settings/DuaFaktorController.php) | pemasangan dan pencabutan dari Pengaturan Profil |
 | [`app/Console/Commands/MatikanDuaFaktor.php`](../app/Console/Commands/MatikanDuaFaktor.php) | jalan keluar lewat baris perintah |
-| [`tests/Feature/DuaFaktorTest.php`](../tests/Feature/DuaFaktorTest.php) | 15 uji penjaga |
+| [`tests/Feature/DuaFaktorTest.php`](../tests/Feature/DuaFaktorTest.php) | 16 uji penjaga |
