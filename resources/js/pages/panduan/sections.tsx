@@ -633,6 +633,11 @@ export const SECTIONS: Section[] = [
                         <em>default baru untuk seluruh OPD</em>, bukan cuma OPD yang sedang dipilih. Field lain (Kepala OPD, PIC, Penanda Tangan)
                         murni milik OPD tersebut saja.
                     </p>
+                    <p className="mt-1">
+                        Di bawah selector itu ada panel <strong>Lihat status pengisian seluruh OPD</strong>: bulatan hijau berarti Lengkap, kuning
+                        berarti Proses, putih berarti Belum isi. Arahkan kursor ke nama OPD untuk melihat isian yang masih kosong, lalu klik untuk
+                        langsung membuka Data Umum OPD tersebut.
+                    </p>
                 </Kotak>
 
                 <p className="text-foreground mt-2 font-medium">Risiko Strategis Pemda (Level I)</p>
@@ -2415,10 +2420,22 @@ export const SECTIONS: Section[] = [
                     untuk langsung membuka halamannya). Menu flyout otomatis tertutup saat Anda memilih salah satu item, menekan tombol{' '}
                     <code>Esc</code>, atau mengklik area mana pun di luar menu tersebut.
                 </p>
-                <Kotak title="Ikon berwarna beda per grup menu">
-                    Setiap grup menu tingkat atas (Dashboard, Access, Settings, Utilities, Form Input, Form Monitoring dan Evaluasi, Form Cetak) punya
-                    warna ikon &amp; aksen garis kiri yang berbeda-beda secara konsisten — baik dalam mode expanded maupun collapsed — memudahkan
-                    memindai sidebar secara sekilas tanpa harus membaca teksnya satu per satu.
+                <Kotak title="Warna sidebar: tingkat menu terlihat dari latarnya">
+                    <p>
+                        Sidebar berlatar <strong>biru tua berhuruf putih</strong>, baik di tema terang maupun gelap. Tiap tingkat menu dibedakan oleh
+                        kartunya: menu utama langsung di atas biru, sub menu di kartu putih (biru pada tema gelap), sub-sub menu di kartu biru muda
+                        bergaris tepi biru, dan sub-sub-sub menu di kartu krem bergaris tepi emas.
+                    </p>
+                    <p className="mt-2">
+                        Saat kursor berada di atas sebuah menu, huruf dan ikonnya menjadi <strong>kuning</strong> dan menunya dikotakkan garis kuning.
+                        Menu halaman yang sedang terbuka berlatar <strong>kuning penuh</strong>, dan grup yang memuatnya berhuruf kuning, sehingga
+                        posisi Anda di aplikasi selalu terlihat.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Cari menu (Ctrl + K) di puncak sidebar">
+                    Kotak <strong>Cari menu…</strong> ada tepat di bawah logo. Klik kotak itu atau tekan <code>Ctrl/Cmd + K</code> di halaman mana
+                    pun, ketik sebagian nama menu, lalu tekan <code>Enter</code>. Di ponsel, ikon pencariannya tetap di bilah atas.
                 </Kotak>
 
                 <p className="text-foreground mt-3 font-medium">Ringkasan perbandingan dua mode</p>
@@ -2921,6 +2938,107 @@ export const SECTIONS: Section[] = [
                         Hasil pelatihan yang sudah berjalan tetap dinilai dengan soal yang ditayangkan kepadanya. Setiap sesi yang dimulai terkunci
                         pada <strong>edisi bank soal</strong> saat itu, sehingga mengganti bank soal sesudahnya tidak mengubah nilai pelatihan lama,
                         sedangkan kunci yang dikoreksi lewat halaman Kelola tetap memperbaiki nilai setiap sesi yang memakai soal itu.
+                    </p>
+                </Kotak>
+            </>
+        ),
+    },
+
+    // ────────────────────────────────────────────────────────────────────
+    {
+        id: 'pembaruan-desember-2026',
+        title: 'Pembaruan Desember 2026',
+        navLabel: '21. Pembaruan Desember 2026',
+        content: (
+            <>
+                <p>
+                    Ringkasan perubahan yang terasa langsung oleh pengguna sepanjang 1 sampai 11 Desember 2026. Bagian ini memudahkan pengguna lama
+                    melihat apa saja yang baru.
+                </p>
+
+                <Kotak title="Tampilan sidebar baru" tone="accent">
+                    <p>
+                        Sidebar kini biru tua dengan kartu berbeda untuk tiap tingkat menu, sorotan kuning saat kursor di atas menu, dan latar kuning
+                        pada menu halaman yang sedang dibuka. Kotak <strong>Cari menu (Ctrl + K)</strong> pindah ke puncak sidebar. Lihat{' '}
+                        <a href="#navigasi" className="text-sky-500 underline underline-offset-2">
+                            Navigasi &amp; Sidebar
+                        </a>
+                        .
+                    </p>
+                </Kotak>
+
+                <Kotak title="Visualisasi Hirarki per tahun">
+                    <p>
+                        Saat sebuah tahun dipilih, kerangka rencana (Misi, Tujuan, Sasaran, Program, dan Kegiatan) kini <strong>tampil utuh</strong>{' '}
+                        dan hanya node risiko yang disaring menurut tahun itu. Dengan begitu terlihat KRS/KRO mana yang belum terikat risiko, dan OPD
+                        penanggung jawab dapat dicari lalu ditelusuri garis merahnya sampai ke Misi. Kerangka KRO mengikuti tahun Renja-nya.
+                    </p>
+                    <p className="mt-2">
+                        Halaman diagram kini dapat digulir ke bawah: kotak diagram setinggi layar, dan hasil <strong>Cari</strong> diletakkan di
+                        bagian kotak yang sedang terlihat.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Data Risiko (IRS dan IRO) per tahun">
+                    <p>
+                        Halaman gabungan Data Risiko kini punya pemilih <strong>Tahun Dinilai Risiko</strong>, dengan bawaan Tahun Aktif, sama seperti
+                        halaman Form Input aslinya.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Data Umum: status pengisian seluruh OPD">
+                    <p>
+                        Admin dan Super Admin melihat panel Lengkap, Proses, dan Belum isi untuk semua OPD pada tahun terpilih. Lengkap berarti
+                        sepuluh isian wajib cetak (nama SKPK, urusan, nama, jabatan, dan NIP kepala, nama, jabatan, dan NIP PIC, tempat, tanggal)
+                        serta minimal satu penanda tangan sudah terisi.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Form Cetak: sunting langsung di pratinjau">
+                    <p>
+                        Sel pada Form 1b, 1c, 3a sampai 3c, dan 4 sampai 10 dapat disunting langsung di pratinjau cetak, dan tersimpan ke data
+                        asalnya. Kolom hasil hitungan serta Form 2a sampai 2c tetap terkunci. Di <strong>Semua Form</strong>, semua form yang
+                        dicentang tampil di pratinjau, tombol Edit Penanda Tangan ada di dalam pratinjau, dan Form 3a, 4, serta 5 mengikuti OPD
+                        terpilih.
+                    </p>
+                </Kotak>
+
+                <Kotak title="CEE">
+                    <p>
+                        Responden Form 1a boleh mengisi sebagai <strong>anonim</strong>, dan daftar responden yang sudah mengisi tertutup secara
+                        bawaan (dibuka dengan tombol Tampilkan). Cetak 1a tetap A4 tegak: bila responden lebih dari 12, kolom responden dipecah per
+                        blok dengan Modus dan Simpulan di blok terakhir. Penanda status OPD di Form Input CEE kini diukur dari isian form yang sedang
+                        dibuka. Dashboard mendapat widget <strong>Evaluasi Lingkungan Pengendalian (CEE)</strong> yang merangkum Form 1a sampai 1d per
+                        unsur.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Isu, Masalah &amp; Kejadian">
+                    <p>
+                        Panel baru di samping kotak Cari pada I_a KRS Pemda, II_a KRS PD, dan III_a KRO PD berisi isu, masalah, dan kejadian yang
+                        dapat dijadikan bahan identifikasi risiko. PIC hanya melihat butir milik OPD-nya.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Formulir risiko lebih aman dari kehilangan isian">
+                    <p>
+                        Draf IRS Pemda, IRS PD, dan IRO PD tersimpan di sistem; bila penyimpanan gagal, formulir kembali dengan isian utuh. Uraian
+                        Kategori Proyeksi Efektivitas RTP dibatasi 255 karakter, dan pop-up muncul saat batas itu tercapai.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Dashboard: Progres Tahapan dapat ditelusuri">
+                    <p>
+                        Setiap tahap di widget Progres Tahapan per UPR dapat diklik, termasuk yang sudah selesai: <strong>Lihat Isian</strong> untuk
+                        tahap selesai dan <strong>Buka Form</strong> untuk yang belum, langsung ke tabel tempat risiko OPD itu berada.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Data dan akun">
+                    <p>
+                        I_a KRS Pemda diselaraskan dengan <strong>RPJMD versi final</strong>; KRS PD dan KRO PD mengikuti penggolongan prioritas yang
+                        baru. Akun bersama CEE_Survey dan LAPOR keluar otomatis sesudah kuesioner atau laporan terkirim. Tersedia akun demo hanya-baca
+                        untuk memperkenalkan aplikasi tanpa risiko mengubah data.
                     </p>
                 </Kotak>
             </>

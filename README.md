@@ -28,15 +28,18 @@ Aplikasi ini mencakup tiga tingkatan risiko sesuai Perdep PPKD: **Risiko Strateg
 - **KRS/IRS Pemda** — Kertas Rencana Strategis & Identifikasi Risiko tingkat Pemerintah Daerah.
 - **KRS/IRS Perangkat Daerah** — untuk risiko strategis tingkat OPD (Renstra).
 - **KRO/IRO Perangkat Daerah** — untuk risiko operasional tingkat Kegiatan (Renja/RKA), dengan opsi impor struktur langsung dari data KRS PD.
-- **Data Risiko (IRS dan IRO) — Gabungan** — satu halaman read-only yang menampilkan ketiga tabel Identifikasi Risiko (Strategis Pemda/PD, Operasional PD) sekaligus, dengan pencarian lintas-tabel dan tombol "Lihat Data" langsung ke Form Input aslinya.
+- **Data Risiko (IRS dan IRO) — Gabungan** — satu halaman read-only yang menampilkan ketiga tabel Identifikasi Risiko (Strategis Pemda/PD, Operasional PD) sekaligus, dengan pencarian lintas-tabel, pemilih Tahun Dinilai Risiko (bawaan Tahun Aktif), dan tombol "Lihat Data" langsung ke Form Input aslinya.
 - **Klasifikasi Sumber Penyebab Risiko** — kategori Internal (7M+1E: Man/Machine/Method/Material/Money/Management/Measurement/Environment) dan Eksternal (PESTLE: Political/Economic/Social/Technological/Legal/Environmental), dengan badge warna berbeda per kategori di form input maupun laporan cetak.
-- **Visualisasi Hierarki** — diagram pohon interaktif yang menggabungkan struktur rencana strategis dengan risiko yang tertaut di setiap levelnya.
+- **Visualisasi Hierarki** — diagram pohon interaktif yang menggabungkan struktur rencana strategis dengan risiko yang tertaut di setiap levelnya. Saat sebuah tahun dipilih, kerangka KRS/KRO tetap tampil utuh dan hanya node risiko yang disaring, sehingga terlihat bagian rencana mana yang belum terikat risiko; kerangka KRO mengikuti tahun Renja-nya. Kotak diagram setinggi layar dan halamannya dapat digulir.
+- **Isu, Masalah & Kejadian** — panel di samping pencarian I_a/II_a/III_a berisi bahan identifikasi risiko per OPD.
+- **Draf formulir risiko di sistem** — isian IRS/IRO tidak hilang bila penyimpanan gagal.
 - **Perhitungan otomatis** Skala Risiko dan Prioritas dari matriks analisis risiko 5×5. Skala dibaca dari tabel peringkat 1–25, **bukan hasil perkalian** kedua sumbu — mengikuti Perdep yang membobot Dampak lebih berat daripada Kemungkinan (Dampak 5 × Kemungkinan 1 = 20, sedangkan Dampak 1 × Kemungkinan 5 = 9). Termasuk siklus 4-skor (Inheren → Residual → Target → Aktual).
 - **Batas Selera Risiko pada Peta Risiko** — garis putus-putus bertangga yang memisahkan sel di dalam dan di luar selera. Letaknya diturunkan dari penanda level risiko di Keterangan Pendukung, sehingga bergeser sendiri saat seleranya diubah; bentuknya bertangga, bukan lurus, karena mengikuti peringkat 1–25 yang tidak simetris.
 - **Penyaring Periode dan Tahun Penilaian** — KRS Pemda dan KRS PD disekat **Periode Penilaian** (mengikuti RPJMD/Renstra yang lima tahunan), KRO PD dan seluruh formulir risiko disekat **Tahun Penilaian** (mengikuti Renja/DPA yang tahunan). Keduanya terpisah dari Tahun Aktif, sehingga membaca tahun lalu tidak mengubah tahun berjalan bagi perangkat daerah lain.
 - **Penyaring Perangkat Daerah** pada seluruh halaman konteks dan risiko, disaring di server berdasarkan pemilik barisnya — bukan pencocokan teks, yang ejaannya berbeda-beda antar pengisi.
 - **Struktur kode risiko otomatis** mengikuti format `[JENIS].[TAHUN].[URUSAN].[OPD].[NOMOR URUT]`.
 - **Form Monitoring & Evaluasi** — pencatatan rencana/realisasi pengkomunikasian dan pemantauan atas Rencana Tindak Pengendalian (Form 8/9), serta pencatatan kejadian risiko nyata di lapangan (Form 10).
+- **Sunting di pratinjau cetak** — sel Form 1b, 1c, 3a–3c, dan 4–10 dapat disunting langsung di pratinjau dan tersimpan ke data asalnya; kolom hitungan tetap terkunci.
 - **Form Cetak Laporan Berjenjang** — Laporan Pelaksanaan Penilaian Risiko, Laporan Berkala Pengelolaan Risiko per triwulan, dan Laporan Pemantauan Unit Kepatuhan (Form 11/12/13), sesuai Bab IV Pelaporan Perdep.
 
 ### Risiko 100 Program Bupati
@@ -48,7 +51,8 @@ Aplikasi ini mencakup tiga tingkatan risiko sesuai Perdep PPKD: **Risiko Strateg
 ### CEE (Control Environment Evaluation)
 - Kuesioner persepsi 8 unsur lingkungan pengendalian (37 pertanyaan baku, skala 1–4, multi-responden dengan perhitungan modus otomatis).
 - Pencatatan temuan kelemahan berdasarkan reviu dokumen (LHP, dsb).
-- Simpulan akhir per unsur, siap dicetak sebagai laporan PDF bertanda tangan.
+- Simpulan akhir per unsur, siap dicetak sebagai laporan PDF bertanda tangan. Cetak 1a tetap A4 tegak: lebih dari 12 responden dipecah per blok.
+- Responden boleh anonim; status pengisian tiap OPD diukur per form, dan widget CEE di Dashboard merangkum 1a–1d per unsur.
 
 ### Lapor Kejadian Risiko
 - Form pelaporan publik (dapat diakses via QR code) untuk melaporkan kejadian risiko yang sedang/telah terjadi di lapangan.
@@ -58,7 +62,9 @@ Aplikasi ini mencakup tiga tingkatan risiko sesuai Perdep PPKD: **Risiko Strateg
 ### Manajemen Pengguna & Akses
 - Role & permission berjenjang (Spatie Laravel Permission) — Admin, Super Admin, PIC per-OPD, dan akun bersama untuk pengisian kolaboratif (CEE, Lapor Kejadian Risiko).
 - **Peran Peninjau (eksekutif)** untuk pimpinan/pemangku kepentingan: melihat seluruh data lintas-OPD persis seperti Admin, tetapi tidak dapat menambah/mengubah/menghapus apa pun. Larangan menulis ditegakkan satu middleware global, sehingga fitur baru otomatis ikut terkunci tanpa perlu didaftarkan satu per satu. Area khusus Super Admin (Permissions, Roles, Menu Manager, Backup DB, Audit Log) tetap tertutup.
-- Menu dinamis berbasis role dengan drag-and-drop pengaturan urutan/nesting.
+- Menu dinamis berbasis role dengan drag-and-drop pengaturan urutan/nesting. Sidebar biru tua dengan kartu berbeda per tingkat menu, sorot kuning saat kursor di atas menu, latar kuning untuk halaman yang terbuka, dan kotak Cari menu (Ctrl + K) di puncaknya.
+- **Data Umum** per OPD dengan panel status pengisian seluruh OPD (Lengkap, Proses, Belum isi) untuk Admin.
+- **Akun demo** hanya-baca dan akun bersama (CEE_Survey, LAPOR) yang keluar otomatis setelah mengirim.
 - Kepemilikan data per-OPD — data risiko satu OPD tidak terlihat/dapat diubah OPD lain.
 
 ### Utilitas Pendukung
@@ -68,7 +74,8 @@ Aplikasi ini mencakup tiga tingkatan risiko sesuai Perdep PPKD: **Risiko Strateg
 - **Backup Database** — otomatis & manual, dengan pembersihan backup lama terjadwal.
 - **Form Cetak** — dokumen siap tanda tangan (PDF) untuk CEE maupun laporan risiko, dihasilkan lewat Browsershot (rendering Chromium dari komponen React yang sama dengan tampilan web).
 - **Panduan Aplikasi** — dokumentasi interaktif lengkap dengan diagram alur, tabel, dan visualisasi struktur, termasuk versi publik yang bisa diakses siapa saja tanpa login lewat halaman Masuk.
-- **Video Edukasi (±23 menit)** — pengenalan manajemen risiko sektor publik mengikuti lima tahap Perdep PPKD No.4/2019, dengan daftar 20 bab yang bisa diklik, penyaring bagian sesuai peran (PIC OPD / Pimpinan / Admin), subtitle yang dapat dimatikan dan diatur ukurannya, transkrip bertimestamp, unduhan versi 720p untuk sosialisasi luring, potongan klip per tahap, serta uji pemahaman 5 pertanyaan. Narasi, musik, dan efek suara dikirim sebagai tiga jalur audio terpisah sehingga balance-nya dapat diatur dari App Settings tanpa render ulang.
+- **Video Edukasi** — tiga video yang juga dapat ditonton tanpa login di halaman publik /edukasi: "Berlayar dengan Peta Risiko" (±18 menit, animasi paper cut, lima tahap Perdep PPKD No.4/2019), "Bunyikan Lonceng" (±14 menit, mengenali dan melaporkan dugaan kecurangan), dan tutorial aplikasi (±40 menit, 13 bab). Daftar bab dapat diklik, subtitle dapat dimatikan, dan berkas MP4 lengkap dapat diunduh untuk sosialisasi luring. Narasi, musik, dan efek suara diatur keseimbangannya dari App Settings tanpa render ulang.
+- **Pre-Test dan Post-Test** — 25 soal per tes dengan film layar tayang, jawaban lewat ponsel peserta, dan analisis hasil.
 
 ---
 
