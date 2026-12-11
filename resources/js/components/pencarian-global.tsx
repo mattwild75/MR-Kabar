@@ -22,6 +22,12 @@ interface Kelompok {
  * sesuai hak pengguna. Enter atau klik membuka halaman tujuan lewat
  * Inertia (tanpa muat ulang penuh).
  */
+export const PERISTIWA_BUKA_PENCARIAN = 'mrkabar:buka-pencarian';
+
+export function bukaPencarianGlobal() {
+    window.dispatchEvent(new Event(PERISTIWA_BUKA_PENCARIAN));
+}
+
 export function PencarianGlobal() {
     const [terbuka, setTerbuka] = useState(false);
     const [q, setQ] = useState('');
@@ -36,8 +42,16 @@ export function PencarianGlobal() {
                 setTerbuka((t) => !t);
             }
         };
+        // Tombol "Cari menu" di puncak sidebar membuka dialog yang sama lewat
+        // peristiwa ini, supaya hanya ada SATU pendengar Ctrl+K (dua pendengar
+        // akan membuka lalu langsung menutup dialognya).
+        const bukaDariLuar = () => setTerbuka(true);
         window.addEventListener('keydown', tangani);
-        return () => window.removeEventListener('keydown', tangani);
+        window.addEventListener(PERISTIWA_BUKA_PENCARIAN, bukaDariLuar);
+        return () => {
+            window.removeEventListener('keydown', tangani);
+            window.removeEventListener(PERISTIWA_BUKA_PENCARIAN, bukaDariLuar);
+        };
     }, []);
 
     const cari = useCallback((teks: string) => {
@@ -70,16 +84,8 @@ export function PencarianGlobal() {
 
     return (
         <>
-            <button
-                type="button"
-                onClick={() => setTerbuka(true)}
-                className="text-muted-foreground hover:bg-muted hidden items-center gap-2 rounded-md border px-3 py-1.5 text-sm md:inline-flex"
-                aria-label="Cari (Ctrl+K)"
-            >
-                <Search className="h-4 w-4" />
-                <span>Cari…</span>
-                <kbd className="bg-muted ml-2 rounded border px-1.5 text-[10px]">Ctrl K</kbd>
-            </button>
+            {/* Di layar lebar tombolnya ada di puncak sidebar (TombolCariSidebar);
+                di ponsel sidebar tersembunyi, jadi ikon ini tetap di topbar. */}
             <button type="button" onClick={() => setTerbuka(true)} className="hover:bg-muted rounded-md p-2 md:hidden" aria-label="Cari">
                 <Search className="h-5 w-5" />
             </button>

@@ -10,11 +10,12 @@ import {
 } from '@/components/ui/sidebar';
 
 import { NavUser } from '@/components/nav-user';
+import { bukaPencarianGlobal } from '@/components/pencarian-global';
 import { iconMapper, onIconMapReady, preloadIconMap } from '@/lib/iconMapper';
 import { cn } from '@/lib/utils';
 import { Link, usePage } from '@inertiajs/react';
 import type { LucideIcon } from 'lucide-react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import AppLogo from './app-logo';
@@ -88,18 +89,74 @@ function containsActiveRoute(menu: MenuItem, currentUrl: string): boolean {
 // deterministik dari id menu supaya stabil antar render/reload tanpa perlu
 // kolom warna baru di DB. Dipakai pada ikon grup (selalu, agar sidebar
 // mudah dipindai) & aksen border/teks saat grup itu aktif.
+/**
+ * Warna ikon per grup menu. Dua rona karena latarnya dua: menu utama berdiri
+ * langsung di atas biru tua sidebar (perlu rona muda, 300), sub menu berada
+ * di kartu terang (perlu rona tua, 700; di tema gelap kartunya gelap, jadi
+ * kembali ke rona muda).
+ */
 const GROUP_COLORS = [
-    { icon: 'text-sky-500', activeBg: 'bg-sky-500/15', activeRing: 'ring-sky-500/30', border: 'border-sky-500' },
-    { icon: 'text-emerald-500', activeBg: 'bg-emerald-500/15', activeRing: 'ring-emerald-500/30', border: 'border-emerald-500' },
-    { icon: 'text-amber-500', activeBg: 'bg-amber-500/15', activeRing: 'ring-amber-500/30', border: 'border-amber-500' },
-    { icon: 'text-violet-500', activeBg: 'bg-violet-500/15', activeRing: 'ring-violet-500/30', border: 'border-violet-500' },
-    { icon: 'text-rose-500', activeBg: 'bg-rose-500/15', activeRing: 'ring-rose-500/30', border: 'border-rose-500' },
-    { icon: 'text-cyan-500', activeBg: 'bg-cyan-500/15', activeRing: 'ring-cyan-500/30', border: 'border-cyan-500' },
-    { icon: 'text-orange-500', activeBg: 'bg-orange-500/15', activeRing: 'ring-orange-500/30', border: 'border-orange-500' },
-    { icon: 'text-fuchsia-500', activeBg: 'bg-fuchsia-500/15', activeRing: 'ring-fuchsia-500/30', border: 'border-fuchsia-500' },
-    { icon: 'text-lime-600', activeBg: 'bg-lime-500/15', activeRing: 'ring-lime-500/30', border: 'border-lime-500' },
-    { icon: 'text-indigo-500', activeBg: 'bg-indigo-500/15', activeRing: 'ring-indigo-500/30', border: 'border-indigo-500' },
+    { atasBiru: 'text-sky-300', kartu: 'text-sky-700 dark:text-sky-300' },
+    { atasBiru: 'text-emerald-300', kartu: 'text-emerald-700 dark:text-emerald-300' },
+    { atasBiru: 'text-amber-300', kartu: 'text-amber-700 dark:text-amber-300' },
+    { atasBiru: 'text-violet-300', kartu: 'text-violet-700 dark:text-violet-300' },
+    { atasBiru: 'text-rose-300', kartu: 'text-rose-700 dark:text-rose-300' },
+    { atasBiru: 'text-cyan-300', kartu: 'text-cyan-700 dark:text-cyan-300' },
+    { atasBiru: 'text-orange-300', kartu: 'text-orange-700 dark:text-orange-300' },
+    { atasBiru: 'text-fuchsia-300', kartu: 'text-fuchsia-700 dark:text-fuchsia-300' },
+    { atasBiru: 'text-lime-300', kartu: 'text-lime-700 dark:text-lime-300' },
+    { atasBiru: 'text-indigo-300', kartu: 'text-indigo-700 dark:text-indigo-300' },
 ];
+
+/**
+ * Gaya per tingkat menu (11 Des 2026). Tiap tingkat punya latar sendiri
+ * supaya kelihatan bertingkat sekilas pandang:
+ *
+ *   tingkat 0  menu utama      huruf putih tebal langsung di atas biru tua
+ *   tingkat 1  sub menu        kartu putih, huruf gelap
+ *   tingkat 2  sub-sub menu    kartu biru muda bergaris tepi biru
+ *   tingkat 3+ sub-sub-sub     kartu krem bergaris tepi emas
+ *
+ * Tiga keadaan, sama di semua tingkat:
+ *   - sorot kursor: huruf dan ikon kuning, menu dikotakkan garis kuning; di
+ *     kartu terang latarnya sekaligus jadi biru gelap, sebab kuning di atas
+ *     putih tidak terbaca;
+ *   - menu laman yang sedang terbuka: latar kuning penuh, huruf biru tua;
+ *   - grup yang memuat laman terbuka: hurufnya kuning (di kartu: kuning tua),
+ *     supaya jalur menuju laman itu terlihat.
+ */
+const KARTU_TINGKAT: Record<number, string> = {
+    1: 'bg-white text-slate-900 shadow-md ring-1 ring-black/5 dark:bg-[hsl(224,42%,25%)] dark:text-white dark:ring-white/10',
+    2: 'border-l-4 border-sky-500 bg-sky-50 text-slate-900 dark:border-sky-400 dark:bg-[hsl(224,38%,31%)] dark:text-white',
+    3: 'border-l-4 border-amber-500 bg-[#f4ecd8] text-slate-900 dark:border-amber-400 dark:bg-[hsl(224,34%,37%)] dark:text-white',
+};
+
+function kartuTingkat(level: number): string {
+    return KARTU_TINGKAT[Math.min(level, 3)];
+}
+
+const SOROT_KURSOR =
+    'hover:!text-yellow-300 hover:ring-2 hover:ring-yellow-300 focus-visible:!text-yellow-300 focus-visible:ring-2 focus-visible:ring-yellow-300';
+
+function gayaTombol(level: number, terbuka: boolean, memuatTerbuka: boolean): string {
+    const ukuran =
+        level === 0 ? 'text-[0.95rem] font-semibold' : level === 1 ? 'text-[0.9rem] font-medium' : level === 2 ? 'text-[0.85rem]' : 'text-[0.8rem]';
+    if (terbuka) {
+        return cn(
+            ukuran,
+            '!bg-yellow-400 font-bold !text-blue-950 shadow-sm hover:!bg-yellow-300 hover:ring-2 hover:ring-white focus-visible:ring-2 focus-visible:ring-white',
+        );
+    }
+    if (level === 0) {
+        return cn(ukuran, 'hover:!bg-white/10', SOROT_KURSOR, memuatTerbuka ? '!text-yellow-300' : 'text-white');
+    }
+    return cn(
+        ukuran,
+        'hover:!bg-blue-950 dark:hover:!bg-[hsl(224,60%,10%)]',
+        SOROT_KURSOR,
+        memuatTerbuka ? 'font-semibold !text-amber-700 dark:!text-yellow-300' : 'text-inherit',
+    );
+}
 
 function groupColor(menuId: number) {
     return GROUP_COLORS[menuId % GROUP_COLORS.length];
@@ -298,15 +355,16 @@ function RenderMenu({
                 // grup saat sidebar di-scan sekilas.
                 const color = level === 0 ? groupColor(menu.id) : (groupColorOverride ?? groupColor(menu.id));
 
-                const activeClass = isActive
-                    ? `${color.activeBg} text-foreground font-semibold shadow-sm ring-1 ${color.activeRing}`
-                    : 'text-foreground/80 hover:bg-accent hover:text-foreground';
+                const memuatTerbuka = hasChildren && containsActiveRoute(menu, currentUrl);
+                const activeClass = gayaTombol(level, isActive, memuatTerbuka && !isActive);
+                // Ikon ikut kuning saat disorot; di menu terbuka (latar kuning)
+                // ikonnya biru tua agar tetap terlihat.
+                const warnaIkon = isActive ? '!text-blue-950' : cn(level === 0 ? color.atasBiru : color.kartu, 'group-hover/menu:!text-yellow-300');
 
-                // Aksen border kiri per grup level-0 HANYA saat grup itu aktif —
-                // dulu permanen 5px pada semua grup sekaligus, sehingga sidebar
-                // terbaca seperti pelangi. Ikon berwarna tetap dipertahankan
-                // sebagai penanda grup saat sidebar dipindai sekilas.
-                const accentBorderClass = level === 0 ? `border-l-[3px] ${isActive ? color.border : 'border-transparent'}` : '';
+                // Aksen border kiri kuning pada menu utama HANYA saat ia (atau
+                // isinya) laman yang sedang terbuka.
+                const accentBorderClass =
+                    level === 0 ? `border-l-[3px] ${isActive || memuatTerbuka ? 'border-yellow-300' : 'border-transparent'}` : '';
 
                 if (!menu.route && !hasChildren) return null;
 
@@ -335,7 +393,7 @@ function RenderMenu({
                             onClick={usesFlyout ? () => setOpenFlyoutId((v) => (v === menu.id ? null : menu.id)) : () => toggleGroup(menu.id)}
                             data-state={isOpen ? 'open' : 'closed'}
                             className={cn(
-                                'group !h-auto w-full min-w-0 !items-start justify-between gap-2 overflow-visible rounded-md transition-colors',
+                                'group/menu !h-auto w-full min-w-0 !items-start justify-between gap-2 overflow-visible rounded-md transition-colors',
                                 activeClass,
                                 accentBorderClass,
                                 level === 0 ? 'my-1 px-4 py-3' : 'px-3 py-2',
@@ -350,8 +408,8 @@ function RenderMenu({
                             <div className="flex min-w-0 items-start group-data-[collapsible=icon]:min-w-0">
                                 <Icon
                                     className={cn(
-                                        'mt-0.5 mr-3 size-4 shrink-0 opacity-90 group-hover:opacity-100 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:mr-0',
-                                        color.icon,
+                                        'mt-0.5 mr-3 size-4 shrink-0 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:mr-0',
+                                        warnaIkon,
                                     )}
                                 />
                                 <span className="overflow-visible text-left break-words text-clip whitespace-normal group-data-[collapsible=icon]:hidden">
@@ -360,7 +418,7 @@ function RenderMenu({
                             </div>
                             <ChevronDown
                                 className={cn(
-                                    'mt-0.5 size-4 shrink-0 opacity-50 transition-transform duration-[250ms] ease-in-out group-hover:opacity-70 group-data-[collapsible=icon]:hidden',
+                                    'mt-0.5 size-4 shrink-0 opacity-70 transition-transform duration-[250ms] ease-in-out group-hover/menu:opacity-100 group-data-[collapsible=icon]:hidden',
                                     isOpen && 'rotate-180',
                                 )}
                             />
@@ -382,7 +440,7 @@ function RenderMenu({
                                     open={isFlyoutOpen}
                                     onClose={() => setOpenFlyoutId(null)}
                                 >
-                                    <div className={cn('border-b px-3 py-2 text-xs font-semibold tracking-wide uppercase', color.icon)}>
+                                    <div className={cn('border-b px-3 py-2 text-xs font-semibold tracking-wide uppercase', color.kartu)}>
                                         {menu.title}
                                     </div>
                                     <div className="max-h-[70vh] overflow-y-auto p-1.5">
@@ -412,16 +470,10 @@ function RenderMenu({
                                 style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}
                             >
                                 <div className="min-h-0">
-                                    {/* Kartu pembungkus submenu — kontras thd background
-                      sidebar di KEDUA arah tema: light mode dibuat lebih
-                      GELAP (bg-black/5) krn --popover putih polos nyaris
-                      sama dgn --sidebar-background yg juga hampir putih
-                      (tidak kelihatan bedanya); dark mode dibuat lebih
-                      TERANG (dark:bg-white/10) drpd background sidebar yg
-                      gelap. Pakai overlay black/white tembus pandang
-                      (bukan warna solid custom) supaya otomatis ikut
-                      berbagai tema warna sidebar tanpa perlu var CSS baru. */}
-                                    <div className="border-border/70 my-1 ml-1.5 rounded-md border bg-black/5 p-1.5 shadow-sm dark:bg-white/10">
+                                    {/* Kartu pembungkus submenu — latarnya berbeda per tingkat
+                      (kartuTingkat), supaya sub menu, sub-sub menu, dan
+                      seterusnya terbedakan sekilas pandang dari biru sidebar. */}
+                                    <div className={cn('my-1.5 ml-2 rounded-md p-1.5', kartuTingkat(level + 1))}>
                                         {/* RenderMenu turunan HANYA di-mount saat isOpen — kalau
                         selalu dimount (cuma disembunyikan via CSS), state
                         activeMenus miliknya sendiri (React state terpisah
@@ -453,7 +505,7 @@ function RenderMenu({
                         <SidebarMenuButton
                             asChild
                             className={cn(
-                                'group !h-auto w-full min-w-0 !items-start overflow-visible rounded-md transition-colors',
+                                'group/menu !h-auto w-full min-w-0 !items-start overflow-visible rounded-md transition-colors',
                                 activeClass,
                                 accentBorderClass,
                                 level === 0 ? 'my-1 px-4 py-3' : 'px-3 py-2',
@@ -471,8 +523,8 @@ function RenderMenu({
                                 <div className="flex min-w-0 items-start group-data-[collapsible=icon]:min-w-0">
                                     <Icon
                                         className={cn(
-                                            'mt-0.5 mr-3 size-4 shrink-0 opacity-90 group-hover:opacity-100 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:mr-0',
-                                            color.icon,
+                                            'mt-0.5 mr-3 size-4 shrink-0 group-data-[collapsible=icon]:mt-0 group-data-[collapsible=icon]:mr-0',
+                                            warnaIkon,
                                         )}
                                     />
                                     <span className="!truncate-none text-left break-words whitespace-normal group-data-[collapsible=icon]:hidden">
@@ -480,7 +532,7 @@ function RenderMenu({
                                     </span>
                                 </div>
                                 {level > 0 && (
-                                    <ChevronRight className="mt-0.5 ml-auto size-4 shrink-0 opacity-40 group-hover:opacity-70 group-data-[collapsible=icon]:hidden" />
+                                    <ChevronRight className="mt-0.5 ml-auto size-4 shrink-0 opacity-50 group-hover/menu:opacity-100 group-data-[collapsible=icon]:hidden" />
                                 )}
                             </Link>
                         </SidebarMenuButton>
@@ -567,6 +619,22 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
+                {/* Pencarian Ctrl+K di puncak sidebar (dulu di topbar). Membuka
+                    dialog milik PencarianGlobal lewat peristiwa, jadi pintasan
+                    papan ketiknya tetap satu. */}
+                <button
+                    type="button"
+                    onClick={bukaPencarianGlobal}
+                    title="Cari (Ctrl+K)"
+                    aria-label="Cari (Ctrl+K)"
+                    className="relative mt-3 flex w-full items-center gap-2 rounded-md border border-white/30 bg-white/10 px-3 py-2 text-sm font-medium text-white transition-colors group-data-[collapsible=icon]:mt-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 hover:bg-white/15 hover:text-yellow-300 hover:ring-2 hover:ring-yellow-300 focus-visible:ring-2 focus-visible:ring-yellow-300 focus-visible:outline-none"
+                >
+                    <Search className="size-4 shrink-0" />
+                    <span className="flex-1 text-left group-data-[collapsible=icon]:hidden">Cari menu…</span>
+                    <kbd className="rounded border border-white/40 bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold group-data-[collapsible=icon]:hidden">
+                        Ctrl K
+                    </kbd>
+                </button>
             </SidebarHeader>
 
             {/* motif kerawang khas pintu Aceh (belah ketupat + titik)
