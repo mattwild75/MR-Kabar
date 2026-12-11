@@ -48,7 +48,7 @@ class UjiPulihCadangan extends Command
         $sqlSementara = storage_path('app/private/uji-pulih-'.getmypid().'.sql');
         try {
             if (str_ends_with($nama, '.zip')) {
-                File::put($sqlSementara, $cadangan->sqlDariZip($berkas));
+                $cadangan->keluarkanSqlDariZip($berkas, $sqlSementara);
             } else {
                 $kunci = (string) config('backup.backup.password');
                 if ($kunci === '') {
@@ -74,7 +74,9 @@ class UjiPulihCadangan extends Command
             $gagal = 0;
             $jumlah = 0;
             $contohGagal = null;
-            foreach ($this->pernyataan(File::get($sqlSementara)) as $stmt) {
+            // Pembaca bertahap yang sama dengan halaman Backup, supaya uji
+            // ini menguji cara baca yang sungguh dipakai saat pemulihan.
+            foreach ($cadangan->pernyataanDariBerkas($sqlSementara) as $stmt) {
                 // Lewati perpindahan basis data dan pengaturan sesi mysqldump
                 // (/*!40101 SET ... */): keduanya bukan data, dan pemulihan
                 // variabel sesi @OLD_* bisa gagal tanpa arti.
@@ -140,14 +142,6 @@ class UjiPulihCadangan extends Command
         }
 
         return $hasil;
-    }
-
-    /** Pemisah pernyataan sadar-kutip yang sama dengan CadanganService. */
-    private function pernyataan(string $sql): array
-    {
-        $refleksi = new \ReflectionMethod(CadanganService::class, 'splitSqlStatements');
-
-        return $refleksi->invoke(app(CadanganService::class), $sql);
     }
 
     private function catat(bool $sukses, string $berkas, string $pesan): void

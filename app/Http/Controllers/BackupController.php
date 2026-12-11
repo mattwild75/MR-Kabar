@@ -372,12 +372,12 @@ class BackupController extends Controller
                 }
 
                 try {
-                    $sql = $this->cadangan->sqlDariZip($this->versi->berkasSnapshot($data['tag']));
+                    $sqlPath = $this->cadangan->keluarkanSqlDariZip($this->versi->berkasSnapshot($data['tag']));
                 } catch (\RuntimeException $e) {
                     return redirect()->back()->with('error', $pesan.' Database TIDAK dipulihkan: '.$e->getMessage());
                 }
 
-                return $this->timpaDatabase($sql, 'snapshot versi '.$data['tag']);
+                return $this->timpaDatabase($sqlPath, 'snapshot versi '.$data['tag']);
             }
 
             $selisih = $this->versi->selisihMigrasi($data['tag']);
@@ -530,12 +530,18 @@ class BackupController extends Controller
         }
 
         try {
-            $sql = $this->cadangan->sqlDariZip($this->versi->berkasSnapshot($tag));
+            $sqlPath = $this->cadangan->keluarkanSqlDariZip($this->versi->berkasSnapshot($tag));
         } catch (\RuntimeException $e) {
             return redirect()->back()->with('error', $e->getMessage());
         }
 
-        return $this->cadangan->denganKunci(fn () => $this->timpaDatabase($sql, 'snapshot versi '.$tag));
+        try {
+            return $this->cadangan->denganKunci(fn () => $this->timpaDatabase($sqlPath, 'snapshot versi '.$tag));
+        } finally {
+            // Bila kunci sedang dipegang operasi lain, timpaDatabase() tidak
+            // pernah terpanggil — berkas sementaranya tetap harus dibuang.
+            File::delete($sqlPath);
+        }
     }
 
     /**
@@ -560,23 +566,34 @@ class BackupController extends Controller
         $uploaded = $request->file('backup_file');
 
         try {
-            $sqlContent = $this->cadangan->sqlDariZip($uploaded->getRealPath());
+            $sqlPath = $this->cadangan->keluarkanSqlDariZip($uploaded->getRealPath());
         } catch (\RuntimeException $e) {
             return redirect()->back()->with('error', $e->getMessage());
         }
 
-        return $this->cadangan->denganKunci(function () use ($uploaded, $sqlContent) {
-            return $this->timpaDatabase($sqlContent, $uploaded->getClientOriginalName());
-        });
+        try {
+            return $this->cadangan->denganKunci(function () use ($uploaded, $sqlPath) {
+                return $this->timpaDatabase($sqlPath, $uploaded->getClientOriginalName());
+            });
+        } finally {
+            // Bila kunci sedang dipegang operasi lain, timpaDatabase() tidak
+            // pernah terpanggil — berkas sementaranya tetap harus dibuang.
+            File::delete($sqlPath);
+        }
     }
 
     /**
-     * Timpa database lewat CadanganService dan ubah hasilnya menjadi redirect.
-     * WAJIB dipanggil dari dalam denganKunci().
+     * Timpa database dari berkas SQL hasil keluarkanSqlDariZip() lalu ubah
+     * hasilnya menjadi redirect. Berkas sementara itu dibuang di sini, apa
+     * pun hasilnya. WAJIB dipanggil dari dalam denganKunci().
      */
-    private function timpaDatabase(string $sqlContent, string $namaSumber)
+    private function timpaDatabase(string $sqlPath, string $namaSumber)
     {
-        $hasil = $this->cadangan->timpaDatabaseDariSql($sqlContent, $namaSumber);
+        try {
+            $hasil = $this->cadangan->timpaDatabaseDariBerkasSql($sqlPath, $namaSumber);
+        } finally {
+            File::delete($sqlPath);
+        }
 
         return redirect()->back()->with($hasil['sukses'] ? 'success' : 'error', $hasil['pesan']);
     }

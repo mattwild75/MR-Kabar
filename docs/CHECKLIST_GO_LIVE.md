@@ -363,12 +363,17 @@ fastcgi_busy_buffers_size 32k;
 > basis datanya sudah sekitar 12 MB — Impor zip itu ditolak sebelum sampai ke
 > aplikasi. Sejak itu 50M.
 >
-> Batas unggah bukan satu-satunya penghalang pemulihan lewat web. Keempat
-> jalur pulih di halaman Backup (Impor, Pulihkan dari Drive, Pulihkan versi,
-> checkout tag) memuat seluruh isi SQL ke memori PHP-FPM (`memory_limit`
-> 128M), sedangkan SQL induk sudah sekitar 150 MB — pemulihannya berhenti
-> kehabisan memori sebelum basis data disentuh. Untuk basis data sebesar itu
-> pakai jalur terminal di [PEMULIHAN_RILIS.md](PEMULIHAN_RILIS.md) bagian 4.
+> Memori PHP-FPM (`memory_limit` 128M) tidak perlu dinaikkan untuk
+> pemulihan. Sejak 12 Desember 2026 keempat jalur pulih di halaman Backup
+> (Impor, Pulihkan dari Drive, Pulihkan versi, checkout tag) membaca SQL
+> sepotong demi sepotong; tambahan memorinya ditentukan pernyataan terpanjang
+> di dalam dump (sekitar 10 MB), bukan besar basis data. Sebelum itu seluruh
+> SQL dimuat tiga kali ke memori, dan pemulihan SQL induk (sekitar 150 MB)
+> lewat web berhenti sebelum basis data disentuh. Pemasangan dari versi yang
+> lebih lama memakai jalur terminal di [PEMULIHAN_RILIS.md](PEMULIHAN_RILIS.md)
+> bagian 4. Pemulihan sebesar itu memakan puluhan detik: aplikasi
+> melonggarkan batas waktu PHP khusus selama pemulihan, dan
+> `fastcgi_read_timeout 300` pada konfigurasi nginx di atas sudah cukup.
 >
 > ```bash
 > systemctl restart php8.4-fpm

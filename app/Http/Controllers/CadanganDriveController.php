@@ -184,19 +184,24 @@ class CadanganDriveController extends Controller
 
         try {
             $this->drive->unduh($idBerkas, $sementara);
-            $sql = $this->cadangan->sqlDariZip($sementara);
+            $sqlPath = $this->cadangan->keluarkanSqlDariZip($sementara);
         } catch (\Throwable $e) {
-            File::delete($sementara);
-
             return redirect()->back()->with('error', $e->getMessage());
+        } finally {
+            File::delete($sementara);
         }
-        File::delete($sementara);
 
-        return $this->cadangan->denganKunci(function () use ($sql, $idBerkas) {
-            $hasil = $this->cadangan->timpaDatabaseDariSql($sql, 'cadangan Google Drive '.$idBerkas);
+        try {
+            return $this->cadangan->denganKunci(function () use ($sqlPath, $idBerkas) {
+                $hasil = $this->cadangan->timpaDatabaseDariBerkasSql($sqlPath, 'cadangan Google Drive '.$idBerkas);
 
-            return redirect()->back()->with($hasil['sukses'] ? 'success' : 'error', $hasil['pesan']);
-        });
+                return redirect()->back()->with($hasil['sukses'] ? 'success' : 'error', $hasil['pesan']);
+            });
+        } finally {
+            // Dibuang apa pun hasilnya, termasuk bila kunci sedang dipegang
+            // operasi lain dan pemulihannya tidak pernah dimulai.
+            File::delete($sqlPath);
+        }
     }
 
     public function hapus(string $idBerkas)

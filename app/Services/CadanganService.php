@@ -26,6 +26,20 @@ use ZipArchive;
 class CadanganService
 {
     /**
+     * Besar satu potongan baca saat menyalin SQL dari zip dan saat memecahnya
+     * menjadi pernyataan. Memori yang dipakai pemulihan kira-kira beberapa
+     * kali angka ini ditambah pernyataan terpanjang di dalam dump, berapa pun
+     * besar basis datanya.
+     */
+    public const UKURAN_POTONGAN = 1_048_576;
+
+    /**
+     * Batas waktu PHP selama pemulihan, sama dengan umur kunci operasi
+     * cadangan di denganKunci(). Lihat longgarkanBatasWaktu().
+     */
+    private const BATAS_WAKTU_PULIH_DETIK = 600;
+
+    /**
      * Folder cadangan Spatie: 'private/<APP_NAME>'. Nama folder mengikuti
      * APP_NAME (config backup.backup.name), jadi setelah APP_NAME berubah,
      * cadangan lama tertinggal di folder nama lama.
@@ -129,72 +143,161 @@ class CadanganService
     }
 
     /**
-     * Ambil isi satu-satunya berkas .sql dari dalam zip backup.
+     * Keluarkan satu-satunya berkas .sql dari dalam zip cadangan ke sebuah
+     * berkas, sepotong demi sepotong, lalu kembalikan jalurnya.
      *
-     * Dipakai bersama oleh impor berkas unggahan dan pemulihan snapshot versi,
-     * karena keduanya membaca format zip yang sama persis — hasil Spatie Backup
-     * `--only-db`. Menolak zip berisi lebih dari satu .sql adalah pengaman
-     * sengaja: backup PENUH (berisi kode project) juga berekstensi .zip dan
-     * kalau lolos akan dijalankan sebagai dump, merusak database.
+     * Dipakai bersama oleh keempat jalur pulih di halaman Backup (Impor,
+     * Pulihkan dari Drive, Pulihkan versi, checkout tag) dan oleh
+     * cadangan:uji-pulih, karena semuanya membaca format zip yang sama persis
+     * — hasil Spatie Backup `--only-db`. Menolak zip berisi lebih dari satu
+     * .sql adalah pengaman sengaja: backup PENUH (berisi kode project) juga
+     * berekstensi .zip dan kalau lolos akan dijalankan sebagai dump, merusak
+     * database.
+     *
+     * Sampai 12 Desember 2026 isinya diambil utuh sebagai string
+     * (sqlDariZip()), lalu dibaca ulang dan dipecah sekaligus — SQL yang sama
+     * tiga kali di memori. SQL produksi waktu itu sekitar 151,5 MB sedangkan
+     * PHP-FPM dibatasi 128M, sehingga keempat jalur pulih lewat web gagal
+     * sebelum basis data disentuh. Kini isinya disalin per potongan.
+     *
+     * Berkas hasilnya milik pemanggil: wajib dihapus sesudah dipakai.
+     *
+     * @param  string|null  $tujuan  jalur berkas hasil; kosong = berkas baru di storage/app/private
+     * @return string jalur berkas .sql hasil pengeluaran
      *
      * @throws \RuntimeException dengan pesan yang sudah layak ditampilkan
      */
-    public function sqlDariZip(string $zipPath): string
+    public function keluarkanSqlDariZip(string $zipPath, ?string $tujuan = null): string
     {
         $zip = new ZipArchive;
         if ($zip->open($zipPath) !== true) {
             throw new \RuntimeException('File zip tidak valid atau rusak.');
         }
 
-        // Cadangan yang dibuat sejak 12 September 2026 terkunci AES-256
-        // (BACKUP_ARCHIVE_PASSWORD). Tanpa sandi ini getFromName() mengembalikan
-        // false — bukan galat yang jelas. Zip lama tanpa kunci tidak terganggu.
-        if (filled(config('backup.backup.password'))) {
-            $zip->setPassword((string) config('backup.backup.password'));
-        }
-
-        $sqlEntryName = null;
-        for ($i = 0; $i < $zip->numFiles; $i++) {
-            $name = $zip->getNameIndex($i);
-            if (str_ends_with(strtolower($name), '.sql')) {
-                if ($sqlEntryName !== null) {
-                    $zip->close();
-
-                    throw new \RuntimeException('Zip berisi lebih dari satu file .sql — format tidak dikenali.');
-                }
-                $sqlEntryName = $name;
+        try {
+            // Cadangan yang dibuat sejak 12 September 2026 terkunci AES-256
+            // (BACKUP_ARCHIVE_PASSWORD). Tanpa sandi ini isinya tidak terbaca
+            // — bukan galat yang jelas. Zip lama tanpa kunci tidak terganggu.
+            if (filled(config('backup.backup.password'))) {
+                $zip->setPassword((string) config('backup.backup.password'));
             }
-        }
 
-        if ($sqlEntryName === null) {
+            $sqlEntryName = null;
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                $name = (string) $zip->getNameIndex($i);
+                if (str_ends_with(strtolower($name), '.sql')) {
+                    if ($sqlEntryName !== null) {
+                        throw new \RuntimeException('Zip berisi lebih dari satu file .sql — format tidak dikenali.');
+                    }
+                    $sqlEntryName = $name;
+                }
+            }
+
+            if ($sqlEntryName === null) {
+                throw new \RuntimeException('Zip tidak berisi file .sql — pastikan ini file backup database yang benar.');
+            }
+
+            $tujuan ??= storage_path('app/private/pulih-'.bin2hex(random_bytes(8)).'.sql');
+            File::ensureDirectoryExists(dirname($tujuan));
+
+            if (! $this->salinIsiZip($zip, $sqlEntryName, $tujuan)) {
+                File::delete($tujuan);
+
+                throw new \RuntimeException(
+                    'Gagal membaca isi dump SQL dari zip'
+                    .(filled(config('backup.backup.password')) ? ' — bila zip ini terkunci, pastikan BACKUP_ARCHIVE_PASSWORD sama dengan saat cadangan dibuat.' : '.')
+                );
+            }
+        } finally {
             $zip->close();
-
-            throw new \RuntimeException('Zip tidak berisi file .sql — pastikan ini file backup database yang benar.');
         }
 
-        $sqlContent = $zip->getFromName($sqlEntryName);
-        $zip->close();
-
-        if ($sqlContent === false || trim($sqlContent) === '') {
-            throw new \RuntimeException(
-                'Gagal membaca isi dump SQL dari zip'
-                .(filled(config('backup.backup.password')) ? ' — bila zip ini terkunci, pastikan BACKUP_ARCHIVE_PASSWORD sama dengan saat cadangan dibuat.' : '.')
-            );
-        }
-
-        return $sqlContent;
+        return $tujuan;
     }
 
     /**
-     * Timpa seluruh database dengan isi satu dump SQL, didahului backup
-     * pengaman atas keadaan sekarang.
+     * Salin satu entri zip ke berkas, per potongan.
+     *
+     * Mengembalikan false untuk dua keadaan yang dulu sama-sama ditolak
+     * sqlDariZip(): entri tidak terbaca (sandi salah, arsip rusak, isi
+     * terpotong) dan entri yang isinya hanya spasi. Gagal MENULIS berkas
+     * tujuan bukan salah zip-nya, jadi dilempar dengan pesannya sendiri.
+     */
+    private function salinIsiZip(ZipArchive $zip, string $entri, string $tujuan): bool
+    {
+        $stat = $zip->statName($entri);
+
+        // Sandi salah pada entri AES sudah ketahuan di sini (getStream()
+        // mengembalikan false). Kerusakan isi baru ketahuan di akhir
+        // pembacaan: libzip memeriksa CRC atau kode otentikasi AES-nya, dan
+        // PHP melaporkannya sebagai peringatan "Zip stream error" yang oleh
+        // Laravel diubah menjadi pengecualian.
+        try {
+            $masuk = $zip->getStream($entri);
+        } catch (\Throwable) {
+            return false;
+        }
+        if ($masuk === false) {
+            return false;
+        }
+
+        $keluar = @fopen($tujuan, 'wb');
+        if ($keluar === false) {
+            fclose($masuk);
+
+            throw new \RuntimeException('Berkas sementara untuk isi cadangan tidak dapat dibuat: '.$tujuan);
+        }
+
+        stream_set_chunk_size($masuk, self::UKURAN_POTONGAN);
+        $tersalin = 0;
+        $berisi = false;
+
+        try {
+            while (! feof($masuk)) {
+                try {
+                    $potongan = fread($masuk, self::UKURAN_POTONGAN);
+                } catch (\Throwable) {
+                    return false;
+                }
+                if ($potongan === false) {
+                    return false;
+                }
+                if ($potongan === '') {
+                    break;
+                }
+
+                // Sama dengan trim($isi) === '' pada cara lama: berisi bila
+                // ada satu saja bait di luar spasi, tab, baris baru, NUL.
+                $berisi = $berisi || strspn($potongan, " \t\n\r\0\x0B") < strlen($potongan);
+
+                if (@fwrite($keluar, $potongan) !== strlen($potongan)) {
+                    throw new \RuntimeException('Isi cadangan gagal ditulis ke '.$tujuan.' — periksa ruang disk server.');
+                }
+                $tersalin += strlen($potongan);
+            }
+        } finally {
+            fclose($masuk);
+            fclose($keluar);
+        }
+
+        return $berisi && ($stat === false || $tersalin === $stat['size']);
+    }
+
+    /**
+     * Timpa seluruh database dengan isi satu berkas dump SQL, didahului
+     * backup pengaman atas keadaan sekarang.
+     *
+     * Berkasnya dibaca sepotong demi sepotong (lihat pernyataanDariBerkas())
+     * dan tetap milik pemanggil — tidak dihapus di sini.
      *
      * WAJIB dipanggil dari dalam denganKunci().
      *
      * @return array{sukses: bool, pesan: string}
      */
-    public function timpaDatabaseDariSql(string $sqlContent, string $namaSumber): array
+    public function timpaDatabaseDariBerkasSql(string $sqlPath, string $namaSumber): array
     {
+        $this->longgarkanBatasWaktu();
+
         // Safety net: backup kondisi SEKARANG dulu sebelum ditimpa — kalau
         // gagal, batalkan sepenuhnya (sama prinsipnya dengan urutan di
         // gitPush()).
@@ -204,16 +307,11 @@ class CadanganService
             return ['sukses' => false, 'pesan' => 'Backup pengaman sebelum menimpa database gagal, proses dibatalkan: '.$e->getMessage()];
         }
 
-        $tmpSqlPath = storage_path('app/private/import-'.uniqid().'.sql');
-        File::put($tmpSqlPath, $sqlContent);
-
         try {
-            $failedStatements = $this->restoreFromSqlFile($tmpSqlPath);
+            $failedStatements = $this->restoreFromSqlFile($sqlPath);
         } catch (\Throwable $e) {
             return ['sukses' => false, 'pesan' => 'Pemulihan database gagal total: '.$e->getMessage().' — database mungkin dalam kondisi tidak konsisten. '
                 .'SEGERA pulihkan dari backup pengaman di daftar backup (dibuat tepat sebelum proses ini).'];
-        } finally {
-            File::delete($tmpSqlPath);
         }
 
         // Smoke-test: pastikan tabel inti benar-benar terisi setelah
@@ -248,6 +346,26 @@ class CadanganService
     }
 
     /**
+     * Pemulihan basis data sebesar produksi memakan puluhan detik (uji pulih
+     * 1 Desember 2026: sekitar 25 detik untuk 102 tabel dan 69.018 baris).
+     * Batas waktu PHP bawaan 30 detik tidak boleh memutusnya di tengah,
+     * karena DDL MySQL tidak bisa dibatalkan; batas barunya disamakan dengan
+     * umur kunci operasi cadangan. Di baris perintah batasnya memang tidak ada
+     * (0) dan dibiarkan begitu.
+     *
+     * Pemulihan juga diteruskan sampai selesai walau peramban ditutup di
+     * tengah jalan, dengan alasan yang sama.
+     */
+    private function longgarkanBatasWaktu(): void
+    {
+        if ((int) ini_get('max_execution_time') > 0) {
+            set_time_limit(self::BATAS_WAKTU_PULIH_DETIK);
+        }
+
+        ignore_user_abort(true);
+    }
+
+    /**
      * Jalankan dump SQL langsung lewat PDO (koneksi Laravel yang sudah
      * ada) — TIDAK memanggil binary `mysql` CLI eksternal. Environment
      * dev/prod aplikasi ini (Laravel Herd di Windows) tidak selalu punya
@@ -270,18 +388,23 @@ class CadanganService
      * jalan — loop sengaja TETAP LANJUT ke statement berikutnya (drop satu
      * tabel yang gagal dibuat ulang lebih baik daripada seluruh restore
      * berhenti di tengah dgn separuh tabel hilang total).
+     *
+     * Pernyataannya dibaca dan dijalankan satu per satu langsung dari berkas
+     * (pernyataanDariBerkas()), tidak dikumpulkan seluruhnya lebih dulu —
+     * alasannya di keluarkanSqlDariZip().
      */
     private function restoreFromSqlFile(string $sqlPath): int
     {
-        $sql = File::get($sqlPath);
-        $statements = $this->tanpaPerpindahanBasisData($this->splitSqlStatements($sql));
-
         $pdo = DB::connection()->getPdo();
         $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
 
         $failed = 0;
         try {
-            foreach ($statements as $statement) {
+            foreach ($this->pernyataanDariBerkas($sqlPath) as $statement) {
+                if ($this->memindahkanBasisData($statement)) {
+                    continue;
+                }
+
                 try {
                     $pdo->exec($statement);
                 } catch (\Throwable $e) {
@@ -300,19 +423,6 @@ class CadanganService
     }
 
     /**
-     * Pisahkan dump SQL jadi daftar statement individual, sadar-quote —
-     * BUKAN regex naif berbasis ";\n" seperti sebelumnya. mysqldump
-     * membungkus SEMUA nilai teks dalam kutip tunggal (dgn escaping `\'`
-     * dan `''`), tapi field-field risiko di aplikasi ini (URAIAN RISIKO,
-     * RENCANA TINDAK PENGENDALIAN, dst) adalah `text` panjang yang bisa
-     * memuat APA SAJA termasuk pola literal ";\n" di dalam nilainya —
-     * regex lama akan memotong statement INSERT di tengah string itu,
-     * menghasilkan 2 "statement" yang keduanya SQL tidak valid, dan
-     * proses restore gagal di titik yg sebenarnya datanya valid. Splitter
-     * ini melacak in-string/in-comment state karakter-per-karakter supaya
-     * titik-koma di DALAM string literal tidak dianggap pemisah statement.
-     */
-    /**
      * Membuang pernyataan yang MEMINDAHKAN sasaran pemulihan.
      *
      * `mysqldump --databases` menyisipkan `USE \`mrkabar\`;` dan
@@ -328,8 +438,8 @@ class CadanganService
      * tampak aman. Persis kejadian yang menghapus 914 baris pada 17 Agustus
      * 2026 lewat baris perintah; jalur tombol Impor masih terbuka sesudahnya.
      *
-     * Penyaringnya di sini, bukan di splitSqlStatements(), supaya pemecahan
-     * pernyataan tetap satu-satunya urusan berkas itu.
+     * Penyaringnya di sini, bukan di pernyataanDariBerkas(), supaya pemecahan
+     * pernyataan tetap satu-satunya urusan pemecah itu.
      *
      * @param  array<int, string>  $statements
      * @return array<int, string>
@@ -338,11 +448,21 @@ class CadanganService
     {
         return array_values(array_filter(
             $statements,
-            fn (string $s) => ! preg_match(
-                '/^(USE\s|CREATE\s+DATABASE\b|CREATE\s+SCHEMA\b)/i',
-                $this->tanpaKomentarDepan($s),
-            ),
+            fn (string $s) => ! $this->memindahkanBasisData($s),
         ));
+    }
+
+    /**
+     * Aturan yang sama dengan tanpaPerpindahanBasisData(), untuk satu
+     * pernyataan — dipakai saat berkas dibaca bertahap dan daftar lengkapnya
+     * memang tidak pernah ada.
+     */
+    public function memindahkanBasisData(string $statement): bool
+    {
+        return preg_match(
+            '/^(USE\s|CREATE\s+DATABASE\b|CREATE\s+SCHEMA\b)/i',
+            $this->tanpaKomentarDepan($statement),
+        ) === 1;
     }
 
     /**
@@ -387,84 +507,154 @@ class CadanganService
         return $sisa;
     }
 
-    private function splitSqlStatements(string $sql): array
+    /**
+     * Pecah berkas dump SQL menjadi pernyataan satu per satu, sambil membaca
+     * berkasnya sepotong demi sepotong. Memori yang dipakai sebesar satu
+     * potongan ditambah pernyataan yang sedang dikumpulkan, berapa pun besar
+     * berkasnya.
+     *
+     * Pemecahnya sadar-kutip — BUKAN regex naif berbasis ";\n" seperti versi
+     * awalnya. mysqldump membungkus SEMUA nilai teks dalam kutip tunggal (dgn
+     * escaping `\'` dan `''`), tapi field-field risiko di aplikasi ini (URAIAN
+     * RISIKO, RENCANA TINDAK PENGENDALIAN, dst) adalah `text` panjang yang
+     * bisa memuat APA SAJA termasuk pola literal ";\n" di dalam nilainya —
+     * regex itu memotong statement INSERT di tengah string, menghasilkan 2
+     * "statement" yang keduanya SQL tidak valid. Pemecah ini melacak keadaan
+     * di-dalam-kutip dan di-dalam-komentar supaya titik koma di DALAM string
+     * literal tidak dianggap pemisah.
+     *
+     * Aturannya sengaja SAMA PERSIS dengan pemecah lama yang memuat seluruh
+     * dump sebagai string (splitSqlStatements(), dipakai sampai 12 Desember
+     * 2026), termasuk keterbatasannya: hanya kutip tunggal dan ganda yang
+     * dilacak (backtick dan komentar blok tidak); "--" di luar kutip membuka
+     * komentar sampai akhir baris; dan pernyataan yang sesudah di-trim
+     * diawali "--" dibuang utuh. Aturan terakhir itu ikut membuang DROP TABLE
+     * yang didahului blok komentar mysqldump. Dump Spatie dibuat dengan
+     * --skip-comments sehingga tidak terkena; dump cron yang diuji
+     * cadangan:uji-pulih terkena tetapi tidak bermasalah, karena tabel basis
+     * data uji sudah dikosongkan lebih dulu. Mengubahnya berarti mengubah apa
+     * yang dijalankan saat pemulihan — keputusan tersendiri, bukan bagian dari
+     * cara membaca. PemulihanBertahapTest membandingkan hasilnya dengan
+     * pemecah lama.
+     *
+     * Yang butuh perhatian di tepi potongan hanya pengintipan satu karakter
+     * sesudahnya: "-" di luar kutip, serta garis miring terbalik dan kutip
+     * penutup di dalam kutip. Karakter seperti itu di ujung potongan ditahan,
+     * lalu diproses bersama potongan berikutnya.
+     *
+     * @return \Generator<int, string, mixed, void>
+     *
+     * @throws \RuntimeException bila berkasnya tidak dapat dibuka atau dibaca
+     */
+    public function pernyataanDariBerkas(string $sqlPath, int $ukuranPotongan = self::UKURAN_POTONGAN): \Generator
     {
-        $statements = [];
-        $current = '';
-        $length = strlen($sql);
-        $inString = null; // null | "'" | '"' — kutip yang sedang aktif
-        $inLineComment = false;
+        $berkas = @fopen($sqlPath, 'rb');
+        if ($berkas === false) {
+            throw new \RuntimeException('Berkas SQL tidak dapat dibuka: '.$sqlPath);
+        }
 
-        for ($i = 0; $i < $length; $i++) {
-            $char = $sql[$i];
-            $next = $i + 1 < $length ? $sql[$i + 1] : '';
+        $sekarang = '';         // pernyataan yang sedang dikumpulkan
+        $kutip = null;          // null | "'" | '"' — kutip yang sedang terbuka
+        $dalamKomentar = false; // sesudah "--" sampai akhir baris
+        $tahan = '';            // karakter ujung potongan yang menunggu karakter sesudahnya
 
-            if ($inLineComment) {
-                $current .= $char;
-                if ($char === "\n") {
-                    $inLineComment = false;
+        try {
+            do {
+                $baca = fread($berkas, max(1, $ukuranPotongan));
+                if ($baca === false) {
+                    throw new \RuntimeException('Berkas SQL gagal dibaca: '.$sqlPath);
                 }
+                $habis = $baca === '' || feof($berkas);
+                $isi = $tahan.$baca;
+                $tahan = '';
+                $panjang = strlen($isi);
+                $i = 0;
 
-                continue;
-            }
+                while ($i < $panjang) {
+                    if ($dalamKomentar) {
+                        $akhirBaris = strpos($isi, "\n", $i);
+                        if ($akhirBaris === false) {
+                            $sekarang .= substr($isi, $i);
+                            $i = $panjang;
 
-            if ($inString !== null) {
-                $current .= $char;
-                if ($char === '\\' && $next !== '') {
-                    // Escape backslash — ikutkan karakter berikutnya apa
-                    // adanya supaya tidak salah dianggap penutup quote.
-                    $current .= $next;
-                    $i++;
+                            continue;
+                        }
+                        $sekarang .= substr($isi, $i, $akhirBaris - $i + 1);
+                        $i = $akhirBaris + 1;
+                        $dalamKomentar = false;
 
-                    continue;
-                }
-                if ($char === $inString) {
-                    // Quote ganda ('' atau "") = escaped quote literal,
-                    // bukan penutup — cek karakter berikutnya.
-                    if ($next === $inString) {
-                        $current .= $next;
+                        continue;
+                    }
+
+                    // Lompati sekaligus semua karakter biasa sampai karakter
+                    // yang mengubah keadaan.
+                    $lompat = strcspn($isi, $kutip === null ? "'\";-" : $kutip.'\\', $i);
+                    if ($lompat > 0) {
+                        $sekarang .= substr($isi, $i, $lompat);
+                        $i += $lompat;
+                        if ($i >= $panjang) {
+                            continue;
+                        }
+                    }
+
+                    $char = $isi[$i];
+
+                    if ($kutip === null && $char === ';') {
+                        $rapi = trim($sekarang);
+                        $sekarang = '';
+                        $i++;
+                        if ($rapi !== '' && ! str_starts_with($rapi, '--')) {
+                            yield $rapi;
+                        }
+
+                        continue;
+                    }
+
+                    if ($kutip === null && ($char === "'" || $char === '"')) {
+                        $kutip = $char;
+                        $sekarang .= $char;
                         $i++;
 
                         continue;
                     }
-                    $inString = null;
+
+                    // Tersisa tiga keadaan yang perlu karakter sesudahnya: "-"
+                    // di luar kutip, serta "\" dan kutip di dalam kutip.
+                    if ($i + 1 >= $panjang && ! $habis) {
+                        $tahan = $char;
+                        $i = $panjang;
+
+                        continue;
+                    }
+                    $next = $i + 1 < $panjang ? $isi[$i + 1] : '';
+                    $sekarang .= $char;
+
+                    if ($kutip === null) {
+                        // $char === '-': "--" membuka komentar sampai akhir baris.
+                        $dalamKomentar = $next === '-';
+                        $i++;
+                    } elseif ($char === '\\') {
+                        // Escape — ikutkan karakter berikutnya apa adanya
+                        // supaya tidak salah dianggap penutup kutip.
+                        $sekarang .= $next;
+                        $i += $next === '' ? 1 : 2;
+                    } elseif ($next === $kutip) {
+                        // Kutip ganda ('' atau "") = kutip literal, bukan penutup.
+                        $sekarang .= $next;
+                        $i += 2;
+                    } else {
+                        $kutip = null;
+                        $i++;
+                    }
                 }
-
-                continue;
-            }
-
-            if ($char === "'" || $char === '"') {
-                $inString = $char;
-                $current .= $char;
-
-                continue;
-            }
-
-            if ($char === '-' && $next === '-') {
-                $inLineComment = true;
-                $current .= $char;
-
-                continue;
-            }
-
-            if ($char === ';') {
-                $trimmed = trim($current);
-                if ($trimmed !== '' && ! str_starts_with($trimmed, '--')) {
-                    $statements[] = $trimmed;
-                }
-                $current = '';
-
-                continue;
-            }
-
-            $current .= $char;
+            } while (! $habis);
+        } finally {
+            fclose($berkas);
         }
 
-        $trimmed = trim($current);
-        if ($trimmed !== '' && ! str_starts_with($trimmed, '--')) {
-            $statements[] = $trimmed;
+        $rapi = trim($sekarang);
+        if ($rapi !== '' && ! str_starts_with($rapi, '--')) {
+            yield $rapi;
         }
-
-        return $statements;
     }
 }

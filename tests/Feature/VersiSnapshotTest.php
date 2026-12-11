@@ -4,11 +4,13 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\BackupController;
 use App\Models\User;
+use App\Services\CadanganService;
 use App\Services\OperasiGitService;
 use App\Services\VersiSnapshotService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
+use Mockery\MockInterface;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 use ZipArchive;
@@ -361,6 +363,37 @@ class VersiSnapshotTest extends TestCase
             ->post('/backup/versi/v9.9.9/pulihkan', ['konfirmasi' => 'v9.9.9'])
             ->assertRedirect()
             ->assertSessionHas('error', fn ($pesan) => str_contains($pesan, 'tidak ditemukan'));
+    }
+
+    /**
+     * Snapshot yang sah sampai ke pemulihan sebagai BERKAS SQL, bukan isi
+     * yang dimuat ke memori, dan berkas sementara itu dibuang sesudahnya
+     * (temuan 11 Desember 2026, lihat PemulihanBertahapTest). Penimpaan
+     * basis datanya sendiri diganti tiruan: yang diuji di sini sambungannya.
+     */
+    public function test_pemulihan_versi_menyerahkan_berkas_sql_lalu_membuangnya(): void
+    {
+        $this->palsukanSnapshot(self::TAG_UJI);
+
+        $diserahkan = null;
+        $this->partialMock(CadanganService::class, function (MockInterface $mock) use (&$diserahkan) {
+            $mock->shouldReceive('timpaDatabaseDariBerkasSql')->once()
+                ->andReturnUsing(function (string $sqlPath, string $namaSumber) use (&$diserahkan) {
+                    $diserahkan = $sqlPath;
+                    $this->assertSame("SELECT 1;\n", File::get($sqlPath));
+                    $this->assertSame('snapshot versi '.self::TAG_UJI, $namaSumber);
+
+                    return ['sukses' => true, 'pesan' => 'Database berhasil dipulihkan dari snapshot versi '.self::TAG_UJI.'.'];
+                });
+        });
+
+        $this->actingAs($this->superAdmin())
+            ->post('/backup/versi/'.self::TAG_UJI.'/pulihkan', ['konfirmasi' => self::TAG_UJI])
+            ->assertRedirect()
+            ->assertSessionHas('success');
+
+        $this->assertNotNull($diserahkan);
+        $this->assertFileDoesNotExist($diserahkan);
     }
 
     public function test_unduh_snapshot_versi_yang_tidak_ada_menghasilkan_404(): void

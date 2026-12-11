@@ -239,15 +239,26 @@ class CadanganDriveTest extends TestCase
         $zip->close();
 
         config(['backup.backup.password' => 'sandi-uji']);
-        $this->assertSame("SELECT 1;\n", app(CadanganService::class)->sqlDariZip($zipPath));
-
-        config(['backup.backup.password' => 'sandi-salah']);
-        $this->expectException(\RuntimeException::class);
+        $sqlPath = app(CadanganService::class)->keluarkanSqlDariZip($zipPath);
         try {
-            app(CadanganService::class)->sqlDariZip($zipPath);
+            $this->assertSame("SELECT 1;\n", File::get($sqlPath));
+        } finally {
+            File::delete($sqlPath);
+        }
+
+        // Sandi salah: ditolak dengan petunjuk sandi arsip, dan berkas
+        // tujuannya tidak tertinggal setengah jadi.
+        config(['backup.backup.password' => 'sandi-salah']);
+        $tujuan = storage_path('framework/testing/terkunci-uji.sql');
+        try {
+            app(CadanganService::class)->keluarkanSqlDariZip($zipPath, $tujuan);
+            $this->fail('Zip terkunci terbaca dengan sandi yang salah.');
+        } catch (\RuntimeException $e) {
+            $this->assertStringContainsString('BACKUP_ARCHIVE_PASSWORD', $e->getMessage());
         } finally {
             File::delete($zipPath);
         }
+        $this->assertFileDoesNotExist($tujuan);
     }
 
     public function test_perintah_terjadwal_diam_bila_belum_tertaut(): void
