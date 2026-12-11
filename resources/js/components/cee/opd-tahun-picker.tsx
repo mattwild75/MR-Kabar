@@ -11,9 +11,10 @@ interface OpdOption {
 }
 
 interface OpdStatusEntry {
-    jumlah_responden: number;
-    jumlah_simpulan: number;
-    total_unsur: number;
+    /** Khusus CEE — halaman lain (Data Umum) cukup mengirim lengkap/sudah_mulai/keterangan. */
+    jumlah_responden?: number;
+    jumlah_simpulan?: number;
+    total_unsur?: number;
     lengkap: boolean;
     sudah_mulai: boolean;
     /** Ringkasan menurut form yg sedang dibuka (1a responden, 1b
@@ -116,7 +117,7 @@ export function OpdTahunPicker({ routeName, opdOptions, opdId, tahun, opdStatus 
                     <Label>Tahun Penilaian</Label>
                     <Input type="number" value={tahun} onChange={(e) => navigate(opdId, Number(e.target.value) || tahun)} />
                 </div>
-                {opdId && opdStatus && <div className="pb-1.5">{statusBadge(selectedStatus)}</div>}
+                {opdId && opdStatus ? <div className="pb-1.5">{statusBadge(selectedStatus)}</div> : null}
             </div>
 
             {opdStatus && Object.keys(opdStatus).length > 0 && (

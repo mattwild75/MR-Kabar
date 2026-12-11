@@ -6,6 +6,7 @@ use App\Models\DataUmum;
 use App\Models\Opd;
 use App\Models\PengaturanPemda;
 use App\Models\User;
+use App\Services\StatusPengisianDataUmumService;
 use App\Support\NomenklaturUrusanOpd;
 use App\Support\SafeUpsert;
 use Illuminate\Http\Request;
@@ -81,7 +82,7 @@ class DataUmumController extends Controller
         return User::where('opd_id', $opdId)->first();
     }
 
-    public function index(Request $request)
+    public function index(Request $request, StatusPengisianDataUmumService $statusPengisian)
     {
         $default = PengaturanPemda::current();
         $tahun = $request->integer('tahun') ?: (int) $default->tahun_penilaian;
@@ -114,7 +115,10 @@ class DataUmumController extends Controller
             // Picker OPD hanya relevan/dikirim utk Admin/Super Admin — PIC
             // biasa tidak perlu memilih apa pun (selalu OPD-nya sendiri).
             'opdOptions' => $isAdmin ? Opd::orderBy('nama')->get(['id', 'nama']) : [],
-            'opdId' => $isAdmin ? $opdId : null,
+            'opdId' => $isAdmin ? ($opdId ?: null) : null,
+            // Penanda Lengkap/Proses/Belum isi per OPD di pemilih OPD dan
+            // panel "Lihat status pengisian seluruh OPD" (Admin/Super Admin).
+            'opdStatus' => $isAdmin ? $statusPengisian->perOpd($tahun) : [],
             'tahunAktif' => $default->tahun_penilaian,
             'tahun' => $tahun,
             // Admin blm memilih OPD sama sekali (beda dari "OPD dipilih tapi

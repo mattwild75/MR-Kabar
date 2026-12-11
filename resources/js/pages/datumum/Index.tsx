@@ -50,6 +50,8 @@ interface PageProps {
     belumAdaData: boolean;
     /** Kolom yang masih kosong lalu diisi bawaan nomenklatur SKPK (Permendagri 90/2019); tersimpan saat Simpan ditekan. */
     bawaanOpd?: string[];
+    /** Status pengisian Data Umum per opd_id utk `tahun` (Admin/Super Admin) — lihat StatusPengisianDataUmumService. */
+    opdStatus?: Record<number, { lengkap: boolean; sudah_mulai: boolean; keterangan: string }>;
 }
 
 // Field yg nilainya Pemda-wide (sama utk semua OPD) — hanya Admin/Super
@@ -149,6 +151,7 @@ function DataUmumForm({
     targetUserBelumAda,
     belumAdaData,
     bawaanOpd = [],
+    opdStatus,
 }: PageProps) {
     const { auth } = usePage<SharedData>().props;
     const isCeeSurvey = auth.user?.roles?.some((r) => r.name === 'cee-survey') ?? false;
@@ -258,7 +261,7 @@ function DataUmumForm({
 
                 {isAdmin && (
                     <div className="flex flex-wrap items-end justify-between gap-3">
-                        <OpdTahunPicker routeName="/data-umum" opdOptions={opdOptions} opdId={opdId} tahun={tahun} />
+                        <OpdTahunPicker routeName="/data-umum" opdOptions={opdOptions} opdId={opdId} tahun={tahun} opdStatus={opdStatus} />
                         {formAktif && !isCeeSurvey && (
                             <Button type="submit" disabled={processing}>
                                 <Save className="mr-2 h-4 w-4" />
