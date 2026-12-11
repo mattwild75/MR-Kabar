@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\BuildsHierarchyDiagram;
 use App\Models\RiskLevel;
+use App\Services\BarisDiagramHierarkiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -65,13 +66,9 @@ class KaeresPdController extends Controller
      *
      * Filter `?tahun=` sama seperti KaeresController::visualizationEmbed().
      */
-    public function visualizationEmbed(Request $request)
+    public function visualizationEmbed(Request $request, BarisDiagramHierarkiService $barisDiagram)
     {
-        $query = DB::table('tbl_krs_irs_pd');
-        if ($request->filled('tahun')) {
-            $query->where('TAHUN_DINILAI_RISIKO', $request->string('tahun'));
-        }
-        $data = $query->get()->filter(fn ($row) => $this->rowVisibleToCurrentUser($row))->values();
+        $data = $barisDiagram->baris('tbl_krs_irs_pd', $request->query('tahun'))->filter(fn ($row) => $this->rowVisibleToCurrentUser($row))->values();
 
         $columns = Schema::getColumnListing('tbl_krs_irs_pd');
         $uraianPos = array_search('URAIAN_RISIKO', $columns, true);

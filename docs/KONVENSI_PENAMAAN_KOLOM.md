@@ -14,6 +14,8 @@ Tabel: `tbl_krs_irs_pemda`, `tbl_krs_irs_pd`, `tbl_kro_iro_pd` (dibangun ulang p
 
 Sama kapitalnya dengan gaya #1, tapi spasi diganti underscore — contoh: `TAHUN_DINILAI_RISIKO`, `JENIS_RISIKO`, `SASARAN_RPJMD`. Perhatikan tipe datanya TIDAK seragam antar tabel meski nama kolomnya identik — mis. `TAHUN_DINILAI_RISIKO` adalah `int` di `tbl_krs_irs_pemda` tapi `text` di `tbl_krs_irs_pd`/`tbl_kro_iro_pd` (index pada kolom `text` ini WAJIB pakai key-length eksplisit, lihat migrasi `add_missing_indexes_to_derived_and_cee_tables`).
 
+Kolom urutan di tabel gabungan bermakna: diagram hierarki membaca SEMUA kolom sesudah `URAIAN_RISIKO` sebagai atribut risiko. Kolom kerangka baru wajib diletakkan sebelumnya — contoh `TAHUN_PENILAIAN_KRO` di `tbl_kro_iro_pd` (tahun Renja baris KRO, `varchar(10)`, ditambahkan 11 Des 2026 untuk diagram per tahun).
+
 ## 3. `snake_case` standar Laravel — tabel infrastruktur/pendukung
 
 Semua tabel lain (users, opd, cee_*, monitoring_rtp, pencatatan_kejadian_risiko, risk_reference_*, dll) memakai `snake_case` biasa sesuai konvensi Eloquent default.

@@ -393,6 +393,10 @@ class KroIroPdSyncService
             'BASELINE_IK_SUBKEGIATAN_PD' => $this->simpleFormat($get('BASELINE IK SUBKEGIATAN PD')),
             'TARGET_IK_SUBKEGIATAN_PD' => $this->simpleFormat($get('TARGET IK SUBKEGIATAN PD')),
             'OPD_PENANGGUNGJAWAB_KEGIATAN' => trim((string) ($row->{'OPD PENANGGUNG JAWAB KEGIATAN'} ?? '')),
+            // Tahun Renja baris KRO ini — dipakai diagram hierarki per tahun
+            // untuk menampilkan seluruh Kegiatan tahun itu, termasuk yang belum
+            // terikat risiko, tanpa mencampur Kegiatan tahun lain.
+            'TAHUN_PENILAIAN_KRO' => trim((string) ($row->{'TAHUN PENILAIAN'} ?? '')) ?: null,
             // Kunci asing sungguhan, diturunkan dari AKUN pemilik baris KRO —
             // bukan dari kolom teks di atasnya (temuan audit R-08).
             'opd_id' => $this->opdIdDariPemilik($row->user_id ?? null) ?? $this->opdIdDariPemilik($iro?->user_id ?? null)

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\BuildsHierarchyDiagram;
 use App\Models\RiskLevel;
+use App\Services\BarisDiagramHierarkiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -45,16 +46,18 @@ class KaeresRoController extends Controller
         ]);
     }
 
-    /** Sama seperti KaeresController::tahunOptions(). */
+    /**
+     * Tahun risiko DAN tahun Renja KRO. Tahun KRO ikut ditawarkan supaya
+     * kerangka KRO yang belum terikat risiko satu pun (mis. KRO 2026 sebelum
+     * IRO 2026 diisi) tetap bisa dilihat per tahunnya.
+     */
     private function tahunOptions(): array
     {
-        return DB::table('tbl_kro_iro_pd')
-            ->whereNotNull('TAHUN_DINILAI_RISIKO')
-            ->where('TAHUN_DINILAI_RISIKO', '!=', '')
-            ->distinct()
-            ->orderByDesc('TAHUN_DINILAI_RISIKO')
-            ->pluck('TAHUN_DINILAI_RISIKO')
-            ->all();
+        $tahun = fn (string $kolom) => DB::table('tbl_kro_iro_pd')
+            ->whereNotNull($kolom)->where($kolom, '!=', '')->distinct()->pluck($kolom);
+
+        return $tahun('TAHUN_DINILAI_RISIKO')->merge($tahun('TAHUN_PENILAIAN_KRO'))
+            ->map(fn ($t) => (string) $t)->unique()->sortDesc()->values()->all();
     }
 
     /**
@@ -68,13 +71,10 @@ class KaeresRoController extends Controller
      *
      * Filter `?tahun=` sama seperti KaeresController::visualizationEmbed().
      */
-    public function visualizationEmbed(Request $request)
+    public function visualizationEmbed(Request $request, BarisDiagramHierarkiService $barisDiagram)
     {
-        $query = DB::table('tbl_kro_iro_pd');
-        if ($request->filled('tahun')) {
-            $query->where('TAHUN_DINILAI_RISIKO', $request->string('tahun'));
-        }
-        $data = $query->get()->filter(fn ($row) => $this->rowVisibleToCurrentUser($row))->values();
+        // KRO disusun tahunan (Renja): kerangkanya ikut tahun yang dipilih.
+        $data = $barisDiagram->baris('tbl_kro_iro_pd', $request->query('tahun'), 'TAHUN_PENILAIAN_KRO')->filter(fn ($row) => $this->rowVisibleToCurrentUser($row))->values();
 
         $columns = Schema::getColumnListing('tbl_kro_iro_pd');
         $uraianPos = array_search('URAIAN_RISIKO', $columns, true);

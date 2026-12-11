@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\RiskLevel;
+use App\Services\BarisDiagramHierarkiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -68,22 +69,15 @@ class KaeresController extends Controller
      * Halaman diagram standalone (Blade) — dimuat di dalam iframe
      * pada halaman visualisasi. Logika identik dengan analogi1.
      *
-     * Filter `?tahun=` (opsional) membatasi diagram ke baris
-     * TAHUN_DINILAI_RISIKO tertentu — tanpa filter, seluruh tahun
-     * ditampilkan sekaligus (perilaku lama, dipertahankan sebagai
-     * default supaya tidak ada breaking change untuk pemanggil lama).
+     * Filter `?tahun=` (opsional) membatasi node RISIKO ke tahun
+     * tersebut; kerangka KRS tetap tampil utuh (sejak 11 Des 2026). Tanpa
+     * filter, seluruh tahun ditampilkan sekaligus.
      */
-    public function visualizationEmbed(Request $request)
+    public function visualizationEmbed(Request $request, BarisDiagramHierarkiService $barisDiagram)
     {
-        $query = DB::table('tbl_krs_irs_pemda');
-        if ($request->filled('tahun')) {
-            // TAHUN_DINILAI_RISIKO bertipe int di tbl_krs_irs_pemda (BEDA dari
-            // tbl_krs_irs_pd/tbl_kro_iro_pd yg text, lihat docs/KONVENSI_PENAMAAN_KOLOM.md) — pakai
-            // ->integer() bukan ->string() supaya konsisten dgn tipe kolom
-            // asli, ditemukan lewat audit dead-code/bug 2026-07-26.
-            $query->where('TAHUN_DINILAI_RISIKO', $request->integer('tahun'));
-        }
-        $data = $query->get();
+        // Kerangka KRS Pemda tampil utuh; hanya node risiko yang disaring
+        // menurut tahun (lihat BarisDiagramHierarkiService).
+        $data = $barisDiagram->baris('tbl_krs_irs_pemda', $request->query('tahun'));
 
         // Rantai atribut risiko dibangun dinamis dari skema tabel: semua
         // kolom setelah URAIAN_RISIKO, mengikuti urutan kolom di database
