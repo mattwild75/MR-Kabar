@@ -181,10 +181,12 @@ class PenyebaranPengaturanTest extends TestCase
 
         $this->artisan('pengaturan:periksa')
             ->expectsOutputToContain('999 - Jenis Hilang')
-            ->assertSuccessful();
+            ->assertFailed();
         $this->assertSame(12, (int) $risiko->fresh()->{'SKALA RISIKO'}, 'Tanpa --terapkan tidak ada yang diubah.');
 
-        $this->artisan('pengaturan:periksa', ['--terapkan' => true])->assertSuccessful();
+        // Skala diselaraskan, tetapi jenis yang tidak dikenal masih tersisa:
+        // pemeriksaan mingguan tetap melaporkannya sebagai belum sehat.
+        $this->artisan('pengaturan:periksa', ['--terapkan' => true])->assertFailed();
         $this->assertSame(17, (int) $risiko->fresh()->{'SKALA RISIKO'});
         $this->assertSame('999 - Jenis Hilang', $risiko->fresh()->{'JENIS RISIKO'}, 'Teks yang tidak dikenal diputuskan manusia, bukan ditebak.');
     }

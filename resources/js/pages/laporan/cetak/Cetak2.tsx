@@ -1,13 +1,18 @@
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
 import { MultiPenandatanganEditor } from '@/components/cee/multi-penandatangan-editor';
 import { OpdTahunTriwulanPicker } from '@/components/cee/opd-tahun-triwulan-picker';
+import { StatusDraf } from '@/components/status-draf';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { Head, useForm } from '@inertiajs/react';
 import { Pencil, Save } from 'lucide-react';
 import { useState } from 'react';
+
+/** Angka triwulan untuk kunci draf (kunci draf hanya menerima angka). */
+const angkaTriwulan = (t: string) => (/^\d+$/.test(t) ? t : String(['I', 'II', 'III', 'IV'].indexOf(t) + 1));
 
 interface MonitoringRow {
     opd_nama: string | null;
@@ -299,11 +304,22 @@ export default function Cetak2({
         triwulan,
         ...narasi,
     });
+    // Draf otomatis naskah selama mode sunting.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `laporan-12-${opd?.id ?? 0}-${tahun}-${angkaTriwulan(triwulan)}`,
+        form.data,
+        (d) => form.setData(d),
+        editing,
+    );
 
     const submit = () => {
         form.post('/cetak/laporan/2/narasi', {
             preserveScroll: true,
-            onSuccess: () => setEditing(false),
+            onSuccess: (halaman) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
+                hapusDraf();
+                setEditing(false);
+            },
         });
     };
 
@@ -332,6 +348,7 @@ export default function Cetak2({
                         triwulan={triwulan}
                     />
                     <div className="flex gap-2">
+                        {editing && tampilkanStatus && <StatusDraf status={statusDraf} />}
                         {canEdit && (
                             <Button
                                 variant={editing ? 'secondary' : 'outline'}

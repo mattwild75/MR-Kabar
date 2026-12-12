@@ -5,12 +5,15 @@ namespace App\Models;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Satu tahapan penilaian risiko beserta tenggatnya, milik satu Arahan.
  */
 class ArahanTahapan extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'arahan_tahapan';
 
     protected $fillable = [

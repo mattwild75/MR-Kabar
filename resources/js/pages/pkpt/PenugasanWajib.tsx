@@ -1,8 +1,10 @@
 import PkptShell, { type KonteksPkpt } from '@/components/pkpt/pkpt-shell';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PKPT_FIELD_INFO } from '@/lib/pkpt-field-info';
 import { router } from '@inertiajs/react';
 import { ListPlus, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -203,7 +205,10 @@ function DialogBaris({
 
                 <div className="space-y-3">
                     <div className="space-y-1">
-                        <Label htmlFor="jenis">Jenis</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="jenis">Jenis</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['pw_jenis']} />
+                        </div>
                         <select
                             id="jenis"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -216,7 +221,10 @@ function DialogBaris({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="area-tautan">Tautkan ke Area Pengawasan (opsional)</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="area-tautan">Tautkan ke Area Pengawasan (opsional)</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['pw_area']} />
+                        </div>
                         <select
                             id="area-tautan"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -241,12 +249,18 @@ function DialogBaris({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="nama-area">Nama Area Pengawasan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="nama-area">Nama Area Pengawasan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['pw_nama']} />
+                        </div>
                         <Input id="nama-area" value={form.nama_area ?? ''} onChange={(e) => ubah('nama_area', e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="alasan">Alasan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="alasan">Alasan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['pw_alasan']} />
+                        </div>
                         <Input
                             id="alasan"
                             value={form.alasan ?? ''}

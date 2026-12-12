@@ -2,8 +2,10 @@ import PkptShell, { type KonteksPkpt } from '@/components/pkpt/pkpt-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PKPT_FIELD_INFO } from '@/lib/pkpt-field-info';
 import { router } from '@inertiajs/react';
 import { AlertTriangle, Download, Plus, Printer, Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -236,7 +238,10 @@ function DialogTarik({ belumMasuk, periodeId, tutup }: { belumMasuk: BelumMasuk;
                 </p>
 
                 <div className="space-y-1">
-                    <Label htmlFor="batas">Jumlah Area berisiko yang disalin</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label htmlFor="batas">Jumlah Area berisiko yang disalin</Label>
+                        <FieldInfoPopover text={PKPT_FIELD_INFO['rc_jumlah_salin']} />
+                    </div>
                     <Input id="batas" type="number" min={1} value={batas} onChange={(e) => setBatas(e.target.value)} />
                     <p className="text-muted-foreground text-xs">Tersedia {belumMasuk.berisiko.length} Area berperingkat yang belum masuk rencana.</p>
                 </div>
@@ -336,12 +341,18 @@ function DialogRencana({
 
                 <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1 sm:col-span-2">
-                        <Label htmlFor="nama-rencana">Nama Area Pengawasan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="nama-rencana">Nama Area Pengawasan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_nama']} />
+                        </div>
                         <Input id="nama-rencana" value={form.nama_area ?? ''} onChange={(e) => ubah('nama_area', e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="jenis-was">Jenis pengawasan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="jenis-was">Jenis pengawasan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_jenis']} />
+                        </div>
                         <select
                             id="jenis-was"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -358,7 +369,10 @@ function DialogRencana({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="sumber-rencana">Sumber</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="sumber-rencana">Sumber</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_sumber']} />
+                        </div>
                         <select
                             id="sumber-rencana"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -372,7 +386,10 @@ function DialogRencana({
                     </div>
 
                     <div className="space-y-1 sm:col-span-2">
-                        <Label htmlFor="tujuan-was">Tujuan/sasaran</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="tujuan-was">Tujuan/sasaran</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_tujuan']} />
+                        </div>
                         <textarea
                             id="tujuan-was"
                             className="border-input bg-background min-h-16 w-full rounded-md border p-2 text-sm"
@@ -382,22 +399,34 @@ function DialogRencana({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="lingkup">Ruang lingkup</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="lingkup">Ruang lingkup</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_lingkup']} />
+                        </div>
                         <Input id="lingkup" value={form.ruang_lingkup ?? ''} onChange={(e) => ubah('ruang_lingkup', e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="laporan">Jumlah laporan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="laporan">Jumlah laporan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_jumlah_laporan']} />
+                        </div>
                         <Input id="laporan" value={form.jumlah_laporan ?? ''} onChange={(e) => ubah('jumlah_laporan', e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="rmp">Rencana mulai penugasan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="rmp">Rencana mulai penugasan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_rmp']} />
+                        </div>
                         <Input id="rmp" placeholder="Mg-II Februari" value={form.rmp ?? ''} onChange={(e) => ubah('rmp', e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="rpl">Rencana penerbitan laporan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="rpl">Rencana penerbitan laporan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_rpl']} />
+                        </div>
                         <Input id="rpl" placeholder="Mg-IV Maret" value={form.rpl ?? ''} onChange={(e) => ubah('rpl', e.target.value)} />
                     </div>
 
@@ -408,12 +437,18 @@ function DialogRencana({
                     {medanAngka('anggaran', 'Anggaran (Rp)')}
 
                     <div className="space-y-1">
-                        <Label htmlFor="sarana">Sarana dan prasarana</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="sarana">Sarana dan prasarana</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_sarana']} />
+                        </div>
                         <Input id="sarana" value={form.sarana_prasarana ?? ''} onChange={(e) => ubah('sarana_prasarana', e.target.value)} />
                     </div>
 
                     <div className="space-y-1 sm:col-span-2">
-                        <Label htmlFor="ket-rencana">Keterangan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="ket-rencana">Keterangan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['rc_keterangan']} />
+                        </div>
                         <Input id="ket-rencana" value={form.keterangan ?? ''} onChange={(e) => ubah('keterangan', e.target.value)} />
                     </div>
                 </div>

@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
@@ -10,6 +11,7 @@ import BAB_TUTORIAL from '@/data/tutorial-video-chapters.json';
 import AppLayout from '@/layouts/app-layout';
 import { STEM_BAWAAN, useVersiVideo, VIDEO_BAWAAN, VTT_BAWAAN } from '@/lib/edu-video';
 import { KECURANGAN_BAWAAN, KECURANGAN_STEM_BAWAAN, KECURANGAN_VTT_BAWAAN, useVersiKecurangan } from '@/lib/kecurangan-video';
+import { SETTINGAPP_FIELD_INFO } from '@/lib/settingapp-field-info';
 import { TUTORIAL_BAWAAN, TUTORIAL_STEM_BAWAAN, TUTORIAL_VTT_BAWAAN, useVersiTutorial } from '@/lib/tutorial-video';
 import { type BreadcrumbItem } from '@/types';
 import { Head, useForm } from '@inertiajs/react';
@@ -150,7 +152,10 @@ export default function SettingForm({ setting }: Props) {
                         <form onSubmit={handleSubmit} className="space-y-6">
                             {/* Nama App */}
                             <div className="space-y-1">
-                                <Label htmlFor="nama_app">Application Name</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="nama_app">Application Name</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['nama']} />
+                                </div>
                                 <Input
                                     id="nama_app"
                                     value={data.nama_app}
@@ -162,13 +167,19 @@ export default function SettingForm({ setting }: Props) {
 
                             {/* Deskripsi */}
                             <div className="space-y-1">
-                                <Label htmlFor="deskripsi">Description</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="deskripsi">Description</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['deskripsi']} />
+                                </div>
                                 <Textarea id="deskripsi" value={data.deskripsi} onChange={(e) => setData('deskripsi', e.target.value)} />
                             </div>
 
                             {/* Warna Tema */}
                             <div className="space-y-1">
-                                <Label htmlFor="warna">Theme Color</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="warna">Theme Color</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['warna']} />
+                                </div>
                                 <div className="flex items-center gap-4">
                                     <Input
                                         id="warna"
@@ -185,7 +196,10 @@ export default function SettingForm({ setting }: Props) {
 
                             {/* Logo Upload */}
                             <div className="space-y-1">
-                                <Label htmlFor="logo">Logo (Max 2MB)</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="logo">Logo (Max 2MB)</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['logo']} />
+                                </div>
                                 <Input
                                     id="logo"
                                     type="file"
@@ -227,7 +241,10 @@ export default function SettingForm({ setting }: Props) {
 
                             {/* Favicon Upload */}
                             <div className="space-y-1">
-                                <Label htmlFor="favicon">Favicon (Max 1MB)</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="favicon">Favicon (Max 1MB)</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['favicon']} />
+                                </div>
                                 <Input
                                     id="favicon"
                                     type="file"
@@ -298,7 +315,10 @@ export default function SettingForm({ setting }: Props) {
                                     </div>
 
                                     <div className="space-y-1">
-                                        <Label htmlFor="login_splash_video">Video Splash (MP4/WebM/MOV, Max 20MB)</Label>
+                                        <div className="flex items-center gap-1.5">
+                                            <Label htmlFor="login_splash_video">Video Splash (MP4/WebM/MOV, Max 20MB)</Label>
+                                            <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['splash']} />
+                                        </div>
                                         <Input
                                             id="login_splash_video"
                                             type="file"
@@ -442,7 +462,10 @@ export default function SettingForm({ setting }: Props) {
                             <h3 className="text-lg font-semibold">SEO Settings</h3>
 
                             <div className="space-y-1">
-                                <Label htmlFor="seo_title">SEO Title</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="seo_title">SEO Title</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['seo_title']} />
+                                </div>
                                 <Input
                                     id="seo_title"
                                     value={data.seo.title}
@@ -451,7 +474,10 @@ export default function SettingForm({ setting }: Props) {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="seo_description">SEO Description</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="seo_description">SEO Description</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['seo_description']} />
+                                </div>
                                 <Textarea
                                     id="seo_description"
                                     value={data.seo.description}
@@ -460,7 +486,10 @@ export default function SettingForm({ setting }: Props) {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="seo_keywords">SEO Keywords (separate with commas)</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="seo_keywords">SEO Keywords (separate with commas)</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['seo_keywords']} />
+                                </div>
                                 <Input
                                     id="seo_keywords"
                                     value={data.seo.keywords}
@@ -473,7 +502,10 @@ export default function SettingForm({ setting }: Props) {
                             <h3 className="text-lg font-semibold">Footer Settings</h3>
 
                             <div className="space-y-1">
-                                <Label htmlFor="contact_email">Contact Us Email (Utama)</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="contact_email">Contact Us Email (Utama)</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['contact_email']} />
+                                </div>
                                 <Input
                                     id="contact_email"
                                     type="email"
@@ -485,7 +517,10 @@ export default function SettingForm({ setting }: Props) {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="contact_email_secondary">Contact Us Email (Kedua)</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="contact_email_secondary">Contact Us Email (Kedua)</Label>
+                                    <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['contact_email_secondary']} />
+                                </div>
                                 <Input
                                     id="contact_email_secondary"
                                     type="email"

@@ -5,9 +5,9 @@ otomatis lewat penjadwal (`routes/console.php`) atau cron root di VM.
 
 | Data | Disimpan | Penegak |
 |---|---|---|
-| Data risiko, CEE, PKPT, MR Fraud, RPP/ERPIKA | Selamanya (soft delete ke Data Terhapus; hapus permanen hanya manual) | Aplikasi |
+| Data risiko, CEE, PKPT, MR Fraud, RPP/ERPIKA, data pengaturan (jenis risiko, entitas penilai, Program Pembangunan Bupati, arahan tahapan) dan akun Users | Selamanya (soft delete ke Data Terhapus; hapus permanen hanya manual) | Aplikasi |
 | Baris Data Terhapus | Sampai dipulihkan/dihapus permanen oleh admin | Manual |
-| Draf formulir IRS Pemda, IRS PD, IRO PD (tabel `draf_formulir`) | Sampai isiannya tersimpan; draf yang tidak disentuh 30 hari dibersihkan | `DrafFormulirService::MASA_SIMPAN_HARI`, dipangkas saat pemiliknya menyimpan draf lain |
+| Draf formulir di sistem (tabel `draf_formulir`: IRS/IRO, KRS/KRO, CEE 1a-1d, Form 8-10, Data Umum, MR Fraud, Laporan 11-14; pola kunci di `DrafFormulirService::POLA_KUNCI`) | Sampai isiannya tersimpan; draf yang tidak disentuh 30 hari dibersihkan | `DrafFormulirService::MASA_SIMPAN_HARI`, dipangkas saat pemiliknya menyimpan draf lain |
 | Draf formulir di peramban (localStorage, semua formulir ber-draf) | Sampai isiannya tersimpan atau draf dibuang | Hook `useDrafFormulir` |
 | Log audit (tabel `activity_log`) | 730 hari | `activitylog:clean` harian |
 | Arsip log audit (`storage/app/private/audit/*.jsonl`) | Selamanya, ikut cadangan berkas | `audit:arsip` harian 00:40 |

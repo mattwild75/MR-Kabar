@@ -81,6 +81,10 @@ class HandleInertiaRequests extends Middleware
                 // Akun bersama LAPOR (dari kode QR): dashboard hanya boleh dilihat,
                 // widget-nya tidak boleh diklik (lihat dashboard.tsx).
                 'isLapor' => (bool) $request->user()?->hasRole('lapor-risiko'),
+                // Akun bersama (CEE_Survey, LAPOR) dipakai bergantian banyak
+                // orang: draf formulir dimatikan supaya isian satu responden
+                // tidak muncul di layar responden berikutnya.
+                'isAkunBersama' => (bool) $request->user()?->hasAnyRole(['cee-survey', 'lapor-risiko']),
             ],
             'flash' => [
                 'success' => session('success'),

@@ -1,3 +1,4 @@
+import { StatusDraf } from '@/components/status-draf';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -10,6 +11,7 @@ import RiskEvidenceUploader from '@/components/ui/risk-evidence-uploader';
 import RiskMatrixPickerDialog from '@/components/ui/risk-matrix-picker-dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import { useRowSearch } from '@/hooks/use-row-search';
 import AppLayout from '@/layouts/app-layout';
 import {
@@ -118,6 +120,9 @@ interface PageProps {
     rows: RtpRow[];
     riskReference: RiskReference;
 }
+
+/** Angka pembeda sumber RTP pada kunci draf (kunci draf hanya menerima angka). */
+const KODE_TIPE_DRAF: Record<RtpRow['rtp_sumber_tipe'], number> = { irs_pemda: 1, irs_pd: 2, iro_pd: 3, cee_rtp: 4 };
 
 const TIPE_LABEL: Record<RtpRow['rtp_sumber_tipe'], string> = {
     irs_pemda: 'RTP Risiko (Strategis Pemda)',
@@ -265,6 +270,14 @@ function RtpRowCard({
 
     const setField = (key: keyof typeof form, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
 
+    // Draf otomatis per baris RTP selama mode sunting.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `monitoring-89-${KODE_TIPE_DRAF[row.rtp_sumber_tipe]}-${row.rtp_sumber_id}`,
+        form,
+        (d) => setForm(d),
+        editing,
+    );
+
     const save = () => {
         if (row.opd_id === null || row.tahun === null) {
             toast.error('Data OPD/tahun risiko sumber tidak lengkap, tidak bisa disimpan.');
@@ -286,8 +299,10 @@ function RtpRowCard({
             },
             {
                 preserveScroll: true,
-                onSuccess: () => {
+                onSuccess: (halaman) => {
+                    if (!pastikanTersimpan(halaman, komponen)) return;
                     toast.success('Monitoring RTP berhasil disimpan.');
+                    hapusDraf();
                     setEditing(false);
                 },
                 onError: () => toast.error('Gagal menyimpan.'),
@@ -397,7 +412,10 @@ function RtpRowCard({
                                     </Select>
                                 </div>
                                 <div className="space-y-1">
-                                    <Label>Rencana — Tahun</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Rencana — Tahun</Label>
+                                        <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['rencana_waktu_komunikasi']} />
+                                    </div>
                                     <Input
                                         type="number"
                                         value={form.tahun_rencana_komunikasi}
@@ -418,7 +436,10 @@ function RtpRowCard({
                                 />
                             </div>
                             <div className="space-y-1">
-                                <Label>Keterangan</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Keterangan</Label>
+                                    <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['keterangan_komunikasi']} />
+                                </div>
                                 <Textarea
                                     rows={2}
                                     value={form.keterangan_komunikasi}
@@ -477,7 +498,10 @@ function RtpRowCard({
                                     </Select>
                                 </div>
                                 <div className="space-y-1">
-                                    <Label>Rencana — Tahun</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Rencana — Tahun</Label>
+                                        <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['rencana_waktu_pemantauan']} />
+                                    </div>
                                     <Input
                                         type="number"
                                         value={form.tahun_rencana_pemantauan}
@@ -500,7 +524,10 @@ function RtpRowCard({
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
                                     <div className="space-y-1">
-                                        <Label>Uji Coba — Triwulan</Label>
+                                        <div className="flex items-center gap-1.5">
+                                            <Label>Uji Coba — Triwulan</Label>
+                                            <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['uji_coba']} />
+                                        </div>
                                         <Select value={form.uji_coba_triwulan || undefined} onValueChange={(v) => setField('uji_coba_triwulan', v)}>
                                             <SelectTrigger>
                                                 <SelectValue placeholder="Pilih Triwulan" />
@@ -515,7 +542,10 @@ function RtpRowCard({
                                         </Select>
                                     </div>
                                     <div className="space-y-1">
-                                        <Label>Uji Coba — Tahun</Label>
+                                        <div className="flex items-center gap-1.5">
+                                            <Label>Uji Coba — Tahun</Label>
+                                            <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['uji_coba']} />
+                                        </div>
                                         <Input
                                             type="number"
                                             value={form.uji_coba_tahun}
@@ -525,7 +555,10 @@ function RtpRowCard({
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <Label>Hasil Uji Coba</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Hasil Uji Coba</Label>
+                                        <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['uji_coba']} />
+                                    </div>
                                     <Textarea
                                         rows={2}
                                         value={form.uji_coba_hasil}
@@ -553,7 +586,10 @@ function RtpRowCard({
                                 />
                             </div>
                             <div className="space-y-1">
-                                <Label>Keterangan</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Keterangan</Label>
+                                    <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['keterangan_pemantauan']} />
+                                </div>
                                 <Textarea
                                     rows={2}
                                     value={form.keterangan_pemantauan}
@@ -586,7 +622,12 @@ function RtpRowCard({
                                 ) : (
                                     <>
                                         <div className="space-y-1">
-                                            <Label className="text-muted-foreground text-xs">Kategori Efektivitas Aktual (hasil monitoring)</Label>
+                                            <div className="flex items-center gap-1.5">
+                                                <Label className="text-muted-foreground text-xs">
+                                                    Kategori Efektivitas Aktual (hasil monitoring)
+                                                </Label>
+                                                <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['kategori_existing_control_aktual']} />
+                                            </div>
                                             <CategorizedTextarea
                                                 value={form.kategori_existing_control_aktual}
                                                 onChange={(val) => setField('kategori_existing_control_aktual', val)}
@@ -622,7 +663,10 @@ function RtpRowCard({
                                         </div>
                                         <div className="grid grid-cols-2 gap-2">
                                             <div className="space-y-1">
-                                                <Label className="text-muted-foreground text-xs">Skala Dampak Aktual</Label>
+                                                <div className="flex items-center gap-1.5">
+                                                    <Label className="text-muted-foreground text-xs">Skala Dampak Aktual</Label>
+                                                    <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['skala_dampak_aktual']} />
+                                                </div>
                                                 <Input
                                                     type="number"
                                                     min={1}
@@ -633,7 +677,10 @@ function RtpRowCard({
                                                 />
                                             </div>
                                             <div className="space-y-1">
-                                                <Label className="text-muted-foreground text-xs">Skala Kemungkinan Aktual</Label>
+                                                <div className="flex items-center gap-1.5">
+                                                    <Label className="text-muted-foreground text-xs">Skala Kemungkinan Aktual</Label>
+                                                    <FieldInfoPopover text={MONITORING_RTP_FIELD_INFO['skala_kemungkinan_aktual']} />
+                                                </div>
                                                 <Input
                                                     type="number"
                                                     min={1}
@@ -678,7 +725,8 @@ function RtpRowCard({
                             </div>
                         )}
 
-                        <div className="flex justify-end gap-2 sm:col-span-2">
+                        <div className="flex flex-wrap items-center justify-end gap-2 sm:col-span-2">
+                            {tampilkanStatus && <StatusDraf status={statusDraf} className="mr-auto" />}
                             <Button type="button" variant="outline" size="sm" onClick={() => setEditing(false)}>
                                 Batal
                             </Button>

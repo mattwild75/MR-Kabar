@@ -281,9 +281,9 @@ class PenyebarPengaturanService
      */
     public function periksa(): array
     {
-        $jenis = DB::table('risk_jenis')->get(['kode', 'nama'])
+        $jenis = DB::table('risk_jenis')->whereNull('deleted_at')->get(['kode', 'nama'])
             ->mapWithKeys(fn ($j) => [self::kunciJenis($j->kode.' - '.$j->nama) => true])->all();
-        $entitas = DB::table('risk_entitas_penilai')->pluck('nama')
+        $entitas = DB::table('risk_entitas_penilai')->whereNull('deleted_at')->pluck('nama')
             ->mapWithKeys(fn ($n) => [self::kunci((string) $n) => true])->all();
         $opd = DB::table('opd')->pluck('nama')
             ->mapWithKeys(fn ($n) => [self::kunci((string) $n) => true])->all();
@@ -322,6 +322,44 @@ class PenyebarPengaturanService
             'entitas_tak_dikenal' => $entitasAsing,
             'opd_tak_dikenal' => $opdAsing,
         ];
+    }
+
+    /**
+     * Jumlah baris register risiko (termasuk yang ada di Data Terhapus) yang
+     * memakai Jenis Risiko ini. Dipakai untuk menolak penghapusan jenis yang
+     * masih dipakai, seperti OPD.
+     */
+    public function pemakaianJenis(string $label): int
+    {
+        return $this->hitungPemakaian('JENIS RISIKO', self::kunciJenis($label), fn (string $v) => self::kunciJenis($v));
+    }
+
+    /** Sama seperti pemakaianJenis(), untuk Entitas Penilai. */
+    public function pemakaianEntitas(string $nama): int
+    {
+        return $this->hitungPemakaian('ENTITAS PD YANG MENILAI', self::kunci($nama), fn (string $v) => self::kunci($v));
+    }
+
+    /** @param  callable(string): string  $kunciDari */
+    private function hitungPemakaian(string $kolom, string $kunci, callable $kunciDari): int
+    {
+        if ($kunci === '') {
+            return 0;
+        }
+
+        $jumlah = 0;
+        foreach (self::REGISTER as $tabel) {
+            if (! $this->adaKolom($tabel, $kolom)) {
+                continue;
+            }
+            foreach (DB::table($tabel)->whereNotNull($kolom)->distinct()->pluck($kolom) as $isi) {
+                if ($kunciDari((string) $isi) === $kunci) {
+                    $jumlah += DB::table($tabel)->where($kolom, $isi)->count();
+                }
+            }
+        }
+
+        return $jumlah;
     }
 
     // ─── Bantuan ─────────────────────────────────────────────────────────

@@ -3,9 +3,11 @@ import PkptShell, { type KonteksPkpt } from '@/components/pkpt/pkpt-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
+import { PKPT_FIELD_INFO } from '@/lib/pkpt-field-info';
 import { router } from '@inertiajs/react';
 import { AlertTriangle, Calculator, CheckCircle2, Lock, LockOpen, Plus } from 'lucide-react';
 import { useState } from 'react';
@@ -316,13 +318,19 @@ function DialogPeriodeBaru({ terbuka, tutup, tahunTersedia }: { terbuka: boolean
 
                 <div className="space-y-4">
                     <div className="space-y-1">
-                        <Label htmlFor="tahun-pkpt">Tahun PKPT</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="tahun-pkpt">Tahun PKPT</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['tahun_pkpt']} />
+                        </div>
                         <Input id="tahun-pkpt" type="number" value={tahunPkpt} onChange={(e) => setTahunPkpt(e.target.value)} />
                         <p className="text-muted-foreground text-xs">Tahun pelaksanaan pengawasan yang direncanakan.</p>
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="tahun-dasar">Tahun dasar risiko</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="tahun-dasar">Tahun dasar risiko</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['tahun_dasar_risiko']} />
+                        </div>
                         <select
                             id="tahun-dasar"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -343,7 +351,10 @@ function DialogPeriodeBaru({ terbuka, tutup, tahunTersedia }: { terbuka: boolean
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="belanja">Total belanja langsung APBK (Rp)</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="belanja">Total belanja langsung APBK (Rp)</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['total_belanja_langsung']} />
+                        </div>
                         <Input id="belanja" type="number" value={belanja} onChange={(e) => setBelanja(e.target.value)} />
                         <p className="text-muted-foreground text-xs">Pembagi persentase anggaran pada Faktor Risiko 1. Boleh diisi belakangan.</p>
                     </div>
@@ -378,11 +389,17 @@ function DialogTetapkan({ terbuka, tutup, periodeId }: { terbuka: boolean; tutup
 
                 <div className="space-y-3">
                     <div className="space-y-1">
-                        <Label htmlFor="nomor-kep">Nomor Keputusan Inspektur</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="nomor-kep">Nomor Keputusan Inspektur</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['nomor_keputusan']} />
+                        </div>
                         <Input id="nomor-kep" value={nomor} onChange={(e) => setNomor(e.target.value)} />
                     </div>
                     <div className="space-y-1">
-                        <Label htmlFor="tgl-kep">Tanggal penetapan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="tgl-kep">Tanggal penetapan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['tanggal_penetapan']} />
+                        </div>
                         <Input id="tgl-kep" type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)} />
                     </div>
                 </div>
@@ -430,7 +447,10 @@ function DialogBuka({ terbuka, tutup, periodeId }: { terbuka: boolean; tutup: ()
                 </p>
 
                 <div className="space-y-1">
-                    <Label htmlFor="alasan-buka">Alasan</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label htmlFor="alasan-buka">Alasan</Label>
+                        <FieldInfoPopover text={PKPT_FIELD_INFO['alasan_buka']} />
+                    </div>
                     <textarea
                         id="alasan-buka"
                         className="border-input bg-background min-h-24 w-full rounded-md border p-2 text-sm"

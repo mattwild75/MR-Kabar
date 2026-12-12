@@ -137,7 +137,7 @@ class CeeSeeder extends Seeder
         // User model men-cast 'password' => 'hashed', jadi cukup nilai polos
         // (auto di-hash saat disimpan) — Hash::make() manual di sini akan
         // menghasilkan double-hashing.
-        $user = User::firstOrCreate(
+        $user = User::withTrashed()->firstOrCreate(
             ['username' => 'CEE_Survey'],
             [
                 'name' => 'Survei CEE (Akun Bersama)',

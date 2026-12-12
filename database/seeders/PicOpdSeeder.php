@@ -59,7 +59,7 @@ class PicOpdSeeder extends Seeder
 
         foreach (Opd::orderBy('nama')->get() as $opd) {
             $akunLama = self::SUDAH_PUNYA_AKUN[$opd->nama] ?? null;
-            if ($akunLama !== null && User::where('username', $akunLama)->exists()) {
+            if ($akunLama !== null && User::withTrashed()->where('username', $akunLama)->exists()) {
                 // Backfill opd_id akun lama (dibuat sebelum kolom ini ada).
                 User::where('username', $akunLama)
                     ->whereNull('opd_id')
@@ -70,13 +70,15 @@ class PicOpdSeeder extends Seeder
             }
 
             $username = $this->buildUsername($opd->nama);
-            $existing = User::where('username', $username)->first();
+            // withTrashed: akun yang dihapus Admin (ada di Data Terhapus) tidak
+            // dibuat ulang diam-diam; pemulihannya keputusan Admin.
+            $existing = User::withTrashed()->where('username', $username)->first();
 
             // Idempotent: kalau username dasar ini SUDAH ada (dari run
             // sebelumnya), jangan buat lagi — tapi tetap backfill opd_id
             // bila kosong (mis. dibuat sebelum kolom ini ada).
             if ($existing) {
-                if ($existing->opd_id === null) {
+                if ($existing->opd_id === null && ! $existing->trashed()) {
                     $existing->update(['opd_id' => $opd->id]);
                 }
                 $dilewati++;

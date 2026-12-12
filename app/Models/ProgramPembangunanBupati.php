@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Tabel 3.7 RPJM Kabupaten Aceh Barat Tahun 2025-2029 — "100 Program
@@ -20,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class ProgramPembangunanBupati extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'program_pembangunan_bupati';
 
     protected $fillable = [
@@ -34,5 +37,28 @@ class ProgramPembangunanBupati extends Model
     public function risikoTerkait(): HasMany
     {
         return $this->hasMany(ProgramBupatiRisiko::class, 'program_pembangunan_bupati_id');
+    }
+
+    /**
+     * Kaitan risikonya ikut terhapus sementara bersama programnya, dengan cap
+     * waktu yang sama, dan ikut pulih bersamanya. Kaitan yang sudah terhapus
+     * lebih dulu (cap waktu lain) tetap di Data Terhapus. Hapus permanen
+     * program menghapus permanen kaitannya lewat kunci asing cascade.
+     */
+    protected static function booted(): void
+    {
+        static::softDeleted(function (self $program) {
+            ProgramBupatiRisiko::where('program_pembangunan_bupati_id', $program->id)
+                ->update(['deleted_at' => $program->deleted_at]);
+        });
+
+        static::restoring(function (self $program) {
+            if ($program->deleted_at !== null) {
+                ProgramBupatiRisiko::onlyTrashed()
+                    ->where('program_pembangunan_bupati_id', $program->id)
+                    ->where('deleted_at', $program->deleted_at)
+                    ->update(['deleted_at' => null]);
+            }
+        });
     }
 }

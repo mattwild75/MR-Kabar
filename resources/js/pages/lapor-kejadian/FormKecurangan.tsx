@@ -4,11 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { DatePicker } from '@/components/ui/date-picker';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useKecuranganVideo } from '@/lib/kecurangan-video';
+import { LAPOR_KECURANGAN_FIELD_INFO } from '@/lib/lapor-kecurangan-field-info';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { PlayCircle, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
@@ -185,19 +187,28 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                         <div className="space-y-4">
                             {data.mode_pelapor === 'terbuka' && (
                                 <div>
-                                    <Label htmlFor="nama_pelapor">Nama Lengkap</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label htmlFor="nama_pelapor">Nama Lengkap</Label>
+                                        <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['nama_pelapor']} />
+                                    </div>
                                     <Input id="nama_pelapor" value={data.nama_pelapor} onChange={(e) => setData('nama_pelapor', e.target.value)} />
                                     {errors.nama_pelapor && <p className="text-destructive text-xs">{errors.nama_pelapor}</p>}
                                 </div>
                             )}
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <div>
-                                    <Label htmlFor="email_fraud">Email</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label htmlFor="email_fraud">Email</Label>
+                                        <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['email']} />
+                                    </div>
                                     <Input id="email_fraud" type="email" value={data.email} onChange={(e) => setData('email', e.target.value)} />
                                     {errors.email && <p className="text-destructive text-xs">{errors.email}</p>}
                                 </div>
                                 <div>
-                                    <Label htmlFor="no_hp_fraud">Nomor HP</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label htmlFor="no_hp_fraud">Nomor HP</Label>
+                                        <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['no_hp']} />
+                                    </div>
                                     <Input id="no_hp_fraud" value={data.no_hp} onChange={(e) => setData('no_hp', e.target.value)} />
                                 </div>
                             </div>
@@ -212,7 +223,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div>
-                        <Label htmlFor="uraian_kejadian">Apa yang terjadi? *</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="uraian_kejadian">Apa yang terjadi? *</Label>
+                            <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['judul']} />
+                        </div>
                         <Textarea
                             id="uraian_kejadian"
                             rows={4}
@@ -225,7 +239,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <Label htmlFor="tempat_fraud">Di mana?</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label htmlFor="tempat_fraud">Di mana?</Label>
+                                <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['lokasi']} />
+                            </div>
                             <Input
                                 id="tempat_fraud"
                                 value={data.tempat}
@@ -234,7 +251,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                             />
                         </div>
                         <div>
-                            <Label>Kapan?</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Kapan?</Label>
+                                <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['waktu']} />
+                            </div>
                             <DatePicker
                                 value={data.waktu_kejadian}
                                 onChange={(v: string) => setData('waktu_kejadian', v)}
@@ -244,7 +264,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                     </div>
 
                     <div>
-                        <Label htmlFor="pihak_terlibat">Siapa yang diduga terlibat?</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="pihak_terlibat">Siapa yang diduga terlibat?</Label>
+                            <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['terlibat']} />
+                        </div>
                         <Textarea
                             id="pihak_terlibat"
                             rows={2}
@@ -255,7 +278,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                     </div>
 
                     <div>
-                        <Label htmlFor="kronologi">Bagaimana kejadiannya?</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="kronologi">Bagaimana kejadiannya?</Label>
+                            <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['uraian']} />
+                        </div>
                         <Textarea
                             id="kronologi"
                             rows={4}
@@ -274,7 +300,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                 <CardContent className="space-y-4">
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <Label>Perangkat Daerah terkait</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Perangkat Daerah terkait</Label>
+                                <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['opd_id']} />
+                            </div>
                             <Select value={data.opd_id} onValueChange={(v) => setData('opd_id', v)}>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih bila diketahui" />
@@ -289,7 +318,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                             </Select>
                         </div>
                         <div>
-                            <Label>Tahapan proses</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Tahapan proses</Label>
+                                <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['tahapan_proses']} />
+                            </div>
                             <Select value={data.tahapan_proses} onValueChange={(v) => setData('tahapan_proses', v)}>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih bila diketahui" />
@@ -306,7 +338,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                     </div>
 
                     <div>
-                        <Label>Dugaan bentuk kecurangan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>Dugaan bentuk kecurangan</Label>
+                            <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['dugaan_kelompok']} />
+                        </div>
                         <p className="text-muted-foreground mb-2 text-xs">
                             Tujuh delik menurut UU No. 31/1999 jo. UU No. 20/2001. Pilih yang paling mendekati — penilaian akhirnya tetap oleh
                             penindaklanjut, bukan oleh pelapor.
@@ -327,7 +362,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                     </div>
 
                     <div>
-                        <Label htmlFor="perkiraan_kerugian">Perkiraan kerugian</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="perkiraan_kerugian">Perkiraan kerugian</Label>
+                            <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['perkiraan_kerugian']} />
+                        </div>
                         <Input
                             id="perkiraan_kerugian"
                             value={data.perkiraan_kerugian}
@@ -337,7 +375,10 @@ export default function FormKecurangan({ opdList, tahapanOptions, kelompokOption
                     </div>
 
                     <div>
-                        <Label htmlFor="bukti_keterangan">Bukti yang Anda miliki</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="bukti_keterangan">Bukti yang Anda miliki</Label>
+                            <FieldInfoPopover text={LAPOR_KECURANGAN_FIELD_INFO['bukti_keterangan']} />
+                        </div>
                         <Textarea
                             id="bukti_keterangan"
                             rows={3}

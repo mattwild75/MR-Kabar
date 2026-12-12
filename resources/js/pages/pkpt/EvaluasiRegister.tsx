@@ -2,8 +2,10 @@ import PkptShell, { type KonteksPkpt } from '@/components/pkpt/pkpt-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PKPT_FIELD_INFO } from '@/lib/pkpt-field-info';
 import { router } from '@inertiajs/react';
 import { CheckCheck, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -192,21 +194,33 @@ function DialogNilai({ risiko, periodeId, tutup }: { risiko: Risiko; periodeId?:
 
                 <div className="grid gap-3 sm:grid-cols-3">
                     <div className="space-y-1">
-                        <Label htmlFor="d-eval">Skala dampak</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="d-eval">Skala dampak</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['eval_dampak']} />
+                        </div>
                         <Input id="d-eval" type="number" min={1} max={5} value={dampak} onChange={(e) => setDampak(e.target.value)} />
                     </div>
                     <div className="space-y-1">
-                        <Label htmlFor="k-eval">Skala kemungkinan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="k-eval">Skala kemungkinan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['eval_kemungkinan']} />
+                        </div>
                         <Input id="k-eval" type="number" min={1} max={5} value={kemungkinan} onChange={(e) => setKemungkinan(e.target.value)} />
                     </div>
                     <div className="space-y-1">
-                        <Label htmlFor="nilai-eval">Nilai risiko</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="nilai-eval">Nilai risiko</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['eval_nilai']} />
+                        </div>
                         <Input id="nilai-eval" value={nilai ?? '-'} readOnly className="bg-muted" />
                     </div>
                 </div>
 
                 <div className="space-y-1">
-                    <Label htmlFor="simpulan">Simpulan</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label htmlFor="simpulan">Simpulan</Label>
+                        <FieldInfoPopover text={PKPT_FIELD_INFO['eval_simpulan']} />
+                    </div>
                     <select
                         id="simpulan"
                         className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -284,7 +298,10 @@ function DialogTerima({ periodeId, tutup }: { periodeId?: number; tutup: () => v
                 </p>
 
                 <div className="space-y-1">
-                    <Label htmlFor="catatan-massal">Dasar penerimaan</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label htmlFor="catatan-massal">Dasar penerimaan</Label>
+                        <FieldInfoPopover text={PKPT_FIELD_INFO['eval_dasar']} />
+                    </div>
                     <textarea
                         id="catatan-massal"
                         className="border-input bg-background min-h-20 w-full rounded-md border p-2 text-sm"

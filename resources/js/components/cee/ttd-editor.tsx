@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PENANDATANGAN_FIELD_INFO } from '@/lib/penandatangan-field-info';
 import { useForm } from '@inertiajs/react';
 import { Pencil } from 'lucide-react';
 import { useState } from 'react';
@@ -82,24 +84,39 @@ export function TtdEditor({ dataUmumId, tempatPembuatan, tanggalPembuatan, jabat
         <div className="sunting-sematan bg-background text-foreground mt-2 space-y-3 rounded-md border p-4 print:hidden">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                    <Label>Tempat</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label>Tempat</Label>
+                        <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['tempat']} />
+                    </div>
                     <Input value={data.tempat_pembuatan} onChange={(e) => setData('tempat_pembuatan', e.target.value)} />
                 </div>
                 <div className="space-y-1">
-                    <Label>Tanggal</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label>Tanggal</Label>
+                        <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['tanggal']} />
+                    </div>
                     <Input type="date" value={data.tanggal_pembuatan} onChange={(e) => setData('tanggal_pembuatan', e.target.value)} />
                 </div>
                 <div className="space-y-1">
-                    <Label>Jabatan</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label>Jabatan</Label>
+                        <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['jabatan']} />
+                    </div>
                     <Input value={data[jabatanField]} onChange={(e) => setData(jabatanField, e.target.value)} />
                 </div>
                 <div className="space-y-1">
-                    <Label>Nama</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label>Nama</Label>
+                        <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nama']} />
+                    </div>
                     <Input value={data[namaField]} onChange={(e) => setData(namaField, e.target.value)} />
                 </div>
                 {nip !== undefined && (
                     <div className="space-y-1">
-                        <Label>NIP</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>NIP</Label>
+                            <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nip']} />
+                        </div>
                         <Input value={data.nip_kepala_dinas} onChange={(e) => setData('nip_kepala_dinas', e.target.value)} />
                     </div>
                 )}

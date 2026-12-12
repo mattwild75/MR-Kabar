@@ -1,4 +1,5 @@
 import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
+import { StatusDraf } from '@/components/status-draf';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -20,6 +21,7 @@ import MultiCategoryTextarea from '@/components/ui/multi-category-textarea';
 import RtpCategoryText from '@/components/ui/rtp-category-text';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { CEE_FORM1D_FIELD_INFO } from '@/lib/cee-form1d-field-info';
 import { RESPON_RISIKO_KATEGORI } from '@/lib/irs-reference-data';
@@ -350,6 +352,13 @@ export default function Form1d({
         triwulan_realisasi: '',
         tahun_realisasi_penyelesaian: '',
     });
+    // Draf otomatis: isian tidak hilang bila halaman tertutup sebelum disimpan.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `cee-1d-${opdId ?? 0}-${tahun}`,
+        data,
+        (d) => setData(d),
+        Boolean(opdId) && canEdit,
+    );
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -359,8 +368,10 @@ export default function Form1d({
         }
         post('/cee/1d', {
             preserveScroll: true,
-            onSuccess: () => {
+            onSuccess: (halaman) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
                 toast.success('RTP CEE berhasil ditambahkan.');
+                hapusDraf();
                 reset(
                     'cee_unsur_id',
                     'kondisi_kurang_memadai',
@@ -533,7 +544,8 @@ export default function Form1d({
                                         triwulanLabels={triwulanLabels}
                                     />
 
-                                    <div className="flex justify-end">
+                                    <div className="flex flex-wrap items-center justify-end gap-3">
+                                        {tampilkanStatus && <StatusDraf status={statusDraf} className="mr-auto" />}
                                         <Button type="submit" disabled={processing}>
                                             <Plus className="mr-2 h-4 w-4" />
                                             Tambah

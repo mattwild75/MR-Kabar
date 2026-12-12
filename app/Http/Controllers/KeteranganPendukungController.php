@@ -36,6 +36,18 @@ use Inertia\Inertia;
 class KeteranganPendukungController extends Controller
 {
     /**
+     * Pesan aturan unik. Pemeriksaannya ikut menghitung baris di Data Terhapus
+     * (kunci unik basis data tidak mengenal hapus sementara), jadi beri tahu
+     * Admin ke mana mencarinya.
+     */
+    private const PESAN_UNIK = [
+        'kode.unique' => 'Kode ini sudah dipakai, termasuk oleh data di menu Data Terhapus. Bila yang dimaksud data lama, pulihkan dari sana.',
+        'nama.unique' => 'Nama ini sudah dipakai, termasuk oleh data di menu Data Terhapus. Bila yang dimaksud data lama, pulihkan dari sana.',
+        'urutan.unique' => 'Urutan ini sudah dipakai, termasuk oleh data di menu Data Terhapus. Bila yang dimaksud data lama, pulihkan dari sana.',
+        'nomor.unique' => 'Nomor ini sudah dipakai, termasuk oleh data di menu Data Terhapus. Bila yang dimaksud data lama, pulihkan dari sana.',
+    ];
+
+    /**
      * Lapis kedua di luar permission_name menu — semua method CRUD di
      * controller ini SEBELUMNYA tidak punya pengecekan role sama sekali,
      * murni bergantung pada middleware menu.permission (permission
@@ -185,7 +197,7 @@ class KeteranganPendukungController extends Controller
         $this->ensureAdmin();
         $tahapan->delete();
 
-        return back()->with('success', 'Tahapan berhasil dihapus.');
+        return back()->with('success', 'Tahapan dipindahkan ke Data Terhapus.');
     }
 
     /**
@@ -326,7 +338,7 @@ class KeteranganPendukungController extends Controller
             'kode' => ['required', 'string', 'max:10', Rule::unique('risk_jenis', 'kode')],
             'nama' => ['required', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer'],
-        ]);
+        ], self::PESAN_UNIK);
 
         RiskJenis::create($data);
 
@@ -341,7 +353,7 @@ class KeteranganPendukungController extends Controller
             'kode' => ['required', 'string', 'max:10', Rule::unique('risk_jenis', 'kode')->ignore($jenis->id)],
             'nama' => ['required', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer'],
-        ]);
+        ], self::PESAN_UNIK);
 
         $jenis->update($data);
 
@@ -352,9 +364,14 @@ class KeteranganPendukungController extends Controller
     {
         $this->ensureAdmin();
 
+        $dipakai = app(PenyebarPengaturanService::class)->pemakaianJenis($jenis->label);
+        if ($dipakai > 0) {
+            return back()->with('error', "Jenis Risiko {$jenis->label} masih dipakai {$dipakai} risiko (termasuk yang ada di Data Terhapus), jadi tidak bisa dihapus. Ganti dulu jenis pada risiko-risiko itu, atau ubah kode/nama jenis ini.");
+        }
+
         $jenis->delete();
 
-        return back()->with('success', 'Jenis Risiko berhasil dihapus.');
+        return back()->with('success', 'Jenis Risiko dipindahkan ke Data Terhapus.');
     }
 
     // ── Entitas Penilai Risiko ───────────────────────────────────────
@@ -365,7 +382,7 @@ class KeteranganPendukungController extends Controller
         $data = $request->validate([
             'nama' => ['required', 'string', 'max:255', Rule::unique('risk_entitas_penilai', 'nama')],
             'urutan' => ['nullable', 'integer', Rule::unique('risk_entitas_penilai', 'urutan')],
-        ]);
+        ], self::PESAN_UNIK);
 
         RiskEntitasPenilai::create($data);
 
@@ -379,7 +396,7 @@ class KeteranganPendukungController extends Controller
         $data = $request->validate([
             'nama' => ['required', 'string', 'max:255', Rule::unique('risk_entitas_penilai', 'nama')->ignore($entitas->id)],
             'urutan' => ['nullable', 'integer', Rule::unique('risk_entitas_penilai', 'urutan')->ignore($entitas->id)],
-        ]);
+        ], self::PESAN_UNIK);
 
         $entitas->update($data);
 
@@ -390,9 +407,14 @@ class KeteranganPendukungController extends Controller
     {
         $this->ensureAdmin();
 
+        $dipakai = app(PenyebarPengaturanService::class)->pemakaianEntitas($entitas->nama);
+        if ($dipakai > 0) {
+            return back()->with('error', "Entitas Penilai {$entitas->nama} masih dipakai {$dipakai} risiko (termasuk yang ada di Data Terhapus), jadi tidak bisa dihapus. Ganti dulu entitas pada risiko-risiko itu, atau ganti nama entitas ini.");
+        }
+
         $entitas->delete();
 
-        return back()->with('success', 'Entitas Penilai Risiko berhasil dihapus.');
+        return back()->with('success', 'Entitas Penilai Risiko dipindahkan ke Data Terhapus.');
     }
 
     // ── Tabel OPD (tabel `opd`, sudah ada sejak awal — cuma dilengkapi CRUD) ──
@@ -449,7 +471,7 @@ class KeteranganPendukungController extends Controller
             'branding' => ['nullable', 'string', 'max:255'],
             'perangkat_daerah' => ['required', 'string', 'max:255'],
             'misi_urutan' => ['required', 'integer', 'min:1', 'max:7'],
-        ]);
+        ], self::PESAN_UNIK);
 
         ProgramPembangunanBupati::create($data);
 
@@ -466,7 +488,7 @@ class KeteranganPendukungController extends Controller
             'branding' => ['nullable', 'string', 'max:255'],
             'perangkat_daerah' => ['required', 'string', 'max:255'],
             'misi_urutan' => ['required', 'integer', 'min:1', 'max:7'],
-        ]);
+        ], self::PESAN_UNIK);
 
         $program->update($data);
 
@@ -477,8 +499,10 @@ class KeteranganPendukungController extends Controller
     {
         $this->ensureAdmin();
 
+        $kaitan = $program->risikoTerkait()->count();
         $program->delete();
 
-        return back()->with('success', 'Program Pembangunan berhasil dihapus.');
+        return back()->with('success', 'Program Pembangunan dipindahkan ke Data Terhapus'
+            .($kaitan > 0 ? ", bersama {$kaitan} kaitan risikonya. Memulihkannya ikut memulihkan kaitan itu." : '.'));
     }
 }

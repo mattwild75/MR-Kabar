@@ -2,9 +2,11 @@ import PkptShell, { type KonteksPkpt } from '@/components/pkpt/pkpt-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import HighlightText from '@/components/ui/highlight-text';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PKPT_FIELD_INFO } from '@/lib/pkpt-field-info';
 import { router } from '@inertiajs/react';
 import { Download, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -238,7 +240,10 @@ function DialogArea({
 
                 <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1">
-                        <Label htmlFor="kelompok">Kelompok</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="kelompok">Kelompok</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['kelompok']} />
+                        </div>
                         <select
                             id="kelompok"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -252,7 +257,10 @@ function DialogArea({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="opd">SKPK Pengampu Utama</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="opd">SKPK Pengampu Utama</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['skpk_utama']} />
+                        </div>
                         <select
                             id="opd"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -269,12 +277,18 @@ function DialogArea({
                     </div>
 
                     <div className="space-y-1 sm:col-span-2">
-                        <Label htmlFor="nama">Nama Area Pengawasan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="nama">Nama Area Pengawasan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['nama_area']} />
+                        </div>
                         <Input id="nama" value={form.nama ?? ''} onChange={(e) => ubah('nama', e.target.value)} />
                     </div>
 
                     <div className="space-y-1 sm:col-span-2">
-                        <Label htmlFor="tujuan">Tujuan/Sasaran</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="tujuan">Tujuan/Sasaran</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['tujuan_sasaran']} />
+                        </div>
                         <textarea
                             id="tujuan"
                             className="border-input bg-background min-h-16 w-full rounded-md border p-2 text-sm"
@@ -284,17 +298,26 @@ function DialogArea({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="pendukung">SKPK Pendukung</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="pendukung">SKPK Pendukung</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['skpk_pendukung']} />
+                        </div>
                         <Input id="pendukung" value={form.opd_pendukung ?? ''} onChange={(e) => ubah('opd_pendukung', e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="urusan">Urusan Pemerintahan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="urusan">Urusan Pemerintahan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['urusan']} />
+                        </div>
                         <Input id="urusan" value={form.urusan ?? ''} onChange={(e) => ubah('urusan', e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="pagu">Pagu Anggaran (Rp)</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="pagu">Pagu Anggaran (Rp)</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['pagu']} />
+                        </div>
                         <Input
                             id="pagu"
                             type="number"
@@ -304,7 +327,10 @@ function DialogArea({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="irban">Inspektur Pembantu</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="irban">Inspektur Pembantu</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['irban']} />
+                        </div>
                         <select
                             id="irban"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -321,7 +347,10 @@ function DialogArea({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="tahun-awas">Tahun terakhir diawasi</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="tahun-awas">Tahun terakhir diawasi</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['tahun_terakhir']} />
+                        </div>
                         <Input
                             id="tahun-awas"
                             type="number"
@@ -331,7 +360,10 @@ function DialogArea({
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="penugasan">Jenis penugasan terakhir</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="penugasan">Jenis penugasan terakhir</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['jenis_terakhir']} />
+                        </div>
                         <Input
                             id="penugasan"
                             value={form.jenis_penugasan_terakhir ?? ''}
@@ -340,7 +372,10 @@ function DialogArea({
                     </div>
 
                     <div className="space-y-1 sm:col-span-2">
-                        <Label htmlFor="ket">Keterangan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="ket">Keterangan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['keterangan']} />
+                        </div>
                         <Input id="ket" value={form.keterangan ?? ''} onChange={(e) => ubah('keterangan', e.target.value)} />
                     </div>
                 </div>

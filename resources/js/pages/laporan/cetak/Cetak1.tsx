@@ -1,9 +1,11 @@
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
 import { MultiPenandatanganEditor } from '@/components/cee/multi-penandatangan-editor';
 import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
+import { StatusDraf } from '@/components/status-draf';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { Head, useForm } from '@inertiajs/react';
 import { Pencil, Save } from 'lucide-react';
@@ -130,11 +132,22 @@ export default function Cetak1({ opdOptions, opd, tahun, periode, pemerintahKabk
         tahun,
         ...narasi,
     });
+    // Draf otomatis naskah selama mode sunting.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `laporan-11-${opd?.id ?? 0}-${tahun}`,
+        form.data,
+        (d) => form.setData(d),
+        editing,
+    );
 
     const submit = () => {
         form.post('/cetak/laporan/1/narasi', {
             preserveScroll: true,
-            onSuccess: () => setEditing(false),
+            onSuccess: (halaman) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
+                hapusDraf();
+                setEditing(false);
+            },
         });
     };
 
@@ -154,6 +167,7 @@ export default function Cetak1({ opdOptions, opd, tahun, periode, pemerintahKabk
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <OpdTahunPicker routeName="/cetak/laporan/1" opdOptions={opdOptions} opdId={opd?.id ?? null} tahun={tahun} />
                     <div className="flex gap-2">
+                        {editing && tampilkanStatus && <StatusDraf status={statusDraf} />}
                         {canEdit && (
                             <Button
                                 variant={editing ? 'secondary' : 'outline'}

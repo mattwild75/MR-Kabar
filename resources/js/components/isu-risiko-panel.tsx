@@ -2,11 +2,13 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useIsViewer } from '@/hooks/use-viewer';
+import { ISU_RISIKO_FIELD_INFO } from '@/lib/isu-risiko-field-info';
 import { router } from '@inertiajs/react';
 import { CheckCircle2, ExternalLink, Lightbulb, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -351,7 +353,10 @@ export function IsuRisikoPanel({
                         <div className="grid gap-3">
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="grid gap-1">
-                                    <Label>Jenis</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Jenis</Label>
+                                        <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['jenis']} />
+                                    </div>
                                     <Select value={dialog.isian.jenis} onValueChange={(v) => ubahIsian('jenis', v)}>
                                         <SelectTrigger>
                                             <SelectValue />
@@ -366,7 +371,10 @@ export function IsuRisikoPanel({
                                     </Select>
                                 </div>
                                 <div className="grid gap-1">
-                                    <Label>Sumber</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Sumber</Label>
+                                        <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['sumber']} />
+                                    </div>
                                     <Select value={dialog.isian.sumber} onValueChange={(v) => ubahIsian('sumber', v)}>
                                         <SelectTrigger>
                                             <SelectValue />
@@ -384,7 +392,10 @@ export function IsuRisikoPanel({
                             </div>
                             {opsi.pilih_opd && (
                                 <div className="grid gap-1">
-                                    <Label>Perangkat daerah</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Perangkat daerah</Label>
+                                        <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['opd_id']} />
+                                    </div>
                                     <Select value={dialog.isian.opd_id || 'tanpa'} onValueChange={(v) => ubahIsian('opd_id', v === 'tanpa' ? '' : v)}>
                                         <SelectTrigger>
                                             <SelectValue />
@@ -401,7 +412,10 @@ export function IsuRisikoPanel({
                                 </div>
                             )}
                             <div className="grid gap-1">
-                                <Label htmlFor="isu-uraian">Uraian</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="isu-uraian">Uraian</Label>
+                                    <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['uraian']} />
+                                </div>
                                 <Textarea
                                     id="isu-uraian"
                                     rows={3}
@@ -411,12 +425,18 @@ export function IsuRisikoPanel({
                                 {galat.uraian && <p className="text-destructive text-xs">{galat.uraian}</p>}
                             </div>
                             <div className="grid gap-1">
-                                <Label htmlFor="isu-rujukan">Rujukan (sasaran, kegiatan, atau aspek)</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="isu-rujukan">Rujukan (sasaran, kegiatan, atau aspek)</Label>
+                                    <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['rujukan']} />
+                                </div>
                                 <Input id="isu-rujukan" value={dialog.isian.rujukan} onChange={(e) => ubahIsian('rujukan', e.target.value)} />
                             </div>
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="grid gap-1">
-                                    <Label htmlFor="isu-tanggal">Tanggal</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label htmlFor="isu-tanggal">Tanggal</Label>
+                                        <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['tanggal']} />
+                                    </div>
                                     <Input
                                         id="isu-tanggal"
                                         type="date"
@@ -425,7 +445,10 @@ export function IsuRisikoPanel({
                                     />
                                 </div>
                                 <div className="grid gap-1">
-                                    <Label htmlFor="isu-tautan">Tautan sumber</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label htmlFor="isu-tautan">Tautan sumber</Label>
+                                        <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['tautan']} />
+                                    </div>
                                     <Input
                                         id="isu-tautan"
                                         type="url"
@@ -437,7 +460,10 @@ export function IsuRisikoPanel({
                                 </div>
                             </div>
                             <div className="grid gap-1">
-                                <Label htmlFor="isu-keterangan">Keterangan (dokumen dan halaman, nama media)</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="isu-keterangan">Keterangan (dokumen dan halaman, nama media)</Label>
+                                    <FieldInfoPopover text={ISU_RISIKO_FIELD_INFO['keterangan']} />
+                                </div>
                                 <Textarea
                                     id="isu-keterangan"
                                     rows={2}

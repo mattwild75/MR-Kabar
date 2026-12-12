@@ -1,4 +1,5 @@
 import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
+import { StatusDraf } from '@/components/status-draf';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -17,6 +18,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { CEE_FORM1A_FIELD_INFO } from '@/lib/cee-form1a-field-info';
 import { Head, router, useForm } from '@inertiajs/react';
@@ -108,6 +110,13 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
         anonim: false,
         jawaban: {},
     });
+    // Draf otomatis: 37 jawaban tidak hilang bila halaman tertutup sebelum disimpan.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `cee-1a-${opdId ?? 0}-${tahun}`,
+        data,
+        (d) => setData(d),
+        Boolean(opdId),
+    );
     const [loadingResponden, setLoadingResponden] = useState<string | null>(null);
     const [deletingResponden, setDeletingResponden] = useState<string | null>(null);
     // Nama responden disembunyikan sampai pengguna sendiri memilih menampilkannya.
@@ -132,8 +141,10 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
         }
         post('/cee/1a', {
             preserveScroll: true,
-            onSuccess: () => {
+            onSuccess: (halaman) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
                 toast.success('Kuesioner CEE berhasil disimpan.');
+                hapusDraf();
                 reset('responden_nama', 'responden_jabatan', 'anonim', 'jawaban');
             },
             onError: (galat) => toast.error(`Gagal menyimpan kuesioner. ${Object.values(galat)[0] ?? ''}`),
@@ -390,7 +401,8 @@ export default function Form1a({ opdOptions, opdStatus, opdId, tahun, unsurs, re
                             </Card>
                         ))}
 
-                        <div className="flex justify-end">
+                        <div className="flex flex-wrap items-center justify-end gap-3">
+                            {tampilkanStatus && <StatusDraf status={statusDraf} className="mr-auto" />}
                             <Button type="submit" disabled={processing}>
                                 <Save className="mr-2 h-4 w-4" />
                                 Simpan Jawaban Saya

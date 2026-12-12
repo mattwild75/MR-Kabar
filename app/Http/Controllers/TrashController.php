@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\ArahanPenilaianRisiko;
+use App\Models\ArahanTahapan;
 use App\Models\CeeJawaban;
 use App\Models\CeeKelemahanDokumen;
 use App\Models\CeeRtp;
 use App\Models\CeeSimpulan;
+use App\Models\FraudRisiko;
 use App\Models\IroPd;
 use App\Models\IrsPd;
 use App\Models\IrsPemda;
@@ -14,21 +16,32 @@ use App\Models\IsuRisiko;
 use App\Models\KroPd;
 use App\Models\KrsPd;
 use App\Models\KrsPemda;
+use App\Models\LaporanKecurangan;
 use App\Models\LaporanKejadianRisiko;
 use App\Models\MonitoringRtp;
 use App\Models\PencatatanKejadianRisiko;
+use App\Models\Pkpt\PkptAreaPengawasan;
+use App\Models\Pkpt\PkptPenugasanWajib;
+use App\Models\Pkpt\PkptRencana;
 use App\Models\ProgramBupatiRisiko;
+use App\Models\ProgramPembangunanBupati;
+use App\Models\RiskEntitasPenilai;
+use App\Models\RiskJenis;
 use App\Models\StrukturPengelolaRisiko;
+use App\Models\User;
 use App\Services\KroIroPdSyncService;
 use App\Services\KrsIrsPdSyncService;
 use App\Services\KrsIrsSyncService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 
 /**
  * Halaman "Data Terhapus" (soft delete) — menampilkan baris yang di-soft-delete
- * dari 6 tabel data risiko, dengan aksi Pulihkan (restore) & Hapus Permanen
+ * dari semua data yang dihapus sementara (risiko, CEE, MR Fraud, PKPT, Settings,
+ * Users), dengan aksi Pulihkan (restore) & Hapus Permanen
  * (forceDelete, khusus admin/super-admin). Menghormati kepemilikan: PIC hanya
  * melihat/memulihkan barisnya sendiri (kecuali 1a yang lintas-OPD → admin saja).
  */
@@ -217,6 +230,100 @@ class TrashController extends Controller
                 'owned' => false,
                 'sync' => null,
             ],
+            // Ditemukan 12 Desember 2026 (pemeriksaan menyeluruh): kelima
+            // jenis di bawah sudah dihapus-sementara oleh tombol Hapus di
+            // halamannya, tetapi tidak pernah didaftarkan di sini sehingga
+            // tidak dapat dipulihkan lewat aplikasi.
+            //
+            // Register MR Fraud dimiliki per baris (user_id), sama dengan
+            // FraudRisikoController::pastikanBoleh().
+            'fraud_risiko' => [
+                'model' => FraudRisiko::class,
+                'label' => 'MR Fraud - Identifikasi Risiko Kecurangan',
+                'title_field' => 'nama_risiko',
+                'subtitle_fields' => ['tahapan_proses', 'tahun_penilaian'],
+                'owned' => true,
+                'sync' => null,
+            ],
+            // Laporan kecurangan hanya dikelola Admin/Inspektorat
+            // (LaporanKecuranganController::pastikanBolehMengelola()).
+            'laporan_kecurangan' => [
+                'model' => LaporanKecurangan::class,
+                'label' => 'MR Fraud - Laporan Kecurangan',
+                'title_field' => 'uraian_kejadian',
+                'subtitle_fields' => ['nomor_tiket', 'status'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            'pkpt_area' => [
+                'model' => PkptAreaPengawasan::class,
+                'label' => 'PKPT - Peta Auditan',
+                'title_field' => 'nama',
+                'subtitle_fields' => ['kelompok', 'irban'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            'pkpt_penugasan_wajib' => [
+                'model' => PkptPenugasanWajib::class,
+                'label' => 'PKPT - Penugasan Wajib',
+                'title_field' => 'nama_area',
+                'subtitle_fields' => ['jenis', 'alasan'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            'pkpt_rencana' => [
+                'model' => PkptRencana::class,
+                'label' => 'PKPT - Rencana Pengawasan',
+                'title_field' => 'nama_area',
+                'subtitle_fields' => ['jenis_pengawasan', 'sumber'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            // Data Settings > Keterangan Pendukung dan akun pengguna, yang
+            // sebelum Desember 2026 terhapus permanen. Hanya Admin.
+            'program_pembangunan' => [
+                'model' => ProgramPembangunanBupati::class,
+                'label' => 'Settings - Program Pembangunan Bupati',
+                'title_field' => 'program_pembangunan',
+                'subtitle_fields' => ['nomor', 'perangkat_daerah'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            'jenis_risiko' => [
+                'model' => RiskJenis::class,
+                'label' => 'Settings - Jenis Risiko',
+                'title_field' => 'nama',
+                'subtitle_fields' => ['kode'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            'entitas_penilai' => [
+                'model' => RiskEntitasPenilai::class,
+                'label' => 'Settings - Entitas Penilai',
+                'title_field' => 'nama',
+                'subtitle_fields' => ['urutan'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            'arahan_tahapan' => [
+                'model' => ArahanTahapan::class,
+                'label' => 'Settings - Tahapan Arahan Penilaian',
+                'title_field' => 'tahapan',
+                'subtitle_fields' => ['pelaksana', 'keluaran'],
+                'owned' => false,
+                'sync' => null,
+            ],
+            // Akun pengguna: hanya yang berhak mengelola Users, dan akun
+            // super-admin hanya oleh super-admin (sama dengan UserController).
+            'users' => [
+                'model' => User::class,
+                'label' => 'Users',
+                'title_field' => 'name',
+                'subtitle_fields' => ['username', 'email'],
+                'owned' => false,
+                'izin' => fn () => Gate::allows('manageUsers'),
+                'sync' => null,
+            ],
         ];
     }
 
@@ -239,6 +346,13 @@ class TrashController extends Controller
         /** @var class-string<Model> $model */
         $model = $type['model'];
         $query = $model::onlyTrashed()->orderByDesc('deleted_at');
+
+        if (isset($type['izin']) && ! ($type['izin'])()) {
+            return $query->whereRaw('1 = 0');
+        }
+        if ($model === User::class && ! (auth()->user()?->hasRole('super-admin') ?? false)) {
+            $query->whereDoesntHave('roles', fn ($q) => $q->where('name', 'super-admin'));
+        }
 
         if (! $this->isAdmin()) {
             if (! empty($type['opd_scoped'])) {
@@ -325,7 +439,11 @@ class TrashController extends Controller
     public function restore(Request $request, string $type, int $id)
     {
         [$typeDef, $row] = $this->findTrashed($type, $id);
-        $row->restore();
+        try {
+            $row->restore();
+        } catch (UniqueConstraintViolationException) {
+            return back()->with('error', 'Data ini tidak bisa dipulihkan karena kode, nama, atau nomornya sudah dipakai data lain yang dibuat sesudahnya. Ubah dulu data yang baru itu, lalu pulihkan lagi.');
+        }
         $this->runSync($typeDef['sync']);
 
         return back()->with('success', 'Data berhasil dipulihkan.');

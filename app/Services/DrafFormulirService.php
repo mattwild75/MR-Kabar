@@ -8,7 +8,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
 /**
- * Draf formulir di server untuk IRS Pemda, IRS PD, dan IRO PD.
+ * Draf formulir di server untuk formulir isian panjang (lihat POLA_KUNCI).
  *
  * Keputusan pemilik 10 Desember 2026: apa pun yang terketik atau terklik di
  * formulir IRS/IRO wajib tersimpan sebagai draf di sistem, supaya PIC tidak
@@ -22,8 +22,14 @@ use Illuminate\Support\Carbon;
  */
 class DrafFormulirService
 {
-    /** Kunci yang diterima: formulir IRS/IRO, baris baru atau id baris yang disunting. */
-    public const POLA_KUNCI = '(irs-pemda|irs-pd|iro-pd)-(baru|[0-9]{1,10})';
+    /**
+     * Kunci yang diterima: nama formulir, lalu "baru" atau id baris yang
+     * disunting, boleh diikuti sampai dua angka pembeda lagi (mis. OPD dan
+     * tahun pada CEE: "cee-1a-12-2026"). Sejak 12 Desember 2026 berlaku juga
+     * untuk formulir panjang lain: I_a/II_a/III_a, CEE 1a-1d, Form 8/9 dan 10,
+     * Data Umum, MR Fraud, dan naskah Laporan 11-14.
+     */
+    public const POLA_KUNCI = '(irs-pemda|irs-pd|iro-pd|krs-pemda|krs-pd|kro-pd|cee-1[a-d]|monitoring-(89|10)|data-umum|fraud-risiko|laporan-1[1-4])-(baru|[0-9]{1,10}(-[0-9]{1,10}){0,2})';
 
     public const MASA_SIMPAN_HARI = 30;
 

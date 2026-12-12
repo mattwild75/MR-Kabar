@@ -103,4 +103,15 @@ Contoh: "Monitoring telah dilaksanakan, didokumentasikan, dan didistribusikan."`
 Fungsi: Faktor kategori dikalikan ke Skala Kemungkinan Inheren (RTP Avoid/Abate) atau Skala Dampak Inheren (RTP Mitigate/Share-Transfer) risiko sumber, sesuai jenis respon risiko pada RTP-nya — sama logika dengan Skala Target di Form Input Risiko. Membandingkan Target vs Aktual: bila Aktual lebih tinggi dari Target, berarti RTP tidak berjalan seefektif rencana (butuh tindak lanjut). Nilai Aktual BOLEH lebih tinggi dari Target — itu justru insight utamanya.
 
 Cara mengisi: pilih efektivitas sebenarnya berdasarkan bukti pemantauan lapangan, sesudah RTP ini berjalan. Perlu Skala Kemungkinan Inheren risiko sumber sudah terisi (di Form Input Risiko) supaya bisa dihitung. Bisa di-override manual.`,
+    skala_dampak_aktual: `Definisi: Skala Dampak (1-5) risiko sesudah RTP berjalan, menurut hasil pemantauan.
+
+Cara mengisi: biasanya terisi dari perkiraan otomatis (D inheren x faktor kategori efektivitas aktual) bila RTP menyasar Dampak; ubah manual bila bukti lapangan menunjukkan lain. Kosongkan untuk memakai nilai bawaan yang tertera.
+
+Contoh: dampak inheren 4, efektivitas "Efektif" menurunkannya menjadi 2.`,
+
+    skala_kemungkinan_aktual: `Definisi: Skala Kemungkinan (1-5) risiko sesudah RTP berjalan, menurut hasil pemantauan.
+
+Cara mengisi: biasanya terisi dari perkiraan otomatis (K inheren x faktor kategori efektivitas aktual); ubah manual bila bukti lapangan menunjukkan lain. Bandingkan dengan Skala Target: bila Aktual lebih tinggi, RTP belum seefektif rencana.
+
+Contoh: kemungkinan inheren 4, efektivitas "Kurang Efektif" hanya menurunkannya menjadi 3.`,
 };

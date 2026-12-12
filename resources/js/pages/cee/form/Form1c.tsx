@@ -1,4 +1,5 @@
 import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
+import { StatusDraf } from '@/components/status-draf';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -18,13 +19,15 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { CEE_FORM1C_FIELD_INFO } from '@/lib/cee-form1c-field-info';
 import { formatTanggalWaktu } from '@/lib/date';
+import { PENANDATANGAN_FIELD_INFO } from '@/lib/penandatangan-field-info';
 import type { SharedData } from '@/types';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { Save, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 interface Unsur {
@@ -145,6 +148,19 @@ function UnsurCard({
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    // Draf otomatis per unsur selama mode edit: simpulan dan penjelasan yang
+    // panjang tidak hilang bila halaman tertutup sebelum disimpan.
+    const isianUnsur = useMemo(() => ({ simpulan, penjelasan }), [simpulan, penjelasan]);
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `cee-1c-${opdId}-${tahun}-${r.unsur_id}`,
+        isianUnsur,
+        (d) => {
+            setSimpulan(d.simpulan);
+            setPenjelasan(d.penjelasan);
+        },
+        editing && canEdit,
+    );
+
     const hasilDokumen = r.kelemahan_1b.length === 0 ? 'Memadai' : 'Kurang Memadai';
 
     // Perdep Lampiran 5 Form 1.c kolom (g): bila kedua sumber bertentangan,
@@ -175,8 +191,10 @@ function UnsurCard({
         const payload = { simpulan, penjelasan: penjelasanDimatikan ? null : penjelasan || null };
         const onDone = {
             preserveScroll: true,
-            onSuccess: () => {
+            onSuccess: (halaman: { component: string }) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
                 toast.success(`Simpulan ${r.kode}. ${r.nama} berhasil disimpan.`);
+                hapusDraf();
                 setEditing(false);
             },
             onError: (errs: Record<string, string>) => {
@@ -208,6 +226,7 @@ function UnsurCard({
     };
 
     const cancelEdit = () => {
+        hapusDraf();
         setSimpulan(tersimpan?.simpulan ?? '');
         setPenjelasan(tersimpan?.penjelasan ?? '');
         setError(null);
@@ -347,7 +366,8 @@ function UnsurCard({
                             />
                         </div>
 
-                        <div className="flex justify-end gap-2">
+                        <div className="flex flex-wrap items-center justify-end gap-2">
+                            {tampilkanStatus && <StatusDraf status={statusDraf} className="mr-auto" />}
                             {tersimpan && (
                                 <Button type="button" variant="outline" size="sm" onClick={cancelEdit}>
                                     Batal
@@ -465,7 +485,10 @@ export default function Form1c({ opdOptions, opdStatus, opdId, tahun, ringkasan,
                                 <div className="space-y-3">
                                     <p className="text-muted-foreground text-xs font-semibold uppercase">Kepala OPD</p>
                                     <div className="space-y-1">
-                                        <Label htmlFor="kepala_opd_nama">Nama</Label>
+                                        <div className="flex items-center gap-1.5">
+                                            <Label htmlFor="kepala_opd_nama">Nama</Label>
+                                            <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nama']} />
+                                        </div>
                                         <Input
                                             id="kepala_opd_nama"
                                             value={data.kepala_opd_nama}
@@ -474,7 +497,10 @@ export default function Form1c({ opdOptions, opdStatus, opdId, tahun, ringkasan,
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <Label htmlFor="kepala_opd_jabatan">Jabatan</Label>
+                                        <div className="flex items-center gap-1.5">
+                                            <Label htmlFor="kepala_opd_jabatan">Jabatan</Label>
+                                            <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['jabatan']} />
+                                        </div>
                                         <Input
                                             id="kepala_opd_jabatan"
                                             value={data.kepala_opd_jabatan}

@@ -1,3 +1,4 @@
+import { StatusDraf } from '@/components/status-draf';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -9,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import MultiCategoryTextarea from '@/components/ui/multi-category-textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import { useRowSearch } from '@/hooks/use-row-search';
 import AppLayout from '@/layouts/app-layout';
 import { PENYEBAB_KATEGORI_INFO } from '@/lib/irs-field-info';
@@ -112,6 +114,15 @@ function RisikoRowCard({
 
     const setField = (key: keyof typeof form, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
 
+    // Draf otomatis per risiko selama mode sunting.
+    const kodeTipe = ({ irs_pemda: 1, irs_pd: 2, iro_pd: 3 } as Record<string, number>)[row.risiko_tipe] ?? 9;
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `monitoring-10-${kodeTipe}-${row.risiko_id}`,
+        form,
+        (d) => setForm(d),
+        editing,
+    );
+
     const save = () => {
         if (row.opd_id === null || row.tahun === null) {
             toast.error('Data OPD/tahun risiko sumber tidak lengkap, tidak bisa disimpan.');
@@ -135,8 +146,10 @@ function RisikoRowCard({
             },
             {
                 preserveScroll: true,
-                onSuccess: () => {
+                onSuccess: (halaman) => {
+                    if (!pastikanTersimpan(halaman, komponen)) return;
                     toast.success('Pencatatan Kejadian Risiko berhasil disimpan.');
+                    hapusDraf();
                     setEditing(false);
                 },
                 onError: () => toast.error('Gagal menyimpan.'),
@@ -266,7 +279,10 @@ function RisikoRowCard({
                                     </Select>
                                 </div>
                                 <div className="space-y-1">
-                                    <Label>Rencana — Tahun</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Rencana — Tahun</Label>
+                                        <FieldInfoPopover text={PENCATATAN_KEJADIAN_FIELD_INFO['rencana_pelaksanaan_rtp']} />
+                                    </div>
                                     <Input
                                         type="number"
                                         value={form.tahun_rencana_rtp}
@@ -300,7 +316,8 @@ function RisikoRowCard({
                             </div>
                         </div>
 
-                        <div className="flex justify-end gap-2 sm:col-span-2">
+                        <div className="flex flex-wrap items-center justify-end gap-2 sm:col-span-2">
+                            {tampilkanStatus && <StatusDraf status={statusDraf} className="mr-auto" />}
                             <Button type="button" variant="outline" size="sm" onClick={() => setEditing(false)}>
                                 Batal
                             </Button>

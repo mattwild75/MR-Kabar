@@ -1,4 +1,5 @@
 import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
+import { StatusDraf } from '@/components/status-draf';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DatePicker } from '@/components/ui/date-picker';
@@ -6,6 +7,7 @@ import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import TahunAktifBadge from '@/components/ui/tahun-aktif-badge';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { DATUMUM_FIELD_INFO } from '@/lib/datumum-field-info';
 import type { SharedData } from '@/types';
@@ -56,6 +58,7 @@ interface PageProps {
 
 // Field yg nilainya Pemda-wide (sama utk semua OPD) — hanya Admin/Super
 // Admin yg mengubahnya mengubah default global (lihat DataUmumController).
+import { PENANDATANGAN_FIELD_INFO } from '@/lib/penandatangan-field-info';
 import { DAFTAR_SUB_URUSAN, DAFTAR_URUSAN } from '@/lib/urusan-pemerintahan';
 
 /**
@@ -213,7 +216,11 @@ function DataUmumForm({
         if (isAdmin && opdId) query.set('opd_id', String(opdId));
         post(`/data-umum?${query.toString()}`, {
             preserveScroll: true,
-            onSuccess: () => toast.success('Data Umum berhasil disimpan.'),
+            onSuccess: (halaman) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
+                hapusDraf();
+                toast.success('Data Umum berhasil disimpan.');
+            },
             onError: () => toast.error('Gagal menyimpan Data Umum.'),
         });
     };
@@ -222,6 +229,14 @@ function DataUmumForm({
     // OpdTahunPicker di bawah) DAN OPD tsb sudah py akun PIC terdaftar
     // (DataUmum.user_id wajib ada) — PIC biasa selalu aktif (opd-nya sendiri).
     const formAktif = !isAdmin || (!belumPilihOpd && !targetUserBelumAda);
+
+    // Draf otomatis per OPD dan tahun.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `data-umum-${opdId ?? 0}-${tahun}`,
+        form,
+        (d) => setData(d),
+        formAktif && !isCeeSurvey,
+    );
 
     return (
         <AppLayout>
@@ -241,7 +256,10 @@ function DataUmumForm({
                     {!isAdmin && (
                         <div className="flex items-end gap-3">
                             <div className="w-32 space-y-1">
-                                <Label htmlFor="tahun-penilaian-picker">Tahun Penilaian</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label htmlFor="tahun-penilaian-picker">Tahun Penilaian</Label>
+                                    <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['tahun']} />
+                                </div>
                                 <Input
                                     id="tahun-penilaian-picker"
                                     type="number"
@@ -262,6 +280,7 @@ function DataUmumForm({
                 {isAdmin && (
                     <div className="flex flex-wrap items-end justify-between gap-3">
                         <OpdTahunPicker routeName="/data-umum" opdOptions={opdOptions} opdId={opdId} tahun={tahun} opdStatus={opdStatus} />
+                        {formAktif && !isCeeSurvey && tampilkanStatus && <StatusDraf status={statusDraf} />}
                         {formAktif && !isCeeSurvey && (
                             <Button type="submit" disabled={processing}>
                                 <Save className="mr-2 h-4 w-4" />
@@ -383,7 +402,10 @@ function DataUmumForm({
                                 {signatories.map((s, i) => (
                                     <div key={i} className="grid grid-cols-1 gap-2 rounded-md border p-3 sm:grid-cols-[1fr_1fr_1fr_auto]">
                                         <div className="space-y-1">
-                                            <Label className="text-xs">Jabatan</Label>
+                                            <div className="flex items-center gap-1.5">
+                                                <Label className="text-xs">Jabatan</Label>
+                                                <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['jabatan']} />
+                                            </div>
                                             <Input
                                                 value={s.jabatan}
                                                 onChange={(e) => updateSignatory(i, 'jabatan', e.target.value)}
@@ -392,7 +414,10 @@ function DataUmumForm({
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <Label className="text-xs">Nama</Label>
+                                            <div className="flex items-center gap-1.5">
+                                                <Label className="text-xs">Nama</Label>
+                                                <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nama']} />
+                                            </div>
                                             <Input
                                                 value={s.nama}
                                                 onChange={(e) => updateSignatory(i, 'nama', e.target.value)}
@@ -401,7 +426,10 @@ function DataUmumForm({
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <Label className="text-xs">NIP</Label>
+                                            <div className="flex items-center gap-1.5">
+                                                <Label className="text-xs">NIP</Label>
+                                                <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nip']} />
+                                            </div>
                                             <Input
                                                 value={s.nip}
                                                 onChange={(e) => updateSignatory(i, 'nip', e.target.value)}

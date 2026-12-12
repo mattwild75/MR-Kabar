@@ -18,7 +18,7 @@ use Tests\TestCase;
  *   1. Draf kembali PERSIS seperti diketik: isian kosong tetap teks kosong
  *      (bukan null) dan spasi di tepi tidak terpangkas.
  *   2. Draf hanya milik pengisinya; pengguna lain tidak bisa membacanya.
- *   3. Hanya kunci formulir IRS/IRO yang diterima; tamu ditolak.
+ *   3. Hanya kunci formulir yang terdaftar yang diterima; tamu ditolak.
  *   4. Draf dihapus setelah tersimpan; draf usang dibersihkan.
  *   5. Draf kebesaran dan isi yang bukan isian formulir ditolak.
  *   6. Jam draf mengikuti jam ketik di perangkat, tanpa bergeser zona waktu,
@@ -85,11 +85,17 @@ class DrafFormulirIrsIroTest extends TestCase
         $this->getJson('/draf-formulir/irs-pemda-baru')->assertUnauthorized();
 
         $pic = User::factory()->create();
-        foreach (['rpp-baru', 'irs-pemda-', 'irs-pemda-abc', 'krs-pd-1', 'irs-pemda-baru-1'] as $kunci) {
+        foreach (['rpp-baru', 'irs-pemda-', 'irs-pemda-abc', 'rpp-1', 'irs-pemda-baru-1', 'cee-1e-1', 'krs-pd-1-2-3-4'] as $kunci) {
             $this->actingAs($pic)->putJson('/draf-formulir/'.$kunci, ['data' => $this->isian()])->assertNotFound();
         }
 
         $this->assertSame(0, DrafFormulir::count());
+
+        // Sejak 12 Desember 2026 formulir panjang lain ikut menyimpan draf di sistem.
+        foreach (['krs-pd-baru', 'cee-1a-12-2026', 'monitoring-89-5', 'data-umum-3-2026', 'laporan-11-4-2026'] as $kunci) {
+            $this->actingAs($pic)->putJson('/draf-formulir/'.$kunci, ['data' => $this->isian()])->assertOk();
+        }
+        $this->assertSame(5, DrafFormulir::count());
     }
 
     public function test_draf_dihapus_setelah_isian_tersimpan(): void

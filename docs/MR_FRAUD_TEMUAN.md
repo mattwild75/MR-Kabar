@@ -5,7 +5,11 @@ Hasil pembacaan bahan Fraud Risk Assessment di `Desktop\MR Kabar\MR Fraud`,
 diputuskan pemilik aplikasi menyusul; berkas ini ada supaya temuannya tidak
 perlu diturunkan ulang dari nol saat itu tiba.
 
-Belum ada satu baris kode pun yang ditulis untuk ini.
+> **Status 12 Desember 2026: modul sudah dibangun dan berjalan di produksi** —
+> menu Miscellaneous → MR Fraud (Identifikasi, Analisis, RTP, Register, Peta,
+> Kamus, Rekap Lapor Kejadian Fraud, Form Cetak FRA) dan formulir publik Lapor
+> Kecurangan. Catatan di bawah dipertahankan sebagai dasar keputusan desainnya;
+> kalimat "belum ada kode" di versi awal berkas ini sudah tidak berlaku.
 
 ## Bahannya
 

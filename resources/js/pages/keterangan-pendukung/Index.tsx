@@ -19,6 +19,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import AppLayout from '@/layouts/app-layout';
+import { KETERANGAN_PENDUKUNG_FIELD_INFO } from '@/lib/keterangan-pendukung-field-info';
 import { nilaiKontras, rasioKontrasKelas } from '@/lib/kontras-warna';
 import { Head, router } from '@inertiajs/react';
 import { AlertTriangle, Contrast, Edit, Plus, Save, Trash2 } from 'lucide-react';
@@ -328,11 +329,17 @@ function KriteriaDampakTab({ rows }: { rows: KriteriaDampakRow[] }) {
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1">
-                            <Label>Label</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Label</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kd_label']} />
+                            </div>
                             <Input value={form.label ?? ''} onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                            <Label>Jumlah Kerugian Negara / Daerah</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Jumlah Kerugian Negara / Daerah</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kd_kerugian']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.kerugian_negara ?? ''}
@@ -340,7 +347,10 @@ function KriteriaDampakTab({ rows }: { rows: KriteriaDampakRow[] }) {
                             />
                         </div>
                         <div className="space-y-1">
-                            <Label>Penurunan Reputasi</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Penurunan Reputasi</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kd_reputasi']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.penurunan_reputasi ?? ''}
@@ -348,7 +358,10 @@ function KriteriaDampakTab({ rows }: { rows: KriteriaDampakRow[] }) {
                             />
                         </div>
                         <div className="space-y-1">
-                            <Label>Penurunan Kinerja</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Penurunan Kinerja</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kd_kinerja']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.penurunan_kinerja ?? ''}
@@ -356,7 +369,10 @@ function KriteriaDampakTab({ rows }: { rows: KriteriaDampakRow[] }) {
                             />
                         </div>
                         <div className="space-y-1">
-                            <Label>Gangguan Terhadap Pelayanan</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Gangguan Terhadap Pelayanan</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kd_pelayanan']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.gangguan_pelayanan ?? ''}
@@ -364,7 +380,10 @@ function KriteriaDampakTab({ rows }: { rows: KriteriaDampakRow[] }) {
                             />
                         </div>
                         <div className="space-y-1">
-                            <Label>Jumlah Tuntutan Hukum</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Jumlah Tuntutan Hukum</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kd_hukum']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.tuntutan_hukum ?? ''}
@@ -449,11 +468,17 @@ function KriteriaKemungkinanTab({ rows }: { rows: KriteriaKemungkinanRow[] }) {
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1">
-                            <Label>Nama</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Nama</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kk_nama']} />
+                            </div>
                             <Input value={form.nama ?? ''} onChange={(e) => setForm((f) => ({ ...f, nama: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                            <Label>Probabilitas</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Probabilitas</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kk_probabilitas']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.probabilitas ?? ''}
@@ -461,11 +486,17 @@ function KriteriaKemungkinanTab({ rows }: { rows: KriteriaKemungkinanRow[] }) {
                             />
                         </div>
                         <div className="space-y-1">
-                            <Label>Frekuensi</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Frekuensi</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kk_frekuensi']} />
+                            </div>
                             <Textarea rows={2} value={form.frekuensi ?? ''} onChange={(e) => setForm((f) => ({ ...f, frekuensi: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                            <Label>Toleransi</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Toleransi</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['kk_toleransi']} />
+                            </div>
                             <Textarea rows={2} value={form.toleransi ?? ''} onChange={(e) => setForm((f) => ({ ...f, toleransi: e.target.value }))} />
                         </div>
                     </div>
@@ -639,7 +670,10 @@ function MatriksTab({ cells, selera }: { cells: MatrixCellRow[]; selera: SeleraR
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1">
-                            <Label>Skala Risiko (1-25)</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Skala Risiko (1-25)</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['mx_skala']} />
+                            </div>
                             <Input
                                 type="number"
                                 min={1}
@@ -649,7 +683,10 @@ function MatriksTab({ cells, selera }: { cells: MatrixCellRow[]; selera: SeleraR
                             />
                         </div>
                         <div className="space-y-1">
-                            <Label>Warna</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Warna</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['mx_warna']} />
+                            </div>
                             <Select value={form.warna_class ?? ''} onValueChange={(v) => setForm((f) => ({ ...f, warna_class: v }))}>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih warna" />
@@ -782,12 +819,18 @@ function LevelRisikoTab({ rows, selera }: { rows: RiskLevelRow[]; selera: Selera
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1">
-                            <Label>Label</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Label</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['lv_label']} />
+                            </div>
                             <Input value={form.label ?? ''} onChange={(e) => setForm((f) => ({ ...f, label: e.target.value }))} />
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <div className="space-y-1">
-                                <Label>Skala Min</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Skala Min</Label>
+                                    <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['lv_min']} />
+                                </div>
                                 <Input
                                     type="number"
                                     min={1}
@@ -797,7 +840,10 @@ function LevelRisikoTab({ rows, selera }: { rows: RiskLevelRow[]; selera: Selera
                                 />
                             </div>
                             <div className="space-y-1">
-                                <Label>Skala Max</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Skala Max</Label>
+                                    <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['lv_max']} />
+                                </div>
                                 <Input
                                     type="number"
                                     min={1}
@@ -808,7 +854,10 @@ function LevelRisikoTab({ rows, selera }: { rows: RiskLevelRow[]; selera: Selera
                             </div>
                         </div>
                         <div className="space-y-1">
-                            <Label>Warna</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Warna</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['lv_warna']} />
+                            </div>
                             <Select value={form.warna_class ?? ''} onValueChange={(v) => setForm((f) => ({ ...f, warna_class: v }))}>
                                 <SelectTrigger>
                                     <SelectValue placeholder="Pilih warna" />
@@ -938,7 +987,8 @@ function JenisRisikoTab({ rows }: { rows: JenisRisikoRow[] }) {
                                                 <AlertDialogHeader>
                                                     <AlertDialogTitle>Hapus Jenis Risiko ini?</AlertDialogTitle>
                                                     <AlertDialogDescription>
-                                                        "{row.kode} - {row.nama}" akan dihapus permanen.
+                                                        "{row.kode} - {row.nama}" akan dipindahkan ke Data Terhapus dan bisa dipulihkan dari sana.
+                                                        Jenis yang masih dipakai risiko ditolak dihapus.
                                                     </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
@@ -967,15 +1017,24 @@ function JenisRisikoTab({ rows }: { rows: JenisRisikoRow[] }) {
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1">
-                            <Label>Kode</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Kode</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['jn_kode']} />
+                            </div>
                             <Input value={form.kode ?? ''} onChange={(e) => setForm((f) => ({ ...f, kode: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                            <Label>Nama</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Nama</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['jn_nama']} />
+                            </div>
                             <Input value={form.nama ?? ''} onChange={(e) => setForm((f) => ({ ...f, nama: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                            <Label>Urutan</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Urutan</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['urutan']} />
+                            </div>
                             <Input
                                 type="number"
                                 value={form.urutan ?? ''}
@@ -1074,7 +1133,10 @@ function EntitasPenilaiTab({ rows }: { rows: EntitasRow[] }) {
                                             <AlertDialogContent>
                                                 <AlertDialogHeader>
                                                     <AlertDialogTitle>Hapus Entitas ini?</AlertDialogTitle>
-                                                    <AlertDialogDescription>"{row.nama}" akan dihapus permanen.</AlertDialogDescription>
+                                                    <AlertDialogDescription>
+                                                        "{row.nama}" akan dipindahkan ke Data Terhapus dan bisa dipulihkan dari sana. Entitas yang
+                                                        masih dipakai risiko ditolak dihapus.
+                                                    </AlertDialogDescription>
                                                 </AlertDialogHeader>
                                                 <AlertDialogFooter>
                                                     <AlertDialogCancel>Batal</AlertDialogCancel>
@@ -1102,11 +1164,17 @@ function EntitasPenilaiTab({ rows }: { rows: EntitasRow[] }) {
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1">
-                            <Label>Nama</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Nama</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['en_nama']} />
+                            </div>
                             <Input value={form.nama ?? ''} onChange={(e) => setForm((f) => ({ ...f, nama: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                            <Label>Urutan</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Urutan</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['urutan']} />
+                            </div>
                             <Input
                                 type="number"
                                 value={form.urutan ?? ''}
@@ -1242,7 +1310,10 @@ function OpdTab({ rows }: { rows: OpdRow[] }) {
                     </DialogHeader>
                     <div className="space-y-3">
                         <div className="space-y-1">
-                            <Label>Nama OPD</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Nama OPD</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['opd_nama']} />
+                            </div>
                             <Input value={form.nama ?? ''} onChange={(e) => setForm((f) => ({ ...f, nama: e.target.value }))} />
                         </div>
                     </div>
@@ -1378,7 +1449,8 @@ function ProgramPembangunanTab({ rows, visiMisiPemda }: { rows: ProgramPembangun
                                                         <AlertDialogHeader>
                                                             <AlertDialogTitle>Hapus Program No. {row.nomor} ini?</AlertDialogTitle>
                                                             <AlertDialogDescription>
-                                                                "{row.program_pembangunan}" akan dihapus permanen.
+                                                                "{row.program_pembangunan}" akan dipindahkan ke Data Terhapus bersama kaitan
+                                                                risikonya, dan bisa dipulihkan bersama-sama dari sana.
                                                             </AlertDialogDescription>
                                                         </AlertDialogHeader>
                                                         <AlertDialogFooter>
@@ -1410,7 +1482,10 @@ function ProgramPembangunanTab({ rows, visiMisiPemda }: { rows: ProgramPembangun
                     <div className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
                             <div className="space-y-1">
-                                <Label>Nomor</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Nomor</Label>
+                                    <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['pg_nomor']} />
+                                </div>
                                 <Input
                                     type="number"
                                     value={form.nomor ?? ''}
@@ -1418,7 +1493,10 @@ function ProgramPembangunanTab({ rows, visiMisiPemda }: { rows: ProgramPembangun
                                 />
                             </div>
                             <div className="space-y-1">
-                                <Label>Misi</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Misi</Label>
+                                    <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['pg_misi']} />
+                                </div>
                                 <Select
                                     value={form.misi_urutan ? String(form.misi_urutan) : undefined}
                                     onValueChange={(v) => setForm((f) => ({ ...f, misi_urutan: Number(v) }))}
@@ -1437,7 +1515,10 @@ function ProgramPembangunanTab({ rows, visiMisiPemda }: { rows: ProgramPembangun
                             </div>
                         </div>
                         <div className="space-y-1">
-                            <Label>Program Pembangunan</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Program Pembangunan</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['pg_program']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.program_pembangunan ?? ''}
@@ -1445,11 +1526,17 @@ function ProgramPembangunanTab({ rows, visiMisiPemda }: { rows: ProgramPembangun
                             />
                         </div>
                         <div className="space-y-1">
-                            <Label>Branding (opsional)</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Branding (opsional)</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['pg_branding']} />
+                            </div>
                             <Textarea rows={2} value={form.branding ?? ''} onChange={(e) => setForm((f) => ({ ...f, branding: e.target.value }))} />
                         </div>
                         <div className="space-y-1">
-                            <Label>Perangkat Daerah</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Perangkat Daerah</Label>
+                                <FieldInfoPopover text={KETERANGAN_PENDUKUNG_FIELD_INFO['pg_opd']} />
+                            </div>
                             <Textarea
                                 rows={2}
                                 value={form.perangkat_daerah ?? ''}

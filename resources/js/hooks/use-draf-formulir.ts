@@ -22,6 +22,9 @@ import { toast } from 'sonner';
  * `server`, kunci juga harus cocok dengan DrafFormulirService::POLA_KUNCI.
  * Simpan hanya ketika `aktif` (formulir sedang terbuka).
  *
+ * Akun bersama (`auth.isAkunBersama`: CEE_Survey, LAPOR) tidak memakai draf
+ * sama sekali, karena dipakai bergantian banyak responden.
+ *
  * Draf peramban dipisah per akun (`draf:<id pengguna>:<kunci>`): satu
  * komputer bisa dipakai bergantian, mis. laptop bimtek atau akun demo, dan
  * draf satu akun tidak boleh muncul di akun lain.
@@ -106,9 +109,11 @@ const jamTampil = (waktu: string) => new Date(waktu).toLocaleString('id-ID');
 // Kolom jam di sistem menyimpan sampai detik saja: bandingkan dalam detik.
 const detik = (waktu: string) => Math.floor(Date.parse(waktu) / 1000);
 
-export function useDrafFormulir<T extends object>(kunci: string, data: T, setData: (data: T) => void, aktif = true, opsi: OpsiDraf = {}) {
+export function useDrafFormulir<T extends object>(kunci: string, data: T, setData: (data: T) => void, aktifDiminta = true, opsi: OpsiDraf = {}) {
+    const auth = (usePage().props as { auth?: { user?: { id?: number } | null; isDemo?: boolean; isAkunBersama?: boolean } }).auth;
+    // Akun bersama (CEE_Survey, LAPOR) dipakai bergantian: tanpa draf sama sekali.
+    const aktif = aktifDiminta && !auth?.isAkunBersama;
     const server = opsi.server ?? false;
-    const auth = (usePage().props as { auth?: { user?: { id?: number } | null; isDemo?: boolean } }).auth;
     const idPengguna = auth?.user?.id;
     // Kunci sebelum draf dipisah per akun (10 Desember 2026).
     const namaKunciLama = 'draf:' + kunci;
@@ -356,8 +361,30 @@ export function useDrafFormulir<T extends object>(kunci: string, data: T, setDat
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [data, aktif, namaKunci]);
 
-    /** Panggil setelah isian benar-benar tersimpan: draf di peramban dan di sistem dihapus. */
-    const hapusDraf = () => buangSemua();
+    /**
+     * Panggil setelah isian benar-benar tersimpan: draf di peramban dan di
+     * sistem dihapus. Perubahan isian berikutnya (formulir dikosongkan sesudah
+     * simpan) bukan ketikan, jadi tidak disimpan sebagai draf baru.
+     */
+    const hapusDraf = () => {
+        buangSemua();
+        if (aktif) lewati.current += 1;
+    };
 
     return { hapusDraf, statusDraf };
+}
+
+/**
+ * Pembungkus useDrafFormulir untuk formulir selain IRS/IRO: draf ikut
+ * disimpan di sistem kecuali untuk akun hanya-baca dan akun demo, dan nama
+ * komponen halaman disediakan untuk pastikanTersimpan(). `tampilkanStatus`
+ * menandai apakah StatusDraf perlu ditampilkan.
+ */
+export function useDrafIsian<T extends object>(kunci: string, data: T, setData: (data: T) => void, aktif = true) {
+    const halaman = usePage();
+    const auth = (halaman.props as { auth?: { isViewer?: boolean; isDemo?: boolean; isAkunBersama?: boolean } }).auth;
+    const server = !auth?.isViewer && !auth?.isDemo;
+    const hasil = useDrafFormulir(kunci, data, setData, aktif, { server });
+
+    return { ...hasil, komponen: halaman.component, tampilkanStatus: server && !auth?.isAkunBersama };
 }

@@ -1,6 +1,10 @@
 # Rencana: MR Kabar sebagai Dasar Penyusunan PKPT Berbasis Risiko
 
-Dokumen ini adalah **rencana**, bukan implementasi — belum ada kode yang diubah.
+> **Status 12 Desember 2026: sudah dibangun** — menu Miscellaneous → PKPT Berbasis
+> Risiko (Ikhtisar, Peta Auditan, Evaluasi Register, Kematangan MR, Faktor Risiko,
+> Penugasan Wajib, Total Nilai, Peringkat, Jakwas, Program Kerja, Form Cetak F1-F14).
+> Berkas ini semula **rencana**; isinya dipertahankan sebagai catatan kesenjangan
+> data dan dasar metodenya.
 
 > **Diperbarui 22 Agustus 2026.** Versi pertama menyusun metode dari Keputusan Bupati
 > Tangerang No.3/2026. Sumber itu ternyata **menyederhanakan** pedoman aslinya. Rujukan

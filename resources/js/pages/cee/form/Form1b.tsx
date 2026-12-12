@@ -1,4 +1,5 @@
 import { OpdTahunPicker } from '@/components/cee/opd-tahun-picker';
+import { StatusDraf } from '@/components/status-draf';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -18,6 +19,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { CEE_FORM1B_FIELD_INFO } from '@/lib/cee-form1b-field-info';
 import type { SharedData } from '@/types';
@@ -199,6 +201,13 @@ export default function Form1b({ opdOptions, opdStatus, opdId, tahun, unsurOptio
         pengisi_nama: '',
         pengisi_jabatan: '',
     });
+    // Draf otomatis: isian tidak hilang bila halaman tertutup sebelum disimpan.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `cee-1b-${opdId ?? 0}-${tahun}`,
+        data,
+        (d) => setData(d),
+        Boolean(opdId) && canEdit,
+    );
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -208,8 +217,10 @@ export default function Form1b({ opdOptions, opdStatus, opdId, tahun, unsurOptio
         }
         post('/cee/1b', {
             preserveScroll: true,
-            onSuccess: () => {
+            onSuccess: (halaman) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
                 toast.success('Kelemahan berhasil ditambahkan.');
+                hapusDraf();
                 reset('cee_unsur_id', 'sumber_data', 'uraian_kelemahan');
             },
             onError: () => toast.error('Gagal menyimpan.'),
@@ -328,7 +339,8 @@ export default function Form1b({ opdOptions, opdStatus, opdId, tahun, unsurOptio
                                         {errors.uraian_kelemahan && <p className="text-destructive text-sm">{errors.uraian_kelemahan}</p>}
                                     </div>
 
-                                    <div className="flex justify-end">
+                                    <div className="flex flex-wrap items-center justify-end gap-3">
+                                        {tampilkanStatus && <StatusDraf status={statusDraf} className="mr-auto" />}
                                         <Button type="submit" disabled={processing}>
                                             <Plus className="mr-2 h-4 w-4" />
                                             Tambah

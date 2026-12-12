@@ -1,9 +1,11 @@
 import EduVideoPlayer, { type EduVideoStems } from '@/components/edu-video-player';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { SETTINGAPP_FIELD_INFO } from '@/lib/settingapp-field-info';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 
 // Satu bagian setelan video di /settingsapp. Ketiga video aplikasi — edukasi,
@@ -156,7 +158,10 @@ export default function BagianVideo({
                         {/* 50MB: batas sesungguhnya datang dari PHP (upload_max_filesize=50M,
                             post_max_size=55M) — validasi Laravel di-set sama supaya pesan
                             galatnya jelas, bukan gagal senyap di level web server. */}
-                        <Label htmlFor={`${a}_path`}>Ganti berkas video (MP4/WebM/MOV, maks 50MB)</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor={`${a}_path`}>Ganti berkas video (MP4/WebM/MOV, maks 50MB)</Label>
+                            <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['video_berkas']} />
+                        </div>
                         <Input
                             id={`${a}_path`}
                             type="file"
@@ -231,7 +236,10 @@ export default function BagianVideo({
                     {/* Subtitle */}
                     <div className="space-y-3 rounded-md border p-4">
                         <div>
-                            <Label>Subtitle</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Subtitle</Label>
+                                <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['subtitle']} />
+                            </div>
                             <p className="text-muted-foreground mt-1 text-xs">
                                 Subtitle dikirim sebagai berkas terpisah, bukan dibakar ke gambar — karena itu bisa dimatikan dan diubah ukurannya di
                                 sini tanpa perlu me-render ulang videonya.
@@ -239,7 +247,10 @@ export default function BagianVideo({
                         </div>
 
                         <div className="space-y-1">
-                            <Label htmlFor={`${a}_subtitle_path`}>Ganti berkas subtitle (.vtt atau .srt, maks 2MB)</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label htmlFor={`${a}_subtitle_path`}>Ganti berkas subtitle (.vtt atau .srt, maks 2MB)</Label>
+                                <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['subtitle_berkas']} />
+                            </div>
                             <Input
                                 id={`${a}_subtitle_path`}
                                 type="file"
@@ -326,7 +337,10 @@ export default function BagianVideo({
                     {/* Mix audio */}
                     <div className="space-y-3 rounded-md border p-4">
                         <div>
-                            <Label>Volume mix audio</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Volume mix audio</Label>
+                                <FieldInfoPopover text={SETTINGAPP_FIELD_INFO['volume_mix']} />
+                            </div>
                             <p className="text-muted-foreground mt-1 text-xs">{keteranganMix}</p>
                         </div>
                         {(

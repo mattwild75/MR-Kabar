@@ -2,8 +2,10 @@ import PkptShell, { type KonteksPkpt } from '@/components/pkpt/pkpt-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PKPT_FIELD_INFO } from '@/lib/pkpt-field-info';
 import { router } from '@inertiajs/react';
 import { Wand2 } from 'lucide-react';
 import { useState } from 'react';
@@ -165,7 +167,10 @@ function DialogAdopsi({ periodeId, tutup }: { periodeId?: number; tutup: () => v
                 </p>
 
                 <div className="space-y-1">
-                    <Label htmlFor="skor">Skor maturitas SPIP Pemerintah Kabupaten (0 sampai 5)</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label htmlFor="skor">Skor maturitas SPIP Pemerintah Kabupaten (0 sampai 5)</Label>
+                        <FieldInfoPopover text={PKPT_FIELD_INFO['spip_pemkab']} />
+                    </div>
                     <Input id="skor" type="number" step="0.01" value={skor} onChange={(e) => setSkor(e.target.value)} />
                 </div>
 
@@ -217,7 +222,10 @@ function DialogLevel({ baris, periodeId, tutup }: { baris: Baris; periodeId?: nu
 
                 <div className="space-y-3">
                     <div className="space-y-1">
-                        <Label htmlFor="level">Level kematangan MR</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="level">Level kematangan MR</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['level_mr']} />
+                        </div>
                         <select
                             id="level"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -235,7 +243,10 @@ function DialogLevel({ baris, periodeId, tutup }: { baris: Baris; periodeId?: nu
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="sumber">Dasar penetapan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="sumber">Dasar penetapan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['dasar_level']} />
+                        </div>
                         <select
                             id="sumber"
                             className="border-input bg-background h-9 w-full rounded-md border px-2 text-sm"
@@ -249,12 +260,18 @@ function DialogLevel({ baris, periodeId, tutup }: { baris: Baris; periodeId?: nu
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="skor-satker">Skor maturitas SPIP (bila ada)</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="skor-satker">Skor maturitas SPIP (bila ada)</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['spip_opd']} />
+                        </div>
                         <Input id="skor-satker" type="number" step="0.01" value={skor} onChange={(e) => setSkor(e.target.value)} />
                     </div>
 
                     <div className="space-y-1">
-                        <Label htmlFor="ket-level">Keterangan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="ket-level">Keterangan</Label>
+                            <FieldInfoPopover text={PKPT_FIELD_INFO['ket_level']} />
+                        </div>
                         <textarea
                             id="ket-level"
                             className="border-input bg-background min-h-16 w-full rounded-md border p-2 text-sm"

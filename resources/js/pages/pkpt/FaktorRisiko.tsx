@@ -1,7 +1,9 @@
 import PkptShell, { type KonteksPkpt } from '@/components/pkpt/pkpt-shell';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
+import { PKPT_FIELD_INFO } from '@/lib/pkpt-field-info';
 import { router } from '@inertiajs/react';
 import { Coins, Info } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -209,31 +211,74 @@ export default function FaktorRisiko({ area, faktor, sektorUnggulan, totalBelanj
                             <th className="px-3 py-2 font-medium">Area Pengawasan</th>
                             {tab === 'FR1' ? (
                                 <>
-                                    <th className="px-3 py-2 text-right font-medium">Pagu Anggaran (Rp)</th>
-                                    <th className="px-3 py-2 text-center font-medium">% Belanja Langsung</th>
+                                    <th className="px-3 py-2 text-right font-medium">
+                                        <span className="inline-flex items-center gap-1">
+                                            Pagu Anggaran (Rp)
+                                            <FieldInfoPopover text={PKPT_FIELD_INFO['fr_pagu']} />
+                                        </span>
+                                    </th>
+                                    <th className="px-3 py-2 text-center font-medium">
+                                        <span className="inline-flex items-center gap-1">
+                                            % Belanja Langsung
+                                            <FieldInfoPopover text={PKPT_FIELD_INFO['fr_persen']} />
+                                        </span>
+                                    </th>
                                 </>
                             ) : null}
                             {tab === 'FR5' ? (
                                 <>
-                                    <th className="px-3 py-2 text-center font-medium">Tahun terakhir diawasi</th>
-                                    <th className="px-3 py-2 text-center font-medium">Penugasan sejenis</th>
+                                    <th className="px-3 py-2 text-center font-medium">
+                                        <span className="inline-flex items-center gap-1">
+                                            Tahun terakhir diawasi
+                                            <FieldInfoPopover text={PKPT_FIELD_INFO['fr_tahun_terakhir']} />
+                                        </span>
+                                    </th>
+                                    <th className="px-3 py-2 text-center font-medium">
+                                        <span className="inline-flex items-center gap-1">
+                                            Penugasan sejenis
+                                            <FieldInfoPopover text={PKPT_FIELD_INFO['fr_sejenis']} />
+                                        </span>
+                                    </th>
                                 </>
                             ) : null}
                             {tab !== 'FR1' && tab !== 'FR5'
                                 ? CENTANG[tab].map((c) => (
                                       <th key={String(c.kunci)} className="px-2 py-2 text-center text-xs font-medium">
-                                          {c.label}
+                                          <span className="inline-flex items-center gap-1">
+                                              {c.label}
+                                              <FieldInfoPopover text={PKPT_FIELD_INFO[String(c.kunci)]} />
+                                          </span>
                                       </th>
                                   ))
                                 : null}
                             {tab === 'FR2' ? (
                                 <>
-                                    <th className="px-2 py-2 text-center text-xs font-medium">Indikator Kinerja SKPK</th>
-                                    <th className="px-2 py-2 text-center text-xs font-medium">Total Indikator Pemda</th>
-                                    <th className="px-2 py-2 text-xs font-medium">Catatan Profesional</th>
+                                    <th className="px-2 py-2 text-center text-xs font-medium">
+                                        <span className="inline-flex items-center gap-1">
+                                            Indikator Kinerja SKPK
+                                            <FieldInfoPopover text={PKPT_FIELD_INFO['fr_indikator_skpk']} />
+                                        </span>
+                                    </th>
+                                    <th className="px-2 py-2 text-center text-xs font-medium">
+                                        <span className="inline-flex items-center gap-1">
+                                            Total Indikator Pemda
+                                            <FieldInfoPopover text={PKPT_FIELD_INFO['fr_indikator_pemda']} />
+                                        </span>
+                                    </th>
+                                    <th className="px-2 py-2 text-xs font-medium">
+                                        <span className="inline-flex items-center gap-1">
+                                            Catatan Profesional
+                                            <FieldInfoPopover text={PKPT_FIELD_INFO['fr_catatan']} />
+                                        </span>
+                                    </th>
                                 </>
                             ) : null}
-                            <th className="px-3 py-2 text-center font-medium">Skala</th>
+                            <th className="px-3 py-2 text-center font-medium">
+                                <span className="inline-flex items-center gap-1">
+                                    Skala
+                                    <FieldInfoPopover text={PKPT_FIELD_INFO['fr_skala']} />
+                                </span>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>

@@ -1,9 +1,11 @@
 import { MultiPenandatangan } from '@/components/cee/multi-penandatangan';
+import { StatusDraf } from '@/components/status-draf';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import UnduhPdfButton from '@/components/ui/unduh-pdf-button';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router, useForm } from '@inertiajs/react';
 import { Pencil, Save } from 'lucide-react';
@@ -86,11 +88,22 @@ function NarasiSection({ label, value, editing, onChange }: { label: string; val
 export default function Cetak4({ tahun, periode, periodeOptions, pemerintahKabkota, dataUmum, canEdit, narasi, komite }: PageProps) {
     const [editing, setEditing] = useState(false);
     const form = useForm({ tahun, periode, ...narasi });
+    // Draf otomatis naskah selama mode sunting.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `laporan-14-${tahun}-${Math.max(0, Object.keys(periodeOptions).indexOf(periode)) + 1}`,
+        form.data,
+        (d) => form.setData(d),
+        editing,
+    );
 
     const submit = () => {
         form.post('/cetak/laporan/4/narasi', {
             preserveScroll: true,
-            onSuccess: () => setEditing(false),
+            onSuccess: (halaman) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
+                hapusDraf();
+                setEditing(false);
+            },
         });
     };
 
@@ -147,6 +160,7 @@ export default function Cetak4({ tahun, periode, periodeOptions, pemerintahKabko
                     </div>
 
                     <div className="flex gap-2">
+                        {editing && tampilkanStatus && <StatusDraf status={statusDraf} />}
                         {canEdit ? (
                             <Button
                                 variant={editing ? 'secondary' : 'outline'}

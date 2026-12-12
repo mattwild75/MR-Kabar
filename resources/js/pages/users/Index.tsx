@@ -201,7 +201,8 @@ export default function UserIndex({ users, q = '' }: Props) {
                                                         <AlertDialogHeader>
                                                             <AlertDialogTitle>Delete User?</AlertDialogTitle>
                                                             <AlertDialogDescription>
-                                                                User <strong>{user.name}</strong> will be permanently deleted.
+                                                                User <strong>{user.name}</strong> will be moved to Data Terhapus and can no longer
+                                                                sign in until restored there.
                                                             </AlertDialogDescription>
                                                         </AlertDialogHeader>
                                                         <AlertDialogFooter>

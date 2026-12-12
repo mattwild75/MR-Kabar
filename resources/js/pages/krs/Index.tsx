@@ -1,4 +1,5 @@
 import { IsuRisikoPanel, IsuRisikoTombol, type IsuRisikoData } from '@/components/isu-risiko-panel';
+import { StatusDraf } from '@/components/status-draf';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -23,11 +24,12 @@ import { Label } from '@/components/ui/label';
 import OpdChecklist from '@/components/ui/opd-checklist';
 import OpdPicker, { type OpdOption } from '@/components/ui/opd-picker';
 import PeriodeTahunPicker from '@/components/ui/periode-tahun-picker';
+import { pastikanTersimpan, useDrafFormulir } from '@/hooks/use-draf-formulir';
 import { useIsViewer } from '@/hooks/use-viewer';
 import AppLayout from '@/layouts/app-layout';
 import { LEVEL_COLORS } from '@/lib/hierarchy-level-colors';
 import { KRS_FIELD_INFO } from '@/lib/krs-field-info';
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import { ChevronDown, ChevronRight, ChevronUp, Edit, Plus, Search, Trash2, X } from 'lucide-react';
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -1224,6 +1226,15 @@ export default function KrsIndex({
 
     const { data, setData, post, put, processing, reset, errors } = useForm<FormData>(emptyForm());
 
+    // Draf otomatis selama dialog terbuka, di peramban dan di sistem; dihapus
+    // setelah tersimpan (sama dengan formulir IRS/IRO).
+    const halamanIni = usePage();
+    const isDemo = Boolean((halamanIni.props as { auth?: { isDemo?: boolean } }).auth?.isDemo);
+    const { hapusDraf, statusDraf } = useDrafFormulir('krs-pemda-' + (editing?.id ?? 'baru'), data, (d) => setData(d), dialogOpen, {
+        server: !isViewer && !isDemo,
+    });
+    const komponenHalaman = halamanIni.component;
+
     // Dialog EDIT NODE non-leaf (terpisah dari dialog program/leaf di atas).
     const [nodeDialogOpen, setNodeDialogOpen] = useState(false);
     const [nodeTarget, setNodeTarget] = useState<NodeEditTarget | null>(null);
@@ -1394,16 +1405,20 @@ export default function KrsIndex({
 
         if (editing) {
             put(`/krs_pemda/${editing.id}`, {
-                onSuccess: () => {
+                onSuccess: (halaman) => {
+                    if (!pastikanTersimpan(halaman, komponenHalaman)) return;
                     toast.success('Data berhasil diperbarui.');
+                    hapusDraf();
                     setDialogOpen(false);
                 },
                 onError: () => toast.error('Gagal memperbarui data.'),
             });
         } else {
             post('/krs_pemda', {
-                onSuccess: () => {
+                onSuccess: (halaman) => {
+                    if (!pastikanTersimpan(halaman, komponenHalaman)) return;
                     toast.success('Data berhasil ditambahkan.');
+                    hapusDraf();
                     setDialogOpen(false);
                 },
                 onError: () => toast.error('Gagal menambahkan data.'),
@@ -1617,6 +1632,7 @@ export default function KrsIndex({
                             </div>
 
                             <DialogFooter>
+                                {!isViewer && !isDemo && <StatusDraf status={statusDraf} className="mt-2 sm:mt-0 sm:mr-auto" />}
                                 <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                                     Batal
                                 </Button>

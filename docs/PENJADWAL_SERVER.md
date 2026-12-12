@@ -5,8 +5,21 @@ saat ini:
 
 | Tugas | Jadwal | Gunanya |
 |---|---|---|
-| `activitylog:clean` | harian | Buang catatan log aktivitas yang umurnya lewat 730 hari |
 | Detak penjadwal | tiap menit | Menandai bahwa penjadwalnya hidup, dibaca halaman Backup |
+| `activitylog:clean` | harian | Buang catatan log aktivitas yang umurnya lewat 730 hari |
+| `audit:arsip` | harian 00:40 | Arsip log audit |
+| `cadangan:drive` | harian 01:30 | Unggah cadangan ke Google Drive |
+| `graphify:bangun` | harian 02:15 | Bangun ulang peta pengetahuan Graphify |
+| `erpika:ingatkan` | harian 07:00 | Pengingat tenggat penugasan |
+| `kesehatan:laporan` | tiap jam menit ke-17 | Periksa cepat kesehatan server |
+| `kesehatan:laporan --mingguan` | Senin 06:00 | Laporan kesehatan lengkap ke Super Admin |
+| `cadangan:uji-pulih` | bulanan tanggal 1, 02:30 | Uji pemulihan cadangan terbaru |
+| `rujukan:periksa` | Senin 05:30 | Keutuhan rujukan OPD |
+| `hierarki:periksa` | Senin 05:30 | Keutuhan hierarki risiko |
+| `volume:periksa` | Senin 05:30 | Ukuran halaman terberat |
+| `pengaturan:periksa` | Senin 05:30 | Kecocokan data dengan Settings > Keterangan Pendukung (skala, jenis risiko, entitas penilai, nama OPD); gagal bila ada selisih |
+
+Hasil keempat pemeriksaan Senin 05:30 tampil di halaman Backup.
 
 **Aplikasi tidak bisa membangunkan dirinya sendiri.** Daftar itu hanya dibaca
 saat ada yang menjalankan `php artisan schedule:run`. Yang bertugas

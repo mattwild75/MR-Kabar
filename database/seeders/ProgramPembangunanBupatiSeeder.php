@@ -255,7 +255,7 @@ class ProgramPembangunanBupatiSeeder extends Seeder
         ];
 
         foreach ($rows as [$nomor, $program, $branding, $opdRaw, $misiUrutan]) {
-            ProgramPembangunanBupati::updateOrCreate(
+            ProgramPembangunanBupati::withTrashed()->updateOrCreate(
                 ['nomor' => $nomor],
                 [
                     'program_pembangunan' => $program,

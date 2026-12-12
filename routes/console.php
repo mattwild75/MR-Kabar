@@ -91,6 +91,7 @@ collect([
     'rujukan:periksa' => 'Rujukan OPD',
     'hierarki:periksa' => 'Hierarki',
     'volume:periksa' => 'Volume halaman',
+    'pengaturan:periksa' => 'Kecocokan dengan Keterangan Pendukung',
 ])->each(function (string $judul, string $perintah) use ($catatHasilPemeriksaan) {
     Schedule::command($perintah)
         ->weeklyOn(1, '05:30')

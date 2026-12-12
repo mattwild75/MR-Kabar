@@ -2980,7 +2980,7 @@ export const SECTIONS: Section[] = [
         content: (
             <>
                 <p>
-                    Ringkasan perubahan yang terasa langsung oleh pengguna sepanjang 1 sampai 11 Desember 2026. Bagian ini memudahkan pengguna lama
+                    Ringkasan perubahan yang terasa langsung oleh pengguna sepanjang 1 sampai 12 Desember 2026. Bagian ini memudahkan pengguna lama
                     melihat apa saja yang baru.
                 </p>
 
@@ -3067,6 +3067,126 @@ export const SECTIONS: Section[] = [
                         I_a KRS Pemda diselaraskan dengan <strong>RPJMD versi final</strong>; KRS PD dan KRO PD mengikuti penggolongan prioritas yang
                         baru. Akun bersama CEE_Survey dan LAPOR keluar otomatis sesudah kuesioner atau laporan terkirim. Tersedia akun demo hanya-baca
                         untuk memperkenalkan aplikasi tanpa risiko mengubah data.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Isian menu Settings berlaku ke seluruh aplikasi" tone="accent">
+                    <p>
+                        Perubahan di <strong>App Settings</strong>, <strong>Keterangan Pendukung</strong>, <strong>Menu Manager</strong>, dan{' '}
+                        <strong>Users</strong> kini langsung terasa di semua halaman. Mengganti nama OPD, label jenis risiko, atau nama entitas
+                        penilai ikut memperbarui risiko yang sudah memakainya; mengubah kriteria, level, atau matriks risiko ikut mengubah tabel
+                        kriteria di formulir, Dashboard, dan cetakan. Setiap Senin pagi aplikasi memeriksa sendiri apakah masih ada isian yang tidak
+                        cocok, dan hasilnya tampil di halaman Backup.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Data Terhapus lebih lengkap">
+                    <p>
+                        Menghapus jenis risiko, entitas penilai, Program Pembangunan Bupati, arahan tahapan, akun di Users, register MR Fraud, laporan
+                        kecurangan, Peta Auditan, penugasan wajib, dan baris rencana PKPT kini tidak lagi permanen: datanya masuk{' '}
+                        <strong>Data Terhapus</strong> dan dapat dipulihkan. Jenis risiko dan entitas penilai yang masih dipakai risiko tidak dapat
+                        dihapus. Akun yang dihapus tidak bisa masuk sampai dipulihkan.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Tombol info di semua isian">
+                    <p>
+                        Tombol bulat kecil <strong>(i)</strong> di samping judul isian kini ada juga di MR Fraud, Lapor Kecurangan, panel Isu, seluruh
+                        halaman PKPT, App Settings, Keterangan Pendukung, Kelola Pre-Test dan Post-Test, penanda tangan CEE dan Data Umum, serta Form
+                        8 sampai 10. Isinya definisi, cara mengisi, dan contoh.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Draf otomatis di formulir panjang">
+                    <p>
+                        Seperti IRS dan IRO, isian yang belum disimpan kini juga dijaga di KRS Pemda, KRS PD, KRO PD, Form CEE 1a sampai 1d, Form 8
+                        sampai 10, Data Umum, register MR Fraud, dan Form Cetak Laporan 11 sampai 14. Bila halaman tertutup tanpa sengaja, isian
+                        muncul lagi saat formulir dibuka. Akun bersama (CEE_Survey dan LAPOR) dan formulir laporan publik sengaja tidak menyimpan
+                        draf, demi kerahasiaan pelapor di perangkat bersama.
+                    </p>
+                </Kotak>
+            </>
+        ),
+    },
+
+    // ────────────────────────────────────────────────────────────────────
+    {
+        id: 'modul-lain',
+        title: 'Modul Lain: MR Fraud, PKPT, Program Bupati, Isu, Pre-Test, dan Graphify',
+        navLabel: '22. Modul Lain',
+        content: (
+            <>
+                <p>
+                    Selain penilaian risiko lima tahap, aplikasi ini memuat beberapa modul pendukung. Ringkasannya di bawah; setiap isian di
+                    modul-modul ini memiliki tombol info <strong>(i)</strong> yang menjelaskan cara mengisinya.
+                </p>
+
+                <Kotak title="MR Fraud (Miscellaneous → MR Fraud)" tone="accent">
+                    <p>
+                        Penilaian risiko kecurangan (Fraud Risk Assessment) mengikuti Perdep BPKP Bidang Investigasi No. 1/2019. Alurnya:{' '}
+                        <strong>Identifikasi Risiko</strong> (kegiatan, tahapan proses, skenario, penyebab, dampak, kelompok delik),{' '}
+                        <strong>Analisis Risiko</strong> (skala inheren, pengendalian yang ada, skala residual), lalu{' '}
+                        <strong>Rencana Tindak Pengendalian</strong>. Hasilnya terkumpul di Register dan Peta Risiko Kecurangan, memakai matriks 5x5
+                        yang sama dengan penilaian risiko biasa. <strong>Kamus Risiko Kecurangan</strong> berisi contoh skenario yang dapat dipakai
+                        sebagai titik awal, dan <strong>Form Cetak FRA</strong> mencetak lampirannya.
+                    </p>
+                    <p className="mt-2">
+                        Laporan dugaan kecurangan dari masyarakat masuk lewat formulir Lapor Kecurangan (terbuka, anonim tetapi bisa dihubungi, atau
+                        anonim penuh) dan ditindaklanjuti di <strong>Rekap Lapor Kejadian Fraud</strong>. Pelapor memantau perkembangannya dengan
+                        nomor tiket.
+                    </p>
+                </Kotak>
+
+                <Kotak title="PKPT Berbasis Risiko (Miscellaneous → PKPT Berbasis Risiko)">
+                    <p>Menyusun Program Kerja Pengawasan Tahunan Inspektorat dari hasil penilaian risiko. Urutannya mengikuti menu:</p>
+                    <SimpleTable
+                        headers={['Langkah', 'Isi']}
+                        rows={[
+                            ['Ikhtisar dan Periode', 'Tahun PKPT, tahun dasar risiko, total belanja langsung APBK, penetapan'],
+                            ['1. Peta Auditan', 'Daftar area pengawasan: SKPK, pagu, Irban, terakhir diawasi'],
+                            ['2. Evaluasi Register Risiko', 'Menilai andal tidaknya skor risiko OPD; skor dievaluasi ulang bila perlu'],
+                            ['3. Kematangan MR dan Bobot', 'Level 1-2 = 40:60, level 3 = 70:30, level 4-5 = 90:10 (register : faktor risiko)'],
+                            [
+                                '4. Faktor Risiko',
+                                'FR1 anggaran 25%, FR2 strategis 25%, FR3 temuan dan kecurangan 20%, FR4 isu 15%, FR5 pertimbangan lain 15%',
+                            ],
+                            ['5. Penugasan Wajib', 'Penugasan amanat peraturan dan area yang tidak dimuat'],
+                            ['6-7. Total Nilai dan Peringkat', 'Zona merah tiap tahun, kuning 2-3 tahun, hijau 4-5 tahun sekali'],
+                            ['8-9. Kebijakan dan Program Kerja', 'Usulan Jakwas dan tabel rencana penugasan (RMP, RPL, hari penugasan)'],
+                        ]}
+                    />
+                    <p className="mt-2">Setiap langkah punya Form Cetak F1 sampai F14.</p>
+                </Kotak>
+
+                <Kotak title="Risiko 100 Program Bupati (Miscellaneous → Risiko 100 Program Bupati)">
+                    <p>
+                        Menautkan risiko yang sudah dinilai (IRS dan IRO) ke 100 program pembangunan Bupati, sehingga terlihat program mana yang sudah
+                        dan belum dijaga risikonya. PIC mengusulkan pengaitan untuk program OPD-nya; Admin meninjau lalu menyetujui atau menolak.
+                        Daftar programnya dikelola di Keterangan Pendukung.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Isu, Masalah &amp; Kejadian">
+                    <p>
+                        Panel di samping kotak Cari pada I_a, II_a, dan III_a. Isinya bahan identifikasi risiko dari RPJMD, Renstra, Renja, media, dan
+                        laporan kejadian, digolongkan menjadi isu strategis, permasalahan, kejadian, dan potensi risiko. PIC melihat dan menambah
+                        butir untuk OPD-nya; butir yang sudah dijadikan risiko ditandai.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Pre-Test dan Post-Test (Video Edukasi)">
+                    <p>
+                        Untuk mengukur pemahaman peserta bimbingan teknis. Panitia membuat pelatihan di halaman Kelola (nama, tanggal, tempat, token
+                        pre-test dan post-test), membuka pendaftaran, lalu peserta masuk dengan token atau memindai QR. Soal ditayangkan di layar
+                        bersama, kemajuan peserta terpantau langsung, dan halaman Hasil menampilkan nilai serta analisis per bagian materi.
+                    </p>
+                </Kotak>
+
+                <Kotak title="Graphify (Utilities → Graphify)">
+                    <p>
+                        Peta pengetahuan aplikasi untuk Admin dan Super Admin: konsep, menu, tabel, dan aturan digambarkan sebagai simpul yang saling
+                        terhubung, sehingga mudah ditelusuri dari mana sebuah angka berasal dan apa saja yang ikut terdampak bila sesuatu diubah. Peta
+                        ini dibangun ulang otomatis setiap malam dan setiap ada pemasangan versi baru.
                     </p>
                 </Kotak>
             </>

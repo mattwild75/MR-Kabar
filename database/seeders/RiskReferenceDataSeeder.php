@@ -206,7 +206,7 @@ class RiskReferenceDataSeeder extends Seeder
         ];
 
         foreach ($names as $kode => $nama) {
-            RiskJenis::updateOrCreate(
+            RiskJenis::withTrashed()->updateOrCreate(
                 ['kode' => (string) $kode],
                 ['nama' => $nama, 'urutan' => $kode]
             );
@@ -268,7 +268,7 @@ class RiskReferenceDataSeeder extends Seeder
         ];
 
         foreach ($names as $i => $nama) {
-            RiskEntitasPenilai::updateOrCreate(
+            RiskEntitasPenilai::withTrashed()->updateOrCreate(
                 ['nama' => $nama],
                 ['urutan' => $i + 1]
             );

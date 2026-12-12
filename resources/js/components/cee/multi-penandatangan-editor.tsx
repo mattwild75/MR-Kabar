@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { PENANDATANGAN_FIELD_INFO } from '@/lib/penandatangan-field-info';
 import { useForm } from '@inertiajs/react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -130,11 +132,17 @@ export function MultiPenandatanganEditor({
                 <p className="text-sm font-medium">Kepala (kolom paling kanan)</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="space-y-1">
-                        <Label>Tempat</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>Tempat</Label>
+                            <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['tempat']} />
+                        </div>
                         <Input value={kepalaForm.data.tempat_pembuatan} onChange={(e) => kepalaForm.setData('tempat_pembuatan', e.target.value)} />
                     </div>
                     <div className="space-y-1">
-                        <Label>Tanggal</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>Tanggal</Label>
+                            <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['tanggal']} />
+                        </div>
                         <Input
                             type="date"
                             value={kepalaForm.data.tanggal_pembuatan}
@@ -142,16 +150,25 @@ export function MultiPenandatanganEditor({
                         />
                     </div>
                     <div className="space-y-1">
-                        <Label>Jabatan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>Jabatan</Label>
+                            <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['jabatan']} />
+                        </div>
                         <Input value={kepalaForm.data[kepalaJabatanField]} onChange={(e) => kepalaForm.setData(kepalaJabatanField, e.target.value)} />
                     </div>
                     <div className="space-y-1">
-                        <Label>Nama</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>Nama</Label>
+                            <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nama']} />
+                        </div>
                         <Input value={kepalaForm.data[kepalaNamaField]} onChange={(e) => kepalaForm.setData(kepalaNamaField, e.target.value)} />
                     </div>
                     {kepalaNip !== undefined && (
                         <div className="space-y-1">
-                            <Label>NIP</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>NIP</Label>
+                                <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nip']} />
+                            </div>
                             <Input
                                 value={kepalaForm.data.nip_kepala_dinas}
                                 onChange={(e) => kepalaForm.setData('nip_kepala_dinas', e.target.value)}
@@ -175,15 +192,24 @@ export function MultiPenandatanganEditor({
                 {signatories.map((s, i) => (
                     <div key={i} className="grid grid-cols-1 gap-2 rounded-md border p-3 sm:grid-cols-[1fr_1fr_1fr_auto]">
                         <div className="space-y-1">
-                            <Label className="text-xs">Jabatan</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label className="text-xs">Jabatan</Label>
+                                <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['jabatan']} />
+                            </div>
                             <Input value={s.jabatan} onChange={(e) => updateSignatory(i, 'jabatan', e.target.value)} placeholder="mis. Sekretaris" />
                         </div>
                         <div className="space-y-1">
-                            <Label className="text-xs">Nama</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label className="text-xs">Nama</Label>
+                                <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nama']} />
+                            </div>
                             <Input value={s.nama} onChange={(e) => updateSignatory(i, 'nama', e.target.value)} placeholder="Nama lengkap & gelar" />
                         </div>
                         <div className="space-y-1">
-                            <Label className="text-xs">NIP</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label className="text-xs">NIP</Label>
+                                <FieldInfoPopover text={PENANDATANGAN_FIELD_INFO['nip']} />
+                            </div>
                             <Input value={s.nip} onChange={(e) => updateSignatory(i, 'nip', e.target.value)} placeholder="NIP" />
                         </div>
                         <div className="flex items-end">

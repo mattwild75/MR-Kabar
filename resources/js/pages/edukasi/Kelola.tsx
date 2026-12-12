@@ -3,10 +3,12 @@ import { KUNCI_TERSEMBUNYI, TombolKunci } from '@/components/edukasi/tombol-kunc
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import AppLayout from '@/layouts/app-layout';
+import { EDUKASI_KELOLA_FIELD_INFO } from '@/lib/edukasi-kelola-field-info';
 import { formatDetik } from '@/lib/tes-edukasi';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import {
@@ -241,7 +243,10 @@ function DialogBagikan({ sesi, onTutup }: { sesi: Sesi; onTutup: () => void }) {
                     />
                 </div>
                 <div className="space-y-1.5">
-                    <Label>Tautan</Label>
+                    <div className="flex items-center gap-1.5">
+                        <Label>Tautan</Label>
+                        <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['tautan']} />
+                    </div>
                     <div className="flex gap-2">
                         <Input readOnly value={tautan} onFocus={(e) => e.target.select()} className="font-mono text-xs" />
                         <Button type="button" variant="outline" onClick={salin}>
@@ -364,7 +369,10 @@ function DialogPelatihan({ pelatihan, onTutup }: { pelatihan: Pelatihan | null; 
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-1.5">
-                        <Label htmlFor="nama">Nama pelatihan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label htmlFor="nama">Nama pelatihan</Label>
+                            <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['nama']} />
+                        </div>
                         <Input
                             id="nama"
                             value={data.nama}
@@ -376,19 +384,28 @@ function DialogPelatihan({ pelatihan, onTutup }: { pelatihan: Pelatihan | null; 
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
-                            <Label htmlFor="tanggal">Tanggal</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label htmlFor="tanggal">Tanggal</Label>
+                                <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['tanggal']} />
+                            </div>
                             <Input id="tanggal" type="date" value={data.tanggal} onChange={(e) => setData('tanggal', e.target.value)} />
                             <InputError message={errors.tanggal} />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="tempat">Tempat</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label htmlFor="tempat">Tempat</Label>
+                                <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['tempat']} />
+                            </div>
                             <Input id="tempat" value={data.tempat} onChange={(e) => setData('tempat', e.target.value)} />
                             <InputError message={errors.tempat} />
                         </div>
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
-                            <Label htmlFor="token_pre">Token pre-test</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label htmlFor="token_pre">Token pre-test</Label>
+                                <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['token_pre']} />
+                            </div>
                             <Input
                                 id="token_pre"
                                 value={data.token_pre}
@@ -401,7 +418,10 @@ function DialogPelatihan({ pelatihan, onTutup }: { pelatihan: Pelatihan | null; 
                             <InputError message={errors.token_pre} />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="token_post">Token post-test</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label htmlFor="token_post">Token post-test</Label>
+                                <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['token_post']} />
+                            </div>
                             <Input
                                 id="token_post"
                                 value={data.token_post}
@@ -634,7 +654,10 @@ function DialogSoal({ soal, bagian, onTutup }: { soal: Soal; bagian: Record<stri
                     </DialogHeader>
                     <div className="grid gap-3 sm:grid-cols-[12rem_1fr]">
                         <div className="space-y-1.5">
-                            <Label>Bagian</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Bagian</Label>
+                                <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['bagian']} />
+                            </div>
                             <select
                                 value={data.bagian}
                                 onChange={(e) => setData('bagian', Number(e.target.value))}
@@ -648,13 +671,19 @@ function DialogSoal({ soal, bagian, onTutup }: { soal: Soal; bagian: Record<stri
                             </select>
                         </div>
                         <div className="space-y-1.5">
-                            <Label>Indikator</Label>
+                            <div className="flex items-center gap-1.5">
+                                <Label>Indikator</Label>
+                                <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['indikator']} />
+                            </div>
                             <Input value={data.indikator} onChange={(e) => setData('indikator', e.target.value)} />
                             <InputError message={errors.indikator} />
                         </div>
                     </div>
                     <div className="space-y-1.5">
-                        <Label>Pertanyaan</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>Pertanyaan</Label>
+                            <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['pertanyaan']} />
+                        </div>
                         <Textarea value={data.pertanyaan} onChange={(e) => setData('pertanyaan', e.target.value)} rows={3} />
                         <InputError message={errors.pertanyaan} />
                     </div>
@@ -676,7 +705,10 @@ function DialogSoal({ soal, bagian, onTutup }: { soal: Soal; bagian: Record<stri
                     })}
                     <p className="text-muted-foreground text-xs">Pilihan yang bulatannya terisi adalah kunci jawaban.</p>
                     <div className="space-y-1.5">
-                        <Label>Pembahasan (tampil di layar tayang sesudah soal ditutup)</Label>
+                        <div className="flex items-center gap-1.5">
+                            <Label>Pembahasan (tampil di layar tayang sesudah soal ditutup)</Label>
+                            <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['pembahasan']} />
+                        </div>
                         <Textarea value={data.pembahasan} onChange={(e) => setData('pembahasan', e.target.value)} rows={3} />
                     </div>
                     <DialogFooter>
@@ -743,7 +775,10 @@ function FormVideo({ jenis, info }: { jenis: 'pre' | 'post'; info: InfoVideo | n
                 </p>
             )}
             <div className="space-y-1.5">
-                <Label>Berkas MP4</Label>
+                <div className="flex items-center gap-1.5">
+                    <Label>Berkas MP4</Label>
+                    <FieldInfoPopover text={EDUKASI_KELOLA_FIELD_INFO['berkas_mp4']} />
+                </div>
                 <Input type="file" accept="video/mp4" onChange={(e) => setData('berkas', e.target.files?.[0] ?? null)} />
                 {progress && <p className="text-muted-foreground text-xs">Mengunggah {progress.percentage}%</p>}
                 <InputError message={errors.berkas} />

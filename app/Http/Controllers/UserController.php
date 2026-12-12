@@ -67,6 +67,9 @@ class UserController extends Controller
             'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', Password::defaults()],
             'role' => ['required', Rule::exists('roles', 'name'), Rule::notIn($forbiddenRoles)],
+        ], [
+            'username.unique' => 'Username ini sudah dipakai, termasuk oleh akun di menu Data Terhapus. Bila yang dimaksud akun lama, pulihkan dari sana.',
+            'email.unique' => 'Email ini sudah dipakai, termasuk oleh akun di menu Data Terhapus. Bila yang dimaksud akun lama, pulihkan dari sana.',
         ]);
 
         $user = User::create([
@@ -117,6 +120,9 @@ class UserController extends Controller
             'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', Password::defaults()],
             'role' => ['required', Rule::exists('roles', 'name'), Rule::notIn($forbiddenRoles)],
+        ], [
+            'username.unique' => 'Username ini sudah dipakai, termasuk oleh akun di menu Data Terhapus. Bila yang dimaksud akun lama, pulihkan dari sana.',
+            'email.unique' => 'Email ini sudah dipakai, termasuk oleh akun di menu Data Terhapus. Bila yang dimaksud akun lama, pulihkan dari sana.',
         ]);
 
         $user->update([
@@ -149,7 +155,7 @@ class UserController extends Controller
 
         $user->delete();
 
-        return redirect()->route('users.index')->with('success', 'User berhasil dihapus.');
+        return redirect()->route('users.index')->with('success', 'User dipindahkan ke Data Terhapus. Akun itu tidak bisa masuk lagi sampai dipulihkan.');
     }
 
     public function resetPassword(Request $request, User $user)

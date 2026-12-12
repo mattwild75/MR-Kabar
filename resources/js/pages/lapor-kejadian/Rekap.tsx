@@ -385,7 +385,8 @@ export default function LaporKejadianRekap({ laporan, filters, opdList, statuses
                                             <AlertDialogHeader>
                                                 <AlertDialogTitle>Hapus laporan ini?</AlertDialogTitle>
                                                 <AlertDialogDescription>
-                                                    Laporan kejadian dari "{l.nama_lengkap}" akan dihapus. Tindakan ini tidak dapat dibatalkan.
+                                                    Laporan kejadian dari "{l.nama_lengkap}" akan dipindahkan ke Data Terhapus dan bisa dipulihkan
+                                                    dari sana.
                                                 </AlertDialogDescription>
                                             </AlertDialogHeader>
                                             <AlertDialogFooter>

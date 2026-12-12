@@ -34,7 +34,7 @@ class LaporanKejadianSeeder extends Seeder
             }
         }
 
-        $user = User::firstOrCreate(
+        $user = User::withTrashed()->firstOrCreate(
             ['username' => 'LAPOR'],
             [
                 'name' => 'Lapor Kejadian Risiko (Akun Bersama)',

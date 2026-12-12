@@ -18,7 +18,9 @@ use Illuminate\Console\Command;
  * - Jenis Risiko, Entitas Penilai, dan nama OPD yang tidak ada di daftarnya —
  *   hanya dilaporkan, karena pilihan penggantinya keputusan manusia.
  *
- * Tanpa --terapkan perintah ini hanya membaca.
+ * Tanpa --terapkan perintah ini hanya membaca. Kode keluarnya gagal (1) bila
+ * masih ada selisih, sehingga pemeriksaan mingguan di routes/console.php
+ * melaporkannya di halaman Backup.
  *
  *   php artisan pengaturan:periksa
  *   php artisan pengaturan:periksa --terapkan
@@ -49,10 +51,25 @@ class PeriksaPengaturan extends Command
             }
         }
 
+        $sisaSkala = array_sum($skala);
         if ($this->option('terapkan') && $skala !== []) {
             $diubah = $penyebar->selaraskanSkala()['perubahan'];
             $this->info('Diselaraskan: '.array_sum($diubah).' isian skala.');
+            $sisaSkala = 0;
         }
+
+        $sisa = $sisaSkala
+            + array_sum($hasil['jenis_tak_dikenal'])
+            + array_sum($hasil['entitas_tak_dikenal'])
+            + array_sum($hasil['opd_tak_dikenal']);
+
+        if ($sisa > 0) {
+            $this->warn("Masih ada {$sisa} isian yang tidak cocok dengan Keterangan Pendukung.");
+
+            return self::FAILURE;
+        }
+
+        $this->info('Semua isian cocok dengan Keterangan Pendukung.');
 
         return self::SUCCESS;
     }

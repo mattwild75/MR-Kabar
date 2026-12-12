@@ -1,10 +1,14 @@
+import { StatusDraf } from '@/components/status-draf';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import FieldInfoPopover from '@/components/ui/field-info-popover';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { pastikanTersimpan, useDrafIsian } from '@/hooks/use-draf-formulir';
+import { FRAUD_FIELD_INFO } from '@/lib/fraud-field-info';
 import { router } from '@inertiajs/react';
 import { BookMarked, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -97,6 +101,15 @@ export function FormRisiko({
 
     const ubah = (kunci: keyof Nilai, v: unknown) => setNilai((n) => ({ ...n, [kunci]: v }));
 
+    // Draf otomatis per baris selama dialog terbuka. Sesudah efek pengisian
+    // di atas, supaya draf yang dipulihkan menimpa isian awal baris.
+    const { hapusDraf, statusDraf, komponen, tampilkanStatus } = useDrafIsian(
+        `fraud-risiko-${baris?.id ?? 'baru'}`,
+        nilai,
+        (d) => setNilai(d),
+        terbuka,
+    );
+
     const simpan = () => {
         setMenyimpan(true);
 
@@ -111,8 +124,10 @@ export function FormRisiko({
 
         const selesai = {
             preserveScroll: true,
-            onSuccess: () => {
+            onSuccess: (halaman: { component: string }) => {
+                if (!pastikanTersimpan(halaman, komponen)) return;
                 toast.success(baris ? 'Risiko diperbarui.' : 'Risiko ditambahkan.');
+                hapusDraf();
                 tutup();
             },
             onError: (e: Record<string, string>) => toast.error(Object.values(e)[0] ?? 'Gagal menyimpan.'),
@@ -154,7 +169,10 @@ export function FormRisiko({
                         <>
                             {shared.isAdmin && (
                                 <div>
-                                    <Label>Perangkat Daerah</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Perangkat Daerah</Label>
+                                        <FieldInfoPopover text={FRAUD_FIELD_INFO['opd_id']} />
+                                    </div>
                                     <Select value={nilai.opd_id} onValueChange={(v) => ubah('opd_id', v)}>
                                         <SelectTrigger>
                                             <SelectValue placeholder="Pilih Perangkat Daerah" />
@@ -171,7 +189,10 @@ export function FormRisiko({
                             )}
 
                             <div>
-                                <Label>Kegiatan / Proses Bisnis yang Dinilai</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Kegiatan / Proses Bisnis yang Dinilai</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['kegiatan_dinilai']} />
+                                </div>
                                 <Input
                                     value={nilai.kegiatan_dinilai}
                                     onChange={(e) => ubah('kegiatan_dinilai', e.target.value)}
@@ -184,7 +205,10 @@ export function FormRisiko({
                             </div>
 
                             <div>
-                                <Label>Tahapan Proses</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Tahapan Proses</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['tahapan_proses']} />
+                                </div>
                                 <Input
                                     list="fraud-tahapan-saran"
                                     value={nilai.tahapan_proses}
@@ -206,7 +230,10 @@ export function FormRisiko({
 
                             <div>
                                 <div className="mb-1 flex items-center justify-between">
-                                    <Label>Nama Risiko *</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Nama Risiko *</Label>
+                                        <FieldInfoPopover text={FRAUD_FIELD_INFO['nama_risiko']} />
+                                    </div>
                                     {kamus.length > 0 && (
                                         <button
                                             type="button"
@@ -222,7 +249,10 @@ export function FormRisiko({
                             </div>
 
                             <div>
-                                <Label>Skenario Risiko</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Skenario Risiko</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['skenario_risiko']} />
+                                </div>
                                 <Textarea
                                     rows={3}
                                     value={nilai.skenario_risiko}
@@ -232,17 +262,26 @@ export function FormRisiko({
                             </div>
 
                             <div>
-                                <Label>Uraian Penyebab</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Uraian Penyebab</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['uraian_penyebab']} />
+                                </div>
                                 <Textarea rows={3} value={nilai.uraian_penyebab} onChange={(e) => ubah('uraian_penyebab', e.target.value)} />
                             </div>
 
                             <div>
-                                <Label>Uraian Dampak</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Uraian Dampak</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['uraian_dampak']} />
+                                </div>
                                 <Textarea rows={3} value={nilai.uraian_dampak} onChange={(e) => ubah('uraian_dampak', e.target.value)} />
                             </div>
 
                             <div>
-                                <Label>Kelompok Risiko</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Kelompok Risiko</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['kelompok_risiko']} />
+                                </div>
                                 <p className="text-muted-foreground mb-2 text-xs">
                                     Tujuh delik tindak pidana korupsi menurut UU No. 31/1999 jo. UU No. 20/2001. Boleh lebih dari satu.
                                 </p>
@@ -274,9 +313,15 @@ export function FormRisiko({
                                     <SkalaPilih
                                         label="Skor Probabilitas"
                                         nilai={nilai.probabilitas_inheren}
+                                        info={FRAUD_FIELD_INFO['probabilitas_inheren']}
                                         ubah={(v) => ubah('probabilitas_inheren', v)}
                                     />
-                                    <SkalaPilih label="Skor Dampak" nilai={nilai.dampak_inheren} ubah={(v) => ubah('dampak_inheren', v)} />
+                                    <SkalaPilih
+                                        label="Skor Dampak"
+                                        nilai={nilai.dampak_inheren}
+                                        info={FRAUD_FIELD_INFO['dampak_inheren']}
+                                        ubah={(v) => ubah('dampak_inheren', v)}
+                                    />
                                 </div>
                             </fieldset>
 
@@ -284,7 +329,10 @@ export function FormRisiko({
                                 <legend className="px-1 text-sm font-medium">Pengendalian Terpasang</legend>
                                 <div className="grid gap-3 sm:grid-cols-2">
                                     <div>
-                                        <Label>Ada / Belum Ada</Label>
+                                        <div className="flex items-center gap-1.5">
+                                            <Label>Ada / Belum Ada</Label>
+                                            <FieldInfoPopover text={FRAUD_FIELD_INFO['pengendalian_ada']} />
+                                        </div>
                                         <Select value={nilai.pengendalian_ada} onValueChange={(v) => ubah('pengendalian_ada', v)}>
                                             <SelectTrigger>
                                                 <SelectValue placeholder="Pilih" />
@@ -299,7 +347,10 @@ export function FormRisiko({
                                         </Select>
                                     </div>
                                     <div>
-                                        <Label>Memadai / Belum Memadai</Label>
+                                        <div className="flex items-center gap-1.5">
+                                            <Label>Memadai / Belum Memadai</Label>
+                                            <FieldInfoPopover text={FRAUD_FIELD_INFO['pengendalian_memadai']} />
+                                        </div>
                                         <Select value={nilai.pengendalian_memadai} onValueChange={(v) => ubah('pengendalian_memadai', v)}>
                                             <SelectTrigger>
                                                 <SelectValue placeholder="Pilih" />
@@ -315,7 +366,10 @@ export function FormRisiko({
                                     </div>
                                 </div>
                                 <div className="mt-3">
-                                    <Label>Uraian Pengendalian</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Uraian Pengendalian</Label>
+                                        <FieldInfoPopover text={FRAUD_FIELD_INFO['pengendalian_uraian']} />
+                                    </div>
                                     <Textarea
                                         rows={3}
                                         value={nilai.pengendalian_uraian}
@@ -330,9 +384,15 @@ export function FormRisiko({
                                     <SkalaPilih
                                         label="Skor Probabilitas"
                                         nilai={nilai.probabilitas_residual}
+                                        info={FRAUD_FIELD_INFO['probabilitas_residual']}
                                         ubah={(v) => ubah('probabilitas_residual', v)}
                                     />
-                                    <SkalaPilih label="Skor Dampak" nilai={nilai.dampak_residual} ubah={(v) => ubah('dampak_residual', v)} />
+                                    <SkalaPilih
+                                        label="Skor Dampak"
+                                        nilai={nilai.dampak_residual}
+                                        info={FRAUD_FIELD_INFO['dampak_residual']}
+                                        ubah={(v) => ubah('dampak_residual', v)}
+                                    />
                                 </div>
                             </fieldset>
 
@@ -346,16 +406,25 @@ export function FormRisiko({
                     {tahap === 'rtp' && (
                         <>
                             <div>
-                                <Label>Pernyataan Penyebab</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Pernyataan Penyebab</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['pernyataan_penyebab']} />
+                                </div>
                                 <Textarea rows={3} value={nilai.pernyataan_penyebab} onChange={(e) => ubah('pernyataan_penyebab', e.target.value)} />
                             </div>
                             <div>
-                                <Label>Rencana Pengendalian / Mitigasi Risiko</Label>
+                                <div className="flex items-center gap-1.5">
+                                    <Label>Rencana Pengendalian / Mitigasi Risiko</Label>
+                                    <FieldInfoPopover text={FRAUD_FIELD_INFO['rencana_mitigasi']} />
+                                </div>
                                 <Textarea rows={4} value={nilai.rencana_mitigasi} onChange={(e) => ubah('rencana_mitigasi', e.target.value)} />
                             </div>
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <div>
-                                    <Label>Jadwal Pelaksanaan Mitigasi</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Jadwal Pelaksanaan Mitigasi</Label>
+                                        <FieldInfoPopover text={FRAUD_FIELD_INFO['jadwal_mitigasi']} />
+                                    </div>
                                     <Input
                                         value={nilai.jadwal_mitigasi}
                                         onChange={(e) => ubah('jadwal_mitigasi', e.target.value)}
@@ -363,7 +432,10 @@ export function FormRisiko({
                                     />
                                 </div>
                                 <div>
-                                    <Label>Penanggung Jawab</Label>
+                                    <div className="flex items-center gap-1.5">
+                                        <Label>Penanggung Jawab</Label>
+                                        <FieldInfoPopover text={FRAUD_FIELD_INFO['penanggung_jawab']} />
+                                    </div>
                                     <Input value={nilai.penanggung_jawab} onChange={(e) => ubah('penanggung_jawab', e.target.value)} />
                                 </div>
                             </div>
@@ -372,6 +444,7 @@ export function FormRisiko({
                 </div>
 
                 <DialogFooter>
+                    {tampilkanStatus && <StatusDraf status={statusDraf} className="mt-2 sm:mt-0 sm:mr-auto" />}
                     <Button variant="outline" onClick={tutup}>
                         Batal
                     </Button>
@@ -479,10 +552,13 @@ function PemungutKamus({
     );
 }
 
-function SkalaPilih({ label, nilai, ubah }: { label: string; nilai: string; ubah: (v: string) => void }) {
+function SkalaPilih({ label, nilai, ubah, info }: { label: string; nilai: string; ubah: (v: string) => void; info?: string }) {
     return (
         <div>
-            <Label>{label}</Label>
+            <div className="flex items-center gap-1.5">
+                <Label>{label}</Label>
+                {info && <FieldInfoPopover text={info} />}
+            </div>
             <Select value={nilai} onValueChange={ubah}>
                 <SelectTrigger>
                     <SelectValue placeholder="1 - 5" />
