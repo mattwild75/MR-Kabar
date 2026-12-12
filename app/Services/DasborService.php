@@ -302,6 +302,186 @@ class DasborService
         ];
     }
 
+    // ── Seksi 1b: Rincian empat kartu Ringkasan ──────────────────────────
+
+    /**
+     * Isi panel yang terbuka saat salah satu dari empat kartu Ringkasan
+     * diklik (12 Desember 2026). Tiap panel menjawab pertanyaan lanjutan dari
+     * angkanya: dari mana angka itu, siapa yang belum, dan ke mana harus
+     * pergi untuk melengkapinya.
+     *
+     * Semuanya diturunkan dari baris dan hitungan yang SAMA dengan kartunya
+     * ($rows dan $kepatuhan yang juga dipakai buildRingkasan()), sehingga
+     * jumlah di panel selalu cocok dengan angka di kartu. Kartu "Risiko
+     * Prioritas" dan "RTP Selesai Disusun" berbagi satu daftar risiko
+     * prioritas; tampilannya yang mengelompokkan dengan cara berbeda.
+     *
+     * @param  Collection<int, array<string, mixed>>  $rows  baris risiko tahun dan OPD terpilih (rowsForTahun)
+     * @param  array<int, array<string, mixed>>  $kepatuhan  hasil buildKepatuhan() untuk tahun dan OPD yang sama
+     * @return array{total: array<string, mixed>, prioritas: array<string, mixed>, kepatuhan: list<array<string, mixed>>}
+     */
+    public function buildRincianRingkasan(Collection $rows, array $kepatuhan, int $tahun, ?int $opdId): array
+    {
+        return [
+            'total' => $this->rincianTotalRisiko($rows, $tahun, $opdId),
+            'prioritas' => $this->rincianRisikoPrioritas($rows, $tahun),
+            'kepatuhan' => $this->rincianKepatuhan($rows, $kepatuhan, $tahun),
+        ];
+    }
+
+    /**
+     * Kartu "Total Risiko Teridentifikasi": sebaran per tingkatan (dengan
+     * angka tahun lalu, supaya selisih di kartu terbaca asalnya), per level
+     * risiko, per perangkat daerah pemilik, dan — hanya pada lingkup "Semua
+     * OPD" — perangkat daerah yang belum mengidentifikasi satu risiko pun.
+     *
+     * Perangkat daerah dihitung menurut akun penyusunnya (owner_opd_nama),
+     * sama dengan widget Ranking Eksposur, bukan label "Pemerintah Kabupaten"
+     * yang dipasang pada risiko Strategis Pemda.
+     *
+     * @param  Collection<int, array<string, mixed>>  $rows
+     * @return array<string, mixed>
+     */
+    private function rincianTotalRisiko(Collection $rows, int $tahun, ?int $opdId): array
+    {
+        $saringOpd = $opdId ? "&opd_id={$opdId}" : '';
+
+        // Sumber yang sama dengan buildPembanding(), jadi jumlah per tingkat
+        // tahun lalu selalu berjumlah sama dengan angka "vs tahun lalu".
+        $lalu = $this->skalaRowsForTren($tahun - 1, $opdId);
+        $tipeDariSumber = array_flip(self::RTP_SUMBER_TIPE_BY_TIPE);
+        $laluPerTingkat = $lalu->countBy(fn ($r) => $tipeDariSumber[$r['rtp_sumber_tipe']] ?? '');
+
+        $tingkat = collect(self::URL_INDEX_BY_TIPE)->map(fn ($url, $tipe) => [
+            'tingkat' => $tipe,
+            'jumlah' => $rows->where('tipe', $tipe)->count(),
+            'tahun_lalu' => $lalu->isEmpty() ? null : (int) ($laluPerTingkat[$tipe] ?? 0),
+            'url' => "{$url}?tahun={$tahun}{$saringOpd}",
+        ])->values()->all();
+
+        $level = $this->riskRef->riskLevelsOrdered()->map(fn ($l) => [
+            'label' => $l->label,
+            'warna_class' => $l->warna_class,
+            'jumlah' => $rows->filter(fn ($r) => $r['skala_risiko'] !== null
+                && $r['skala_risiko'] >= $l->skala_min && $r['skala_risiko'] <= $l->skala_max)->count(),
+        ])->values()->all();
+
+        $opd = $rows->groupBy(fn ($r) => (int) ($r['opd_id'] ?? 0))
+            ->map(fn ($g, $id) => [
+                'opd_id' => $id ?: null,
+                'opd_nama' => $g->first()['owner_opd_nama'],
+                'jumlah' => $g->count(),
+                'prioritas' => $g->filter(fn ($r) => $this->riskRef->adalahRisikoPrioritas($r['skala_risiko'] ?? null))->count(),
+                'belum_dianalisis' => $g->whereNull('skala_risiko')->count(),
+                'url' => "/data-risiko-gabungan?tahun={$tahun}".($id ? "&opd_id={$id}" : ''),
+            ])
+            ->sortBy([['jumlah', 'desc'], ['opd_nama', 'asc']])
+            ->values()
+            ->all();
+
+        $opdBerisiko = $rows->pluck('opd_id')->filter()->unique()->flip();
+        $opdBelum = $opdId ? [] : Opd::orderBy('nama')->get(['id', 'nama'])
+            ->reject(fn ($o) => $opdBerisiko->has($o->id))
+            ->map(fn ($o) => [
+                'opd_id' => $o->id,
+                'opd_nama' => $o->nama,
+                // Identifikasi perangkat daerah dimulai dari IRS PD.
+                'url' => "/irs_pd?opd_id={$o->id}&tahun={$tahun}",
+            ])
+            ->values()
+            ->all();
+
+        return [
+            'tingkat' => $tingkat,
+            'level' => $level,
+            'belum_dianalisis' => $rows->whereNull('skala_risiko')->count(),
+            'opd' => $opd,
+            'opd_belum' => $opdBelum,
+            'url' => "/data-risiko-gabungan?tahun={$tahun}{$saringOpd}",
+        ];
+    }
+
+    /**
+     * Daftar risiko prioritas untuk kartu "Risiko Prioritas" dan "RTP
+     * Selesai Disusun". "RTP terisi" memakai aturan yang sama persis dengan
+     * buildRingkasan() — kolom RENCANA TINDAK PENGENDALIAN tidak kosong —
+     * supaya jumlahnya cocok dengan angka di kartu.
+     *
+     * Ditambah tiga hal yang tidak ada di widget Daftar Risiko Prioritas:
+     * Skala Risiko Target beserta apakah target itu sudah di dalam Selera
+     * Risiko, respon AAMSA yang tertulis di RTP-nya, dan apakah RTP-nya sudah
+     * mulai dipantau di Form 8-9 tahun ini.
+     *
+     * @param  Collection<int, array<string, mixed>>  $rows
+     * @return array{ambang: int, risiko: list<array<string, mixed>>}
+     */
+    private function rincianRisikoPrioritas(Collection $rows, int $tahun): array
+    {
+        $dipantau = MonitoringRtp::where('tahun_penilaian', $tahun)
+            ->whereIn('rtp_sumber_tipe', array_values(self::RTP_SUMBER_TIPE_BY_TIPE))
+            ->get(['rtp_sumber_tipe', 'rtp_sumber_id'])
+            ->map(fn ($m) => $m->rtp_sumber_tipe.':'.$m->rtp_sumber_id)
+            ->flip();
+
+        $risiko = $rows
+            ->filter(fn ($r) => $this->riskRef->adalahRisikoPrioritas($r['skala_risiko'] ?? null))
+            ->sortBy([['skala_risiko', 'desc'], ['opd_nama', 'asc']])
+            ->map(function ($r) use ($dipantau) {
+                $rtp = trim((string) ($r['rencana_tindak_pengendalian'] ?? ''));
+                $target = $r['skala_risiko_target'];
+
+                return [
+                    'id' => $r['id'],
+                    'tipe' => $r['tipe'],
+                    'opd_nama' => $r['opd_nama'],
+                    'kode_risiko' => $r['kode_risiko'],
+                    'uraian_risiko' => $r['uraian_risiko'],
+                    'skala_risiko' => $r['skala_risiko'],
+                    'skala_target' => $target,
+                    'target_dalam_selera' => $target === null ? null : ! $this->riskRef->adalahRisikoPrioritas($target),
+                    'rtp_terisi' => $rtp !== '',
+                    'respon' => array_column($this->kategoriRespon($rtp), 'kategori'),
+                    'dipantau' => $dipantau->has((self::RTP_SUMBER_TIPE_BY_TIPE[$r['tipe']] ?? '').':'.$r['id']),
+                    'url' => $this->urlKeBarisRisiko($r['tipe'], $r['id'], $r['tahun'] ?? null),
+                ];
+            })
+            ->values()
+            ->all();
+
+        return ['ambang' => $this->riskRef->ambangSeleraRisiko(), 'risiko' => $risiko];
+    }
+
+    /**
+     * Kartu "Kepatuhan Pelaporan": status tiap perangkat daerah dari
+     * buildKepatuhan() — yang juga menjadi dasar angka kartunya — ditambah
+     * jumlah risikonya dan tautan langsung ke Form 8-9 dan Form 10 perangkat
+     * daerah itu. Urutannya yang perlu ditindaklanjuti lebih dulu: belum,
+     * sebagian, lengkap, lalu yang tidak wajib.
+     *
+     * @param  Collection<int, array<string, mixed>>  $rows
+     * @param  array<int, array<string, mixed>>  $kepatuhan
+     * @return list<array<string, mixed>>
+     */
+    private function rincianKepatuhan(Collection $rows, array $kepatuhan, int $tahun): array
+    {
+        $risikoPerOpd = $rows->countBy(fn ($r) => (int) ($r['opd_id'] ?? 0));
+        $urutan = ['belum' => 0, 'sebagian' => 1, 'lengkap' => 2, 'n/a' => 3];
+
+        return collect($kepatuhan)
+            ->map(fn ($k) => [
+                ...$k,
+                'risiko' => (int) ($risikoPerOpd[$k['opd_id']] ?? 0),
+                'url_monitoring' => "/monitoring-evaluasi/8-9?opd_id={$k['opd_id']}&tahun={$tahun}",
+                'url_pencatatan' => "/monitoring-evaluasi/10?opd_id={$k['opd_id']}&tahun={$tahun}",
+            ])
+            ->sortBy([
+                fn ($a, $b) => ($urutan[$a['status']] ?? 9) <=> ($urutan[$b['status']] ?? 9),
+                fn ($a, $b) => strcmp((string) $a['opd_nama'], (string) $b['opd_nama']),
+            ])
+            ->values()
+            ->all();
+    }
+
     // ── Seksi 2.1: Matriks Risiko 5x5 ────────────────────────────────────
 
     /**

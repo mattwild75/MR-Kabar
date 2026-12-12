@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import JadwalPenilaianWidget, { type JadwalArahan } from '@/components/ui/jadwal-penilaian-widget';
 import LingkunganPengendalianWidget, { type RingkasanCee } from '@/components/ui/lingkungan-pengendalian-widget';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import RincianRingkasanDialog, { WARNA_RESPON, type JenisRincian, type RincianRingkasan } from '@/components/ui/rincian-ringkasan-dialog';
 import SaatTerlihat from '@/components/ui/saat-terlihat';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useIsLapor } from '@/hooks/use-viewer';
@@ -86,6 +87,7 @@ function KartuStat({
     selisih,
     tahunLalu,
     turunBaik = false,
+    onBuka,
 }: {
     label: string;
     nilai: React.ReactNode;
@@ -97,6 +99,8 @@ function KartuStat({
     tahunLalu?: number;
     /** true bila turun adalah kabar baik (mis. risiko prioritas) */
     turunBaik?: boolean;
+    /** Bila diisi, kartu dapat diklik untuk membuka panel rinciannya. */
+    onBuka?: () => void;
 }) {
     const W = {
         sky: { garis: 'border-l-sky-500', ikon: 'bg-sky-500/12 text-sky-600 dark:text-sky-400' },
@@ -117,9 +121,9 @@ function KartuStat({
             </span>
         );
     }
-    return (
-        <Card className={`border-l-4 ${W.garis} transition-shadow hover:shadow-md`}>
-            <CardContent className="flex items-start justify-between gap-3 p-4">
+    const kartu = (
+        <Card className={`h-full border-l-4 ${W.garis} transition-shadow ${onBuka ? 'group-hover:shadow-md' : 'hover:shadow-md'}`}>
+            <CardContent className="flex h-full items-start justify-between gap-3 p-4">
                 <div className="min-w-0">
                     <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">{label}</p>
                     <p className="mt-1.5 text-3xl font-semibold tracking-tight tabular-nums">{nilai}</p>
@@ -130,9 +134,32 @@ function KartuStat({
                         </div>
                     )}
                 </div>
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${W.ikon} [&>svg]:h-4 [&>svg]:w-4`}>{icon}</span>
+                <div className="flex shrink-0 flex-col items-end justify-between gap-3 self-stretch">
+                    <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${W.ikon} [&>svg]:h-4 [&>svg]:w-4`}>{icon}</span>
+                    {onBuka && (
+                        <span className="text-muted-foreground group-hover:text-foreground inline-flex items-center gap-0.5 text-[11px] font-medium whitespace-nowrap transition-colors motion-reduce:transition-none">
+                            Rincian
+                            <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                        </span>
+                    )}
+                </div>
             </CardContent>
         </Card>
+    );
+    if (!onBuka) {
+        return kartu;
+    }
+    // Seluruh kartu menjadi satu tombol: dapat diklik di mana saja, dicapai
+    // dengan Tab, dan dibuka dengan Enter atau Spasi.
+    return (
+        <button
+            type="button"
+            onClick={onBuka}
+            aria-haspopup="dialog"
+            className="group focus-visible:ring-ring focus-visible:ring-offset-background h-full w-full cursor-pointer rounded-lg text-left focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+        >
+            {kartu}
+        </button>
     );
 }
 
@@ -186,17 +213,6 @@ interface DistribusiPenyebabItem extends DistribusiKategoriItem {
 
 /** Sebaran per respon risiko RTP (AAMSA); kelompok = nama respon. */
 type DistribusiResponItem = DistribusiKategoriItem;
-
-// Sama dengan warna badge respon di components/ui/rtp-category-text.tsx.
-const WARNA_RESPON: Record<string, string> = {
-    Avoid: '#dc2626',
-    Abate: '#2563eb',
-    Mitigate: '#f59e0b',
-    'Share/Transfer': '#9333ea',
-    Accept: '#64748b',
-    'Belum dikategorikan': '#94a3b8',
-    'Belum ada RTP': '#78716c',
-};
 
 const WARNA_KELOMPOK_PENYEBAB: Record<DistribusiPenyebabItem['kelompok'], string> = {
     Internal: '#0ea5e9',
@@ -312,6 +328,8 @@ interface PageProps {
     jadwalPenilaian: JadwalArahan[];
     ringkasan: Ringkasan;
     pembanding: Pembanding | null;
+    /** Isi panel saat salah satu dari empat kartu Ringkasan diklik. */
+    rincianRingkasan: RincianRingkasan;
     matriks: Record<string, number>;
     matriksDetail: Record<string, MatriksDetailRisiko[]>;
     matrixCells: MatrixCellItem[];
@@ -541,6 +559,7 @@ export default function Dashboard({
     jadwalPenilaian,
     ringkasan,
     pembanding,
+    rincianRingkasan,
     matriks,
     matriksDetail,
     matrixCells,
@@ -602,6 +621,13 @@ export default function Dashboard({
         return gaya;
     };
     const [tahapDetail, setTahapDetail] = useState<{ opdNama: string; tahap: TahapDetailItem } | null>(null);
+    const [rincianKartu, setRincianKartu] = useState<JenisRincian | null>(null);
+    // Akun LAPOR tidak membuka rincian; blok di bawah kepala halaman memang
+    // dibuat tidak menerima klik, dan ini juga menutup jalan lewat papan ketik.
+    const bukaRincian = (jenis: JenisRincian) => (isLapor ? undefined : () => setRincianKartu(jenis));
+    const lingkup = opdId
+        ? (opdOptions.find((o) => o.id === opdId)?.nama ?? kepatuhanForm8910.find((k) => k.opd_id === opdId)?.opd_nama ?? 'OPD Anda')
+        : 'seluruh OPD';
     const [risikoDetail, setRisikoDetail] = useState<MatriksDetailRisiko | null>(null);
     const [kategoriOpen, setKategoriOpen] = useState<DistribusiKategoriItem | null>(null);
     const [filterLogKejadian, setFilterLogKejadian] = useState<'semua' | 'warga' | 'internal'>('semua');
@@ -726,6 +752,7 @@ export default function Dashboard({
                         warna="sky"
                         selisih={pembanding ? ringkasan.total_risiko - pembanding.total_risiko : undefined}
                         tahunLalu={pembanding?.tahun}
+                        onBuka={bukaRincian('total')}
                     />
                     <KartuStat
                         label="Risiko Prioritas"
@@ -735,6 +762,7 @@ export default function Dashboard({
                         selisih={pembanding ? ringkasan.risiko_prioritas - pembanding.risiko_prioritas : undefined}
                         tahunLalu={pembanding?.tahun}
                         turunBaik
+                        onBuka={bukaRincian('prioritas')}
                     />
                     <KartuStat
                         label="RTP Selesai Disusun"
@@ -747,6 +775,7 @@ export default function Dashboard({
                         keterangan={`${rtpTrend}% risiko prioritas`}
                         icon={<ShieldCheck />}
                         warna="emerald"
+                        onBuka={bukaRincian('rtp')}
                     />
                     <KartuStat
                         label="Kepatuhan Pelaporan"
@@ -759,6 +788,7 @@ export default function Dashboard({
                         keterangan={`${kepatuhanTrend}% OPD lengkap · ${ringkasan.opd_patuh} dari ${kepatuhanForm8910.length} OPD terdaftar sudah lengkap RTP & Monev`}
                         icon={<CheckCircle2 />}
                         warna="violet"
+                        onBuka={bukaRincian('kepatuhan')}
                     />
                 </div>
 
@@ -1610,6 +1640,18 @@ export default function Dashboard({
                     </Card>
                 </div>
             </div>
+
+            <RincianRingkasanDialog
+                jenis={rincianKartu}
+                onClose={() => setRincianKartu(null)}
+                data={rincianRingkasan}
+                ringkasan={ringkasan}
+                pembanding={pembanding}
+                riskLevels={riskLevels}
+                tahun={tahun}
+                opdId={opdId}
+                lingkup={lingkup}
+            />
 
             <Dialog open={tahapDetail !== null} onOpenChange={(o) => !o && setTahapDetail(null)}>
                 <DialogContent>

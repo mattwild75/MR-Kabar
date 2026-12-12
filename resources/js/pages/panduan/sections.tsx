@@ -1094,6 +1094,33 @@ export const SECTIONS: Section[] = [
                     proxy kepatuhan pelaporan (lihat catatan di Seksi 6 di bawah). Angka contoh di atas hanya ilustrasi — akan berbeda sesuai data
                     riil &amp; filter Tahun/OPD yang sedang aktif.
                 </p>
+                <Kotak title="Klik kartu untuk melihat rinciannya" tone="accent">
+                    <p>
+                        Keempat kartu dapat diklik (tulisan <strong>Rincian</strong> di pojok kanan bawah kartu). Panel yang terbuka menjawab
+                        pertanyaan lanjutan dari angkanya:
+                    </p>
+                    <ul className="mt-1 list-disc space-y-1 pl-5">
+                        <li>
+                            <strong>Total Risiko</strong> — jumlah per tingkatan beserta angka tahun lalu, sebaran per level risiko, jumlah per
+                            perangkat daerah, dan perangkat daerah yang belum mengidentifikasi satu risiko pun.
+                        </li>
+                        <li>
+                            <strong>Risiko Prioritas</strong> — jumlah per level di luar Selera Risiko, yang belum punya RTP, dan apakah Skala Risiko
+                            Target sudah di dalam selera.
+                        </li>
+                        <li>
+                            <strong>RTP Selesai Disusun</strong> — risiko prioritas yang RTP-nya belum disusun ditaruh paling atas, respon AAMSA tiap
+                            RTP, dan apakah RTP itu sudah dipantau di Form 8-9.
+                        </li>
+                        <li>
+                            <strong>Kepatuhan Pelaporan</strong> — status tiap perangkat daerah dengan tautan langsung ke Form 8-9 dan Form 10-nya.
+                        </li>
+                    </ul>
+                    <p className="mt-1">
+                        Setiap baris membuka data asalnya di tab baru. Angka di panel selalu sama dengan angka di kartunya karena dihitung dari data
+                        yang sama.
+                    </p>
+                </Kotak>
                 <Kotak title="Kepatuhan Pelaporan: penyebutnya BUKAN seluruh OPD Pemda" tone="accent">
                     Angka &quot;X dari Y&quot; di kartu ini <strong>tidak</strong> memakai jumlah seluruh OPD Pemda (mis. 49) sebagai penyebut — hanya
                     OPD yang <strong>sudah punya minimal satu risiko teridentifikasi</strong> di tahun yang sedang difilter yang dihitung sebagai

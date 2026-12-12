@@ -40,7 +40,13 @@ class DashboardController extends Controller
             'cee_simpulan', 'cee_rtp', 'cee_unsur', 'cee_jawaban', 'cee_kelemahan_dokumen', 'cee_pertanyaan',
             'arahan_penilaian_risiko', 'opd', 'risk_levels', 'risk_matrix_cells',
             'pengaturan_pemda', 'activity_log', 'users'];
-        $widget = $this->ingat->ingat('dasbor', $tabelSumber, ['tahun' => $tahun, 'opd' => $opdId, 'admin' => $isAdmin], function () use ($tahun, $opdId, $isAdmin) {
+        // 'bentuk' dinaikkan setiap kali isi $widget bertambah atau berubah
+        // bentuk. Kunci tembolok hanya memuat sidik jari DATA, jadi tanpa ini
+        // hasil lama (tanpa prop baru) masih terbaca hingga 10 menit sesudah
+        // pemasangan, dan tampilan baru menerima prop yang tidak ada.
+        // 2 = rincianRingkasan (12 Desember 2026).
+        $parameter = ['tahun' => $tahun, 'opd' => $opdId, 'admin' => $isAdmin, 'bentuk' => 2];
+        $widget = $this->ingat->ingat('dasbor', $tabelSumber, $parameter, function () use ($tahun, $opdId, $isAdmin) {
             $riskRows = $this->dasbor->rowsForTahun($tahun, $opdId);
             // riskLevelsOrdered()/ambangSeleraRisiko() di-cache di service (tabel
             // referensi kecil, sebelumnya di-query ulang tiap request tanpa
@@ -59,6 +65,9 @@ class DashboardController extends Controller
                 'jadwalPenilaian' => $this->dasbor->buildJadwalPenilaian($tahun),
                 'ringkasan' => $this->dasbor->buildRingkasan($riskRows, $ambangTinggi, $kepatuhan),
                 'pembanding' => $this->dasbor->buildPembanding($tahun, $opdId, $ambangTinggi),
+                // Isi panel saat salah satu dari empat kartu Ringkasan diklik —
+                // dari baris dan hitungan kepatuhan yang sama dengan kartunya.
+                'rincianRingkasan' => $this->dasbor->buildRincianRingkasan($riskRows, $kepatuhan, $tahun, $opdId),
                 'matriks' => $this->dasbor->buildMatriks($riskRows),
                 'matriksDetail' => $this->dasbor->buildMatriksDetail($riskRows),
                 'matrixCells' => $this->dasbor->buildMatrixCells(),
