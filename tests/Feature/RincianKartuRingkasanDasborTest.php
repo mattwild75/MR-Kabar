@@ -213,6 +213,7 @@ class RincianKartuRingkasanDasborTest extends TestCase
         $this->assertSame("/irs_pd?highlight_id={$this->risikoDipantau->id}&tahun=2026", $risiko[0]['url']);
 
         $this->assertSame('Badan Beta', $risiko[1]['opd_nama']);
+        $this->assertSame('Badan Beta', $risiko[1]['opd_penyusun']);
         $this->assertNull($risiko[1]['skala_target']);
         $this->assertNull($risiko[1]['target_dalam_selera']);
         $this->assertSame(['Accept'], $risiko[1]['respon']);
@@ -222,6 +223,36 @@ class RincianKartuRingkasanDasborTest extends TestCase
         $this->assertSame([], $risiko[2]['respon']);
         $this->assertSame(18, $risiko[2]['skala_target']);
         $this->assertFalse($risiko[2]['target_dalam_selera']);
+    }
+
+    /**
+     * Ditemukan saat memeriksa produksi: panel Total menghitung risiko
+     * Strategis Pemda pada OPD penyusunnya, sedangkan sebaran di panel
+     * Prioritas dan RTP memakai label "Pemerintah Kabupaten", sehingga jumlah
+     * per OPD di dua panel berbeda. Kini keduanya memakai OPD penyusun;
+     * labelnya tetap dikirim untuk teks baris.
+     */
+    public function test_risiko_strategis_pemda_dikelompokkan_pada_perangkat_daerah_penyusunnya(): void
+    {
+        IrsPemda::create([
+            'user_id' => User::where('opd_id', $this->delta->id)->value('id'),
+            'TAHUN DINILAI RISIKO' => (string) self::TAHUN,
+            'URAIAN RISIKO' => 'Inflasi daerah melonjak',
+            'SKALA DAMPAK' => 5, 'SKALA KEMUNGKINAN' => 5, 'SKALA RISIKO' => 25,
+            'RENCANA TINDAK PENGENDALIAN' => 'Share/Transfer (asuransi aset daerah)',
+        ]);
+
+        [, $rincian] = $this->hitung(null);
+        $teratas = $rincian['prioritas']['risiko'][0];
+
+        $this->assertSame('Strategis Pemda', $teratas['tipe']);
+        $this->assertSame(PengaturanPemda::current()->pemerintah_kabkota ?: 'Pemerintah Kabupaten Aceh Barat', $teratas['opd_nama']);
+        $this->assertSame('Dinas Delta', $teratas['opd_penyusun']);
+        $this->assertSame(['Share/Transfer'], $teratas['respon']);
+
+        $delta = collect($rincian['total']['opd'])->firstWhere('opd_nama', 'Dinas Delta');
+        $this->assertSame(1, $delta['prioritas']);
+        $this->assertSame(1, collect($rincian['prioritas']['risiko'])->where('opd_penyusun', 'Dinas Delta')->count());
     }
 
     public function test_kepatuhan_menaruh_yang_belum_lapor_paling_atas_dengan_tautan_formnya(): void

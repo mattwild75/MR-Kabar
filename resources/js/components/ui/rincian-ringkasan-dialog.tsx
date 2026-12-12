@@ -70,7 +70,10 @@ interface PembandingAngka {
 export interface RisikoPrioritasRinci {
     id: number;
     tipe: string;
+    /** Label pada Form Cetak: untuk Strategis Pemda berisi nama Pemda, bukan OPD. */
     opd_nama: string;
+    /** Perangkat daerah penyusun (akun PIC), dasar pengelompokan per perangkat daerah. */
+    opd_penyusun: string;
     kode_risiko: string | null;
     uraian_risiko: string;
     skala_risiko: number;
@@ -168,14 +171,18 @@ function cocok(teks: string, cari: string): boolean {
     return q === '' || teks.toLowerCase().includes(q);
 }
 
-/** Risiko prioritas dikelompokkan per OPD (label OPD sama dengan widget Daftar Risiko Prioritas). */
+/**
+ * Risiko prioritas dikelompokkan per perangkat daerah PENYUSUN, sama dengan panel
+ * Total dan Kepatuhan. Risiko Strategis Pemda masuk ke OPD yang menyusunnya, bukan
+ * ke label "Pemerintah Kabupaten", supaya jumlah per OPD sama di semua panel.
+ */
 function perOpd(risiko: RisikoPrioritasRinci[]) {
     const peta = new Map<string, { nama: string; jumlah: number; sudah: number }>();
     for (const r of risiko) {
-        const g = peta.get(r.opd_nama) ?? { nama: r.opd_nama, jumlah: 0, sudah: 0 };
+        const g = peta.get(r.opd_penyusun) ?? { nama: r.opd_penyusun, jumlah: 0, sudah: 0 };
         g.jumlah++;
         if (r.rtp_terisi) g.sudah++;
-        peta.set(r.opd_nama, g);
+        peta.set(r.opd_penyusun, g);
     }
     return [...peta.values()];
 }
@@ -370,6 +377,7 @@ function DaftarRingkas({ item, jumlahAwal, kelas = 'space-y-1' }: { item: ReactN
 /** Satu risiko prioritas: skala berwarna level, uraian, asal, tanda status; klik membuka barisnya. */
 function BarisRisiko({ r, riskLevels, children }: { r: RisikoPrioritasRinci; riskLevels: LevelRisiko[]; children?: ReactNode }) {
     const level = levelUntuk(r.skala_risiko, riskLevels);
+    const pemilik = r.opd_penyusun && r.opd_penyusun !== r.opd_nama ? `${r.opd_nama}, disusun ${r.opd_penyusun}` : r.opd_nama;
     return (
         <a
             href={r.url}
@@ -386,7 +394,7 @@ function BarisRisiko({ r, riskLevels, children }: { r: RisikoPrioritasRinci; ris
             </span>
             <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-sm">{r.uraian_risiko}</p>
-                <p className="text-muted-foreground mt-0.5 text-xs">{[r.kode_risiko, r.opd_nama, r.tipe].filter(Boolean).join(' · ')}</p>
+                <p className="text-muted-foreground mt-0.5 text-xs">{[r.kode_risiko, pemilik, r.tipe].filter(Boolean).join(' · ')}</p>
                 {children && <div className="mt-1.5 flex flex-wrap gap-1.5">{children}</div>}
             </div>
             <ChevronRight className="text-muted-foreground group-hover:text-foreground mt-1 h-4 w-4 shrink-0" />
@@ -558,7 +566,7 @@ function PanelPrioritas({ data, ringkasan, pembanding, riskLevels, tahun, opdId,
                   .join(', ');
     const sebaran = perOpd(risiko).sort((a, b) => b.jumlah - a.jumlah || a.nama.localeCompare(b.nama));
     const terbanyak = Math.max(1, ...sebaran.map((o) => o.jumlah));
-    const tersaring = risiko.filter((r) => cocok(`${r.uraian_risiko} ${r.opd_nama} ${r.kode_risiko ?? ''} ${r.tipe}`, cari));
+    const tersaring = risiko.filter((r) => cocok(`${r.uraian_risiko} ${r.opd_nama} ${r.opd_penyusun} ${r.kode_risiko ?? ''} ${r.tipe}`, cari));
     const saringOpd = opdId ? `&opd_id=${opdId}` : '';
 
     return (
@@ -597,7 +605,10 @@ function PanelPrioritas({ data, ringkasan, pembanding, riskLevels, tahun, opdId,
                     </div>
 
                     {sebaran.length > 1 && (
-                        <Bagian judul={`Sebaran per perangkat daerah (${sebaran.length})`}>
+                        <Bagian
+                            judul={`Sebaran per perangkat daerah (${sebaran.length})`}
+                            keterangan="Risiko Strategis Pemda dihitung pada perangkat daerah penyusunnya."
+                        >
                             <DaftarRingkas
                                 jumlahAwal={6}
                                 item={sebaran.map((o) => (
@@ -663,7 +674,7 @@ function PanelRtp({ data, ringkasan, riskLevels, tahun, opdId, lingkup }: Props)
     const dipantau = sudah.filter((r) => r.dipantau).length;
     const nilai = persen(ringkasan.rtp_tersusun, ringkasan.rtp_dibutuhkan);
     const sebaran = perOpd(risiko).sort((a, b) => b.jumlah - b.sudah - (a.jumlah - a.sudah) || a.nama.localeCompare(b.nama));
-    const sudahTersaring = sudah.filter((r) => cocok(`${r.uraian_risiko} ${r.opd_nama} ${r.kode_risiko ?? ''} ${r.respon.join(' ')}`, cari));
+    const sudahTersaring = sudah.filter((r) => cocok(`${r.uraian_risiko} ${r.opd_nama} ${r.opd_penyusun} ${r.kode_risiko ?? ''} ${r.respon.join(' ')}`, cari));
     const saringOpd = opdId ? `&opd_id=${opdId}` : '';
 
     return (
@@ -744,7 +755,7 @@ function PanelRtp({ data, ringkasan, riskLevels, tahun, opdId, lingkup }: Props)
                     )}
 
                     {sebaran.length > 1 && (
-                        <Bagian judul={`Per perangkat daerah (${sebaran.length})`} keterangan="Yang masih punya risiko prioritas tanpa RTP ditaruh paling atas.">
+                        <Bagian judul={`Per perangkat daerah (${sebaran.length})`} keterangan="Yang masih punya risiko prioritas tanpa RTP ditaruh paling atas. Risiko Strategis Pemda dihitung pada perangkat daerah penyusunnya.">
                             <DaftarRingkas
                                 jumlahAwal={6}
                                 item={sebaran.map((o) => {

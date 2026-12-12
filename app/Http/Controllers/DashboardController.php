@@ -44,8 +44,9 @@ class DashboardController extends Controller
         // bentuk. Kunci tembolok hanya memuat sidik jari DATA, jadi tanpa ini
         // hasil lama (tanpa prop baru) masih terbaca hingga 10 menit sesudah
         // pemasangan, dan tampilan baru menerima prop yang tidak ada.
-        // 2 = rincianRingkasan (12 Desember 2026).
-        $parameter = ['tahun' => $tahun, 'opd' => $opdId, 'admin' => $isAdmin, 'bentuk' => 2];
+        // 2 = rincianRingkasan; 3 = opd_penyusun pada risiko prioritasnya
+        // (keduanya 12 Desember 2026).
+        $parameter = ['tahun' => $tahun, 'opd' => $opdId, 'admin' => $isAdmin, 'bentuk' => 3];
         $widget = $this->ingat->ingat('dasbor', $tabelSumber, $parameter, function () use ($tahun, $opdId, $isAdmin) {
             $riskRows = $this->dasbor->rowsForTahun($tahun, $opdId);
             // riskLevelsOrdered()/ambangSeleraRisiko() di-cache di service (tabel

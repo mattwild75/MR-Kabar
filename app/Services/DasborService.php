@@ -433,7 +433,12 @@ class DasborService
                 return [
                     'id' => $r['id'],
                     'tipe' => $r['tipe'],
+                    // Label pada Form Cetak (nama Pemda untuk Strategis Pemda)…
                     'opd_nama' => $r['opd_nama'],
+                    // …dan perangkat daerah penyusunnya, dasar pengelompokan per
+                    // OPD di panel — sama dengan rincianTotalRisiko() dan
+                    // kepatuhan, supaya jumlah per OPD sama di semua panel.
+                    'opd_penyusun' => $r['owner_opd_nama'],
                     'kode_risiko' => $r['kode_risiko'],
                     'uraian_risiko' => $r['uraian_risiko'],
                     'skala_risiko' => $r['skala_risiko'],
