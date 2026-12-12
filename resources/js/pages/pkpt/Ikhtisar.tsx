@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { router } from '@inertiajs/react';
 import { AlertTriangle, Calculator, CheckCircle2, Lock, LockOpen, Plus } from 'lucide-react';
 import { useState } from 'react';
@@ -38,6 +39,7 @@ interface Props extends KonteksPkpt {
 const rupiah = (n: number | null) => (n === null ? 'belum diisi' : new Intl.NumberFormat('id-ID').format(n));
 
 export default function Ikhtisar({ kesiapan, ringkasan, tahunRisikoTersedia, ...konteks }: Props) {
+    const namaAplikasi = useNamaAplikasi();
     const [buatTerbuka, setBuatTerbuka] = useState(false);
     const [tetapkanTerbuka, setTetapkanTerbuka] = useState(false);
     const [bukaTerbuka, setBukaTerbuka] = useState(false);
@@ -60,7 +62,7 @@ export default function Ikhtisar({ kesiapan, ringkasan, tahunRisikoTersedia, ...
     return (
         <PkptShell
             judul="Ikhtisar dan Periode"
-            keterangan="Pintu masuk Perencanaan Pengawasan Berbasis Risiko. Satu periode PKPT bertumpu pada satu tahun penilaian risiko di MR Kabar, dan keduanya memang tahun yang berbeda."
+            keterangan={`Pintu masuk Perencanaan Pengawasan Berbasis Risiko. Satu periode PKPT bertumpu pada satu tahun penilaian risiko di ${namaAplikasi}, dan keduanya memang tahun yang berbeda.`}
             konteks={konteks}
             aksi={
                 hak.input && !konteks.terkunci ? (
@@ -179,6 +181,7 @@ function Baris({ k, v }: { k: string; v: string }) {
  * kegagalan yang paling mungkin terjadi pada siklus pertama.
  */
 function PanelKesiapan({ kesiapan }: { kesiapan: Kesiapan }) {
+    const namaAplikasi = useNamaAplikasi();
     return (
         <section className="rounded-lg border">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
@@ -200,7 +203,7 @@ function PanelKesiapan({ kesiapan }: { kesiapan: Kesiapan }) {
                     </thead>
                     <tbody>
                         <BarisKesiapan
-                            nama="Register Risiko pada MR Kabar"
+                            nama={`Register Risiko pada ${namaAplikasi}`}
                             terisi={`${kesiapan.register.terisi} dari ${kesiapan.register.dari} SKPK`}
                             persen={kesiapan.register.persen}
                         />
@@ -280,6 +283,7 @@ function BarisKesiapan({
 }
 
 function DialogPeriodeBaru({ terbuka, tutup, tahunTersedia }: { terbuka: boolean; tutup: () => void; tahunTersedia: number[] }) {
+    const namaAplikasi = useNamaAplikasi();
     const tahunIni = new Date().getFullYear();
     const [tahunPkpt, setTahunPkpt] = useState(String(tahunIni + 1));
     const [tahunDasar, setTahunDasar] = useState(String(tahunTersedia[0] ?? tahunIni));
@@ -333,7 +337,8 @@ function DialogPeriodeBaru({ terbuka, tutup, tahunTersedia }: { terbuka: boolean
                             ))}
                         </select>
                         <p className="text-muted-foreground text-xs">
-                            Tahun penilaian risiko di MR Kabar yang dipakai sebagai dasar. Hanya tahun yang benar-benar ada isinya yang ditawarkan.
+                            Tahun penilaian risiko di {namaAplikasi} yang dipakai sebagai dasar. Hanya tahun yang benar-benar ada isinya yang
+                            ditawarkan.
                         </p>
                     </div>
 

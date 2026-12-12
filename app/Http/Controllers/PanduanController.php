@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\KuisVideoHasil;
+use App\Models\SettingApp;
 use App\Services\PdfPrintService;
+use App\Services\RiskReferenceDataService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -41,6 +43,9 @@ class PanduanController extends Controller
         return Inertia::render('panduan/Index', [
             'bolehLihatRekap' => $bolehLihatRekap,
             'rekapKuis' => $bolehLihatRekap ? $this->rekap() : null,
+            // Matriks, Level Risiko, dan label Dampak/Kemungkinan yang
+            // digambarkan Panduan dibaca dari Keterangan Pendukung.
+            'riskReference' => app(RiskReferenceDataService::class)->referenceDialogPayload(),
         ]);
     }
 
@@ -67,8 +72,8 @@ class PanduanController extends Controller
         return PdfPrintService::downloadDokumen(
             $request,
             url('/panduan-publik'),
-            'Panduan MR Kabar - Manajemen Risiko Pemerintah Daerah',
-            'MR Kabar - Panduan Manajemen Risiko'
+            'Panduan '.SettingApp::namaAplikasi().' - Manajemen Risiko Pemerintah Daerah',
+            SettingApp::namaAplikasi().' - Panduan Manajemen Risiko'
         );
     }
 

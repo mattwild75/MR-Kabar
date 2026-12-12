@@ -114,7 +114,7 @@ class PenyimpananService
         return [
             'kode' => 'kode',
             'judul' => 'Kode program dan pustaka',
-            'keterangan' => 'Aplikasi MR Kabar dan ERPIKA berikut pustakanya. Berubah hanya lewat deploy dari GitHub.',
+            'keterangan' => 'Aplikasi '.config('app.name').' dan ERPIKA berikut pustakanya. Berubah hanya lewat deploy dari GitHub.',
             'ukuran' => array_sum(array_column($bagian, 'ukuran')),
             'jumlah' => count($bagian),
             'aman' => false,
@@ -141,7 +141,7 @@ class PenyimpananService
         return [
             'kode' => 'basis_data',
             'judul' => 'Basis data MySQL',
-            'keterangan' => 'Seluruh isian MR Kabar dan ERPIKA. Ukuran data + indeks per tabel.',
+            'keterangan' => 'Seluruh isian '.config('app.name').' dan ERPIKA. Ukuran data + indeks per tabel.',
             'ukuran' => array_sum(array_column($butir, 'ukuran')),
             'jumlah' => count($butir),
             'aman' => false,

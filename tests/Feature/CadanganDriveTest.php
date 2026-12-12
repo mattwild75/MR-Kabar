@@ -269,4 +269,46 @@ class CadanganDriveTest extends TestCase
 
         Http::assertNothingSent();
     }
+
+    public function test_ganti_nama_folder_ikut_mengganti_nama_folder_di_drive(): void
+    {
+        $this->tertaut();
+        Http::fake([
+            'oauth2.googleapis.com/token' => Http::response(['access_token' => 'akses-uji']),
+            'www.googleapis.com/drive/v3/files/folder123' => Http::response(['id' => 'folder123', 'name' => 'Cadangan Baru']),
+        ]);
+
+        $this->actingAs($this->superAdmin())->post('/backup/drive/kredensial', [
+            'client_id' => 'id-uji.apps.googleusercontent.com',
+            'client_secret' => '',
+            'folder_nama' => 'Cadangan Baru',
+            'unggah_otomatis' => true,
+            'simpan_terakhir' => 30,
+        ])->assertSessionHas('success', fn (string $pesan) => str_contains($pesan, 'Folder di Google Drive ikut diganti namanya.'));
+
+        Http::assertSent(fn ($r) => $r->method() === 'PATCH'
+            && str_ends_with($r->url(), '/drive/v3/files/folder123')
+            && $r['name'] === 'Cadangan Baru');
+        $this->assertSame('folder123', CadanganDrive::tunggal()->folder_id, 'Cadangan lama dan baru tetap satu folder.');
+    }
+
+    public function test_ganti_nama_folder_yang_ditolak_drive_memakai_folder_baru(): void
+    {
+        $this->tertaut();
+        Http::fake([
+            'oauth2.googleapis.com/token' => Http::response(['access_token' => 'akses-uji']),
+            'www.googleapis.com/drive/v3/files/folder123' => Http::response(['error' => ['message' => 'File not found']], 404),
+        ]);
+
+        $this->actingAs($this->superAdmin())->post('/backup/drive/kredensial', [
+            'client_id' => 'id-uji.apps.googleusercontent.com',
+            'client_secret' => '',
+            'folder_nama' => 'Cadangan Baru',
+            'unggah_otomatis' => true,
+            'simpan_terakhir' => 30,
+        ])->assertSessionHas('success', fn (string $pesan) => str_contains($pesan, 'folder bernama baru'));
+
+        $this->assertNull(CadanganDrive::tunggal()->folder_id);
+        $this->assertSame('Cadangan Baru', CadanganDrive::tunggal()->folder_nama);
+    }
 }

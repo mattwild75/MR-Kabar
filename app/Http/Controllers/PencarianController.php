@@ -6,11 +6,11 @@ use App\Models\Employee;
 use App\Models\IroPd;
 use App\Models\IrsPd;
 use App\Models\IrsPemda;
-use App\Models\Menu;
 use App\Models\Opd;
 use App\Models\Rpp;
 use App\Models\RppPenugasan;
 use App\Models\User;
+use App\Services\MenuPenggunaService;
 use Illuminate\Http\Request;
 
 /**
@@ -25,6 +25,8 @@ class PencarianController extends Controller
 {
     private const BATAS = 8;
 
+    public function __construct(private MenuPenggunaService $menuPengguna) {}
+
     public function __invoke(Request $request)
     {
         $q = trim((string) $request->input('q', ''));
@@ -36,10 +38,15 @@ class PencarianController extends Controller
         $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $q).'%';
         $kelompok = [];
 
-        // Menu: nama menu yang boleh dilihat pengguna (izin diperiksa
-        // ShareMenus di sisi klien; di sini cukup menu yang punya route).
-        $menu = Menu::query()->whereNotNull('route')->where('route', '!=', '#')
-            ->where('title', 'like', $like)->orderBy('title')->limit(self::BATAS)->get(['title', 'route', 'icon']);
+        // Menu: hanya menu yang tampil di sidebar pengguna ini (izin dan
+        // daftar putih akun bersama dari Settings > Menu Manager), lewat
+        // penyaring yang sama dengan sidebar. Dulu tabel menu dibaca tanpa
+        // memeriksa izin, sehingga menu tersembunyi ikut muncul di hasil cari.
+        $menu = $this->menuPengguna->daun($user)
+            ->filter(fn ($m) => mb_stripos((string) $m->title, $q) !== false)
+            ->sortBy(fn ($m) => mb_strtolower((string) $m->title))
+            ->take(self::BATAS)
+            ->values();
         if ($menu->isNotEmpty()) {
             $kelompok[] = ['judul' => 'Menu', 'butir' => $menu->map(fn ($m) => ['judul' => $m->title, 'sub' => $m->route, 'url' => $m->route, 'ikon' => $m->icon])->all()];
         }

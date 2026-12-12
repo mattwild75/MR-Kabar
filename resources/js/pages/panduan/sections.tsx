@@ -2,11 +2,13 @@ import CeeSurveyQrCode from '@/components/cee/cee-survey-qr-code';
 import LaporQrCode from '@/components/lapor-kejadian/lapor-qr-code';
 import type { ReactNode } from 'react';
 import {
+    AmbangPrioritas,
     ColorBadge,
     DataPipeline,
     FlowHorizontal,
     FlowVertical,
     InteractiveTag,
+    LevelPrioritas,
     MenuMapGrid,
     MiniBarChart,
     OrgChart,
@@ -18,6 +20,7 @@ import {
     SimpleTable,
     SkorEmpatTahapDiagram,
     StatCardGrid,
+    TabelLevelRisiko,
     Timeline,
     ToggleCompare,
     TreeDiagram,
@@ -1717,29 +1720,24 @@ export const SECTIONS: Section[] = [
                     (Dampak 5 × Kemungkinan 1 = 20, sedangkan Dampak 1 × Kemungkinan 5 = 9). Badge warna Skala Risiko mengikuti level yang sama.
                 </p>
                 <RiskMatrix5x5 />
-                <Kotak title="5 level Skala Risiko (dapat disesuaikan Admin)">
-                    <SimpleTable
-                        headers={['Level', 'Rentang Skala', 'Warna']}
-                        rows={[
-                            ['Sangat Tinggi', '20 – 25', <ColorBadge color="red">■</ColorBadge>],
-                            ['Tinggi', '16 – 19', <ColorBadge color="orange">■</ColorBadge>],
-                            ['Sedang', '11 – 15', <ColorBadge color="yellow">■</ColorBadge>],
-                            ['Rendah', '6 – 10', <ColorBadge color="emerald">■</ColorBadge>],
-                            ['Sangat Rendah', '1 – 5', <ColorBadge color="sky">■</ColorBadge>],
-                        ]}
-                    />
+                <Kotak title="Level Skala Risiko (dapat disesuaikan Admin)">
+                    <TabelLevelRisiko />
                     <p className="mt-1 text-xs">
-                        Rentang &amp; warna di atas bisa diubah Admin/Super Admin lewat <code>Settings → Keterangan Pendukung</code> — kalau diubah,
-                        Skala Risiko yang tercetak di Form 4/5/7 otomatis ikut memakai rentang/warna terbaru (dihitung ulang tiap cetak, bukan
-                        disimpan sebagai nilai tetap).
+                        Nama, rentang, dan warna level di atas, juga angka dan warna tiap sel matriks, diatur Admin/Super Admin lewat{' '}
+                        <code>Settings → Keterangan Pendukung</code>; tabel di halaman ini selalu menampilkan isian yang sedang berlaku. Level yang
+                        diubah langsung dipakai di seluruh layar dan Form Cetak. Angka sel matriks yang diubah membuat Skala Risiko yang sudah
+                        tersimpan di setiap risiko (residual, inheren, target, dan aktual) ikut dihitung ulang saat itu juga.
                     </p>
                 </Kotak>
 
                 <p className="text-foreground mt-3 font-medium">Form 5 — Daftar Risiko Prioritas</p>
                 <p>
-                    Sama persis dengan Form 4, tapi <strong>hanya menampilkan risiko dengan Skala Risiko ≥ 16</strong> (kategori Tinggi &amp; Sangat
-                    Tinggi) — inilah daftar risiko yang wajib disusun Rencana Tindak Pengendaliannya lebih dulu (lanjut ke Form 7). Kolom Uraian Sebab
-                    tetap ditampilkan dengan badge kategori 7M+1E/PESTLE seperti Form 3a/3b/3c.
+                    Sama persis dengan Form 4, tapi{' '}
+                    <strong>
+                        hanya menampilkan risiko dengan Skala Risiko ≥ <AmbangPrioritas />
+                    </strong>{' '}
+                    (kategori <LevelPrioritas pemisah=" &amp; " />) — inilah daftar risiko yang wajib disusun Rencana Tindak Pengendaliannya lebih
+                    dulu (lanjut ke Form 7). Kolom Uraian Sebab tetap ditampilkan dengan badge kategori 7M+1E/PESTLE seperti Form 3a/3b/3c.
                 </p>
 
                 <Kotak title='Kolom "OPD" menambah huruf, beda dari Perdep asli'>
@@ -1785,7 +1783,10 @@ export const SECTIONS: Section[] = [
                         [
                             'Filter',
                             'Hanya unsur bersimpulan &quot;Kurang Memadai&quot; di 1c',
-                            'Hanya risiko Skala Risiko ≥ 16 (Tinggi/Sangat Tinggi), sama seperti Form 5',
+                            <>
+                                Hanya risiko Skala Risiko ≥ <AmbangPrioritas /> (<LevelPrioritas />
+                                ), sama seperti Form 5
+                            </>,
                         ],
                         ['Dikelompokkan per', '8 unsur lingkungan pengendalian (A–H)', '3 tingkat risiko (Strategis Pemda/OPD, Operasional OPD)'],
                     ]}

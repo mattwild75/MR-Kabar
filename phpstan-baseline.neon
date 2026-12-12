@@ -151,12 +151,6 @@ parameters:
 			path: app/Http/Controllers/TroubleshootReportController.php
 
 		-
-			message: '#^Property App\\Models\\Menu\:\:\$children is not writable\.$#'
-			identifier: assign.propertyReadOnly
-			count: 1
-			path: app/Http/Middleware/ShareMenus.php
-
-		-
 			message: '#^Offset ''draft''\|''lhp_terbit''\|''selesai''\|''st_terbit'' on array\{lhp_terbit\: array\{''M'', ''FF00B050''\}, nomor_diminta\: array\{''N'', ''FFFFFF00''\}, st_terbit\: array\{''O'', ''FFFF0000''\}, draft\: array\{''O'', ''FFFF0000''\}, selesai\: array\{''O'', ''FFFF0000''\}\} in isset\(\) always exists and is not nullable\.$#'
 			identifier: isset.offset
 			count: 1

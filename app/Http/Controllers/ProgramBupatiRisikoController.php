@@ -111,6 +111,9 @@ class ProgramBupatiRisikoController extends Controller
             'programs' => $this->program->dataProgram(),
             'totalRisikoTerpetakan' => $this->program->totalRisikoTerpetakan(),
             'visiMisiPemda' => $this->program->visiMisiPerMisi(),
+            // Teks level di samping angka skala dibaca dari tabel Level Risiko
+            // (Keterangan Pendukung), sama dengan Dashboard dan Form Cetak lain.
+            'riskLevels' => $this->riskRef->riskLevelsOrdered()->map->only(['label', 'skala_min', 'skala_max'])->values(),
         ]);
     }
 

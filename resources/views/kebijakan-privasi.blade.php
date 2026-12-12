@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kebijakan Privasi - MR KABAR</title>
+    <title>Kebijakan Privasi - {{ config('app.name') }}</title>
     <style>
         :root { --teks: #1f2933; --redup: #52606d; --garis: #d9e2ec; --latar: #f7f9fb; --aksen: #0b5394; }
         @media (prefers-color-scheme: dark) {
@@ -21,11 +21,12 @@
     </style>
 </head>
 <body>
+{{-- Nama aplikasi mengikuti Settings > App Settings (dipasang ke config('app.name') oleh AppServiceProvider). --}}
 <main>
-    <h1>Kebijakan Privasi MR KABAR</h1>
+    <h1>Kebijakan Privasi {{ config('app.name') }}</h1>
     <p class="meta">Aplikasi Manajemen Risiko Kabupaten Aceh Barat &middot; Inspektorat Kabupaten Aceh Barat &middot; berlaku sejak 13 November 2026</p>
 
-    <p>MR KABAR adalah aplikasi internal Pemerintah Kabupaten Aceh Barat untuk mengelola penilaian risiko perangkat daerah. Halaman ini menjelaskan data apa yang diolah aplikasi dan bagaimana akses ke akun Google digunakan.</p>
+    <p>{{ config('app.name') }} adalah aplikasi internal Pemerintah Kabupaten Aceh Barat untuk mengelola penilaian risiko perangkat daerah. Halaman ini menjelaskan data apa yang diolah aplikasi dan bagaimana akses ke akun Google digunakan.</p>
 
     <h2>Data yang diolah</h2>
     <ul>
@@ -36,7 +37,7 @@
     </ul>
 
     <h2>Penggunaan akses Google Drive</h2>
-    <p>MR KABAR dapat ditautkan ke satu akun Google milik instansi untuk menyimpan salinan cadangan basis data di luar server. Akses yang diminta hanya cakupan <code>drive.file</code>, yaitu berkas yang dibuat oleh MR KABAR sendiri. Aplikasi tidak membaca, mengubah, atau menghapus berkas lain di Google Drive.</p>
+    <p>{{ config('app.name') }} dapat ditautkan ke satu akun Google milik instansi untuk menyimpan salinan cadangan basis data di luar server. Akses yang diminta hanya cakupan <code>drive.file</code>, yaitu berkas yang dibuat oleh {{ config('app.name') }} sendiri. Aplikasi tidak membaca, mengubah, atau menghapus berkas lain di Google Drive.</p>
     <ul>
         <li>Berkas cadangan dikunci dengan enkripsi AES-256 sebelum dikirim.</li>
         <li>Data dari akun Google tidak dibagikan, dijual, atau dipakai untuk tujuan lain, dan tidak dipakai untuk melatih model kecerdasan buatan.</li>
@@ -49,7 +50,7 @@
     <h2>Kontak</h2>
     <p>Pertanyaan tentang kebijakan ini dapat disampaikan ke Inspektorat Kabupaten Aceh Barat, Jalan Imam Bonjol Km 4,5 Meulaboh, surel <a href="mailto:inspektoratkab.acehbarat@gmail.com">inspektoratkab.acehbarat@gmail.com</a>.</p>
 
-    <footer><a href="{{ url('/') }}">Kembali ke MR KABAR</a></footer>
+    <footer><a href="{{ url('/') }}">Kembali ke {{ config('app.name') }}</a></footer>
 </main>
 </body>
 </html>

@@ -38,15 +38,16 @@ class DashboardController extends Controller
         // daripada datanya berubah.
         $tabelSumber = ['tbl_irs_pemda', 'tbl_irs_pd', 'tbl_iro_pd', 'monitoring_rtp', 'pencatatan_kejadian_risiko',
             'cee_simpulan', 'cee_rtp', 'cee_unsur', 'cee_jawaban', 'cee_kelemahan_dokumen', 'cee_pertanyaan',
-            'arahan_penilaian_risiko', 'opd', 'risk_levels', 'risk_matrix_cells',
-            'pengaturan_pemda', 'activity_log', 'users'];
+            'arahan_penilaian_risiko', 'arahan_tahapan', 'opd', 'risk_levels', 'risk_matrix_cells',
+            'risk_jenis', 'risk_entitas_penilai', 'pengaturan_pemda', 'activity_log', 'users'];
         // 'bentuk' dinaikkan setiap kali isi $widget bertambah atau berubah
         // bentuk. Kunci tembolok hanya memuat sidik jari DATA, jadi tanpa ini
         // hasil lama (tanpa prop baru) masih terbaca hingga 10 menit sesudah
         // pemasangan, dan tampilan baru menerima prop yang tidak ada.
-        // 2 = rincianRingkasan; 3 = opd_penyusun pada risiko prioritasnya
-        // (keduanya 12 Desember 2026).
-        $parameter = ['tahun' => $tahun, 'opd' => $opdId, 'admin' => $isAdmin, 'bentuk' => 3];
+        // 2 = rincianRingkasan; 3 = opd_penyusun pada risiko prioritasnya;
+        // 4 = trenSeri, nama dan warna deret Tren Level Risiko dari tabel
+        // Level Risiko (ketiganya 12 Desember 2026).
+        $parameter = ['tahun' => $tahun, 'opd' => $opdId, 'admin' => $isAdmin, 'bentuk' => 4];
         $widget = $this->ingat->ingat('dasbor', $tabelSumber, $parameter, function () use ($tahun, $opdId, $isAdmin) {
             $riskRows = $this->dasbor->rowsForTahun($tahun, $opdId);
             // riskLevelsOrdered()/ambangSeleraRisiko() di-cache di service (tabel
@@ -93,6 +94,7 @@ class DashboardController extends Controller
                 'inherenResidual' => $this->dasbor->buildInherenResidual($riskRows),
                 'risikoPrioritas' => $this->dasbor->buildRisikoPrioritas($riskRows, $ambangTinggi),
                 'trenTahunan' => $this->dasbor->buildTrenTahunan($opdId, $tahun),
+                'trenSeri' => $this->dasbor->seriTrenTahunan(),
                 'trenEfektivitasPengendalian' => $this->dasbor->buildTrenEfektivitasPengendalian($opdId, $tahun),
                 // Ranking lintas-OPD hanya bermakna kalau sedang lihat SEMUA
                 // OPD (opdId null) — kalau admin sudah mempersempit ke 1 OPD

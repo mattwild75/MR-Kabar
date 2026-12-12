@@ -6,15 +6,38 @@ import { createRoot } from 'react-dom/client';
 import { toast } from 'sonner';
 import { route as routeFn } from 'ziggy-js';
 import { initializeTheme } from './hooks/use-appearance';
+import { identitasDariProps } from './hooks/use-identitas-aplikasi';
 
 declare global {
     const route: typeof routeFn;
 }
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+// Props halaman pertama, tertanam di atribut data-page.
+const propsAwal = (() => {
+    try {
+        const raw = document.getElementById('app')?.dataset.page;
+        return raw ? JSON.parse(raw)?.props : null;
+    } catch {
+        return null;
+    }
+})();
+
+// Akhiran judul tab peramban = Nama Aplikasi di Settings > App Settings, bukan
+// APP_NAME yang tertanam saat bundel dibangun. Diperbarui di setiap kunjungan,
+// jadi nama yang baru disimpan langsung terpakai tanpa memuat ulang halaman.
+let namaAplikasi = identitasDariProps(propsAwal).nama;
+router.on('navigate', (event) => {
+    const lama = namaAplikasi;
+    namaAplikasi = identitasDariProps(event.detail.page.props).nama;
+    // Judul halaman yang baru tampil dirakit sebelum peristiwa ini, jadi
+    // akhirannya masih nama lama — betulkan di tempat.
+    if (lama !== namaAplikasi && document.title.endsWith(` - ${lama}`)) {
+        document.title = `${document.title.slice(0, -lama.length)}${namaAplikasi}`;
+    }
+});
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => `${title} - ${namaAplikasi}`,
     resolve: (name) => resolvePageComponent(`./pages/${name}.tsx`, import.meta.glob('./pages/**/*.tsx')),
     setup({ el, App, props }) {
         const root = createRoot(el);
@@ -48,14 +71,7 @@ const AMAN_UNTUK_PENINJAU = ['logout', 'session-extend', 'notifications', 'setti
 
 // Perannya tidak berubah selama sesi berjalan (ganti akun = muat ulang penuh),
 // jadi cukup dibaca sekali dari props halaman pertama.
-const isViewer = (() => {
-    try {
-        const raw = document.getElementById('app')?.dataset.page;
-        return Boolean(raw && JSON.parse(raw)?.props?.auth?.isViewer);
-    } catch {
-        return false;
-    }
-})();
+const isViewer = Boolean(propsAwal?.auth?.isViewer);
 
 if (isViewer) {
     router.on('before', (event) => {
@@ -63,7 +79,7 @@ if (isViewer) {
         if (!method || method.toLowerCase() === 'get') return;
         if (AMAN_UNTUK_PENINJAU.some((s) => String(url).includes(s))) return;
 
-        toast.error('Akun ini hanya dapat melihat data MR Kabar, tidak dapat mengubahnya.');
+        toast.error(`Akun ini hanya dapat melihat data ${namaAplikasi}, tidak dapat mengubahnya.`);
         event.preventDefault();
     });
 }

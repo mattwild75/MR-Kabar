@@ -1,4 +1,5 @@
 import EduVideoPlayer from '@/components/edu-video-player';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import AppLayout from '@/layouts/app-layout';
 import { useEduVideo, useVersiVideo } from '@/lib/edu-video';
 import { useKecuranganVideo } from '@/lib/kecurangan-video';
@@ -118,9 +119,11 @@ function PanelPemandu({ pelatihan }: { pelatihan: PanelPelatihan[] }) {
  * karena tamu tidak menerima daftar rute Ziggy.
  */
 
-const JUDUL = 'Video Edukasi MR Kabar: Manajemen Risiko Pemerintah Kabupaten Aceh Barat';
-const DESKRIPSI =
-    'Tiga video untuk seluruh ASN dan pemangku kepentingan Pemerintah Kabupaten Aceh Barat: edukasi manajemen risiko, edukasi lapor dugaan kecurangan, dan tutorial pengisian aplikasi MR Kabar.';
+// Nama aplikasi dari Settings > App Settings, jadi judul dan deskripsi untuk
+// mesin pencari ikut berganti bersama namanya.
+const judulHalaman = (nama: string) => `Video Edukasi ${nama}: Manajemen Risiko Pemerintah Kabupaten Aceh Barat`;
+const deskripsiHalaman = (nama: string) =>
+    `Tiga video untuk seluruh ASN dan pemangku kepentingan Pemerintah Kabupaten Aceh Barat: edukasi manajemen risiko, edukasi lapor dugaan kecurangan, dan tutorial pengisian aplikasi ${nama}.`;
 
 function Bagian({ id, ikon, judul, durasi, children }: { id: string; ikon: ReactNode; judul: string; durasi?: string; children: ReactNode }) {
     return (
@@ -144,6 +147,9 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
     const vEdu = useVersiVideo();
     const vTutorial = useVersiTutorial();
     const sudahMasuk = Boolean((usePage().props as { auth?: { user?: unknown } }).auth?.user);
+    const namaAplikasi = useNamaAplikasi();
+    const JUDUL = judulHalaman(namaAplikasi);
+    const DESKRIPSI = deskripsiHalaman(namaAplikasi);
 
     const daftar = [
         edu.enabled && { id: 'video-edukasi', label: 'Edukasi Manajemen Risiko' },
@@ -152,13 +158,13 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
     ].filter(Boolean) as { id: string; label: string }[];
 
     const kepala = (
-        <Head title="Video Edukasi MR Kabar">
+        <Head title="Video Edukasi">
             <meta name="description" content={DESKRIPSI} />
             <meta name="robots" content="index, follow" />
             <meta property="og:type" content="website" />
             <meta property="og:title" content={JUDUL} />
             <meta property="og:description" content={DESKRIPSI} />
-            <meta property="og:site_name" content="MR Kabar" />
+            <meta property="og:site_name" content={namaAplikasi} />
             <meta name="twitter:card" content="summary" />
             <meta name="twitter:title" content={JUDUL} />
             <meta name="twitter:description" content={DESKRIPSI} />
@@ -173,8 +179,8 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
                 <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">Video Edukasi Manajemen Risiko</h1>
                 <p className="text-muted-foreground max-w-prose text-sm leading-relaxed">
                     Untuk seluruh ASN dan pemangku kepentingan Pemerintah Kabupaten Aceh Barat. Tonton dari atas: apa itu manajemen risiko, bagaimana
-                    melaporkan dugaan kecurangan, lalu cara mengisi aplikasi MR Kabar. Subtitle dapat dinyalakan, dan judul bab dapat diklik untuk
-                    melompat ke bagiannya.
+                    melaporkan dugaan kecurangan, lalu cara mengisi aplikasi {namaAplikasi}. Subtitle dapat dinyalakan, dan judul bab dapat diklik
+                    untuk melompat ke bagiannya.
                 </p>
                 {daftar.length > 1 && (
                     <nav className="flex flex-wrap gap-2 pt-1" aria-label="Pilih video">
@@ -259,7 +265,7 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
                 <Bagian
                     id="video-tutorial"
                     ikon={<Wrench className="h-5 w-5 text-amber-500" />}
-                    judul="3. Tutorial Pengisian MR Kabar"
+                    judul={`3. Tutorial Pengisian ${namaAplikasi}`}
                     durasi={tutorial.bawaan ? '40 menit' : undefined}
                 >
                     <p className="text-muted-foreground mb-3 text-sm">
@@ -299,7 +305,7 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
 
             {!sudahMasuk && (
                 <footer className="text-muted-foreground border-t pt-4 text-xs leading-relaxed">
-                    MR Kabar, aplikasi manajemen risiko Pemerintah Kabupaten Aceh Barat. Sudah punya akun?{' '}
+                    {namaAplikasi}, aplikasi manajemen risiko Pemerintah Kabupaten Aceh Barat. Sudah punya akun?{' '}
                     <Link href="/login" className="text-sky-500 underline underline-offset-2">
                         Masuk di sini
                     </Link>
@@ -327,7 +333,7 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
             {kepala}
             <header className="bg-card/95 sticky top-0 z-20 border-b backdrop-blur">
                 <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3">
-                    <span className="font-serif text-lg font-semibold">MR Kabar</span>
+                    <span className="font-serif text-lg font-semibold">{namaAplikasi}</span>
                     <nav className="flex items-center gap-4 text-sm">
                         <Link
                             href="/panduan-publik"
@@ -341,7 +347,7 @@ export default function EdukasiPublik({ panelPemandu = null }: { panelPemandu?: 
                             className="inline-flex items-center gap-1 whitespace-nowrap text-sky-500 underline-offset-2 hover:underline"
                         >
                             <LogIn className="h-4 w-4" />
-                            Masuk ke MR Kabar
+                            Masuk ke {namaAplikasi}
                         </Link>
                     </nav>
                 </div>

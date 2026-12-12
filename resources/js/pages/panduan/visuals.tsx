@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -232,11 +233,20 @@ export function ColorBadge({
 }
 
 // ─── Matriks Analisis Risiko 5×5 (Dampak × Kemungkinan → Skala Risiko) ─────
-// Warna & rentang skala IDENTIK dgn RiskReferenceDataSeeder::seedRiskLevels()
-// (5 level: Sangat Rendah 1-5 s.d. Sangat Tinggi 20-25) & seedSkalaMatrix()
-// (nilai per sel dampak×kemungkinan) — kalau Admin mengubah tabel Skala
-// Risiko di Settings > Keterangan Pendukung, angka contoh di panduan ini
-// bisa saja beda dari kondisi live aplikasi, tapi POLA warnanya tetap sama.
+// Isinya dibaca LANGSUNG dari Settings > Keterangan Pendukung (prop
+// `riskReference` halaman Panduan, bentuknya sama dengan dialog "Lihat Daftar"
+// di Form Input): label Dampak & Kemungkinan, angka dan warna tiap sel, serta
+// tabel Level Risiko. Yang ditulis di bawah ini hanya cadangan bila prop itu
+// tidak ada — nilainya sama dengan isi bawaan RiskReferenceDataSeeder.
+interface ReferensiRisikoProp {
+    matriksRisiko?: {
+        dampakLabels: string[];
+        kemungkinanLabels: string[];
+        cells: { dampak: number; kemungkinan: number; skala_risiko: number | null; warna_class: string }[];
+    };
+    riskLevels?: { label: string; skala_min: number; skala_max: number; warna_class: string; melampaui_selera?: boolean }[];
+}
+
 const RISK_MATRIX_SKALA: Record<number, Record<number, number>> = {
     1: { 1: 1, 2: 2, 3: 4, 4: 6, 5: 9 },
     2: { 1: 3, 2: 7, 3: 10, 4: 12, 5: 15 },
@@ -245,17 +255,74 @@ const RISK_MATRIX_SKALA: Record<number, Record<number, number>> = {
     5: { 1: 20, 2: 21, 3: 22, 4: 24, 5: 25 },
 };
 
-function warnaSkala(skala: number): string {
-    if (skala >= 20) return 'bg-red-500 text-white';
-    if (skala >= 16) return 'bg-orange-400 text-white';
-    if (skala >= 11) return 'bg-yellow-300 text-black';
-    if (skala >= 6) return 'bg-green-400 text-black';
-    return 'bg-sky-400 text-white';
+const LEVEL_BAWAAN: NonNullable<ReferensiRisikoProp['riskLevels']> = [
+    { label: 'Sangat Tinggi', skala_min: 20, skala_max: 25, warna_class: 'bg-red-500 text-black', melampaui_selera: true },
+    { label: 'Tinggi', skala_min: 16, skala_max: 19, warna_class: 'bg-orange-400 text-black', melampaui_selera: true },
+    { label: 'Sedang', skala_min: 11, skala_max: 15, warna_class: 'bg-yellow-300 text-black' },
+    { label: 'Rendah', skala_min: 6, skala_max: 10, warna_class: 'bg-green-400 text-black' },
+    { label: 'Sangat Rendah', skala_min: 1, skala_max: 5, warna_class: 'bg-sky-400 text-black' },
+];
+
+const DAMPAK_BAWAAN = ['Tidak Signifikan', 'Minor', 'Moderat', 'Signifikan', 'Sangat Signifikan'];
+const KEMUNGKINAN_BAWAAN = ['Hampir Tidak Terjadi', 'Jarang Terjadi', 'Terjadi', 'Sering Terjadi', 'Hampir Pasti Terjadi'];
+
+/** Referensi risiko yang berlaku (Keterangan Pendukung), dengan cadangan bawaan. */
+function useReferensiRisiko() {
+    const ref = (usePage().props as { riskReference?: ReferensiRisikoProp }).riskReference;
+    const level = ref?.riskLevels?.length ? ref.riskLevels : LEVEL_BAWAAN;
+    const sel = new Map((ref?.matriksRisiko?.cells ?? []).map((c) => [`${c.dampak}-${c.kemungkinan}`, c]));
+    const warnaLevel = (skala: number | null) =>
+        (skala !== null && level.find((l) => skala >= l.skala_min && skala <= l.skala_max)?.warna_class) || 'bg-muted text-muted-foreground';
+
+    return {
+        dampakLabels: ref?.matriksRisiko?.dampakLabels?.length === 5 ? ref.matriksRisiko.dampakLabels : DAMPAK_BAWAAN,
+        kemungkinanLabels: ref?.matriksRisiko?.kemungkinanLabels?.length === 5 ? ref.matriksRisiko.kemungkinanLabels : KEMUNGKINAN_BAWAAN,
+        level,
+        skala: (dampak: number, kemungkinan: number): number | null =>
+            sel.size > 0 ? (sel.get(`${dampak}-${kemungkinan}`)?.skala_risiko ?? null) : RISK_MATRIX_SKALA[dampak][kemungkinan],
+        warna: (dampak: number, kemungkinan: number): string => {
+            const c = sel.get(`${dampak}-${kemungkinan}`);
+            return c?.warna_class && c.warna_class !== 'bg-muted'
+                ? c.warna_class
+                : warnaLevel(sel.size > 0 ? (c?.skala_risiko ?? null) : RISK_MATRIX_SKALA[dampak][kemungkinan]);
+        },
+    };
+}
+
+/** Skala Risiko terkecil yang sudah di luar Selera Risiko (batas Risiko Prioritas), dari tabel Level Risiko. */
+export function AmbangPrioritas() {
+    const { level } = useReferensiRisiko();
+    const di_luar = level.filter((l) => l.melampaui_selera);
+    return <>{di_luar.length ? Math.min(...di_luar.map((l) => l.skala_min)) : 16}</>;
+}
+
+/** Nama level yang sudah di luar Selera Risiko, dari yang terendah, digabung dengan $pemisah. */
+export function LevelPrioritas({ pemisah = ' / ' }: { pemisah?: string }) {
+    const { level } = useReferensiRisiko();
+    const nama = level
+        .filter((l) => l.melampaui_selera)
+        .sort((a, b) => a.skala_min - b.skala_min)
+        .map((l) => l.label);
+    return <>{nama.length ? nama.join(pemisah) : 'Tinggi' + pemisah + 'Sangat Tinggi'}</>;
+}
+
+/** Tabel Level Risiko yang berlaku: nama, rentang skala, dan warnanya. */
+export function TabelLevelRisiko() {
+    const { level } = useReferensiRisiko();
+    return (
+        <SimpleTable
+            headers={['Level', 'Rentang Skala', 'Warna']}
+            rows={level.map((l) => [
+                l.label,
+                `${l.skala_min} – ${l.skala_max}`,
+                <span key={l.label} className={`inline-block h-4 w-8 rounded border ${l.warna_class}`} aria-label={`Warna level ${l.label}`} />,
+            ])}
+        />
+    );
 }
 
 export function RiskMatrix5x5() {
-    const dampakLabels = ['Sangat Rendah', 'Rendah', 'Sedang', 'Tinggi', 'Sangat Tinggi'];
-    const kemungkinanLabels = ['Sangat Jarang', 'Jarang', 'Kadang Terjadi', 'Sering Terjadi', 'Hampir Pasti Terjadi'];
+    const { dampakLabels, kemungkinanLabels, skala: skalaSel, warna: warnaSel } = useReferensiRisiko();
 
     return (
         <div className="not-prose my-3 overflow-x-auto rounded-lg border">
@@ -293,10 +360,10 @@ export function RiskMatrix5x5() {
                                 {kemungkinanLabels[kemungkinan - 1]}
                             </th>
                             {[1, 2, 3, 4, 5].map((dampak) => {
-                                const skala = RISK_MATRIX_SKALA[dampak][kemungkinan];
+                                const skala = skalaSel(dampak, kemungkinan);
                                 return (
-                                    <td key={dampak} className={`border-b px-1 py-1.5 text-center font-semibold ${warnaSkala(skala)}`}>
-                                        {skala}
+                                    <td key={dampak} className={`border-b px-1 py-1.5 text-center font-semibold ${warnaSel(dampak, kemungkinan)}`}>
+                                        {skala ?? '-'}
                                     </td>
                                 );
                             })}
@@ -426,8 +493,7 @@ interface MatrixMarkedPoint {
 }
 
 export function RiskMatrixInteractivePreview({ points }: { points: MatrixMarkedPoint[] }) {
-    const dampakLabels = ['Sangat Rendah', 'Rendah', 'Sedang', 'Tinggi', 'Sangat Tinggi'];
-    const kemungkinanLabels = ['Sangat Jarang', 'Jarang', 'Kadang Terjadi', 'Sering Terjadi', 'Hampir Pasti Terjadi'];
+    const { dampakLabels, kemungkinanLabels, skala: skalaSel, warna: warnaSel } = useReferensiRisiko();
 
     const pointsAt = (dampak: number, kemungkinan: number) => points.filter((p) => p.dampak === dampak && p.kemungkinan === kemungkinan);
 
@@ -467,14 +533,14 @@ export function RiskMatrixInteractivePreview({ points }: { points: MatrixMarkedP
                                 {kemungkinanLabels[kemungkinan - 1]}
                             </th>
                             {[1, 2, 3, 4, 5].map((dampak) => {
-                                const skala = RISK_MATRIX_SKALA[dampak][kemungkinan];
+                                const skala = skalaSel(dampak, kemungkinan);
                                 const marked = pointsAt(dampak, kemungkinan);
                                 return (
                                     <td
                                         key={dampak}
-                                        className={`relative cursor-pointer border-b px-1 py-1.5 text-center font-semibold ${warnaSkala(skala)}`}
+                                        className={`relative cursor-pointer border-b px-1 py-1.5 text-center font-semibold ${warnaSel(dampak, kemungkinan)}`}
                                     >
-                                        {skala}
+                                        {skala ?? '-'}
                                         {marked.length > 0 && (
                                             <div className="mt-0.5 flex flex-wrap justify-center gap-0.5">
                                                 {marked.map((m, i) => (

@@ -212,6 +212,41 @@ class CadanganDriveService
     }
 
     /**
+     * Nama Folder di Backup > Google Drive diganti. Folder yang sudah dipakai
+     * ikut diganti namanya di Drive, supaya cadangan lama dan baru tetap di
+     * satu tempat dan pemangkasan (Simpan N terakhir) tetap menjangkau
+     * semuanya. Dulu isian ini tidak berpengaruh sama sekali setelah akun
+     * tertaut: pastikanFolder() terus memakai folder_id lama apa pun namanya.
+     *
+     * Bila akun belum tertaut atau Drive menolak, folder_id dikosongkan,
+     * sehingga unggahan berikutnya mencari atau membuat folder bernama baru.
+     *
+     * @return bool|null true = diganti di Drive, false = memakai folder baru,
+     *                   null = belum ada folder yang perlu diganti
+     */
+    public function gantiNamaFolder(string $namaBaru): ?bool
+    {
+        $p = $this->pengaturan();
+        if (blank($p->folder_id)) {
+            return null;
+        }
+
+        if ($p->tertaut()) {
+            try {
+                if ($this->klien(15)->patch(self::URL_DRIVE.'/'.$p->folder_id, ['name' => $namaBaru])->successful()) {
+                    return true;
+                }
+            } catch (\Throwable) {
+                // Jatuh ke folder baru di bawah.
+            }
+        }
+
+        $p->forceFill(['folder_id' => null])->save();
+
+        return false;
+    }
+
+    /**
      * Unggah satu berkas ke folder tujuan (unggahan dapat-dilanjutkan, satu
      * PUT). Mengembalikan id berkas di Drive.
      */
@@ -229,7 +264,7 @@ class CadanganDriveService
             ->post(self::URL_UNGGAH.'?uploadType=resumable', [
                 'name' => $nama,
                 'parents' => [$folder],
-                'description' => 'Cadangan basis data MR Kabar, dibuat '.now()->format('d-m-Y H:i').' WIB',
+                'description' => 'Cadangan basis data '.config('app.name').', dibuat '.now()->format('d-m-Y H:i').' WIB',
             ]);
         if (! $mulai->successful() || blank($mulai->header('Location'))) {
             throw new \RuntimeException('Drive menolak memulai unggahan: '.$this->pesanGalat($mulai));

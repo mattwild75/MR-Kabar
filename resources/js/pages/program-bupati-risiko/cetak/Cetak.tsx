@@ -46,6 +46,12 @@ interface DataUmum {
     tanggal_pembuatan?: string;
 }
 
+interface LevelRisiko {
+    label: string;
+    skala_min: number;
+    skala_max: number;
+}
+
 interface PageProps {
     tahun: number;
     periode: string | null;
@@ -54,6 +60,7 @@ interface PageProps {
     programs: ProgramRow[];
     totalRisikoTerpetakan: number;
     visiMisiPemda: VisiMisiPemda;
+    riskLevels: LevelRisiko[];
 }
 
 const TIPE_LABEL: Record<RisikoRow['tipe'], string> = {
@@ -64,16 +71,27 @@ const TIPE_LABEL: Record<RisikoRow['tipe'], string> = {
 
 const MISI_URUTAN_LIST = [1, 2, 3, 4, 5, 6, 7] as const;
 
-/** Label skala risiko dicetak sbg ANGKA + teks (bukan cuma warna badge) — supaya tetap terbaca di cetak hitam-putih/fotokopi, sama alasan dgn TahapanBar di Cetak2/Cetak3. */
-function skalaLabel(skala: number | null): string {
+/**
+ * Label skala risiko dicetak sbg ANGKA + teks (bukan cuma warna badge) — supaya tetap terbaca di cetak hitam-putih/fotokopi, sama alasan dgn TahapanBar di Cetak2/Cetak3.
+ * Teks levelnya dibaca dari tabel Level Risiko (Settings > Keterangan Pendukung), bukan rentang yang ditulis di sini.
+ */
+function skalaLabel(skala: number | null, riskLevels: LevelRisiko[]): string {
     if (skala === null) return '-';
-    if (skala >= 16) return `${skala} (Sangat Tinggi)`;
-    if (skala >= 11) return `${skala} (Tinggi)`;
-    if (skala >= 6) return `${skala} (Sedang)`;
-    return `${skala} (Rendah)`;
+    const level = riskLevels.find((l) => skala >= l.skala_min && skala <= l.skala_max);
+    return level ? `${skala} (${level.label})` : String(skala);
 }
 
-function MisiSection({ urutan, nama, programs }: { urutan: number; nama: string | null; programs: ProgramRow[] }) {
+function MisiSection({
+    urutan,
+    nama,
+    programs,
+    riskLevels,
+}: {
+    urutan: number;
+    nama: string | null;
+    programs: ProgramRow[];
+    riskLevels: LevelRisiko[];
+}) {
     if (programs.length === 0) return null;
 
     return (
@@ -123,7 +141,8 @@ function MisiSection({ urutan, nama, programs }: { urutan: number; nama: string 
                                                     [{TIPE_LABEL[r.tipe]}
                                                     {r.kode_risiko ? ` ${r.kode_risiko}` : ''}]
                                                 </span>{' '}
-                                                {r.uraian_risiko} — <span className="font-semibold">Skala {skalaLabel(r.skala_risiko)}</span>
+                                                {r.uraian_risiko} —{' '}
+                                                <span className="font-semibold">Skala {skalaLabel(r.skala_risiko, riskLevels)}</span>
                                                 {r.program_semua.length > 1 && (
                                                     <span className="text-muted-foreground">
                                                         {' '}
@@ -151,6 +170,7 @@ export default function CetakProgramBupatiRisiko({
     programs,
     totalRisikoTerpetakan,
     visiMisiPemda,
+    riskLevels,
 }: PageProps) {
     const pdfHref = `/program-bupati-risiko/cetak/pdf?${new URLSearchParams({ tahun: String(tahun) })}`;
 
@@ -216,7 +236,7 @@ export default function CetakProgramBupatiRisiko({
                 )}
 
                 {grouped.map((g) => (
-                    <MisiSection key={g.urutan} urutan={g.urutan} nama={g.nama} programs={g.programs} />
+                    <MisiSection key={g.urutan} urutan={g.urutan} nama={g.nama} programs={g.programs} riskLevels={riskLevels} />
                 ))}
 
                 <MultiPenandatangan

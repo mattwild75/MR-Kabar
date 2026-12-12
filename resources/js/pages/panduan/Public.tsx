@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { Head, Link } from '@inertiajs/react';
 import { FileDown, Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -23,6 +24,8 @@ import { SECTIONS } from './sections';
  * lihat catatan keamanan lengkap di komentar route.
  */
 export default function PanduanPublic({ dicetakPada, sumberUrl }: { dicetakPada?: string; sumberUrl?: string }) {
+    const namaAplikasi = useNamaAplikasi();
+    const deskripsiSeo = `Panduan publik ${namaAplikasi} — aplikasi digitalisasi manajemen risiko Pemerintah Kabupaten Aceh Barat sesuai Peraturan Deputi PPKD BPKP No.4/2019.`;
     const [activeId, setActiveId] = useState<string>(SECTIONS[0]?.id ?? '');
 
     useEffect(() => {
@@ -47,7 +50,7 @@ export default function PanduanPublic({ dicetakPada, sumberUrl }: { dicetakPada?
 
     return (
         <div className="bg-background text-foreground min-h-svh">
-            <Head title="Apa itu Manajemen Risiko / MR Kabar">
+            <Head title="Apa itu Manajemen Risiko">
                 {/* Meta SEO dasar — halaman ini SATU-SATUNYA titik masuk publik
             (tanpa login) yang layak diindeks mesin pencari, lihat catatan
             keamanan di dokblok atas: tidak memuat data internal apa pun,
@@ -57,28 +60,22 @@ export default function PanduanPublic({ dicetakPada, sumberUrl }: { dicetakPada?
             tanpa ini. */}
                 <meta
                     name="description"
-                    content="Panduan publik MR Kabar — aplikasi digitalisasi manajemen risiko Pemerintah Kabupaten Aceh Barat sesuai Peraturan Deputi PPKD BPKP No.4/2019. Pelajari konsep, proses 5 tahap, dan struktur pengelolaan risiko sektor publik."
+                    content={`${deskripsiSeo} Pelajari konsep, proses 5 tahap, dan struktur pengelolaan risiko sektor publik.`}
                 />
                 <meta name="robots" content="index, follow" />
                 <meta property="og:type" content="website" />
-                <meta property="og:title" content="Apa itu Manajemen Risiko / MR Kabar" />
-                <meta
-                    property="og:description"
-                    content="Panduan publik MR Kabar — aplikasi digitalisasi manajemen risiko Pemerintah Kabupaten Aceh Barat sesuai Peraturan Deputi PPKD BPKP No.4/2019."
-                />
-                <meta property="og:site_name" content="MR Kabar" />
+                <meta property="og:title" content={`Apa itu Manajemen Risiko / ${namaAplikasi}`} />
+                <meta property="og:description" content={deskripsiSeo} />
+                <meta property="og:site_name" content={namaAplikasi} />
                 <meta name="twitter:card" content="summary" />
-                <meta name="twitter:title" content="Apa itu Manajemen Risiko / MR Kabar" />
-                <meta
-                    name="twitter:description"
-                    content="Panduan publik MR Kabar — aplikasi digitalisasi manajemen risiko Pemerintah Kabupaten Aceh Barat sesuai Peraturan Deputi PPKD BPKP No.4/2019."
-                />
+                <meta name="twitter:title" content={`Apa itu Manajemen Risiko / ${namaAplikasi}`} />
+                <meta name="twitter:description" content={deskripsiSeo} />
             </Head>
 
             {/* Header minimal — bukan sidebar aplikasi, cukup logo + link kembali ke login */}
             <header className="bg-card/95 sticky top-0 z-20 border-b backdrop-blur print:hidden">
                 <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-                    <span className="font-serif text-lg font-semibold">MR Kabar</span>
+                    <span className="font-serif text-lg font-semibold">{namaAplikasi}</span>
                     <div className="flex items-center gap-4">
                         <TombolUnduhPdf />
                         {/* Hardcode '/login' (bukan route('login')) — halaman ini di-SSR
@@ -119,10 +116,10 @@ export default function PanduanPublic({ dicetakPada, sumberUrl }: { dicetakPada?
                 {/* Konten */}
                 <div className="panduan-isi min-w-0 flex-1 space-y-4 pb-16">
                     <div>
-                        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Apa itu Manajemen Risiko / MR Kabar</h1>
+                        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Apa itu Manajemen Risiko / {namaAplikasi}</h1>
                         <p className="text-muted-foreground mt-1 text-sm">
-                            Panduan lengkap konsep manajemen risiko pemerintah daerah dan cara memakai aplikasi MR Kabar dari awal sampai akhir —
-                            mengikuti kerangka 5W1H (Apa, Mengapa, Siapa, Kapan, Di mana, Bagaimana). Halaman ini terbuka untuk umum, tanpa perlu
+                            Panduan lengkap konsep manajemen risiko pemerintah daerah dan cara memakai aplikasi {namaAplikasi} dari awal sampai akhir
+                            — mengikuti kerangka 5W1H (Apa, Mengapa, Siapa, Kapan, Di mana, Bagaimana). Halaman ini terbuka untuk umum, tanpa perlu
                             login.
                         </p>
 
@@ -251,6 +248,7 @@ export default function PanduanPublic({ dicetakPada, sumberUrl }: { dicetakPada?
  * puluhan detik: tanpa tanda apa pun, tombolnya wajar ditekan berulang.
  */
 function TombolUnduhPdf() {
+    const namaAplikasi = useNamaAplikasi();
     const [sedang, setSedang] = useState(false);
     const [galat, setGalat] = useState<string | null>(null);
 
@@ -275,7 +273,7 @@ function TombolUnduhPdf() {
             const alamat = URL.createObjectURL(blob);
             const tautan = document.createElement('a');
             tautan.href = alamat;
-            tautan.download = 'Panduan MR Kabar - Manajemen Risiko Pemerintah Daerah.pdf';
+            tautan.download = `Panduan ${namaAplikasi} - Manajemen Risiko Pemerintah Daerah.pdf`;
             document.body.appendChild(tautan);
             tautan.click();
             tautan.remove();

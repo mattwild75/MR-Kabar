@@ -83,7 +83,7 @@ Cara mengisi: tulis NIP 18 digit sesuai SK kepegawaian, format dengan spasi per 
 
 Contoh: "19680312 199403 1 004"`,
 
-    nama_pic: `Definisi: Nama lengkap PIC (Person In Charge) yang bertanggung jawab mengisi/menilai risiko untuk OPD ini di aplikasi MR Kabar.
+    nama_pic: `Definisi: Nama lengkap PIC (Person In Charge) yang bertanggung jawab mengisi/menilai risiko untuk OPD ini di aplikasi ini.
 
 Fungsi: Dicetak sebagai identitas pengisi pada beberapa Form Cetak, dan dipakai Admin/Super Admin (di Form Cetak 4/5 lintas-OPD) untuk menampilkan daftar seluruh PIC yang mengisi data per OPD.
 

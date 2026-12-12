@@ -8,6 +8,7 @@ import KerangkaPemuatan from '@/components/kerangka-pemuatan';
 import { LoginSplash } from '@/components/login-splash';
 import { SessionTimeoutWarning } from '@/components/session-timeout-warning';
 import { Toaster } from '@/components/ui/sonner';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { useIsApip, useIsDemo, useIsViewer } from '@/hooks/use-viewer';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router, usePage } from '@inertiajs/react';
@@ -29,6 +30,7 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
     const isDemo = useIsDemo();
 
     const flash = (props?.flash as { success?: string; error?: string; warning?: string; justLoggedIn?: boolean }) ?? {};
+    const namaAplikasi = useNamaAplikasi();
     const setting = props?.setting as {
         nama_app: string;
         logo?: string;
@@ -189,8 +191,8 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
                                     <span>
                                         {isApip ? (
                                             <>
-                                                <span className="font-medium">Mode APIP</span> — akun ini dapat melihat seluruh data MR Kabar, tetapi
-                                                hanya dapat mengubah data pada menu PKPT Berbasis Risiko. Register risiko diubah oleh pemilik
+                                                <span className="font-medium">Mode APIP</span> — akun ini dapat melihat seluruh data {namaAplikasi},
+                                                tetapi hanya dapat mengubah data pada menu PKPT Berbasis Risiko. Register risiko diubah oleh pemilik
                                                 risikonya sendiri.
                                             </>
                                         ) : (
@@ -209,7 +211,7 @@ export default function AppSidebarLayout({ children, breadcrumbs = [], title = '
                                     <Presentation className="size-4 shrink-0" />
                                     <span>
                                         <span className="font-medium">Akun Demo</span> — menu dan formulir sama dengan akun PIC, memakai data
-                                        Inspektorat. Silakan mencoba mengisi; isian tidak disimpan dan data MR Kabar tidak berubah.
+                                        Inspektorat. Silakan mencoba mengisi; isian tidak disimpan dan data {namaAplikasi} tidak berubah.
                                     </span>
                                 </div>
                             )}

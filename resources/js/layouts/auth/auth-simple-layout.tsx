@@ -1,5 +1,6 @@
 import AppLogoIcon from '@/components/app-logo-icon';
 import { useAppearance } from '@/hooks/use-appearance';
+import { useIdentitasAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { Link, usePage } from '@inertiajs/react';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -206,6 +207,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
         };
     };
 
+    const identitas = useIdentitasAplikasi();
     const primaryColor = setting?.warna || '#A8201A';
     const primaryForeground = '#ffffff';
 
@@ -405,8 +407,16 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                                             <AppLogoIcon className="size-36" />
                                         </div>
                                         {/* text-foreground: solid black-on-white / white-on-black,
-                                        not the buggy aceh-cream-as-text from before. */}
-                                        <span className="text-foreground font-serif text-xl font-semibold tracking-tight">{setting?.nama_app}</span>
+                                        not the buggy aceh-cream-as-text from before. Nama dan
+                                        Deskripsi dari Settings > App Settings. */}
+                                        <span className="flex flex-col items-center gap-1">
+                                            <span className="text-foreground font-serif text-xl font-semibold tracking-tight">{identitas.nama}</span>
+                                            {identitas.deskripsi && (
+                                                <span className="text-muted-foreground max-w-xs text-center text-xs leading-snug text-balance">
+                                                    {identitas.deskripsi}
+                                                </span>
+                                            )}
+                                        </span>
                                     </Link>
 
                                     <div className="space-y-1.5 text-center">

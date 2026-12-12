@@ -1241,9 +1241,12 @@ class DasborService
     public function buildTrenTahunan(?int $opdId, int $tahunAktif): array
     {
         $tahunList = range($tahunAktif - 4, $tahunAktif);
-        $riskLevels = $this->riskRef->riskLevelsOrdered();
-        $ambangSangatTinggi = $riskLevels->firstWhere('label', 'Sangat Tinggi')?->skala_min ?? 20;
-        $ambangTinggi = $riskLevels->firstWhere('label', 'Tinggi')?->skala_min ?? 16;
+        // Dua level teratas tabel Level Risiko (rentang tertinggi). Dulu dicari
+        // lewat label "Sangat Tinggi"/"Tinggi", sehingga level yang diganti
+        // namanya di Keterangan Pendukung diam-diam jatuh ke angka cadangan.
+        $teratas = $this->duaLevelTeratas();
+        $ambangSangatTinggi = $teratas->get(0)?->skala_min ?? 20;
+        $ambangTinggi = $teratas->get(1)?->skala_min ?? 16;
 
         return collect($tahunList)->map(function ($tahun) use ($opdId, $ambangSangatTinggi, $ambangTinggi) {
             $rows = $this->skalaRowsForTren($tahun, $opdId);
@@ -1254,6 +1257,28 @@ class DasborService
                 'tinggi' => $rows->filter(fn ($r) => ($r['skala_risiko'] ?? 0) >= $ambangTinggi && ($r['skala_risiko'] ?? 0) < $ambangSangatTinggi)->count(),
             ];
         })->values()->all();
+    }
+
+    /**
+     * Nama dan warna dua deret grafik Tren Level Risiko, dari dua level
+     * teratas tabel Level Risiko — kunci datanya tetap 'sangat_tinggi' dan
+     * 'tinggi' (lihat buildTrenTahunan()).
+     *
+     * @return list<array{kunci: string, label: string, warna_class: ?string}>
+     */
+    public function seriTrenTahunan(): array
+    {
+        $teratas = $this->duaLevelTeratas();
+
+        return [
+            ['kunci' => 'sangat_tinggi', 'label' => $teratas->get(0)?->label ?? 'Sangat Tinggi', 'warna_class' => $teratas->get(0)?->warna_class],
+            ['kunci' => 'tinggi', 'label' => $teratas->get(1)?->label ?? 'Tinggi', 'warna_class' => $teratas->get(1)?->warna_class],
+        ];
+    }
+
+    private function duaLevelTeratas(): Collection
+    {
+        return $this->riskRef->riskLevelsOrdered()->sortByDesc('skala_min')->values();
     }
 
     /**

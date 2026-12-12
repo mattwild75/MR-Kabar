@@ -17,6 +17,9 @@ interface Level {
 interface Props extends FraudSharedProps {
     matrixCells: Sel[];
     riskLevels: Level[];
+    /** Label Dampak 1-5 dan Kemungkinan 1-5 dari Keterangan Pendukung. */
+    labelDampak?: string[];
+    labelKemungkinan?: string[];
 }
 
 const DAMPAK = [
@@ -73,6 +76,9 @@ export default function PetaRisiko(props: Props) {
 }
 
 function Matriks({ judul, props, pilih }: { judul: string; props: Props; pilih: (r: FraudRow) => [number | null, number | null] }) {
+    // Label sumbu dari Keterangan Pendukung; daftar di atas hanya cadangan.
+    const dampak = DAMPAK.map((d) => ({ ...d, label: props.labelDampak?.[d.skor - 1] || d.label }));
+    const probabilitas = PROBABILITAS.map((p) => ({ ...p, label: props.labelKemungkinan?.[p.skor - 1] || p.label }));
     const sel = (kemungkinan: number, dampak: number) => props.matrixCells.find((c) => c.kemungkinan === kemungkinan && c.dampak === dampak);
 
     const isi = (kemungkinan: number, dampak: number) =>
@@ -100,7 +106,7 @@ function Matriks({ judul, props, pilih }: { judul: string; props: Props; pilih: 
                             </th>
                         </tr>
                         <tr>
-                            {DAMPAK.map((d) => (
+                            {dampak.map((d) => (
                                 <th key={d.skor} className="border px-2 py-1 text-center font-normal">
                                     <div className="font-medium">{d.skor}</div>
                                     <div className="text-muted-foreground">{d.label}</div>
@@ -109,7 +115,7 @@ function Matriks({ judul, props, pilih }: { judul: string; props: Props; pilih: 
                         </tr>
                     </thead>
                     <tbody>
-                        {PROBABILITAS.map((p, idx) => (
+                        {probabilitas.map((p, idx) => (
                             <tr key={p.skor}>
                                 {idx === 0 && (
                                     <th className="border px-1 py-1 align-middle" rowSpan={5}>
@@ -121,7 +127,7 @@ function Matriks({ judul, props, pilih }: { judul: string; props: Props; pilih: 
                                 <th className="border px-2 py-1 text-left font-normal whitespace-nowrap">
                                     <span className="font-medium">{p.skor}</span> {p.label}
                                 </th>
-                                {DAMPAK.map((d) => {
+                                {dampak.map((d) => {
                                     const c = sel(p.skor, d.skor);
                                     const baris = isi(p.skor, d.skor);
                                     return (

@@ -1,3 +1,4 @@
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { Head, useForm, usePage } from '@inertiajs/react';
 import { ArrowRight, LoaderCircle, PlayCircle } from 'lucide-react';
 import { FormEventHandler, useEffect, useState } from 'react';
@@ -35,6 +36,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
         remember: false,
     });
     const [videoOpen, setVideoOpen] = useState(false);
+    const namaAplikasi = useNamaAplikasi();
     // Origin baru diketahui di peramban; render pertama memakai path relatif
     // (pola yang sama dengan lapor-qr-code.tsx supaya aman untuk SSR).
     const [laporUrl, setLaporUrl] = useState('/login/lapor-kejadian');
@@ -142,7 +144,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 
             <div className="flex flex-wrap items-center justify-end gap-2 text-right">
                 <TextLink href={route('panduan.public')} className="text-sm">
-                    Apa itu MR Kabar / Manajemen Risiko?
+                    Apa itu {namaAplikasi} / Manajemen Risiko?
                 </TextLink>
                 {video.enabled && (
                     // Sebelumnya ikon telanjang ber-`text-primary opacity-70`:
@@ -156,8 +158,8 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         type="button"
                         onClick={() => setVideoOpen(true)}
                         className="border-border bg-background/60 text-foreground hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:ring-primary inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                        title="Tonton video edukasi MR Kabar"
-                        aria-label="Tonton video edukasi MR Kabar"
+                        title={`Tonton video edukasi ${namaAplikasi}`}
+                        aria-label={`Tonton video edukasi ${namaAplikasi}`}
                     >
                         <PlayCircle className="h-4 w-4" aria-hidden="true" />
                         Tonton video
@@ -204,7 +206,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                 <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
                     <DialogContent className="max-w-5xl p-0">
                         <DialogHeader className="p-4 pb-0">
-                            <DialogTitle>Video Edukasi: Manajemen Risiko &amp; MR Kabar</DialogTitle>
+                            <DialogTitle>Video Edukasi: Manajemen Risiko &amp; {namaAplikasi}</DialogTitle>
                         </DialogHeader>
                         <div className="p-4 pt-2">
                             <EduVideoPlayer

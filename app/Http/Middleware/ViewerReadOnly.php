@@ -91,7 +91,7 @@ class ViewerReadOnly
         $pesan = match (true) {
             $user->isDemo() => $akunSendiri
                 ? 'Akun demo dipakai bersama, jadi profil dan kata sandinya hanya dapat diubah oleh Admin.'
-                : 'Ini akun demo: isian tidak disimpan. Silakan mencoba formulir dan menu lain; data MR Kabar tidak berubah.',
+                : 'Ini akun demo: isian tidak disimpan. Silakan mencoba formulir dan menu lain; data '.config('app.name').' tidak berubah.',
             $akunSendiri => $user->isApip()
                 ? 'Profil dan kata sandi akun APIP hanya dapat diubah oleh Admin.'
                 : 'Akun peninjau dipakai bersama, jadi profil dan kata sandinya hanya dapat diubah oleh Admin.',

@@ -21,6 +21,16 @@ const HEX: Record<string, string> = {
     'text-black': '#000000',
 };
 
+/**
+ * Warna latar ("bg-...") sebuah pasangan kelas Level Risiko sebagai kode hex —
+ * untuk grafik yang tidak bisa memakai kelas Tailwind (recharts). Kelas yang
+ * tidak dikenal memakai $cadangan.
+ */
+export function hexLatarKelas(kelas: string | null | undefined, cadangan: string): string {
+    const bg = (kelas ?? '').split(/\s+/).find((k) => k.startsWith('bg-'));
+    return (bg && HEX[bg]) || cadangan;
+}
+
 function luminansi(hex: string): number {
     const c = hex.replace('#', '');
     const [r, g, b] = [0, 2, 4].map((i) => {

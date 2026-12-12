@@ -35,6 +35,9 @@ interface Props {
     rows: FraudRow[];
     matrixCells: Sel[];
     riskLevels: Level[];
+    /** Label Dampak 1-5 dan Kemungkinan 1-5 dari Keterangan Pendukung. */
+    labelDampak?: string[];
+    labelKemungkinan?: string[];
     isAdmin: boolean;
     opdList: { id: number; nama: string }[];
     lembar: Lembar;
@@ -52,10 +55,24 @@ const LEMBAR: { kunci: Lembar; judul: string }[] = [
     { kunci: 'peta', judul: 'Peta Risiko' },
 ];
 
+// Cadangan label sumbu bila prop labelDampak/labelKemungkinan tidak ada (kata-kata
+// kertas kerja FRA). Yang dicetak mengikuti Kriteria Dampak/Kemungkinan di
+// Keterangan Pendukung, seperti sel matriks dan Level Risiko.
 const DAMPAK = ['Tidak Signifikan', 'Minor', 'Moderat', 'Signifikan', 'Sangat Signifikan'];
 const PROBABILITAS = ['Hampir Tidak Terjadi', 'Jarang Terjadi', 'Kadang Terjadi', 'Sering Terjadi', 'Hampir Pasti'];
 
-/** Keterangan tiap level pada tabel "Keterangan Level Risiko", persis kertas kerja. */
+/**
+ * Keterangan tiap level pada tabel "Keterangan Level Risiko", persis kertas kerja.
+ * Dicari menurut nama level; level yang namanya sudah diganti di Keterangan
+ * Pendukung memakai keterangan menurut urutannya (KETERANGAN_URUTAN).
+ */
+const KETERANGAN_URUTAN = [
+    'Harus dikelola, wajib membuat rencana tindak pengendalian',
+    'Harus dikelola, wajib membuat rencana tindak pengendalian',
+    'Dipantau, dan buat rencana tindak pengendalian',
+    'Dipantau',
+    'Abaikan',
+];
 const KETERANGAN_LEVEL: Record<string, string> = {
     'Sangat Tinggi': 'Harus dikelola, wajib membuat rencana tindak pengendalian',
     Tinggi: 'Harus dikelola, wajib membuat rencana tindak pengendalian',
@@ -95,6 +112,8 @@ export default function CetakFra({
     rows,
     matrixCells,
     riskLevels,
+    labelDampak,
+    labelKemungkinan,
     isAdmin,
     opdList,
     lembar: lembarAwal,
@@ -415,8 +434,8 @@ export default function CetakFra({
                                     </th>
                                 </tr>
                                 <tr>
-                                    {DAMPAK.map((d, i) => (
-                                        <th key={d} className={`${B} p-1`}>
+                                    {DAMPAK.map((bawaan, i) => labelDampak?.[i] || bawaan).map((d, i) => (
+                                        <th key={i} className={`${B} p-1`}>
                                             {i + 1}
                                             <br />
                                             {d}
@@ -435,7 +454,7 @@ export default function CetakFra({
                                             </th>
                                         )}
                                         <th className={`${B} w-8 p-1 text-center`}>{k}</th>
-                                        <th className={`${B} w-20 p-1 text-center`}>{PROBABILITAS[k - 1]}</th>
+                                        <th className={`${B} w-20 p-1 text-center`}>{labelKemungkinan?.[k - 1] || PROBABILITAS[k - 1]}</th>
                                         {[1, 2, 3, 4, 5].map((d) => {
                                             const c = sel(k, d);
                                             const isi = risikoDiSel(k, d);
@@ -472,7 +491,7 @@ export default function CetakFra({
                                                 {l.skala_min} s.d. {l.skala_max}
                                             </Td>
                                             <td className={`${B} p-1 text-center font-semibold ${l.warna_class}`}>{n > 0 ? n : ''}</td>
-                                            <Td>{KETERANGAN_LEVEL[l.label] ?? ''}</Td>
+                                            <Td>{KETERANGAN_LEVEL[l.label] ?? KETERANGAN_URUTAN[i] ?? ''}</Td>
                                         </tr>
                                     );
                                 })}

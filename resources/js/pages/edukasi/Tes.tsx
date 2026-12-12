@@ -3,6 +3,7 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { ambilJson, kategoriPaham, kirimJson, type StatusSesi } from '@/lib/tes-edukasi';
 import { Head, router, useForm } from '@inertiajs/react';
 import { Anchor, CheckCircle2, Loader2, Ship, WifiOff } from 'lucide-react';
@@ -72,7 +73,7 @@ function kirimSesudahInertiaSiap(kirim: () => void): () => void {
 function Bingkai({ judul, subjudul, children }: { judul: string; subjudul?: string | null; children: ReactNode }) {
     return (
         <div className="bg-background text-foreground flex min-h-svh flex-col">
-            <Head title={`${judul} - MR Kabar`}>
+            <Head title={judul}>
                 <meta name="robots" content="noindex, nofollow" />
             </Head>
             <header className="border-b bg-gradient-to-r from-sky-900 to-sky-700 text-white">
@@ -92,6 +93,7 @@ function Bingkai({ judul, subjudul, children }: { judul: string; subjudul?: stri
 export default function TesPeserta(props: Props) {
     const { tahap, sesi } = props;
     const judul = sesi ? sesi.label : 'Pre-Test dan Post-Test';
+    const namaAplikasi = useNamaAplikasi();
 
     // Tautan berbagi membawa token. Peserta yang masih berada di sesi lain
     // (mis. pre-test yang sudah selesai) langsung dipindahkan ke sesi tautan
@@ -110,7 +112,7 @@ export default function TesPeserta(props: Props) {
 
     if (tahap === 'token' || !sesi) {
         return (
-            <Bingkai judul={judul} subjudul="MR Kabar · Manajemen Risiko Aceh Barat">
+            <Bingkai judul={judul} subjudul={`${namaAplikasi} · Manajemen Risiko Aceh Barat`}>
                 <FormToken tokenAwal={props.tokenAwal} />
             </Bingkai>
         );

@@ -8,8 +8,10 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import RincianRingkasanDialog, { WARNA_RESPON, type JenisRincian, type RincianRingkasan } from '@/components/ui/rincian-ringkasan-dialog';
 import SaatTerlihat from '@/components/ui/saat-terlihat';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { useIsLapor } from '@/hooks/use-viewer';
 import AppLayout from '@/layouts/app-layout';
+import { hexLatarKelas } from '@/lib/kontras-warna';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/react';
 import {
@@ -281,6 +283,21 @@ interface LogKejadianItem {
     status?: string;
 }
 
+interface TrenSeri {
+    kunci: 'sangat_tinggi' | 'tinggi';
+    label: string;
+    warna_class: string | null;
+}
+
+/** Warna cadangan deret tren bila kelas warna levelnya tidak dikenal. */
+const WARNA_TREN_CADANGAN: Record<TrenSeri['kunci'], string> = { sangat_tinggi: '#dc2626', tinggi: '#f97316' };
+
+/** Deret bawaan untuk tembolok lama yang belum memuat trenSeri. */
+const TREN_SERI_BAWAAN: TrenSeri[] = [
+    { kunci: 'sangat_tinggi', label: 'Sangat Tinggi', warna_class: null },
+    { kunci: 'tinggi', label: 'Tinggi', warna_class: null },
+];
+
 interface MatrixCellItem {
     dampak: number;
     kemungkinan: number;
@@ -346,6 +363,8 @@ interface PageProps {
     inherenResidual: InherenResidualItem[];
     risikoPrioritas: RisikoPrioritasItem[];
     trenTahunan: TrenItem[];
+    /** Nama dan warna dua deret Tren Level Risiko, dari dua level teratas tabel Level Risiko. */
+    trenSeri?: TrenSeri[];
     trenEfektivitasPengendalian: TrenEfektivitasItem[];
     rankingOpd: RankingOpdItem[];
     logKejadian: LogKejadianItem[];
@@ -574,12 +593,14 @@ export default function Dashboard({
     inherenResidual,
     risikoPrioritas,
     trenTahunan,
+    trenSeri = TREN_SERI_BAWAAN,
     trenEfektivitasPengendalian,
     rankingOpd,
     logKejadian,
     kepatuhanForm8910,
     activityFeed,
 }: PageProps) {
+    const namaAplikasi = useNamaAplikasi();
     const isLapor = useIsLapor();
     const kepatuhanTrend = ringkasan.total_opd_wajib > 0 ? Math.round((ringkasan.opd_patuh / ringkasan.total_opd_wajib) * 100) : 0;
     const rtpTrend = ringkasan.rtp_dibutuhkan > 0 ? Math.round((ringkasan.rtp_tersusun / ringkasan.rtp_dibutuhkan) * 100) : 0;
@@ -695,7 +716,7 @@ export default function Dashboard({
             >
                 <div className="flex items-center justify-between">
                     <div>
-                        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Dashboard MR Kabar</h1>
+                        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Dashboard {namaAplikasi}</h1>
                         <p className="text-muted-foreground text-sm">Manajemen Risiko Pemerintah Kabupaten Aceh Barat</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1185,24 +1206,21 @@ export default function Dashboard({
                                         <YAxis allowDecimals={false} />
                                         <Tooltip />
                                         <Legend />
-                                        <Area
-                                            type="monotone"
-                                            dataKey="sangat_tinggi"
-                                            name="Sangat Tinggi"
-                                            stroke="#dc2626"
-                                            fill="#dc2626"
-                                            fillOpacity={0.25}
-                                            label={{ position: 'top', fontSize: 11, fill: '#dc2626' }}
-                                        />
-                                        <Area
-                                            type="monotone"
-                                            dataKey="tinggi"
-                                            name="Tinggi"
-                                            stroke="#f97316"
-                                            fill="#f97316"
-                                            fillOpacity={0.25}
-                                            label={{ position: 'top', fontSize: 11, fill: '#f97316' }}
-                                        />
+                                        {trenSeri.map((seri) => {
+                                            const warna = hexLatarKelas(seri.warna_class, WARNA_TREN_CADANGAN[seri.kunci]);
+                                            return (
+                                                <Area
+                                                    key={seri.kunci}
+                                                    type="monotone"
+                                                    dataKey={seri.kunci}
+                                                    name={seri.label}
+                                                    stroke={warna}
+                                                    fill={warna}
+                                                    fillOpacity={0.25}
+                                                    label={{ position: 'top', fontSize: 11, fill: warna }}
+                                                />
+                                            );
+                                        })}
                                     </AreaChart>
                                 </ResponsiveContainer>
                             </SaatTerlihat>

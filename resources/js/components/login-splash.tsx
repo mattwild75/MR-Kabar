@@ -1,4 +1,5 @@
 import geo from '@/data/splash-logo.json';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { buatPemutarBunyi, DETIK_AKOR_PENUTUP, muatBunyiSplash, type PemutarBunyi } from '@/lib/splash-bunyi';
 import { berkasSplash, LAPISAN_SPLASH as LAPISAN, temaGelap, URL_SILUET, urlLapisan } from '@/lib/splash-logo';
 import { usePage } from '@inertiajs/react';
@@ -209,6 +210,7 @@ function SplashLogo({ onDone, muted, volume, tertanam }: { onDone: () => void; m
     const siap = fase === 'main';
     const user = (usePage().props as { auth?: { user?: { name?: string; username?: string } } }).auth?.user;
     const nama = user?.name || user?.username || '';
+    const namaAplikasi = useNamaAplikasi();
     const tanggal = useMemo(() => new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), []);
 
     // Berkas bunyi didekode sejak splash dipasang, bersamaan dengan lapisan
@@ -666,7 +668,7 @@ function SplashLogo({ onDone, muted, volume, tertanam }: { onDone: () => void; m
             ref={akar}
             className={`splash ${tertanam ? 'splash--tertanam absolute z-10' : 'fixed z-[100]'} inset-0 flex items-center justify-center${fase === 'panas' ? 'splash--panas' : ''}`}
             role="status"
-            aria-label="Memuat MR Kabar"
+            aria-label={`Memuat ${namaAplikasi}`}
         >
             <div className="splash-aurora" style={tersembunyi} />
             <div className="splash-kisi" style={tersembunyi} />

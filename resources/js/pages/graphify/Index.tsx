@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/react';
@@ -135,6 +136,7 @@ function PilihSimpul({
 }
 
 export default function GraphifyIndex({ meta, jenis }: Props) {
+    const namaAplikasi = useNamaAplikasi();
     const [graf, setGraf] = useState<Graf | null>(null);
     const [galat, setGalat] = useState(false);
     const [tab, setTab] = useState<Tab>('peta');
@@ -270,7 +272,7 @@ export default function GraphifyIndex({ meta, jenis }: Props) {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <h1 className="flex items-center gap-2 text-xl font-semibold">
-                            <Network className="h-5 w-5" /> Graphify — Peta Pengetahuan MR Kabar
+                            <Network className="h-5 w-5" /> Graphify — Peta Pengetahuan {namaAplikasi}
                         </h1>
                         <p className="text-muted-foreground text-sm">
                             {meta.simpul.toLocaleString('id-ID')} simpul · {meta.relasi.toLocaleString('id-ID')} relasi · {meta.komunitas} komunitas ·
@@ -549,7 +551,7 @@ export default function GraphifyIndex({ meta, jenis }: Props) {
                     <Card>
                         <CardContent className="space-y-4 p-4">
                             <p className="text-muted-foreground text-sm">
-                                Cari hubungan terpendek antara dua hal di MR Kabar — misalnya dari sebuah menu ke tabel yang diisinya, atau dari
+                                Cari hubungan terpendek antara dua hal di {namaAplikasi} — misalnya dari sebuah menu ke tabel yang diisinya, atau dari
                                 regulasi ke halaman yang menerapkannya.
                             </p>
                             <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-center">

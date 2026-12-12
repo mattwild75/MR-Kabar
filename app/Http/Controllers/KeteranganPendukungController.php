@@ -13,6 +13,7 @@ use App\Models\RiskJenis;
 use App\Models\RiskLevel;
 use App\Models\RiskLikelihoodCriteria;
 use App\Models\RiskMatrixCell;
+use App\Services\PenyebarPengaturanService;
 use App\Services\RujukanOpdService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -43,6 +44,18 @@ class KeteranganPendukungController extends Controller
      * permission menu suatu saat ke-assign keliru ke role lain lewat UI
      * Role Management, endpoint tulis tetap tertutup bagi non-admin.
      */
+    /**
+     * Ringkasan penyebaran ke data tersimpan (PenyebarPengaturanService) untuk
+     * ditempelkan di pesan sukses, mis. " Nama OPD diganti di seluruh data:
+     * 37 isian." Kosong bila tidak ada isian lain yang ikut berubah.
+     */
+    private function pesanPenyebaran(): string
+    {
+        $ringkasan = app(PenyebarPengaturanService::class)->ringkasanTerakhir();
+
+        return $ringkasan !== null ? ' '.$ringkasan : '';
+    }
+
     private function ensureAdmin(): void
     {
         if (! auth()->user()?->canViewAllOpd()) {
@@ -274,7 +287,7 @@ class KeteranganPendukungController extends Controller
 
         $cell->update($data);
 
-        return back()->with('success', 'Sel matriks berhasil diperbarui.');
+        return back()->with('success', 'Sel matriks berhasil diperbarui.'.$this->pesanPenyebaran());
     }
 
     // ── Tabel Level Risiko ───────────────────────────────────────────
@@ -307,8 +320,10 @@ class KeteranganPendukungController extends Controller
     {
         $this->ensureAdmin();
 
+        // Kode wajib unik: kode itulah yang dipakai mencocokkan Jenis Risiko
+        // di register dan menjadi bagian Kode Risiko.
         $data = $request->validate([
-            'kode' => ['required', 'string', 'max:10'],
+            'kode' => ['required', 'string', 'max:10', Rule::unique('risk_jenis', 'kode')],
             'nama' => ['required', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer'],
         ]);
@@ -323,14 +338,14 @@ class KeteranganPendukungController extends Controller
         $this->ensureAdmin();
 
         $data = $request->validate([
-            'kode' => ['required', 'string', 'max:10'],
+            'kode' => ['required', 'string', 'max:10', Rule::unique('risk_jenis', 'kode')->ignore($jenis->id)],
             'nama' => ['required', 'string', 'max:255'],
             'urutan' => ['nullable', 'integer'],
         ]);
 
         $jenis->update($data);
 
-        return back()->with('success', 'Jenis Risiko berhasil diperbarui.');
+        return back()->with('success', 'Jenis Risiko berhasil diperbarui.'.$this->pesanPenyebaran());
     }
 
     public function destroyJenisRisiko(RiskJenis $jenis)
@@ -368,7 +383,7 @@ class KeteranganPendukungController extends Controller
 
         $entitas->update($data);
 
-        return back()->with('success', 'Entitas Penilai Risiko berhasil diperbarui.');
+        return back()->with('success', 'Entitas Penilai Risiko berhasil diperbarui.'.$this->pesanPenyebaran());
     }
 
     public function destroyEntitasPenilai(RiskEntitasPenilai $entitas)
@@ -404,7 +419,7 @@ class KeteranganPendukungController extends Controller
 
         $opd->update($data);
 
-        return back()->with('success', 'OPD berhasil diperbarui.');
+        return back()->with('success', 'OPD berhasil diperbarui.'.$this->pesanPenyebaran());
     }
 
     public function destroyOpd(Opd $opd)

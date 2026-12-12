@@ -43,7 +43,7 @@ class PeringatanServer extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        $m = (new MailMessage)->subject('[MR Kabar] '.$this->judul)->greeting($this->judul)->line($this->ringkas);
+        $m = (new MailMessage)->subject('['.config('app.name').'] '.$this->judul)->greeting($this->judul)->line($this->ringkas);
         foreach ($this->baris as $b) {
             $m->line('- '.$b);
         }

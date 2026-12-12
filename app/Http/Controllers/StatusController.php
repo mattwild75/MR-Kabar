@@ -27,7 +27,10 @@ class StatusController extends Controller
         $sehat = $db && $penjadwal;
 
         return response()->json([
-            'aplikasi' => 'MR Kabar',
+            // config, bukan SettingApp: halaman ini wajib tetap menjawab saat
+            // basis data terputus. Nama dari App Settings sudah dipasang ke
+            // config('app.name') oleh AppServiceProvider selama basis data hidup.
+            'aplikasi' => config('app.name'),
             'status' => $sehat ? 'sehat' : 'gangguan',
             'basis_data' => $db ? 'terhubung' : 'terputus',
             'penjadwal' => $penjadwal ? 'berjalan' : 'berhenti',

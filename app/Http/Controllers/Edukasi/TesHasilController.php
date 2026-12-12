@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Edukasi;
 
 use App\Http\Controllers\Controller;
+use App\Models\SettingApp;
 use App\Models\TesPelatihan;
 use App\Models\TesSesi;
 use App\Models\TesSoal;
@@ -66,7 +67,7 @@ class TesHasilController extends Controller
         $soal = ['pre' => $this->bankPelatihan($pelatihan, 'pre'), 'post' => $this->bankPelatihan($pelatihan, 'post')];
 
         $buku = new Spreadsheet;
-        $buku->getProperties()->setTitle('Hasil Pre-Test dan Post-Test '.$pelatihan->nama)->setCreator('MR Kabar');
+        $buku->getProperties()->setTitle('Hasil Pre-Test dan Post-Test '.$pelatihan->nama)->setCreator(SettingApp::namaAplikasi());
 
         // 1. Ringkasan
         $ws = $buku->getActiveSheet();

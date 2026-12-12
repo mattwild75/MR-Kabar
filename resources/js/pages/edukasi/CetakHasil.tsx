@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { formatAngka, formatMilidetik, formatTanggalJam, rentangMengisi } from '@/lib/tes-edukasi';
 import { kalimatUjiT, type Analisis, type BarisNilai, type PelatihanHasil, type SoalHasil } from '@/lib/tes-hasil';
 import { Head, Link } from '@inertiajs/react';
@@ -36,6 +37,7 @@ function Bagian({ judul, children }: { judul: string; children: ReactNode }) {
 const sel = 'border border-black px-1.5 py-1';
 
 export default function CetakHasil({ pelatihan, analisis: a, jenisCetak, dicetakPada }: Props) {
+    const namaAplikasi = useNamaAplikasi();
     const judul = jenisCetak === 'hadir' ? 'DAFTAR HADIR PESERTA PRE-TEST DAN POST-TEST' : 'LAPORAN HASIL PRE-TEST DAN POST-TEST';
 
     return (
@@ -62,12 +64,14 @@ export default function CetakHasil({ pelatihan, analisis: a, jenisCetak, dicetak
                         {tanggalPanjang(pelatihan.tanggal)}
                         {pelatihan.tempat ? ` · ${pelatihan.tempat}` : ''}
                     </p>
-                    <p className="mt-1">Inspektorat Kabupaten Aceh Barat · aplikasi MR Kabar</p>
+                    <p className="mt-1">Inspektorat Kabupaten Aceh Barat · aplikasi {namaAplikasi}</p>
                 </header>
 
                 {jenisCetak === 'hadir' ? <DaftarHadir a={a} /> : <Laporan a={a} />}
 
-                <p className="mt-8 text-[9px] text-slate-600">Dicetak dari MR Kabar pada {dicetakPada}.</p>
+                <p className="mt-8 text-[9px] text-slate-600">
+                    Dicetak dari {namaAplikasi} pada {dicetakPada}.
+                </p>
             </div>
 
             <style>{`

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\ArahanPenilaianRisiko;
+use App\Models\ArahanTahapan;
 use App\Models\CeeJawaban;
 use App\Models\CeeRtp;
 use App\Models\CeeSimpulan;
@@ -17,12 +19,21 @@ use App\Models\Menu;
 use App\Models\MonitoringRtp;
 use App\Models\Opd;
 use App\Models\PencatatanKejadianRisiko;
+use App\Models\ProgramPembangunanBupati;
+use App\Models\RiskEntitasPenilai;
+use App\Models\RiskImpactCriteria;
+use App\Models\RiskJenis;
+use App\Models\RiskLevel;
+use App\Models\RiskLikelihoodCriteria;
+use App\Models\RiskMatrixCell;
 use App\Models\SettingApp;
 use App\Models\User;
 use App\Observers\GlobalActivityLogger;
 use App\Observers\OpdSyncObserver;
+use App\Observers\PenyebarPengaturanObserver;
 use App\Observers\RujukanOpdObserver;
 use App\Observers\UserFolderObserver;
+use App\Services\PenyebarPengaturanService;
 use App\Support\PembersihHotVite;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -40,7 +51,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Tunggal per permintaan: pengamat yang menyebarkan perubahan dan
+        // controller yang menampilkan ringkasannya memakai objek yang sama.
+        $this->app->singleton(PenyebarPengaturanService::class);
     }
 
     /**
@@ -104,6 +117,24 @@ class AppServiceProvider extends ServiceProvider
         KrsPd::observe(RujukanOpdObserver::class);
         KroPd::observe(RujukanOpdObserver::class);
 
+        // Isian Settings > Keterangan Pendukung ikut tercatat di Audit Logs —
+        // sebelumnya perubahan matriks, level, jenis, entitas, kriteria,
+        // program, dan arahan tidak meninggalkan jejak sama sekali.
+        foreach ([RiskLevel::class, RiskMatrixCell::class, RiskJenis::class, RiskEntitasPenilai::class,
+            RiskImpactCriteria::class, RiskLikelihoodCriteria::class, ProgramPembangunanBupati::class,
+            ArahanPenilaianRisiko::class, ArahanTahapan::class] as $referensi) {
+            $referensi::observe(GlobalActivityLogger::class);
+        }
+        // ...dan perubahannya disebarkan ke salinan yang tersimpan di data
+        // (nama OPD, Jenis Risiko, Entitas Penilai, skala dari matriks).
+        Opd::observe(PenyebarPengaturanObserver::class);
+        RiskJenis::observe(PenyebarPengaturanObserver::class);
+        RiskEntitasPenilai::observe(PenyebarPengaturanObserver::class);
+        RiskMatrixCell::observe(PenyebarPengaturanObserver::class);
+
+        // Nama Aplikasi di App Settings menggantikan APP_NAME bagi pembaca
+        // config('app.name'): surel, notifikasi, penerbit dua faktor.
+        SettingApp::terapkanNamaKeKonfigurasi();
         $this->daftarkanBatasLaju();
     }
 

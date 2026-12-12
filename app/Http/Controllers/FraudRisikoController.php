@@ -8,7 +8,9 @@ use App\Models\FraudKamusRisiko;
 use App\Models\FraudRisiko;
 use App\Models\Opd;
 use App\Models\PengaturanPemda;
+use App\Models\RiskImpactCriteria;
 use App\Models\RiskLevel;
+use App\Models\RiskLikelihoodCriteria;
 use App\Models\RiskMatrixCell;
 use App\Services\PdfPrintService;
 use Illuminate\Http\Request;
@@ -140,7 +142,22 @@ class FraudRisikoController extends Controller
         return Inertia::render('fraud/PetaRisiko', $this->propBersama($request) + [
             'matrixCells' => RiskMatrixCell::all(['dampak', 'kemungkinan', 'skala_risiko', 'warna_class']),
             'riskLevels' => RiskLevel::orderBy('urutan')->get(['label', 'skala_min', 'skala_max', 'warna_class']),
-        ]);
+        ] + $this->labelSumbu());
+    }
+
+    /**
+     * Label sumbu matriks dari Kriteria Dampak dan Kriteria Kemungkinan di
+     * Keterangan Pendukung — tabel yang sama dengan seluruh aplikasi, sama
+     * alasannya dengan sel matriks dan Level Risiko di atas.
+     *
+     * @return array{labelDampak: list<string>, labelKemungkinan: list<string>}
+     */
+    private function labelSumbu(): array
+    {
+        return [
+            'labelDampak' => RiskImpactCriteria::orderBy('level')->pluck('label')->map(fn ($l) => (string) $l)->values()->all(),
+            'labelKemungkinan' => RiskLikelihoodCriteria::orderBy('level')->pluck('nama')->map(fn ($l) => (string) $l)->values()->all(),
+        ];
     }
 
     public function kamus(Request $request)
@@ -213,6 +230,7 @@ class FraudRisikoController extends Controller
             'rows' => $rows,
             'matrixCells' => RiskMatrixCell::all(['dampak', 'kemungkinan', 'skala_risiko', 'warna_class']),
             'riskLevels' => RiskLevel::orderBy('urutan')->get(['label', 'skala_min', 'skala_max', 'warna_class']),
+            ...$this->labelSumbu(),
             'isAdmin' => $user->canViewAllOpd(),
             'opdList' => $user->canViewAllOpd() ? Opd::orderBy('nama')->get(['id', 'nama']) : [],
             // Lembar yang diminta ikut lewat URL supaya Browsershot — yang

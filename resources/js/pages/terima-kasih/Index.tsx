@@ -1,6 +1,7 @@
 import KotakTiketBaru, { type TiketBaru } from '@/components/lapor-kejadian/kotak-tiket-baru';
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
+import { LOGO_APLIKASI_BAWAAN, useIdentitasAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { Head, usePage } from '@inertiajs/react';
 import { BookOpen, CheckCircle2, LockKeyhole, PlayCircle, RotateCcw } from 'lucide-react';
 
@@ -37,6 +38,7 @@ const ISI: Record<Jenis, { judul: string; tersimpan: string; bawaan: string; ula
 export default function TerimaKasih({ jenis }: { jenis: Jenis }) {
     const flash = (usePage().props as unknown as { flash?: { success?: string | null; tiketBaru?: TiketBaru | null } }).flash;
     const isi = ISI[jenis];
+    const identitas = useIdentitasAplikasi();
     const pesan = flash?.tiketBaru ? 'Laporan dugaan kecurangan Anda sudah terkirim.' : flash?.success ? isi.tersimpan : isi.bawaan;
 
     return (
@@ -45,11 +47,7 @@ export default function TerimaKasih({ jenis }: { jenis: Jenis }) {
             <Toaster />
             <main className="bg-aceh-cream text-foreground dark:bg-background flex min-h-svh flex-col items-center px-4 py-10">
                 <div className="flex w-full max-w-md flex-col gap-6">
-                    <img
-                        src="/img/MRKabar-lengkap.png"
-                        alt="MR Kabar, Pemerintah Kabupaten Aceh Barat"
-                        className="mx-auto h-20 w-auto object-contain"
-                    />
+                    <img src={identitas.logo ?? LOGO_APLIKASI_BAWAAN} alt={`Logo ${identitas.nama}`} className="mx-auto h-20 w-auto object-contain" />
 
                     <section className="bg-card flex flex-col gap-5 rounded-xl border p-6 shadow-sm">
                         <div className="flex items-start gap-3">
@@ -90,7 +88,7 @@ export default function TerimaKasih({ jenis }: { jenis: Jenis }) {
                             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
                         >
                             <BookOpen className="h-4 w-4" aria-hidden />
-                            Apa itu MR Kabar?
+                            Apa itu {identitas.nama}?
                         </a>
                     </nav>
                 </div>

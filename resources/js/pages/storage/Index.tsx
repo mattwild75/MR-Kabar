@@ -14,6 +14,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/react';
@@ -87,6 +88,7 @@ const kunci = (b: Butir) => `${b.jenis}:${b.id}`;
  * sesungguhnya ada di PenyimpananService — tampilan ini sekadar cermin.
  */
 export default function StorageIndex({ potret }: Props) {
+    const namaAplikasi = useNamaAplikasi();
     const { disk, kelompok } = potret;
     const [buka, setBuka] = useState<Record<string, boolean>>({});
     const [cari, setCari] = useState<Record<string, string>>({});
@@ -138,9 +140,9 @@ export default function StorageIndex({ potret }: Props) {
                         <div>
                             <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Storage</h1>
                             <p className="text-muted-foreground max-w-2xl text-sm">
-                                Pemakaian disk server secara rinci: MR Kabar, ERPIKA, basis data, cadangan, unggahan, sampai sistem operasi. Kelompok
-                                bertanda <Lock className="inline h-3.5 w-3.5 align-text-bottom" /> hanya dibaca; yang boleh dihapus hanya berkas yang
-                                hilangnya tidak merusak aplikasi.
+                                Pemakaian disk server secara rinci: {namaAplikasi}, ERPIKA, basis data, cadangan, unggahan, sampai sistem operasi.
+                                Kelompok bertanda <Lock className="inline h-3.5 w-3.5 align-text-bottom" /> hanya dibaca; yang boleh dihapus hanya
+                                berkas yang hilangnya tidak merusak aplikasi.
                             </p>
                         </div>
                     </div>

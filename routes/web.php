@@ -76,6 +76,7 @@ use App\Http\Controllers\UserFileController;
 use App\Models\SettingApp;
 use App\Models\TesPelatihan;
 use App\Services\DrafFormulirService;
+use App\Services\RiskReferenceDataService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -175,6 +176,9 @@ Route::get('/panduan-publik', function () {
         // menyebut sendiri dari mana dan kapan ia diambil.
         'dicetakPada' => now()->locale('id')->translatedFormat('j F Y'),
         'sumberUrl' => url('/panduan-publik'),
+        // Matriks, Level Risiko, dan label Dampak/Kemungkinan yang digambarkan
+        // Panduan: isian Keterangan Pendukung yang berlaku (bukan data pribadi).
+        'riskReference' => app(RiskReferenceDataService::class)->referenceDialogPayload(),
     ]);
 })->name('panduan.public');
 

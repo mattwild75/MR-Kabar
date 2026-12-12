@@ -85,6 +85,7 @@ class CadanganDriveController extends Controller
 
         $p = $this->drive->pengaturan();
         $gantiClient = $p->client_id !== $data['client_id'];
+        $gantiFolder = ! $gantiClient && $p->folder_nama !== $data['folder_nama'];
 
         if (blank($data['client_secret']) && (blank($p->client_secret) || $gantiClient)) {
             return redirect()->back()->withErrors(['client_secret' => 'Client Secret wajib diisi.']);
@@ -104,7 +105,15 @@ class CadanganDriveController extends Controller
         }
         $p->save();
 
-        return redirect()->back()->with('success', 'Pengaturan Google Drive disimpan.'.($gantiClient && $p->tautan_pada === null ? ' Tautkan ulang akun Google Anda.' : ''));
+        $folder = $gantiFolder ? $this->drive->gantiNamaFolder($data['folder_nama']) : null;
+
+        return redirect()->back()->with('success', 'Pengaturan Google Drive disimpan.'
+            .($gantiClient && $p->tautan_pada === null ? ' Tautkan ulang akun Google Anda.' : '')
+            .match ($folder) {
+                true => ' Folder di Google Drive ikut diganti namanya.',
+                false => ' Cadangan berikutnya disimpan di folder bernama baru.',
+                null => '',
+            });
     }
 
     public function tautkan(Request $request)

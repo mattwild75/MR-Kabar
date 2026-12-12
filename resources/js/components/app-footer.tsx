@@ -1,5 +1,6 @@
 import { TroubleshootDialog } from '@/components/troubleshoot-dialog';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useNamaAplikasi } from '@/hooks/use-identitas-aplikasi';
 import { Link } from '@inertiajs/react';
 import { Headset, Mail, MessageCircle } from 'lucide-react';
 
@@ -21,6 +22,7 @@ function gmailComposeUrl(to: string[]): string {
 
 export function AppFooter({ contactEmail, contactEmailSecondary, footerCredit }: AppFooterProps) {
     const year = new Date().getFullYear();
+    const namaAplikasi = useNamaAplikasi();
     const recipients = [contactEmail || DEFAULT_CONTACT_EMAIL, contactEmailSecondary].filter((v): v is string => !!v);
 
     return (
@@ -35,7 +37,7 @@ export function AppFooter({ contactEmail, contactEmailSecondary, footerCredit }:
                 </div>
                 <div className="flex items-baseline gap-2">
                     <Link href="/dashboard" className="text-foreground font-semibold hover:underline">
-                        MR Kabar
+                        {namaAplikasi}
                     </Link>
                     <span className="text-muted-foreground text-xs italic">&ldquo;Risiko TerKabar, Daerah Terjaga&rdquo;</span>
                 </div>

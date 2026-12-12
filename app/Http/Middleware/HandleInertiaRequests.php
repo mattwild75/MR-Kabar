@@ -33,7 +33,12 @@ class HandleInertiaRequests extends Middleware
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
 
         return array_merge(parent::share($request), [
-            'name' => config('app.name'),
+            // Nama, deskripsi, dan logo dari Settings > App Settings, untuk
+            // SEMUA halaman — termasuk halaman publik yang tidak menerima prop
+            // `setting` di bawah. Ketiganya memang tampil di halaman publik;
+            // tidak ada yang rahasia. Dibaca lewat hook useIdentitasAplikasi.
+            'name' => fn () => SettingApp::namaAplikasi(),
+            'identitas' => fn () => SettingApp::identitas(),
             // Versi aplikasi dibaca dari tag git terbaru, bukan ditulis di
             // berkas konfigurasi. Nomor versi yang ditulis tangan pasti akan
             // tertinggal dari tag suatu saat, dan ketika itu terjadi tidak ada

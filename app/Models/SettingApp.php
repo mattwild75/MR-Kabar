@@ -154,4 +154,63 @@ class SettingApp extends Model
         static::$cached = null;
         static::$cachedResolved = false;
     }
+
+    /**
+     * Nama Aplikasi di App Settings menggantikan APP_NAME dari .env bagi
+     * semua yang membaca config('app.name') saat berjalan: templat surel dan
+     * notifikasi, penerbit kode dua faktor, halaman galat, halaman status.
+     * Dipanggil sekali saat aplikasi menyala (AppServiceProvider::boot).
+     *
+     * Nama cookie sesi, awalan tembolok, dan nama folder cadangan TIDAK ikut
+     * berubah: ketiganya dibaca langsung dari .env ketika konfigurasi dimuat,
+     * sebelum ini berjalan. Itu disengaja — mengganti nama aplikasi tidak
+     * boleh mengeluarkan semua pengguna atau memutus cadangan lama.
+     *
+     * Basis data yang belum siap (pemasangan baru sebelum migrasi, CI sebelum
+     * .env dibuat) tidak boleh menggagalkan artisan, jadi galatnya ditelan
+     * dan APP_NAME tetap dipakai.
+     */
+    public static function terapkanNamaKeKonfigurasi(): void
+    {
+        try {
+            $nama = trim((string) static::cached()?->nama_app);
+        } catch (\Throwable) {
+            static::clearCached();
+
+            return;
+        }
+
+        if ($nama !== '') {
+            config(['app.name' => $nama]);
+        }
+    }
+
+    /** Nama aplikasi dari App Settings; APP_NAME di .env bila belum diisi. */
+    public static function namaAplikasi(): string
+    {
+        $nama = trim((string) static::cached()?->nama_app);
+
+        return $nama !== '' ? $nama : (string) config('app.name', 'MR Kabar');
+    }
+
+    /**
+     * Identitas aplikasi yang boleh tampil di halaman mana pun, termasuk
+     * halaman publik yang sengaja tidak menerima baris setelan lengkap
+     * (lihat HandleInertiaRequests): nama, deskripsi, dan alamat logo saja.
+     * Surel kontak dan kolom lain tidak ikut.
+     *
+     * @return array{nama: string, deskripsi: ?string, logo: ?string}
+     */
+    public static function identitas(): array
+    {
+        $setting = static::cached();
+        $deskripsi = trim((string) $setting?->deskripsi);
+        $logo = trim((string) $setting?->logo);
+
+        return [
+            'nama' => static::namaAplikasi(),
+            'deskripsi' => $deskripsi !== '' ? $deskripsi : null,
+            'logo' => $logo !== '' ? '/storage/'.ltrim($logo, '/') : null,
+        ];
+    }
 }
