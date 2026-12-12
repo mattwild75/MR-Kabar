@@ -11,6 +11,12 @@ interface AuthLayoutProps {
     description?: string;
 }
 
+// Nomor pencatatan & QR di bawah ini milik hak cipta MR Kabar versi Excel,
+// bukan versi aplikasi web. Disembunyikan atas permintaan pemilik (12 Des 2026)
+// sampai sertifikat versi aplikasi web terbit; saat itu ganti nomor, QR
+// (public/images/hak-cipta-qr.png), lalu ubah ke true.
+const TAMPILKAN_PENCATATAN_HAK_CIPTA = false;
+
 const APPEARANCE_CYCLE: Array<'light' | 'dark' | 'system'> = ['light', 'dark', 'system'];
 
 const APPEARANCE_ICON = {
@@ -415,14 +421,16 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
 
                         <div className="border-border bg-muted/40 border-t px-8 py-5">
                             <div className="flex items-center justify-center gap-4">
-                                <img
-                                    src="/images/hak-cipta-qr.png"
-                                    alt="QR verifikasi hak cipta"
-                                    className="border-border bg-background h-14 w-14 shrink-0 rounded border object-contain"
-                                    onError={(e) => {
-                                        (e.target as HTMLImageElement).style.display = 'none';
-                                    }}
-                                />
+                                {TAMPILKAN_PENCATATAN_HAK_CIPTA && (
+                                    <img
+                                        src="/images/hak-cipta-qr.png"
+                                        alt="QR verifikasi hak cipta"
+                                        className="border-border bg-background h-14 w-14 shrink-0 rounded border object-contain"
+                                        onError={(e) => {
+                                            (e.target as HTMLImageElement).style.display = 'none';
+                                        }}
+                                    />
+                                )}
                                 <div className="text-muted-foreground space-y-1 text-left text-[11px] leading-relaxed">
                                     <p>
                                         Conceptor: Irwandi, S.E., CGCAE &amp; Tim Digitalisasi MR Kabar &middot; System Architect: Nurhikmat Muhammad,
@@ -437,8 +445,12 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                                             </>
                                         )}
                                     </p>
-                                    <p>Hak Cipta Republik Indonesia, Kementerian Hukum</p>
-                                    <p>No. Permohonan: EC002025134971 &middot; No. Pencatatan: 000975232</p>
+                                    {TAMPILKAN_PENCATATAN_HAK_CIPTA && (
+                                        <>
+                                            <p>Hak Cipta Republik Indonesia, Kementerian Hukum</p>
+                                            <p>No. Permohonan: EC002025134971 &middot; No. Pencatatan: 000975232</p>
+                                        </>
+                                    )}
                                 </div>
                             </div>
                         </div>
